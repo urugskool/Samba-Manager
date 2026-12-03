@@ -3364,7 +3364,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     tuiuti: '1984 - um Ano de Otimismo',
     paraiso_do_tuiuti: '1984 - um Ano de Otimismo',
     imperio_do_maranga: 'Águas Lendárias',
-    maranga: 'Águas Lendárias'
+    maranga: 'Águas Lendárias',
+
+    // Série Prata 1984
+    arranco: 'As Aves que Aqui Gorjeiam',
+    arranco_do_engenho_de_dentro: 'As Aves que Aqui Gorjeiam',
+    unidos_padre_miguel: 'O Quilombo dos Palmares',
+    unidos_de_padre_miguel: 'O Quilombo dos Palmares',
+    upm: 'O Quilombo dos Palmares',
+    independentes_cordovil: 'Terreiro, Sala e Salão: Martinho da Vila, Axé',
+    independentes_de_cordovil: 'Terreiro, Sala e Salão: Martinho da Vila, Axé',
+    uniao_de_jacarepagua: 'É, Porque Aqui',
+    uniao_jacarepagua: 'É, Porque Aqui',
+    unidos_de_nilopolis: 'Glória à Vizinha Faladeira',
+    tupy_bras_de_pina: 'Rio, Carnaval e Cinzas',
+    tupy_de_bras_de_pina: 'Rio, Carnaval e Cinzas',
+    mocidade_cidade_de_deus: 'O Santo do Pau Oco',
+    mocidade_unida_da_cidade_de_deus: 'O Santo do Pau Oco',
+    vila_santa_tereza: 'No Meu Tempo de Criança',
+    unidos_da_vila_santa_tereza: 'No Meu Tempo de Criança',
+    unidos_de_manguinhos: 'Mentira Carioca',
+    folioes_de_botafogo: 'Traços de Raça',
+    unidos_do_uraiti: 'O Calendário',
+    academicos_do_cachambi: 'Rio, Tu Foste, e o Que Serás?'
   },
   1983: {
     // Grupo Especial 1983
@@ -5720,7 +5742,9 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('prazer_da_mocidade')) return 'prazer_da_mocidade';
     if (id.includes('paraiso_da_mocidade')) return 'paraiso_da_mocidade';
     if (id.includes('mocidade_de_um_paraiso')) return 'mocidade_de_um_paraiso';
+    if (id.includes('academicos_do_cachambi') || id.includes('academicos_cachambi')) return 'academicos_do_cachambi';
     if (id.includes('mocidade_de_cachambi')) return 'mocidade_de_cachambi';
+    if (id.includes('uraiti')) return 'unidos_do_uraiti';
     if (id.includes('unidos_de_rocha_miranda')) return 'unidos_de_rocha_miranda';
     if (id.includes('rainha_das_pretas')) return 'rainha_das_pretas';
     if (id.includes('uniao_de_madureira')) return 'uniao_de_madureira';
@@ -5869,7 +5893,9 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('prazer da mocidade')) return 'prazer_da_mocidade';
   if (n.includes('paraíso da mocidade') || n.includes('paraiso da mocidade')) return 'paraiso_da_mocidade';
   if (n.includes('mocidade de um paraíso') || n.includes('mocidade de um paraiso')) return 'mocidade_de_um_paraiso';
+  if (n.includes('acadêmicos do cachambi') || n.includes('academicos do cachambi')) return 'academicos_do_cachambi';
   if (n.includes('mocidade de cachambi')) return 'mocidade_de_cachambi';
+  if (n.includes('uraiti')) return 'unidos_do_uraiti';
   if (n.includes('mocidade unidos do riachuelo') || n.includes('modelo unidos do riachuelo')) return 'mocidade_unidos_do_riachuelo';
   if (n.includes('mocidade louca')) return 'mocidade_louca_sao_cristovao';
   if (n.includes('vicente de carvalho')) return 'vicente_de_carvalho';
@@ -5981,6 +6007,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('cordovil') || n.includes('leblon')) return 'independentes_cordovil';
   if (n.includes('cartolinhas')) return 'cartolinhas_de_caxias';
   if (n.includes('manguinhos')) return 'unidos_de_manguinhos';
+  if (n.includes('unidos de nilópolis') || n.includes('unidos de nilopolis')) return 'unidos_de_nilopolis';
   if (n.includes('jardim bangu')) return 'academicos_do_jardim_bangu';
   if (n.includes('passa régua') || n.includes('passa regua')) return 'passa_regua';
   if (n.includes('jardim')) return 'unidos_do_jardim';

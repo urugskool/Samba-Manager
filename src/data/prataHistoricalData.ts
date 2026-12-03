@@ -5114,6 +5114,96 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       relegated: true,
       statusDescription: '12º Lugar • Rebaixada para a Série Bronze'
     }
+  ],
+  1984: [
+    {
+      rank: 1,
+      schoolId: 'arranco',
+      schoolName: 'Arranco',
+      enredo: 'As Aves que Aqui Gorjeiam',
+      promoted: true,
+      statusDescription: 'Campeã (Empate) • Subiu para a Série Ouro'
+    },
+    {
+      rank: 1,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'O Quilombo dos Palmares',
+      promoted: true,
+      statusDescription: 'Campeã (Empate) • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Terreiro, Sala e Salão: Martinho da Vila, Axé',
+      statusDescription: 'Vice-Campeã'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'É, Porque Aqui',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Glória à Vizinha Faladeira',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Rio, Carnaval e Cinzas',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'O Santo do Pau Oco',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'No Meu Tempo de Criança',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Mentira Carioca',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Traços de Raça',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'O Calendário',
+      relegated: true,
+      statusDescription: '10º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 11,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Rio, Tu Foste, e o Que Serás?',
+      relegated: true,
+      statusDescription: '11º Lugar • Rebaixada para a Série Bronze'
+    }
   ]
 };
 
@@ -5331,7 +5421,8 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1988: 'Carnaval de 1988: Arrastão de Cascadura foi a campeã e Em Cima da Hora a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Nenhuma escola foi rebaixada neste ano. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
   1987: 'Carnaval de 1987: Paraíso do Tuiuti foi a campeã e Tupy de Brás de Pina a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Unidos da Vila Santa Tereza e Unidos de Cosmos foram rebaixadas para a Série Bronze.',
   1986: 'Carnaval de 1986: Tradição foi a campeã e Lins Imperial a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). União de Rocha Miranda, Unidos de Manguinhos e Foliões de Botafogo foram rebaixadas para a Série Bronze.',
-  1985: 'Carnaval de 1985: Independentes de Cordovil foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Mocidade Unida da Cidade de Deus, Unidos de Nilópolis, Império do Marangá e Sereno de Campo Grande foram rebaixadas para a Série Bronze.'
+  1985: 'Carnaval de 1985: Independentes de Cordovil foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Mocidade Unida da Cidade de Deus, Unidos de Nilópolis, Império do Marangá e Sereno de Campo Grande foram rebaixadas para a Série Bronze.',
+  1984: 'Carnaval de 1984: Arranco e Unidos de Padre Miguel empataram no 1º lugar, sagrando-se campeãs e garantindo acesso à Série Ouro (segunda divisão), com Independentes de Cordovil como vice-campeã (2º lugar). Unidos do Uraiti e Acadêmicos do Cachambi foram rebaixadas para a Série Bronze.'
 };
 
 /**
