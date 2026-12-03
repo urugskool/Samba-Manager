@@ -3210,7 +3210,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     santa_cruz: 'E você, o que é que dá?',
     academicos_de_santa_cruz: 'E você, o que é que dá?',
     uniao_de_jacarepagua: 'No cheiro, no trago, no mastigo ou de baforada',
-    jacarepagua: 'No cheiro, no trago, no mastigo ou de baforada'
+    jacarepagua: 'No cheiro, no trago, no mastigo ou de baforada',
+
+    // Série Prata 1986
+    tradicao: 'Rei Senhor, Rei Zumbi, Rei Nagô',
+    lins_imperial: 'Por Um Lugar ao Sol',
+    arrastao_cascadura: 'Mano Décio da Viola, Apoteose do Samba',
+    arrastao_de_cascadura: 'Mano Décio da Viola, Apoteose do Samba',
+    tuiuti: 'A Neta de Chiquita Bacana',
+    paraiso_do_tuiuti: 'A Neta de Chiquita Bacana',
+    tupy_bras_de_pina: 'Cobiças e Lendas da Amazônia',
+    tupy_de_bras_de_pina: 'Cobiças e Lendas da Amazônia',
+    uniao_vaz_lobo: 'A Festa do Castelo de Xangô',
+    uniao_de_vaz_lobo: 'A Festa do Castelo de Xangô',
+    vila_santa_tereza: 'Tá nas Praças',
+    unidos_da_vila_santa_tereza: 'Tá nas Praças',
+    unidos_padre_miguel: 'E aí o Homem Entrou na Guerra com a Natureza',
+    unidos_de_padre_miguel: 'E aí o Homem Entrou na Guerra com a Natureza',
+    unidos_de_bangu: 'A Procissão dos Navegantes',
+    bangu: 'A Procissão dos Navegantes',
+    uniao_de_rocha_miranda: 'As Festas',
+    uniao_rocha_miranda: 'As Festas',
+    unidos_de_manguinhos: 'Uma Viagem Maravilhosa no Balão Mágico ao Mundo Encantado da Criança',
+    folioes_de_botafogo: 'Brasil, Um Sonho Maior'
   },
   1985: {
     // Grupo Especial 1985
@@ -3265,7 +3287,30 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     lins: 'Feliz por um dia',
     unidos_padre_miguel: 'Folia, amor e fantasia',
     padre_miguel: 'Folia, amor e fantasia',
-    upm: 'Folia, amor e fantasia'
+    upm: 'Folia, amor e fantasia',
+
+    // Série Prata 1985
+    independentes_cordovil: 'Sangue, suor e lágrimas',
+    independentes_de_cordovil: 'Sangue, suor e lágrimas',
+    cordovil: 'Sangue, suor e lágrimas',
+    uniao_de_jacarepagua: 'A Marquesa de Santos',
+    jacarepagua: 'A Marquesa de Santos',
+    tuiuti: 'Axé Raça Negra',
+    paraiso_do_tuiuti: 'Axé Raça Negra',
+    uniao_vaz_lobo: 'Eparrei',
+    uniao_de_vaz_lobo: 'Eparrei',
+    vila_santa_tereza: 'Coroação da rainha Ginga',
+    unidos_da_vila_santa_tereza: 'Coroação da rainha Ginga',
+    tupy_bras_de_pina: 'Caymmi, poeta do mar',
+    tupy_de_bras_de_pina: 'Caymmi, poeta do mar',
+    folioes_de_botafogo: 'Sassaricando - Homenagem a Virgínia Lane',
+    unidos_de_manguinhos: 'Sonho de uma Deusa',
+    mocidade_cidade_de_deus: 'Da infância de outrora à ilusão das diretas',
+    mocidade_unida_da_cidade_de_deus: 'Da infância de outrora à ilusão das diretas',
+    unidos_de_nilopolis: 'Samba, Paixão de um Português',
+    imperio_do_maranga: 'Paraíso da filha do sol',
+    sereno_campo_grande: 'Haja coração',
+    sereno_de_campo_grande: 'Haja coração'
   },
   1984: {
     // Grupo Especial 1984
