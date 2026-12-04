@@ -3439,7 +3439,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arrastao_de_cascadura: 'Barravilhosa',
     arrastao: 'Barravilhosa',
     imperio_do_maranga: 'A Coroa do Rei não É de Ouro, nem de Prata',
-    maranga: 'A Coroa do Rei não É de Ouro, nem de Prata'
+    maranga: 'A Coroa do Rei não É de Ouro, nem de Prata',
+
+    // Série Prata 1983
+    engenho_da_rainha: 'Os Alegres Pregões do Paço Imperial',
+    academicos_do_engenho_da_rainha: 'Os Alegres Pregões do Paço Imperial',
+    sao_clemente: 'A Criação da Noite',
+    unidos_de_nilopolis: 'Carmen Miranda, a Embaixatriz do Samba',
+    unidos_de_manguinhos: 'A Festa do Negro Soberano',
+    uniao_de_jacarepagua: 'Vovô Viu a Uva',
+    uniao_jacarepagua: 'Vovô Viu a Uva',
+    arranco: 'Até Parece que Foi Ontem',
+    arranco_do_engenho_de_dentro: 'Até Parece que Foi Ontem',
+    independentes_cordovil: 'De Adão a João',
+    independentes_de_cordovil: 'De Adão a João',
+    tupy_bras_de_pina: 'Mistério das Matas com Ossaim, Ossanha e Oxóssi',
+    tupy_de_bras_de_pina: 'Mistério das Matas com Ossaim, Ossanha e Oxóssi',
+    folioes_de_botafogo: 'Dona Santa, Rainha do Maracatu',
+    vila_santa_tereza: 'Um Talento na História, Jackson do Pandeiro',
+    unidos_da_vila_santa_tereza: 'Um Talento na História, Jackson do Pandeiro',
+    unidos_do_uraiti: 'Divindade de Um Orixá',
+    academicos_do_cachambi: 'Sonho de Uma Criança'
   },
   1982: {
     // Grupo Especial 1982
@@ -3492,7 +3512,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arranco: 'Como vencer na vida sem fazer força',
     arranco_do_engenho_de_dentro: 'Como vencer na vida sem fazer força',
     uniao_de_jacarepagua: 'Gosto que me enrosco',
-    jacarepagua: 'Gosto que me enrosco'
+    jacarepagua: 'Gosto que me enrosco',
+
+    // Série Prata 1982
+    jacarezinho: 'Geraldo Pereira, eterna glória do samba',
+    unidos_do_jacarezinho: 'Geraldo Pereira, eterna glória do samba',
+    tuiuti: 'Alegria',
+    paraiso_do_tuiuti: 'Alegria',
+    sao_clemente: 'As intocáveis tempestades de Dam',
+    folioes_de_botafogo: 'Alegria chegou',
+    engenho_da_rainha: 'Terra de toda gente',
+    academicos_do_engenho_da_rainha: 'Terra de toda gente',
+    unidos_do_uraiti: 'Morada do amor da rainha do mar',
+    unidos_de_manguinhos: 'A criança no alegre mundo das reinações',
+    unidos_de_nilopolis: 'Calanga, o Chico Rei',
+    independentes_cordovil: 'Festa das três raças',
+    independentes_de_cordovil: 'Festa das três raças',
+    tupy_bras_de_pina: 'Sobrenatural de Almeida, dramaturgo do mundo cão',
+    tupy_de_bras_de_pina: 'Sobrenatural de Almeida, dramaturgo do mundo cão',
+    mocidade_cidade_de_deus: 'A voz do povo é a voz de Deus',
+    mocidade_unida_da_cidade_de_deus: 'A voz do povo é a voz de Deus',
+    academicos_da_cidade_de_deus: 'A voz do povo é a voz de Deus',
+    grande_rio_duque_de_caxias: 'Apoteose com flores',
+    gres_grande_rio: 'Apoteose com flores'
   },
   1981: {
     // Grupo Especial 1981

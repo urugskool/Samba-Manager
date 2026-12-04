@@ -5204,6 +5204,184 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       relegated: true,
       statusDescription: '11º Lugar • Rebaixada para a Série Bronze'
     }
+  ],
+  1983: [
+    {
+      rank: 1,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Os Alegres Pregões do Paço Imperial',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'A Criação da Noite',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Carmen Miranda, a Embaixatriz do Samba',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'A Festa do Negro Soberano',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Vovô Viu a Uva',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'arranco',
+      schoolName: 'Arranco',
+      enredo: 'Até Parece que Foi Ontem',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'De Adão a João',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Mistério das Matas com Ossaim, Ossanha e Oxóssi',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Dona Santa, Rainha do Maracatu',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Um Talento na História, Jackson do Pandeiro',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Divindade de Um Orixá',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Sonho de Uma Criança',
+      statusDescription: '12º Lugar'
+    }
+  ],
+  1982: [
+    {
+      rank: 1,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Geraldo Pereira, eterna glória do samba',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Alegria',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'As intocáveis tempestades de Dam',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Alegria chegou',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Terra de toda gente',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Morada do amor da rainha do mar',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'A criança no alegre mundo das reinações',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Calanga, o Chico Rei',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Festa das três raças',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Sobrenatural de Almeida, dramaturgo do mundo cão',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      enredo: 'A voz do povo é a voz de Deus',
+      relegated: true,
+      statusDescription: '11º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 12,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'G.R.E.S. Grande Rio (Duque de Caxias)',
+      enredo: 'Apoteose com flores',
+      relegated: true,
+      statusDescription: '12º Lugar • Rebaixada para a Série Bronze'
+    }
   ]
 };
 
@@ -5422,7 +5600,9 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1987: 'Carnaval de 1987: Paraíso do Tuiuti foi a campeã e Tupy de Brás de Pina a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Unidos da Vila Santa Tereza e Unidos de Cosmos foram rebaixadas para a Série Bronze.',
   1986: 'Carnaval de 1986: Tradição foi a campeã e Lins Imperial a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). União de Rocha Miranda, Unidos de Manguinhos e Foliões de Botafogo foram rebaixadas para a Série Bronze.',
   1985: 'Carnaval de 1985: Independentes de Cordovil foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Mocidade Unida da Cidade de Deus, Unidos de Nilópolis, Império do Marangá e Sereno de Campo Grande foram rebaixadas para a Série Bronze.',
-  1984: 'Carnaval de 1984: Arranco e Unidos de Padre Miguel empataram no 1º lugar, sagrando-se campeãs e garantindo acesso à Série Ouro (segunda divisão), com Independentes de Cordovil como vice-campeã (2º lugar). Unidos do Uraiti e Acadêmicos do Cachambi foram rebaixadas para a Série Bronze.'
+  1984: 'Carnaval de 1984: Arranco e Unidos de Padre Miguel empataram no 1º lugar, sagrando-se campeãs e garantindo acesso à Série Ouro (segunda divisão), com Independentes de Cordovil como vice-campeã (2º lugar). Unidos do Uraiti e Acadêmicos do Cachambi foram rebaixadas para a Série Bronze.',
+  1983: 'Carnaval de 1983: Acadêmicos do Engenho da Rainha foi a campeã e São Clemente a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1982: 'Carnaval de 1982: Unidos do Jacarezinho foi a campeã e Paraíso do Tuiuti a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus) e G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio) foram rebaixadas para a Série Bronze.'
 };
 
 /**
