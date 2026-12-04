@@ -3984,7 +3984,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_da_ponte: 'O negro em três tempos',
     ponte: 'O negro em três tempos',
     vila_santa_tereza: 'Ídolos do rádio brasileiro',
-    unidos_da_vila_santa_tereza: 'Ídolos do rádio brasileiro'
+    unidos_da_vila_santa_tereza: 'Ídolos do rádio brasileiro',
+
+    // Série Prata 1976
+    arrastao_cascadura: 'Boi Tatá, um fantástico ser das riquezas',
+    arrastao_de_cascadura: 'Boi Tatá, um fantástico ser das riquezas',
+    arrastao: 'Boi Tatá, um fantástico ser das riquezas',
+    unidos_de_manguinhos: 'Lenda da vitória régia',
+    manguinhos: 'Lenda da vitória régia',
+    mocidade_cidade_de_deus: 'Retiro dos Artistas, apoteose ao passado',
+    mocidade_unida_da_cidade_de_deus: 'Retiro dos Artistas, apoteose ao passado',
+    academicos_da_cidade_de_deus: 'Retiro dos Artistas, apoteose ao passado',
+    imperio_de_campo_grande: 'Lundu, dança angolana',
+    unidos_do_uraiti: 'Tradições do Ceará',
+    unidos_da_zona_sul: 'Os tesouros das 200 milhas',
+    inferno_verde: 'Obras de Aleijadinho',
+    unidos_de_cosmos: 'Candomblé, culto à magia afro-brasileira'
   },
   1975: {
     // Grupo Especial 1975
