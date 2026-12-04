@@ -5382,6 +5382,291 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       relegated: true,
       statusDescription: '12º Lugar • Rebaixada para a Série Bronze'
     }
+  ],
+  1981: [
+    {
+      rank: 1,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'As excelências e seus carnavais',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Boi-bumbá com abóbora',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'Assim dança o Brasil',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'O curioso mercado de Ver-o-Peso',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'O show de uma vida fascinante',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Negrinho do pastoreiro',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Além da imaginação',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'O sonho das esmeraldas',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Exaltação a Vinícius de Moraes',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'G.R.E.S. Grande Rio (Duque de Caxias)',
+      enredo: 'As grandes festas do Rio nas quatros estações do ano',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'O rouxinol da serra da Boa Esperança',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      enredo: 'Os homens luminosos',
+      statusDescription: '12º Lugar'
+    }
+  ],
+  1980: [
+    {
+      rank: 1,
+      schoolId: 'santa_cruz',
+      schoolName: 'Acadêmicos de Santa Cruz',
+      enredo: 'Um Domingo na Quinta da Boa Vista',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Carnaval e Glória de Othelo',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'O Garimpo',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'A Fé e o Culto Negro no Brasil',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Bahia, Bahia, Tradicional Bahia',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'G.R.E.S. Grande Rio (Duque de Caxias)',
+      enredo: 'Místico, Mágico e Divino',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Deixa Falar que Depois eu Digo',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Samba, Sinfonia de Uma Raça',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Galanga, o Rei',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'O Segredo da Noite',
+      relegated: true,
+      statusDescription: '10º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Baile do Ouvidor',
+      relegated: true,
+      statusDescription: '11º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 12,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'E o Morro Desce',
+      relegated: true,
+      statusDescription: '12º Lugar • Rebaixada para a Série Bronze'
+    }
+  ],
+  1979: [
+    {
+      rank: 1,
+      schoolId: 'imperio_da_tijuca',
+      schoolName: 'Império da Tijuca',
+      enredo: 'As Três Mulheres do Rei',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'A Guerra do Reino Divino',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'tijuca',
+      schoolName: 'Unidos da Tijuca',
+      enredo: 'Brasil Canta e Dança',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Os Verdes Mares de Iracema',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 5,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'Louvação às Três Rainhas',
+      promoted: true,
+      statusDescription: '5º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Brasil, Batucai Vossos Pandeiros',
+      promoted: true,
+      statusDescription: '6º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 7,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Sai Azar, Pé de Pato, Mangalô Três Vezes',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'santa_cruz',
+      schoolName: 'Acadêmicos de Santa Cruz',
+      enredo: 'Afro-Brasileiro, Mundo Maravilhoso',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Tropicana Tropicália',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Do Astro Rei à Rainha das Flores',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: '170 Anos de Banco do Brasil',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Força da Vida',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'O Carioca',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Folia, Folia!',
+      statusDescription: '14º Lugar'
+    }
   ]
 };
 
@@ -5602,7 +5887,10 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1985: 'Carnaval de 1985: Independentes de Cordovil foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Mocidade Unida da Cidade de Deus, Unidos de Nilópolis, Império do Marangá e Sereno de Campo Grande foram rebaixadas para a Série Bronze.',
   1984: 'Carnaval de 1984: Arranco e Unidos de Padre Miguel empataram no 1º lugar, sagrando-se campeãs e garantindo acesso à Série Ouro (segunda divisão), com Independentes de Cordovil como vice-campeã (2º lugar). Unidos do Uraiti e Acadêmicos do Cachambi foram rebaixadas para a Série Bronze.',
   1983: 'Carnaval de 1983: Acadêmicos do Engenho da Rainha foi a campeã e São Clemente a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1982: 'Carnaval de 1982: Unidos do Jacarezinho foi a campeã e Paraíso do Tuiuti a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus) e G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio) foram rebaixadas para a Série Bronze.'
+  1982: 'Carnaval de 1982: Unidos do Jacarezinho foi a campeã e Paraíso do Tuiuti a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus) e G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio) foram rebaixadas para a Série Bronze.',
+  1981: 'Carnaval de 1981: Unidos da Ponte foi a campeã e Em Cima da Hora a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
+  1980: 'Carnaval de 1980: Acadêmicos de Santa Cruz foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). União de Rocha Miranda, Unidos de Nilópolis e Unidos do Jacarezinho foram rebaixadas para a Série Bronze. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
+  1979: 'Carnaval de 1979: Império da Tijuca foi a campeã e Lins Imperial a vice-campeã. As seis primeiras colocadas — Império da Tijuca, Lins Imperial, Unidos da Tijuca (3ª), Império do Marangá (4ª), São Clemente (5ª) e Unidos de Bangu (6ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
 };
 
 /**

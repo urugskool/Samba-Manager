@@ -3584,7 +3584,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_de_jacarepagua: 'Mauricéia em Noite de Festa',
     jacarepagua: 'Mauricéia em Noite de Festa',
     caprichosos_de_pilares: 'Amor, Sublime Amor',
-    caprichosos: 'Amor, Sublime Amor'
+    caprichosos: 'Amor, Sublime Amor',
+
+    // Série Prata 1981
+    unidos_da_ponte: 'As excelências e seus carnavais',
+    ponte: 'As excelências e seus carnavais',
+    em_cima_da_hora: 'Boi-bumbá com abóbora',
+    sao_clemente: 'Assim dança o Brasil',
+    engenho_da_rainha: 'O curioso mercado de Ver-o-Peso',
+    academicos_do_engenho_da_rainha: 'O curioso mercado de Ver-o-Peso',
+    unidos_do_uraiti: 'O show de uma vida fascinante',
+    tupy_bras_de_pina: 'Negrinho do pastoreiro',
+    tupy_de_bras_de_pina: 'Negrinho do pastoreiro',
+    independentes_cordovil: 'Além da imaginação',
+    independentes_de_cordovil: 'Além da imaginação',
+    folioes_de_botafogo: 'O sonho das esmeraldas',
+    tuiuti: 'Exaltação a Vinícius de Moraes',
+    paraiso_do_tuiuti: 'Exaltação a Vinícius de Moraes',
+    grande_rio_duque_de_caxias: 'As grandes festas do Rio nas quatros estações do ano',
+    gres_grande_rio: 'As grandes festas do Rio nas quatros estações do ano',
+    unidos_de_manguinhos: 'O rouxinol da serra da Boa Esperança',
+    mocidade_cidade_de_deus: 'Os homens luminosos',
+    mocidade_unida_da_cidade_de_deus: 'Os homens luminosos',
+    academicos_da_cidade_de_deus: 'Os homens luminosos'
   },
   1980: {
     // Grupo Especial 1980
@@ -3633,7 +3655,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     lucas: 'França, bumba e assombrações no Maranhão',
     sao_clemente: 'A Doce Ilusão do Sambista',
     unidos_da_ponte: 'Maravilhosa Marajó',
-    ponte: 'Maravilhosa Marajó'
+    ponte: 'Maravilhosa Marajó',
+
+    // Série Prata 1980
+    santa_cruz: 'Um Domingo na Quinta da Boa Vista',
+    academicos_de_santa_cruz: 'Um Domingo na Quinta da Boa Vista',
+    uniao_de_jacarepagua: 'Carnaval e Glória de Othelo',
+    uniao_jacarepagua: 'Carnaval e Glória de Othelo',
+    engenho_da_rainha: 'O Garimpo',
+    academicos_do_engenho_da_rainha: 'O Garimpo',
+    folioes_de_botafogo: 'A Fé e o Culto Negro no Brasil',
+    em_cima_da_hora: 'Bahia, Bahia, Tradicional Bahia',
+    grande_rio_duque_de_caxias: 'Místico, Mágico e Divino',
+    gres_grande_rio: 'Místico, Mágico e Divino',
+    independentes_cordovil: 'Deixa Falar que Depois eu Digo',
+    independentes_de_cordovil: 'Deixa Falar que Depois eu Digo',
+    tupy_bras_de_pina: 'Samba, Sinfonia de Uma Raça',
+    tupy_de_bras_de_pina: 'Samba, Sinfonia de Uma Raça',
+    unidos_do_uraiti: 'Galanga, o Rei',
+    uniao_de_rocha_miranda: 'O Segredo da Noite',
+    uniao_rocha_miranda: 'O Segredo da Noite',
+    unidos_de_nilopolis: 'Baile do Ouvidor',
+    jacarezinho: 'E o Morro Desce',
+    unidos_do_jacarezinho: 'E o Morro Desce'
   },
   1979: {
     // Grupo Especial 1979
@@ -3672,7 +3716,33 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     cabucu: 'Gigante negro da Abolição à República',
     unidos_do_cabucu: 'Gigante negro da Abolição à República',
     unidos_da_ponte: 'Sonho da vovó',
-    ponte: 'Sonho da vovó'
+    ponte: 'Sonho da vovó',
+
+    // Série Prata 1979
+    imperio_da_tijuca: 'As Três Mulheres do Rei',
+    lins_imperial: 'A Guerra do Reino Divino',
+    lins: 'A Guerra do Reino Divino',
+    tijuca: 'Brasil Canta e Dança',
+    unidos_da_tijuca: 'Brasil Canta e Dança',
+    imperio_do_maranga: 'Os Verdes Mares de Iracema',
+    maranga: 'Os Verdes Mares de Iracema',
+    sao_clemente: 'Louvação às Três Rainhas',
+    unidos_de_bangu: 'Brasil, Batucai Vossos Pandeiros',
+    bangu: 'Brasil, Batucai Vossos Pandeiros',
+    jacarezinho: 'Sai Azar, Pé de Pato, Mangalô Três Vezes',
+    unidos_do_jacarezinho: 'Sai Azar, Pé de Pato, Mangalô Três Vezes',
+    santa_cruz: 'Afro-Brasileiro, Mundo Maravilhoso',
+    academicos_de_santa_cruz: 'Afro-Brasileiro, Mundo Maravilhoso',
+    independentes_cordovil: 'Tropicana Tropicália',
+    independentes_de_cordovil: 'Tropicana Tropicália',
+    em_cima_da_hora: 'Do Astro Rei à Rainha das Flores',
+    uniao_de_jacarepagua: '170 Anos de Banco do Brasil',
+    uniao_jacarepagua: '170 Anos de Banco do Brasil',
+    unidos_do_uraiti: 'Força da Vida',
+    engenho_da_rainha: 'O Carioca',
+    academicos_do_engenho_da_rainha: 'O Carioca',
+    tupy_bras_de_pina: 'Folia, Folia!',
+    tupy_de_bras_de_pina: 'Folia, Folia!'
   },
   1978: {
     // Grupo Especial 1978
@@ -5787,6 +5857,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('academicos_do_cachambi') || id.includes('academicos_cachambi')) return 'academicos_do_cachambi';
     if (id.includes('mocidade_de_cachambi')) return 'mocidade_de_cachambi';
     if (id.includes('uraiti')) return 'unidos_do_uraiti';
+    if (id.includes('uniao_de_rocha_miranda') || id.includes('uniao_rocha_miranda')) return 'uniao_de_rocha_miranda';
     if (id.includes('unidos_de_rocha_miranda')) return 'unidos_de_rocha_miranda';
     if (id.includes('rainha_das_pretas')) return 'rainha_das_pretas';
     if (id.includes('uniao_de_madureira')) return 'uniao_de_madureira';
@@ -6020,6 +6091,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('modelo unidos do riachuelo') || n.includes('mocidade unidos do riachuelo')) return 'mocidade_unidos_do_riachuelo';
   if (n.includes('paraíso de campo grande') || n.includes('paraiso de campo grande')) return 'paraiso_de_campo_grande';
   if (n.includes('união de madureira') || n.includes('uniao de madureira')) return 'uniao_de_madureira';
+  if (n.includes('união de rocha miranda') || n.includes('uniao de rocha miranda')) return 'uniao_de_rocha_miranda';
   if (n.includes('rocha miranda')) return 'unidos_de_rocha_miranda';
   if (n.includes('rainha das pretas')) return 'rainha_das_pretas';
   if (n.includes('entre nós') || n.includes('entre nos')) return 'uniao_entre_nos';
@@ -6051,6 +6123,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('manguinhos')) return 'unidos_de_manguinhos';
   if (n.includes('unidos de nilópolis') || n.includes('unidos de nilopolis')) return 'unidos_de_nilopolis';
   if (n.includes('jardim bangu')) return 'academicos_do_jardim_bangu';
+  if (n.includes('unidos de bangu') || n === 'bangu') return 'unidos_de_bangu';
   if (n.includes('passa régua') || n.includes('passa regua')) return 'passa_regua';
   if (n.includes('jardim')) return 'unidos_do_jardim';
   if (n.includes('marangá') || n.includes('maranga')) return 'imperio_do_maranga';
