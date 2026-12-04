@@ -5809,6 +5809,107 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       relegated: true,
       statusDescription: '18º Lugar • Rebaixada para a Série Bronze'
     }
+  ],
+  1977: [
+    {
+      rank: 1,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Do Milagre da Miscigenação ao Folguedo do Maracatu',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Paty, Tuna e Pahy-Tunará',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'caprichosos_de_pilares',
+      schoolName: 'Caprichosos de Pilares',
+      enredo: 'Maria Quitéria, Heroína de Uma Raça',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'santa_cruz',
+      schoolName: 'Acadêmicos de Santa Cruz',
+      enredo: 'Luar do Sertão - Catulo da Paixão Cearense',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Madame Satã',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'A Escrava Isaura',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Ginga, a Rainha da Congada',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Dalva de Oliveira',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Exaltação a Juscelino',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Primavera, Sonho e Poesia',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Um Trono para a Favorita',
+      statusDescription: '14º Lugar'
+    }
   ]
 };
 
@@ -6033,7 +6134,8 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1981: 'Carnaval de 1981: Unidos da Ponte foi a campeã e Em Cima da Hora a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
   1980: 'Carnaval de 1980: Acadêmicos de Santa Cruz foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). União de Rocha Miranda, Unidos de Nilópolis e Unidos do Jacarezinho foram rebaixadas para a Série Bronze. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
   1979: 'Carnaval de 1979: Império da Tijuca foi a campeã e Lins Imperial a vice-campeã. As seis primeiras colocadas — Império da Tijuca, Lins Imperial, Unidos da Tijuca (3ª), Império do Marangá (4ª), São Clemente (5ª) e Unidos de Bangu (6ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1978: 'Carnaval de 1978: Não houve acesso para a Série Ouro devido à reformulação dos grupos de acesso e à criação da quarta divisão (Série Bronze). As quatro primeiras colocadas — Em Cima da Hora (Campeã), Independentes de Cordovil (Vice-Campeã), Unidos de Bangu (3ª) e Unidos do Uraiti (4ª) — foram mantidas na Série Prata, enquanto as quatorze escolas do 5º ao 18º lugar (Unidos de Padre Miguel, Paraíso do Tuiuti, Independentes do Zumbi, Unidos de Nilópolis, Unidos da Vila Santa Tereza, G.R.E.S. Grande Rio de Duque de Caxias, Império de Campo Grande, Unidos da Zona Sul, Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus, Unidos de Manguinhos, Foliões de Botafogo, Unidos de Cosmos, Inferno Verde e União de Vaz Lobo) foram rebaixadas para a Série Bronze.'
+  1978: 'Carnaval de 1978: Não houve acesso para a Série Ouro devido à reformulação dos grupos de acesso e à criação da quarta divisão (Série Bronze). As quatro primeiras colocadas — Em Cima da Hora (Campeã), Independentes de Cordovil (Vice-Campeã), Unidos de Bangu (3ª) e Unidos do Uraiti (4ª) — foram mantidas na Série Prata, enquanto as quatorze escolas do 5º ao 18º lugar (Unidos de Padre Miguel, Paraíso do Tuiuti, Independentes do Zumbi, Unidos de Nilópolis, Unidos da Vila Santa Tereza, G.R.E.S. Grande Rio de Duque de Caxias, Império de Campo Grande, Unidos da Zona Sul, Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus, Unidos de Manguinhos, Foliões de Botafogo, Unidos de Cosmos, Inferno Verde e União de Vaz Lobo) foram rebaixadas para a Série Bronze.',
+  1977: 'Carnaval de 1977: Acadêmicos do Engenho da Rainha foi a campeã e Unidos da Ponte a vice-campeã. As quatro primeiras colocadas — Acadêmicos do Engenho da Rainha, Unidos da Ponte, Caprichosos de Pilares (3ª) e Acadêmicos de Santa Cruz (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
 };
 
 /**

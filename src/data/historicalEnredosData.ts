@@ -3900,7 +3900,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     tuiuti: 'Brasil caboclo',
     paraiso_do_tuiuti: 'Brasil caboclo',
     unidos_de_manguinhos: 'O tesouro maldito',
-    manguinhos: 'O tesouro maldito'
+    manguinhos: 'O tesouro maldito',
+
+    // Série Prata 1977
+    engenho_da_rainha: 'Do Milagre da Miscigenação ao Folguedo do Maracatu',
+    academicos_do_engenho_da_rainha: 'Do Milagre da Miscigenação ao Folguedo do Maracatu',
+    unidos_da_ponte: 'Paty, Tuna e Pahy-Tunará',
+    ponte: 'Paty, Tuna e Pahy-Tunará',
+    caprichosos_de_pilares: 'Maria Quitéria, Heroína de Uma Raça',
+    caprichosos: 'Maria Quitéria, Heroína de Uma Raça',
+    santa_cruz: 'Luar do Sertão - Catulo da Paixão Cearense',
+    academicos_de_santa_cruz: 'Luar do Sertão - Catulo da Paixão Cearense',
+    unidos_de_bangu: 'Madame Satã',
+    bangu: 'Madame Satã',
+    unidos_do_uraiti: 'A Escrava Isaura',
+    unidos_padre_miguel: 'Ginga, a Rainha da Congada',
+    unidos_de_padre_miguel: 'Ginga, a Rainha da Congada',
+    upm: 'Ginga, a Rainha da Congada',
+    vila_santa_tereza: 'Dalva de Oliveira',
+    unidos_da_vila_santa_tereza: 'Dalva de Oliveira',
+    unidos_da_zona_sul: 'Exaltação a Juscelino',
+    uniao_vaz_lobo: 'Primavera, Sonho e Poesia',
+    uniao_de_vaz_lobo: 'Primavera, Sonho e Poesia',
+    independentes_do_zumbi: 'Um Trono para a Favorita'
   },
   1976: {
     // Grupo Especial 1976
