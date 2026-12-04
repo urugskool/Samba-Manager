@@ -3801,7 +3801,37 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     tijuca: 'A Praça dos Sonhos, Amor, Alegria e Fantasia',
     unidos_da_tijuca: 'A Praça dos Sonhos, Amor, Alegria e Fantasia',
     santa_cruz: 'O Mestre da Musicologia Nacional',
-    academicos_de_santa_cruz: 'O Mestre da Musicologia Nacional'
+    academicos_de_santa_cruz: 'O Mestre da Musicologia Nacional',
+
+    // Série Prata 1978
+    em_cima_da_hora: 'O Samba é o Embaixador',
+    independentes_cordovil: 'Pregões do Rio Antigo',
+    independentes_de_cordovil: 'Pregões do Rio Antigo',
+    unidos_de_bangu: 'Essa Dupla é Uma Parada',
+    bangu: 'Essa Dupla é Uma Parada',
+    unidos_do_uraiti: 'Zumbi dos Palmares, o Herói da Escravidão á Princesa Isabel, Heroína da Libertação',
+    unidos_padre_miguel: 'Festa de Yemanjá',
+    unidos_de_padre_miguel: 'Festa de Yemanjá',
+    upm: 'Festa de Yemanjá',
+    tuiuti: 'Carnaval de Ontem e de Hoje',
+    paraiso_do_tuiuti: 'Carnaval de Ontem e de Hoje',
+    independentes_do_zumbi: 'Entre os Guerreiros está Zumbi',
+    unidos_de_nilopolis: 'Samba no Morro',
+    vila_santa_tereza: '45 Anos do Reinado de Momo',
+    unidos_da_vila_santa_tereza: '45 Anos do Reinado de Momo',
+    grande_rio_duque_de_caxias: 'Devaneios de Um Pierrot',
+    gres_grande_rio: 'Devaneios de Um Pierrot',
+    imperio_de_campo_grande: 'Zumbi',
+    unidos_da_zona_sul: 'Auri-verde, Mitos, Raças, Costumes, Tradições e Riquezas de Uma Nação',
+    mocidade_cidade_de_deus: 'Ifá, o Orixá da Adivinhação',
+    mocidade_unida_da_cidade_de_deus: 'Ifá, o Orixá da Adivinhação',
+    academicos_da_cidade_de_deus: 'Ifá, o Orixá da Adivinhação',
+    unidos_de_manguinhos: 'Castro Alves',
+    folioes_de_botafogo: 'Festa no Céu',
+    unidos_de_cosmos: 'Os Jangadeiros Nordestinos',
+    inferno_verde: 'Paulo da Portela',
+    uniao_vaz_lobo: 'Senzala em Festa',
+    uniao_de_vaz_lobo: 'Senzala em Festa'
   },
   1977: {
     // Grupo Especial 1977
@@ -5958,6 +5988,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('favo')) return 'favo_de_acari';
     if (id.includes('praca_seca')) return 'imperio_da_praca_seca';
     if (id.includes('vicente_de_carvalho')) return 'vicente_de_carvalho';
+    if (id.includes('inferno_verde')) return 'inferno_verde';
+    if (id.includes('unidos_da_zona_sul')) return 'unidos_da_zona_sul';
     return id;
   }
   if (!rawName) return '';
@@ -6197,6 +6229,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('vargens')) return 'unidos_das_vargens';
   if (n.includes('raízes do favo') || n.includes('raizes do favo')) return 'grbc_raizes_do_favo_de_acari';
   if (n.includes('favo')) return 'favo_de_acari';
+  if (n.includes('inferno verde')) return 'inferno_verde';
+  if (n.includes('unidos da zona sul')) return 'unidos_da_zona_sul';
   return '';
 }
 

@@ -5667,6 +5667,148 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       enredo: 'Folia, Folia!',
       statusDescription: '14º Lugar'
     }
+  ],
+  1978: [
+    {
+      rank: 1,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'O Samba é o Embaixador',
+      statusDescription: 'Campeã • Mantida na Série Prata (reformulação dos grupos de acesso)'
+    },
+    {
+      rank: 2,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Pregões do Rio Antigo',
+      statusDescription: 'Vice-Campeã • Mantida na Série Prata (reformulação dos grupos de acesso)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Essa Dupla é Uma Parada',
+      statusDescription: '3º Lugar • Mantida na Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Zumbi dos Palmares, o Herói da Escravidão á Princesa Isabel, Heroína da Libertação',
+      statusDescription: '4º Lugar • Mantida na Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Festa de Yemanjá',
+      relegated: true,
+      statusDescription: '5º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 6,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Carnaval de Ontem e de Hoje',
+      relegated: true,
+      statusDescription: '6º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 7,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Entre os Guerreiros está Zumbi',
+      relegated: true,
+      statusDescription: '7º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Samba no Morro',
+      relegated: true,
+      statusDescription: '8º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 9,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: '45 Anos do Reinado de Momo',
+      relegated: true,
+      statusDescription: '9º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 10,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'G.R.E.S. Grande Rio (Duque de Caxias)',
+      enredo: 'Devaneios de Um Pierrot',
+      relegated: true,
+      statusDescription: '10º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 11,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Zumbi',
+      relegated: true,
+      statusDescription: '11º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Auri-verde, Mitos, Raças, Costumes, Tradições e Riquezas de Uma Nação',
+      relegated: true,
+      statusDescription: '12º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 13,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      enredo: 'Ifá, o Orixá da Adivinhação',
+      relegated: true,
+      statusDescription: '13º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Castro Alves',
+      relegated: true,
+      statusDescription: '14º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 15,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Festa no Céu',
+      relegated: true,
+      statusDescription: '15º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 16,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Os Jangadeiros Nordestinos',
+      relegated: true,
+      statusDescription: '16º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 17,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      enredo: 'Paulo da Portela',
+      relegated: true,
+      statusDescription: '17º Lugar • Rebaixada para a Série Bronze'
+    },
+    {
+      rank: 18,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Senzala em Festa',
+      relegated: true,
+      statusDescription: '18º Lugar • Rebaixada para a Série Bronze'
+    }
   ]
 };
 
@@ -5890,7 +6032,8 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1982: 'Carnaval de 1982: Unidos do Jacarezinho foi a campeã e Paraíso do Tuiuti a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus) e G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio) foram rebaixadas para a Série Bronze.',
   1981: 'Carnaval de 1981: Unidos da Ponte foi a campeã e Em Cima da Hora a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
   1980: 'Carnaval de 1980: Acadêmicos de Santa Cruz foi a campeã e União de Jacarepaguá a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). União de Rocha Miranda, Unidos de Nilópolis e Unidos do Jacarezinho foram rebaixadas para a Série Bronze. Participação da antiga G.R.E.S. Grande Rio de Duque de Caxias (distinta da atual Acadêmicos do Grande Rio).',
-  1979: 'Carnaval de 1979: Império da Tijuca foi a campeã e Lins Imperial a vice-campeã. As seis primeiras colocadas — Império da Tijuca, Lins Imperial, Unidos da Tijuca (3ª), Império do Marangá (4ª), São Clemente (5ª) e Unidos de Bangu (6ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
+  1979: 'Carnaval de 1979: Império da Tijuca foi a campeã e Lins Imperial a vice-campeã. As seis primeiras colocadas — Império da Tijuca, Lins Imperial, Unidos da Tijuca (3ª), Império do Marangá (4ª), São Clemente (5ª) e Unidos de Bangu (6ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1978: 'Carnaval de 1978: Não houve acesso para a Série Ouro devido à reformulação dos grupos de acesso e à criação da quarta divisão (Série Bronze). As quatro primeiras colocadas — Em Cima da Hora (Campeã), Independentes de Cordovil (Vice-Campeã), Unidos de Bangu (3ª) e Unidos do Uraiti (4ª) — foram mantidas na Série Prata, enquanto as quatorze escolas do 5º ao 18º lugar (Unidos de Padre Miguel, Paraíso do Tuiuti, Independentes do Zumbi, Unidos de Nilópolis, Unidos da Vila Santa Tereza, G.R.E.S. Grande Rio de Duque de Caxias, Império de Campo Grande, Unidos da Zona Sul, Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus, Unidos de Manguinhos, Foliões de Botafogo, Unidos de Cosmos, Inferno Verde e União de Vaz Lobo) foram rebaixadas para a Série Bronze.'
 };
 
 /**

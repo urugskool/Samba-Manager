@@ -552,6 +552,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('vargens')) return 'unidos_das_vargens';
   if (raw.includes('imperadores rubro') || raw.includes('imperadores_rubro')) return 'imperadores_rubro_negros';
   if (raw.includes('império rubro') || raw.includes('imperio rubro') || raw.includes('imperio_rubro')) return 'imperio_rubro_negro';
+  if (raw.includes('inferno verde') || raw.includes('inferno_verde')) return 'inferno_verde';
+  if (raw.includes('unidos da zona sul') || raw.includes('unidos_da_zona_sul')) return 'unidos_da_zona_sul';
   return (schoolId || '').toLowerCase().trim();
 }
 

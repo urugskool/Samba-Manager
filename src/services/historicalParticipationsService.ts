@@ -222,6 +222,8 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('vargens') || clean.includes('vargens')) return 'unidos_das_vargens';
   if (name.includes('raízes do favo') || name.includes('raizes do favo') || clean.includes('raizes_do_favo')) return 'grbc_raizes_do_favo_de_acari';
   if (name.includes('favo') || clean.includes('favo')) return 'favo_de_acari';
+  if (name.includes('inferno verde') || clean === 'inferno_verde') return 'inferno_verde';
+  if (name.includes('unidos da zona sul') || clean === 'unidos_da_zona_sul') return 'unidos_da_zona_sul';
 
   return clean || name.replace(/\s+/g, '_');
 }
