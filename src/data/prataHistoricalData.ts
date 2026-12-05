@@ -5984,6 +5984,103 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       schoolName: 'União de Vaz Lobo',
       statusDescription: '10º Lugar'
     }
+  ],
+  1975: [
+    {
+      rank: 1,
+      schoolId: 'arranco',
+      schoolName: 'Arranco',
+      enredo: 'Ajoim-Obá',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Rio, Carnaval e Batucada',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Maracatu',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Mascaradas',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 5,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      enredo: 'Rio e Seus Pregões',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Caymmi das Rosas',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      enredo: 'Maquiné, Testemunha do Tempo',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'Grande Rio',
+      enredo: 'Ubajara, o Eterno Mistério do Ceará',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Viagem Folclórica, Pitoresca e Cultural Através do Brasil',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Malba Tahan e Seus Fabulosos Contos Orientais',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Reminiscências dos Carnavais',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Samba e Fantasia no Reino das Borboletas',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'O Reino Encantado das Crianças',
+      statusDescription: '13º Lugar'
+    }
   ]
 };
 
@@ -6210,7 +6307,8 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1979: 'Carnaval de 1979: Império da Tijuca foi a campeã e Lins Imperial a vice-campeã. As seis primeiras colocadas — Império da Tijuca, Lins Imperial, Unidos da Tijuca (3ª), Império do Marangá (4ª), São Clemente (5ª) e Unidos de Bangu (6ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1978: 'Carnaval de 1978: Não houve acesso para a Série Ouro devido à reformulação dos grupos de acesso e à criação da quarta divisão (Série Bronze). As quatro primeiras colocadas — Em Cima da Hora (Campeã), Independentes de Cordovil (Vice-Campeã), Unidos de Bangu (3ª) e Unidos do Uraiti (4ª) — foram mantidas na Série Prata, enquanto as quatorze escolas do 5º ao 18º lugar (Unidos de Padre Miguel, Paraíso do Tuiuti, Independentes do Zumbi, Unidos de Nilópolis, Unidos da Vila Santa Tereza, Grande Rio, Império de Campo Grande, Unidos da Zona Sul, Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus, Unidos de Manguinhos, Foliões de Botafogo, Unidos de Cosmos, Inferno Verde e União de Vaz Lobo) foram rebaixadas para a Série Bronze.',
   1977: 'Carnaval de 1977: Acadêmicos do Engenho da Rainha foi a campeã e Unidos da Ponte a vice-campeã. As quatro primeiras colocadas — Acadêmicos do Engenho da Rainha, Unidos da Ponte, Caprichosos de Pilares (3ª) e Acadêmicos de Santa Cruz (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1976: 'Carnaval de 1976: Arrastão de Cascadura foi a campeã e Unidos de Manguinhos a vice-campeã. As quatro primeiras colocadas — Arrastão de Cascadura, Unidos de Manguinhos, Grande Rio (3ª) e Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
+  1976: 'Carnaval de 1976: Arrastão de Cascadura foi a campeã e Unidos de Manguinhos a vice-campeã. As quatro primeiras colocadas — Arrastão de Cascadura, Unidos de Manguinhos, Grande Rio (3ª) e Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1975: 'Carnaval de 1975: Arranco foi a campeã e Unidos de Nilópolis a vice-campeã. As quatro primeiras colocadas — Arranco, Unidos de Nilópolis, Independentes do Zumbi (3ª) e Império do Marangá (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
 };
 
 /**

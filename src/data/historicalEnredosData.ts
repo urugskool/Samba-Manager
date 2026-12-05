@@ -4054,7 +4054,33 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_padre_miguel: 'Resplendor de um Grande Festival',
     padre_miguel: 'Resplendor de um Grande Festival',
     unidos_da_ponte: 'Eleição e coroação da Boneca do Café',
-    ponte: 'Eleição e coroação da Boneca do Café'
+    ponte: 'Eleição e coroação da Boneca do Café',
+
+    // Série Prata 1975
+    arranco: 'Ajoim-Obá',
+    arranco_do_engenho_de_dentro: 'Ajoim-Obá',
+    unidos_de_nilopolis: 'Rio, Carnaval e Batucada',
+    nilopolis: 'Rio, Carnaval e Batucada',
+    independentes_do_zumbi: 'Maracatu',
+    independente_do_zumbi: 'Maracatu',
+    imperio_do_maranga: 'Mascaradas',
+    maranga: 'Mascaradas',
+    inferno_verde: 'Rio e Seus Pregões',
+    unidos_de_manguinhos: 'Caymmi das Rosas',
+    manguinhos: 'Caymmi das Rosas',
+    mocidade_cidade_de_deus: 'Maquiné, Testemunha do Tempo',
+    mocidade_unida_da_cidade_de_deus: 'Maquiné, Testemunha do Tempo',
+    academicos_da_cidade_de_deus: 'Maquiné, Testemunha do Tempo',
+    grande_rio_duque_de_caxias: 'Ubajara, o Eterno Mistério do Ceará',
+    gres_grande_rio: 'Ubajara, o Eterno Mistério do Ceará',
+    unidos_da_zona_sul: 'Viagem Folclórica, Pitoresca e Cultural Através do Brasil',
+    uniao_vaz_lobo: 'Malba Tahan e Seus Fabulosos Contos Orientais',
+    uniao_de_vaz_lobo: 'Malba Tahan e Seus Fabulosos Contos Orientais',
+    arrastao_cascadura: 'Reminiscências dos Carnavais',
+    arrastao_de_cascadura: 'Reminiscências dos Carnavais',
+    arrastao: 'Reminiscências dos Carnavais',
+    unidos_de_cosmos: 'Samba e Fantasia no Reino das Borboletas',
+    imperio_de_campo_grande: 'O Reino Encantado das Crianças'
   },
   1974: {
     // Grupo Especial 1974
