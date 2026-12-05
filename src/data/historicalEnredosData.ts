@@ -4299,7 +4299,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_santa_tereza: 'Heróis da Liberdade',
     unidos_da_vila_santa_tereza: 'Heróis da Liberdade',
     unidos_de_bangu: 'Um dos motivos da Independência do Brasil',
-    bangu: 'Um dos motivos da Independência do Brasil'
+    bangu: 'Um dos motivos da Independência do Brasil',
+
+    // Série Prata 1972
+    imperio_de_campo_grande: 'Chico Rei',
+    campo_grande: 'Chico Rei',
+    unidos_da_ponte: 'Iracema, a Virgem Tupã',
+    ponte: 'Iracema, a Virgem Tupã',
+    imperio_do_maranga: 'Agora é Tempo de Pernambuco',
+    maranga: 'Agora é Tempo de Pernambuco',
+    inferno_verde: 'Inferno Verde se Transforma em Transamazônica',
+    unidos_do_uraiti: 'Ataulfo, seu Mito, sua Glória',
+    unidos_de_cosmos: 'Epopéia carioca',
+    engenho_da_rainha: 'Festas da Bahia',
+    academicos_do_engenho_da_rainha: 'Festas da Bahia',
+    independentes_do_zumbi: 'Réquiem ao Sol',
+    independente_do_zumbi: 'Réquiem ao Sol',
+    uniao_vaz_lobo: 'Madureira, capital do samba',
+    uniao_de_vaz_lobo: 'Madureira, capital do samba'
   },
   1971: {
     // Grupo Especial 1971
@@ -4352,7 +4369,38 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_manguinhos: 'Ouro Verde',
     manguinhos: 'Ouro Verde',
     cartolinhas_de_caxias: 'Viagem ao Norte e Nordeste Brasileiro',
-    cartolinhas: 'Viagem ao Norte e Nordeste Brasileiro'
+    cartolinhas: 'Viagem ao Norte e Nordeste Brasileiro',
+
+    // Série Prata 1971
+    caprichosos_de_pilares: 'Brasil na Primavera',
+    caprichosos: 'Brasil na Primavera',
+    vila_santa_tereza: 'Origem do Samba',
+    unidos_da_vila_santa_tereza: 'Origem do Samba',
+    unidos_de_bangu: 'O Guarani de José de Alencar',
+    bangu: 'O Guarani de José de Alencar',
+    independentes_do_zumbi: 'Homenagem ao Jubileu da FEB',
+    independente_do_zumbi: 'Homenagem ao Jubileu da FEB',
+    inferno_verde: 'Primavera',
+    imperio_do_maranga: 'Marco da Colonização',
+    maranga: 'Marco da Colonização',
+    uniao_do_centenario: 'Caxias, o Pacificador',
+    centenario: 'Caxias, o Pacificador',
+    unidos_da_ponte: 'O Sonho de Zé Pereira',
+    ponte: 'O Sonho de Zé Pereira',
+    unidos_de_cosmos: 'Exaltação ao Negro Brasileiro',
+    unidos_do_uraiti: 'Festas Tradicionais do Brasil',
+    capricho_do_centenario: 'Descobridor de Diamantes',
+    unidos_de_nilopolis: 'Pioneiros da Independência do Brasil',
+    nilopolis: 'Pioneiros da Independência do Brasil',
+    unidos_da_vila_sao_luis: 'O Grande Historiador',
+    vila_sao_luis: 'O Grande Historiador',
+    imperio_de_campo_grande: 'Brasil e Suas Épocas',
+    campo_grande: 'Brasil e Suas Épocas',
+    mocidade_cidade_de_deus: 'Favela em Si',
+    mocidade_unida_da_cidade_de_deus: 'Favela em Si',
+    academicos_da_cidade_de_deus: 'Favela em Si',
+    uniao_vaz_lobo: 'O Crepúsculo de Um Rei Negro',
+    uniao_de_vaz_lobo: 'O Crepúsculo de Um Rei Negro'
   },
   1970: {
     // Grupo Especial 1970
@@ -6054,6 +6102,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('jardim')) return 'unidos_do_jardim';
     if (id.includes('aprendizes_de_lucas')) return 'aprendizes_de_lucas';
     if (id.includes('capela')) return 'unidos_da_capela';
+    if (id.includes('capricho_do_centenario')) return 'capricho_do_centenario';
     if (id.includes('centenario')) return 'uniao_do_centenario';
     if (id.includes('maranga')) return 'imperio_do_maranga';
     if (id.includes('cruzeiro')) return 'uniao_do_cruzeiro';
@@ -6273,6 +6322,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('guarany') || n.includes('sport club') || n.includes('sport clube')) return 'sport_club_guarany';
   if (n.includes('vai como pode')) return 'portela';
   if (n.includes('aprendizes da gávea') || n.includes('aprendizes da gavea') || n.includes('aprendizes de copacabana')) return 'aprendizes_da_gavea';
+  if (n.includes('capricho do centenário') || n.includes('capricho do centenario')) return 'capricho_do_centenario';
   if (n.includes('centenário') || n.includes('centenario')) return 'uniao_do_centenario';
   if (n.includes('vaz lobo')) return 'uniao_vaz_lobo';
   if (n.includes('cordovil') || n.includes('leblon')) return 'independentes_cordovil';

@@ -6310,6 +6310,203 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       enredo: 'Nosso Sinhô do samba',
       statusDescription: '14º Lugar'
     }
+  ],
+  1972: [
+    {
+      rank: 1,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Chico Rei',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Iracema, a Virgem Tupã',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Agora é Tempo de Pernambuco',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      enredo: 'Inferno Verde se Transforma em Transamazônica',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Ataulfo, seu Mito, sua Glória',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Epopéia carioca',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Festas da Bahia',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Réquiem ao Sol',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Madureira, capital do samba',
+      statusDescription: '10º Lugar'
+    }
+  ],
+  1971: [
+    {
+      rank: 1,
+      schoolId: 'caprichosos_de_pilares',
+      schoolName: 'Caprichosos de Pilares',
+      enredo: 'Brasil na Primavera',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Origem do Samba',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'O Guarani de José de Alencar',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Homenagem ao Jubileu da FEB',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      enredo: 'Primavera',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Marco da Colonização',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_do_centenario',
+      schoolName: 'União do Centenário',
+      enredo: 'Caxias, o Pacificador',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'O Sonho de Zé Pereira',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Exaltação ao Negro Brasileiro',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Festas Tradicionais do Brasil',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'capricho_do_centenario',
+      schoolName: 'Capricho do Centenário',
+      enredo: 'Descobridor de Diamantes',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Pioneiros da Independência do Brasil',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_da_vila_sao_luis',
+      schoolName: 'Unidos da Vila São Luís',
+      enredo: 'O Grande Historiador',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Brasil e Suas Épocas',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      enredo: 'Favela em Si',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'O Crepúsculo de Um Rei Negro',
+      statusDescription: '17º Lugar'
+    }
   ]
 };
 
@@ -6539,7 +6736,9 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1976: 'Carnaval de 1976: Arrastão de Cascadura foi a campeã e Unidos de Manguinhos a vice-campeã. As quatro primeiras colocadas — Arrastão de Cascadura, Unidos de Manguinhos, Grande Rio (3ª) e Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1975: 'Carnaval de 1975: Arranco foi a campeã e Unidos de Nilópolis a vice-campeã. As quatro primeiras colocadas — Arranco, Unidos de Nilópolis, Independentes do Zumbi (3ª) e Império do Marangá (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1974: 'Carnaval de 1974: Unidos de Padre Miguel foi a campeã e Foliões de Botafogo a vice-campeã. As quatro primeiras colocadas — Unidos de Padre Miguel, Foliões de Botafogo, Caprichosos de Pilares (3ª) e Acadêmicos do Engenho da Rainha (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1973: 'Carnaval de 1973: Acadêmicos de Santa Cruz foi a campeã e Unidos do Cabuçu a vice-campeã. As quatro primeiras colocadas — Acadêmicos de Santa Cruz, Unidos do Cabuçu, Unidos de Bangu (3ª) e Unidos da Vila Santa Tereza (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
+  1973: 'Carnaval de 1973: Acadêmicos de Santa Cruz foi a campeã e Unidos do Cabuçu a vice-campeã. As quatro primeiras colocadas — Acadêmicos de Santa Cruz, Unidos do Cabuçu, Unidos de Bangu (3ª) e Unidos da Vila Santa Tereza (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1972: 'Carnaval de 1972: Império de Campo Grande foi a campeã e Unidos da Ponte a vice-campeã. As três primeiras colocadas — Império de Campo Grande, Unidos da Ponte e Império do Marangá (3ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1971: 'Carnaval de 1971: Caprichosos de Pilares foi a campeã e Unidos da Vila Santa Tereza a vice-campeã. As três primeiras colocadas — Caprichosos de Pilares, Unidos da Vila Santa Tereza e Unidos de Bangu (3ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
 };
 
 /**

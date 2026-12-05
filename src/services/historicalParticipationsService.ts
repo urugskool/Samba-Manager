@@ -224,6 +224,8 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('favo') || clean.includes('favo')) return 'favo_de_acari';
   if (name.includes('inferno verde') || clean === 'inferno_verde') return 'inferno_verde';
   if (name.includes('unidos da zona sul') || clean === 'unidos_da_zona_sul') return 'unidos_da_zona_sul';
+  if (name.includes('capricho do centenário') || name.includes('capricho do centenario') || clean === 'capricho_do_centenario') return 'capricho_do_centenario';
+  if (name.includes('união do centenário') || name.includes('uniao do centenario') || clean === 'uniao_do_centenario') return 'uniao_do_centenario';
 
   return clean || name.replace(/\s+/g, '_');
 }
