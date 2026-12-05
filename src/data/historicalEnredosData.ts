@@ -4212,7 +4212,35 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     campo_grande: 'Casa grande e senzala',
     unidos_padre_miguel: 'Cazuza',
     padre_miguel: 'Cazuza',
-    upm: 'Cazuza'
+    upm: 'Cazuza',
+
+    // Série Prata 1973
+    santa_cruz: 'O Rio de todos os tempos',
+    academicos_de_santa_cruz: 'O Rio de todos os tempos',
+    cabucu: 'Onde começou o Brasil',
+    unidos_do_cabucu: 'Onde começou o Brasil',
+    unidos_de_bangu: 'Prodígio de café na economia brasileira',
+    bangu: 'Prodígio de café na economia brasileira',
+    vila_santa_tereza: 'Em outros carnavais era assim',
+    unidos_da_vila_santa_tereza: 'Em outros carnavais era assim',
+    inferno_verde: 'Os imortais do samba',
+    unidos_de_manguinhos: 'A botada',
+    manguinhos: 'A botada',
+    independentes_do_zumbi: 'As aventuras de Pedrinho',
+    independente_do_zumbi: 'As aventuras de Pedrinho',
+    uniao_vaz_lobo: 'A Deusa dos Orixás',
+    uniao_de_vaz_lobo: 'A Deusa dos Orixás',
+    grande_rio_duque_de_caxias: 'Riquezas do Brasil',
+    gres_grande_rio: 'Riquezas do Brasil',
+    unidos_do_uraiti: 'Samba, alegria de um povo',
+    engenho_da_rainha: 'Brasil, 150 anos de independência',
+    academicos_do_engenho_da_rainha: 'Brasil, 150 anos de independência',
+    unidos_de_cosmos: 'Na trilha do gigante',
+    unidos_de_nilopolis: 'Lendas e histórias da Bahia',
+    nilopolis: 'Lendas e histórias da Bahia',
+    mocidade_cidade_de_deus: 'Nosso Sinhô do samba',
+    mocidade_unida_da_cidade_de_deus: 'Nosso Sinhô do samba',
+    academicos_da_cidade_de_deus: 'Nosso Sinhô do samba'
   },
   1972: {
     // Grupo Especial 1972

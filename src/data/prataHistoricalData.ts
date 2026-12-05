@@ -6206,6 +6206,110 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       enredo: 'Girândola de Fantasias',
       statusDescription: '17º Lugar'
     }
+  ],
+  1973: [
+    {
+      rank: 1,
+      schoolId: 'santa_cruz',
+      schoolName: 'Acadêmicos de Santa Cruz',
+      enredo: 'O Rio de todos os tempos',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Onde começou o Brasil',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Prodígio de café na economia brasileira',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Em outros carnavais era assim',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 5,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      enredo: 'Os imortais do samba',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'A botada',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'As aventuras de Pedrinho',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'A Deusa dos Orixás',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'Grande Rio',
+      enredo: 'Riquezas do Brasil',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Samba, alegria de um povo',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Brasil, 150 anos de independência',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Na trilha do gigante',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Lendas e histórias da Bahia',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Acadêmicos da Cidade de Deus (Mocidade Unida da Cidade de Deus)',
+      enredo: 'Nosso Sinhô do samba',
+      statusDescription: '14º Lugar'
+    }
   ]
 };
 
@@ -6434,7 +6538,8 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1977: 'Carnaval de 1977: Acadêmicos do Engenho da Rainha foi a campeã e Unidos da Ponte a vice-campeã. As quatro primeiras colocadas — Acadêmicos do Engenho da Rainha, Unidos da Ponte, Caprichosos de Pilares (3ª) e Acadêmicos de Santa Cruz (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1976: 'Carnaval de 1976: Arrastão de Cascadura foi a campeã e Unidos de Manguinhos a vice-campeã. As quatro primeiras colocadas — Arrastão de Cascadura, Unidos de Manguinhos, Grande Rio (3ª) e Acadêmicos da Cidade de Deus / Mocidade Unida da Cidade de Deus (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1975: 'Carnaval de 1975: Arranco foi a campeã e Unidos de Nilópolis a vice-campeã. As quatro primeiras colocadas — Arranco, Unidos de Nilópolis, Independentes do Zumbi (3ª) e Império do Marangá (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1974: 'Carnaval de 1974: Unidos de Padre Miguel foi a campeã e Foliões de Botafogo a vice-campeã. As quatro primeiras colocadas — Unidos de Padre Miguel, Foliões de Botafogo, Caprichosos de Pilares (3ª) e Acadêmicos do Engenho da Rainha (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
+  1974: 'Carnaval de 1974: Unidos de Padre Miguel foi a campeã e Foliões de Botafogo a vice-campeã. As quatro primeiras colocadas — Unidos de Padre Miguel, Foliões de Botafogo, Caprichosos de Pilares (3ª) e Acadêmicos do Engenho da Rainha (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1973: 'Carnaval de 1973: Acadêmicos de Santa Cruz foi a campeã e Unidos do Cabuçu a vice-campeã. As quatro primeiras colocadas — Acadêmicos de Santa Cruz, Unidos do Cabuçu, Unidos de Bangu (3ª) e Unidos da Vila Santa Tereza (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
 };
 
 /**
