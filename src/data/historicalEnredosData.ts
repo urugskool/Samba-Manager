@@ -4455,7 +4455,38 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     leblon: 'Não desfilou',
     uniao_vaz_lobo: 'Iracema, a virgem Tupã',
     uniao_de_vaz_lobo: 'Iracema, a virgem Tupã',
-    vaz_lobo: 'Iracema, a virgem Tupã'
+    vaz_lobo: 'Iracema, a virgem Tupã',
+
+    // Série Prata 1970
+    cartolinhas_de_caxias: 'Cenas vivas do Rio de Janeiro na época de Debret',
+    cartolinhas: 'Cenas vivas do Rio de Janeiro na época de Debret',
+    uniao_da_ilha: 'Sonho de um sambista',
+    ilha: 'Sonho de um sambista',
+    unidos_de_manguinhos: 'Bahia e seu reino encantado',
+    manguinhos: 'Bahia e seu reino encantado',
+    independentes_do_zumbi: 'Bahia e suas glórias',
+    independente_do_zumbi: 'Bahia e suas glórias',
+    unidos_da_ponte: 'Último baile imperial',
+    ponte: 'Último baile imperial',
+    vila_santa_tereza: 'Riquezas e maravilhas do Brasil',
+    unidos_da_vila_santa_tereza: 'Riquezas e maravilhas do Brasil',
+    unidos_de_bangu: 'Apóstolo da ciência e benfeitor da humanidade - Dr. Vital Brasil',
+    bangu: 'Apóstolo da ciência e benfeitor da humanidade - Dr. Vital Brasil',
+    unidos_do_uraiti: 'Senzala em festa',
+    capricho_do_centenario: 'Marquesa de Santos, que reinou pela graça',
+    engenho_da_rainha: 'Exaltação à Bahia',
+    academicos_do_engenho_da_rainha: 'Exaltação à Bahia',
+    caprichosos_de_pilares: 'Consagração histórica de uma princesa imperial',
+    caprichosos: 'Consagração histórica de uma princesa imperial',
+    inferno_verde: 'Baile das Rosas',
+    unidos_da_vila_sao_luis: 'Ciclo do Açúcar',
+    vila_sao_luis: 'Ciclo do Açúcar',
+    imperio_de_campo_grande: 'Do Balão de Bartolomeu à Lua',
+    campo_grande: 'Do Balão de Bartolomeu à Lua',
+    unidos_de_nilopolis: 'Tudo é carnaval',
+    nilopolis: 'Tudo é carnaval',
+    imperio_do_maranga: 'As minas de prata',
+    maranga: 'As minas de prata'
   },
   1969: {
     // Grupo Especial 1969
@@ -4505,7 +4536,43 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     sao_clemente: 'Assim dança o Brasil',
     tupy_bras_de_pina: 'Senzala em festa',
     tupi_de_bras_de_pina: 'Senzala em festa',
-    tupy: 'Senzala em festa'
+    tupy: 'Senzala em festa',
+
+    // Série Prata 1969
+    cabucu: 'Origem do samba',
+    unidos_do_cabucu: 'Origem do samba',
+    uniao_vaz_lobo: 'Amor em sinfonia',
+    uniao_de_vaz_lobo: 'Amor em sinfonia',
+    vaz_lobo: 'Amor em sinfonia',
+    cartolinhas_de_caxias: 'A história do folclore brasileiro',
+    cartolinhas: 'A história do folclore brasileiro',
+    unidos_de_manguinhos: 'Caçador de esmeraldas',
+    manguinhos: 'Caçador de esmeraldas',
+    uniao_da_ilha: 'Cenários de nossa terra',
+    ilha: 'Cenários de nossa terra',
+    imperio_do_maranga: 'Glória de três raças',
+    maranga: 'Glória de três raças',
+    vila_santa_tereza: 'Heróis dos Guararapes',
+    unidos_da_vila_santa_tereza: 'Heróis dos Guararapes',
+    caprichosos_de_pilares: 'A Revolução dos Alfaiates',
+    caprichosos: 'A Revolução dos Alfaiates',
+    imperio_de_campo_grande: 'Amazonas, suas riquezas e lendas',
+    campo_grande: 'Amazonas, suas riquezas e lendas',
+    unidos_da_ponte: 'Os grandes trechos nacionais',
+    ponte: 'Os grandes trechos nacionais',
+    capricho_do_centenario: 'O Guarani',
+    unidos_da_vila_sao_luis: 'Casimiro de Abreu',
+    vila_sao_luis: 'Casimiro de Abreu',
+    unidos_do_uraiti: 'Os invasores',
+    unidos_de_bangu: 'Maria Quitéria, heroína da independência',
+    bangu: 'Maria Quitéria, heroína da independência',
+    independentes_do_zumbi: 'Três dias de festa no Tijuco',
+    independente_do_zumbi: 'Três dias de festa no Tijuco',
+    unidos_de_nilopolis: 'Epopéia baiana contra o invasor',
+    nilopolis: 'Epopéia baiana contra o invasor',
+    inferno_verde: 'O Marechal de Ferro',
+    engenho_da_rainha: 'Exaltação a Machado de Assis',
+    academicos_do_engenho_da_rainha: 'Exaltação a Machado de Assis'
   },
   1968: {
     // Grupo Especial 1968
@@ -4555,7 +4622,48 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     caprichosos_de_pilares: 'Brasil em plena primavera',
     caprichosos: 'Brasil em plena primavera',
     cabucu: 'A primazia da Bahia',
-    unidos_do_cabucu: 'A primazia da Bahia'
+    unidos_do_cabucu: 'A primazia da Bahia',
+
+    // Série Prata 1968
+    tuiuti: 'São Cristóvão, bairro imperial',
+    paraiso_do_tuiuti: 'São Cristóvão, bairro imperial',
+    uniao_do_centenario: 'Segredo das esmeraldas',
+    centenario: 'Segredo das esmeraldas',
+    uniao_vaz_lobo: 'Anjos do Brasil',
+    uniao_de_vaz_lobo: 'Anjos do Brasil',
+    vaz_lobo: 'Anjos do Brasil',
+    imperio_de_campo_grande: 'Exaltação a Francisco Freire Alemão',
+    campo_grande: 'Exaltação a Francisco Freire Alemão',
+    unidos_do_uraiti: 'Mistérios e lendas do Rio Rei',
+    cartolinhas_de_caxias: 'Imagens da Bahia',
+    cartolinhas: 'Imagens da Bahia',
+    vila_santa_tereza: 'Homenagem ao samba',
+    unidos_da_vila_santa_tereza: 'Homenagem ao samba',
+    unidos_da_vila_sao_luis: 'Mestre Valentim',
+    vila_sao_luis: 'Mestre Valentim',
+    unidos_de_bangu: 'Vida e história de Vitor Meirelles de Lima',
+    bangu: 'Vida e história de Vitor Meirelles de Lima',
+    unidos_de_nilopolis: 'Exaltação a Joaquim Nabuco',
+    nilopolis: 'Exaltação a Joaquim Nabuco',
+    uniao_da_ilha: 'A Revolução dos Alfaiates',
+    ilha: 'A Revolução dos Alfaiates',
+    capricho_do_centenario: 'A vida de Castro Alves',
+    inferno_verde: 'Riquezas do Brasil',
+    independentes_do_zumbi: 'Os Bandeirantes',
+    independente_do_zumbi: 'Os Bandeirantes',
+    imperio_do_maranga: 'Bailado histórico do Rio de Janeiro',
+    maranga: 'Bailado histórico do Rio de Janeiro',
+    unidos_da_ponte: 'Brasil, Berço de Heróis',
+    ponte: 'Brasil, Berço de Heróis',
+    aprendizes_boca_do_mato: 'Dirceu e Marília, amor em Vila Rica',
+    boca_do_mato: 'Dirceu e Marília, amor em Vila Rica',
+    unidos_de_manguinhos: 'A fonte dos amores',
+    manguinhos: 'A fonte dos amores',
+    unidos_do_jardim: 'Rio, capital do samba',
+    engenho_da_rainha: 'Noite de sonho',
+    academicos_do_engenho_da_rainha: 'Noite de sonho',
+    unidos_do_eden: 'Transmigração da família real',
+    independentes_de_mesquita: 'Marília, noiva da Inconfidência'
   },
   1967: {
     // Grupo Especial 1967
@@ -4611,7 +4719,38 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_manguinhos: 'Espumas flutuantes - Homenagem a Castro Alves',
     manguinhos: 'Espumas flutuantes - Homenagem a Castro Alves',
     unidos_do_jardim: 'Brasil, reino, império',
-    jardim: 'Brasil, reino, império'
+    jardim: 'Brasil, reino, império',
+
+    // Série Prata 1967
+    jacarezinho: 'Exaltação a Frei Caneca',
+    unidos_do_jacarezinho: 'Exaltação a Frei Caneca',
+    beija_flor: 'A queda da monarquia',
+    beija_flor_de_nilopolis: 'A queda da monarquia',
+    uniao_da_ilha: 'Princesa Isabel e Marechal Hermes',
+    ilha: 'Princesa Isabel e Marechal Hermes',
+    vila_santa_tereza: 'Reminiscências afro-brasileiras',
+    unidos_da_vila_santa_tereza: 'Reminiscências afro-brasileiras',
+    uniao_vaz_lobo: 'Escrava Isaura',
+    uniao_de_vaz_lobo: 'Escrava Isaura',
+    vaz_lobo: 'Escrava Isaura',
+    imperio_de_campo_grande: 'Crenças e costumes de uma raça',
+    campo_grande: 'Crenças e costumes de uma raça',
+    cartolinhas_de_caxias: 'Tomás Antônio Gonzaga - Marília e Dirceu',
+    cartolinhas: 'Tomás Antônio Gonzaga - Marília e Dirceu',
+    unidos_do_uraiti: 'Festa da Uva',
+    imperio_do_maranga: 'Homenagem ao estado do Maranhão',
+    maranga: 'Homenagem ao estado do Maranhão',
+    capricho_do_centenario: 'Brasil Império',
+    aprendizes_boca_do_mato: 'Exaltação a Fernão Paes Leme',
+    boca_do_mato: 'Exaltação a Fernão Paes Leme',
+    unidos_de_nilopolis: 'Transmigração da família real',
+    nilopolis: 'Transmigração da família real',
+    unidos_da_ponte: 'Legados a D. João VI',
+    ponte: 'Legados a D. João VI',
+    unidos_de_bangu: 'Os precursores da Abolição',
+    bangu: 'Os precursores da Abolição',
+    sai_quem_pode: 'Glória a Alberto Santos Dumont',
+    independentes_de_mesquita: 'Carta Imperial'
   },
   1966: {
     // Grupo Especial 1966
@@ -6164,6 +6303,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('vicente_de_carvalho')) return 'vicente_de_carvalho';
     if (id.includes('inferno_verde')) return 'inferno_verde';
     if (id.includes('unidos_da_zona_sul')) return 'unidos_da_zona_sul';
+    if (id.includes('boca_do_mato')) return 'aprendizes_boca_do_mato';
+    if (id.includes('independentes_de_mesquita')) return 'independentes_de_mesquita';
+    if (id.includes('unidos_do_eden')) return 'unidos_do_eden';
+    if (id.includes('sai_quem_pode')) return 'sai_quem_pode';
     return id;
   }
   if (!rawName) return '';
@@ -6406,6 +6549,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('favo')) return 'favo_de_acari';
   if (n.includes('inferno verde')) return 'inferno_verde';
   if (n.includes('unidos da zona sul')) return 'unidos_da_zona_sul';
+  if (n.includes('boca do mato')) return 'aprendizes_boca_do_mato';
+  if (n.includes('independentes de mesquita')) return 'independentes_de_mesquita';
+  if (n.includes('unidos do éden') || n.includes('unidos do eden')) return 'unidos_do_eden';
+  if (n.includes('sai quem pode')) return 'sai_quem_pode';
   return '';
 }
 

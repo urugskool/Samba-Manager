@@ -554,6 +554,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('império rubro') || raw.includes('imperio rubro') || raw.includes('imperio_rubro')) return 'imperio_rubro_negro';
   if (raw.includes('inferno verde') || raw.includes('inferno_verde')) return 'inferno_verde';
   if (raw.includes('unidos da zona sul') || raw.includes('unidos_da_zona_sul')) return 'unidos_da_zona_sul';
+  if (raw.includes('unidos do éden') || raw.includes('unidos do eden') || raw.includes('unidos_do_eden')) return 'unidos_do_eden';
+  if (raw.includes('sai quem pode') || raw.includes('sai_quem_pode')) return 'sai_quem_pode';
   return (schoolId || '').toLowerCase().trim();
 }
 

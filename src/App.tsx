@@ -282,7 +282,9 @@ const INITIAL_INACTIVE_SCHOOL_IDS = new Set([
   'imperio_de_campo_grande',
   'coracao_das_morenas',
   'inferno_verde',
-  'unidos_da_zona_sul'
+  'unidos_da_zona_sul',
+  'unidos_do_eden',
+  'sai_quem_pode'
 ]);
 
 function sanitizeSchoolsData(

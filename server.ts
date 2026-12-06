@@ -10,19 +10,49 @@ dotenv.config();
 const distPath = path.resolve(process.cwd(), 'dist');
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
+
+function resolveServerPort(): number {
+  const portFlagIndex = process.argv.indexOf('--port');
+  if (portFlagIndex !== -1 && process.argv[portFlagIndex + 1]) {
+    const cliPort = Number(process.argv[portFlagIndex + 1]);
+    if (Number.isFinite(cliPort) && cliPort > 0) return cliPort;
+  }
+  if (!isProduction) {
+    const envPort = Number(process.env.PORT);
+    const nginxPort = Number(process.env.NGINX_PORT);
+    if (Number.isFinite(envPort) && envPort > 0 && envPort !== nginxPort) {
+      return envPort;
+    }
+    return Number(process.env.DEFAULT_APP_PORT) || 3000;
+  }
+  return Number(process.env.PORT) || 3000;
+}
+
+const PORT = resolveServerPort();
 
 app.use(express.json());
 
-// Inicializa cliente Gemini com header obrigatório User-Agent: aistudio-build
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY || '',
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build'
-    }
+// Inicialização sob demanda do cliente Gemini (evita erro/aviso no boot quando GEMINI_API_KEY não está definida)
+let cachedGeminiClient: GoogleGenAI | null = null;
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+  if (!cachedGeminiClient) {
+    cachedGeminiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
   }
+  return cachedGeminiClient;
+}
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true });
 });
 
 /**
@@ -37,7 +67,8 @@ app.post('/api/enredo/pesquisar', async (req: Request, res: Response) => {
   }
 
   // Se houver chave Gemini, tenta realizar pesquisa aprofundada com Gemini
-  if (process.env.GEMINI_API_KEY) {
+  const ai = getGeminiClient();
+  if (ai) {
     try {
       const prompt = `Você é um renomado carnavalesco e pesquisador de enredos do Carnaval do Rio de Janeiro (LIESA e Superliga).
 Realize uma pesquisa aprofundada para estruturar um enredo de escola de samba baseado nas informações:
@@ -132,7 +163,8 @@ app.post('/api/enredo/gerar-roteiro', async (req: Request, res: Response) => {
     return;
   }
 
-  if (process.env.GEMINI_API_KEY) {
+  const ai = getGeminiClient();
+  if (ai) {
     try {
       const prompt = `Você é um Enredista e Carnavalesco consagrado do Carnaval do Rio de Janeiro (LIESA/Série Ouro).
 Sua missão é redigir o roteiro oficial do desfile no formato rigoroso do "Livro Abre-Alas" da LIESA para a agremiação ${schoolName || 'Escola de Samba'} (Cores: ${colors?.join(', ') || 'Tradicionais'}), Divisão ${division || 'especial'}.
@@ -280,7 +312,8 @@ app.post('/api/enredo/laboratorio-gerar', async (req: Request, res: Response) =>
     colors = ['Verde', 'Rosa']
   } = req.body;
 
-  if (process.env.GEMINI_API_KEY) {
+  const ai = getGeminiClient();
+  if (ai) {
     try {
       const complexityDesc =
         complexity === 1
@@ -383,8 +416,14 @@ Retorne EXCLUSIVAMENTE um objeto JSON válido (sem tags markdown ou texto fora d
 // Inicialização do Vite middleware (dev) ou arquivos estáticos (prod)
 async function startServer() {
   if (!isProduction) {
+    const disableHmr = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: !disableHmr,
+        ws: disableHmr ? false : undefined,
+        watch: disableHmr ? null : undefined
+      },
       appType: 'spa'
     });
     app.use(vite.middlewares);
@@ -400,4 +439,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Falha fatal ao iniciar o servidor SambaFoot:', err);
+  process.exit(1);
+});
