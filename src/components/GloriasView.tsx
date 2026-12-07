@@ -36,7 +36,9 @@ import {
   getTopDivisionDisplayLabel,
   getChampionCarnavalescosByYear,
   getOuroDivisionDisplayLabel,
-  getOuroChampionCarnavalescosByYear
+  getOuroChampionCarnavalescosByYear,
+  getPrataDivisionDisplayLabel,
+  getPrataChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 interface GloriasViewProps {
@@ -917,14 +919,31 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
                   <span>◆ Série Prata ({selectedStats.totalPrataTitles}):</span>
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {selectedStats.allPrataYears.map((entry, idx) => (
-                    <span
-                      key={`${entry.year}-${idx}`}
-                      className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-slate-400/15 text-slate-200 border border-slate-400/30"
-                    >
-                      {entry.year}
-                    </span>
-                  ))}
+                  {selectedStats.allPrataYears.map((entry, idx) => {
+                    const divLabel = getPrataDivisionDisplayLabel(entry.year);
+                    const yearChamps = getPrataChampionCarnavalescosByYear(
+                      entry.year,
+                      history || [],
+                      schools
+                    );
+                    const matchCarn = yearChamps.find(
+                      (c) =>
+                        c.schoolId === selectedSchool.id ||
+                        c.schoolName.toLowerCase() === cleanSchoolName(selectedSchool).toLowerCase()
+                    );
+                    const tooltipText = matchCarn
+                      ? `${divLabel} • Carnavalesco(s): ${matchCarn.displayLabel}`
+                      : divLabel;
+                    return (
+                      <span
+                        key={`${entry.year}-${idx}`}
+                        title={tooltipText}
+                        className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-slate-400/15 text-slate-200 border border-slate-400/30"
+                      >
+                        {entry.year}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             )}

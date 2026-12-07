@@ -1,5 +1,6 @@
 import { School, StaffMember, YearHistory } from '../types/carnaval';
 import { OFFICIAL_OURO_HISTORICAL_STANDINGS } from '../data/ouroHistoricalData';
+import { OFFICIAL_PRATA_HISTORICAL_STANDINGS } from '../data/prataHistoricalData';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 
 export interface TopDivisionMetadata {
@@ -275,6 +276,197 @@ export function getOuroDivisionDisplayLabel(year: number): string {
   return `${meta.divisionName} • ${meta.organizer}`;
 }
 
+/**
+ * Linha do tempo oficial da nomenclatura da 3ª Divisão (atual Série Prata)
+ * e suas respectivas entidades organizadoras (1960–Presente).
+ */
+export const HISTORICAL_PRATA_DIVISION_TIMELINE: TopDivisionMetadata[] = [
+  {
+    periodLabel: '1960',
+    startYear: 1960,
+    endYear: 1960,
+    divisionName: 'Campeonato Dep. de Turismo e Certames',
+    organizer: 'AESB',
+    organizerFull: 'Associação das Escolas de Samba do Brasil (AESB)',
+    badgeText: 'CAMPEONATO DEP. DE TURISMO E CERTAMES • AESB',
+    notes: 'Criação e primeiro desfile oficial da terceira divisão do Carnaval Carioca em 1960, organizado pela AESB.'
+  },
+  {
+    periodLabel: '1961',
+    startYear: 1961,
+    endYear: 1961,
+    divisionName: 'Desfile Preliminar',
+    organizer: 'AESB',
+    organizerFull: 'Associação das Escolas de Samba do Brasil (AESB)',
+    badgeText: 'DESFILE PRELIMINAR • AESB',
+    notes: 'Segunda edição da terceira divisão, denominada Desfile Preliminar sob organização da AESB.'
+  },
+  {
+    periodLabel: '1962–1978',
+    startYear: 1962,
+    endYear: 1978,
+    divisionName: 'Grupo 3',
+    organizer: 'AESEG',
+    organizerFull: 'Associação das Escolas de Samba do Estado da Guanabara (AESEG)',
+    badgeText: 'GRUPO 3 • AESEG',
+    notes: 'Nomenclatura Grupo 3 sob administração da AESEG durante o Estado da Guanabara e transição pós-fusão.'
+  },
+  {
+    periodLabel: '1979–1986',
+    startYear: 1979,
+    endYear: 1986,
+    divisionName: 'Grupo 2A',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO 2A • AESCRJ',
+    notes: 'Com a reestruturação das divisões de acesso pela AESCRJ, a terceira divisão recebe o nome de Grupo 2A.'
+  },
+  {
+    periodLabel: '1987–1989',
+    startYear: 1987,
+    endYear: 1989,
+    divisionName: 'Grupo 3',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO 3 • AESCRJ',
+    notes: 'Retomada da nomenclatura Grupo 3 pela AESCRJ entre 1987 e 1989.'
+  },
+  {
+    periodLabel: '1990–1994',
+    startYear: 1990,
+    endYear: 1994,
+    divisionName: 'Grupo B',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO B • AESCRJ',
+    notes: 'Adoção da nomenclatura Grupo B sob administração da AESCRJ em paralelo à consolidação do Grupo Especial e do Grupo A.'
+  },
+  {
+    periodLabel: '1995',
+    startYear: 1995,
+    endYear: 1995,
+    divisionName: 'Grupo B',
+    organizer: 'LIESGA',
+    organizerFull: 'Liga Independente das Escolas de Samba do Grupo A (LIESGA)',
+    badgeText: 'GRUPO B • LIESGA',
+    notes: 'Em 1995, o Grupo B foi administrado pela liga dissidente LIESGA em experiência isolada antes do retorno à AESCRJ.'
+  },
+  {
+    periodLabel: '1996–2008',
+    startYear: 1996,
+    endYear: 2008,
+    divisionName: 'Grupo B',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO B • AESCRJ',
+    notes: 'Retorno do Grupo B à administração da AESCRJ por treze carnavais consecutivos.'
+  },
+  {
+    periodLabel: '2009–2010',
+    startYear: 2009,
+    endYear: 2010,
+    divisionName: 'Grupo Rio de Janeiro 1',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO RIO DE JANEIRO 1 • AESCRJ',
+    notes: 'Durante o biênio 2009–2010, a terceira divisão passou a se chamar Grupo Rio de Janeiro 1 sob gestão da AESCRJ.'
+  },
+  {
+    periodLabel: '2011–2012',
+    startYear: 2011,
+    endYear: 2012,
+    divisionName: 'Grupo B',
+    organizer: 'LESGA',
+    organizerFull: 'Liga das Escolas de Samba do Grupo de Acesso (LESGA)',
+    badgeText: 'GRUPO B • LESGA',
+    notes: 'Retomada do nome Grupo B sob organização da LESGA nos carnavais de 2011 e 2012.'
+  },
+  {
+    periodLabel: '2013–2014',
+    startYear: 2013,
+    endYear: 2014,
+    divisionName: 'Grupo B',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO B • AESCRJ',
+    notes: 'Desfiles do Grupo B na Estrada Intendente Magalhães sob organização da AESCRJ.'
+  },
+  {
+    periodLabel: '2015',
+    startYear: 2015,
+    endYear: 2015,
+    divisionName: 'Série B',
+    organizer: 'LIERJ',
+    organizerFull: 'Liga das Escolas de Samba do Rio de Janeiro (LIERJ)',
+    badgeText: 'SÉRIE B • LIERJ',
+    notes: 'Rebranding para Série B em 2015 sob organização da LIERJ.'
+  },
+  {
+    periodLabel: '2016–2019',
+    startYear: 2016,
+    endYear: 2019,
+    divisionName: 'Série B',
+    organizer: 'LIESB',
+    organizerFull: 'Liga Independente das Escolas de Samba do Brasil (LIESB)',
+    badgeText: 'SÉRIE B • LIESB',
+    notes: 'Administração da Série B na Intendente Magalhães pela LIESB entre 2016 e 2019.'
+  },
+  {
+    periodLabel: '2020',
+    startYear: 2020,
+    endYear: 2020,
+    divisionName: 'Grupo Especial da Intendente Magalhães',
+    organizer: 'LIESB / LIVRES',
+    organizerFull: 'LIESB (Liga Independente das Escolas de Samba do Brasil) e LIVRES (Liga Independente Verdadeira Raízes das Escolas de Samba)',
+    badgeText: 'GRUPO ESPECIAL DA INTENDENTE • LIESB / LIVRES',
+    notes: 'Em 2020, a terceira divisão adotou o nome Grupo Especial da Intendente Magalhães sob organização da LIESB, com desfile paralelo organizado pela liga LIVRES.'
+  },
+  {
+    periodLabel: '2022–Presente',
+    startYear: 2022,
+    endYear: null,
+    divisionName: 'Série Prata',
+    organizer: 'Superliga',
+    organizerFull: 'Superliga Carnavalesca do Brasil',
+    badgeText: 'SÉRIE PRATA • SUPERLIGA',
+    notes: 'Consolidação da nomenclatura Série Prata sob gestão da Superliga Carnavalesca do Brasil a partir de 2022 (com desfiles paralelos da LIVRES em 2022 e 2023).'
+  }
+];
+
+/**
+ * Retorna a nomenclatura exata da 3ª divisão (Série Prata) e o organizador oficial para determinado ano.
+ */
+export function getPrataDivisionMetadata(year: number): TopDivisionMetadata {
+  if (year < 1960) {
+    return {
+      periodLabel: 'Pré-1960',
+      startYear: 1932,
+      endYear: 1959,
+      divisionName: 'Terceira Divisão Inexistente',
+      organizer: '—',
+      organizerFull: 'Divisão criada apenas em 1960',
+      badgeText: 'DIVISÃO CRIADA EM 1960',
+      notes: 'A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.'
+    };
+  }
+  if (year === 2021) {
+    return HISTORICAL_PRATA_DIVISION_TIMELINE[HISTORICAL_PRATA_DIVISION_TIMELINE.length - 1];
+  }
+  const found = HISTORICAL_PRATA_DIVISION_TIMELINE.find(
+    (entry) => year >= entry.startYear && (entry.endYear === null || year <= entry.endYear)
+  );
+  return found || HISTORICAL_PRATA_DIVISION_TIMELINE[HISTORICAL_PRATA_DIVISION_TIMELINE.length - 1];
+}
+
+/**
+ * Rótulo curto da 3ª divisão + organizador para exibição em cards cronológicos e badges.
+ */
+export function getPrataDivisionDisplayLabel(year: number): string {
+  if (year < 1960) return 'Divisão criada em 1960';
+  const meta = getPrataDivisionMetadata(year);
+  return `${meta.divisionName} • ${meta.organizer}`;
+}
+
 export type CarnavalescoEntryType = 'individual' | 'institutional' | 'unknown';
 
 export interface ChampionCarnavalescoRecord {
@@ -491,6 +683,86 @@ export const OURO_CARNAVALESCOS_CAMPEOES_HISTORICO: ChampionCarnavalescoRecord[]
   { year: 2026, schoolId: 'marica', schoolName: 'União de Maricá', carnavalescos: ['Leandro Vieira'], entryType: 'individual', leagueOrRound: 'LIGA RJ' }
 ];
 
+/**
+ * Catálogo histórico integral de carnavalescos campeões da 3ª divisão (Série Prata) do Rio de Janeiro (1960–2026).
+ * Registros marcados com `*` ou sem registro nos arquivos históricos (1962, 1969, 1970, 1971, 1972, 1975, 1982)
+ * permanecem como 'unknown' sem atribuição artificial de autoria.
+ */
+export const PRATA_CARNAVALESCOS_CAMPEOES_HISTORICO: ChampionCarnavalescoRecord[] = [
+  { year: 1960, schoolId: 'vila_isabel', schoolName: 'Unidos de Vila Isabel', carnavalescos: ['Gabriel do Nascimento'], entryType: 'individual', leagueOrRound: 'AESB' },
+  { year: 1961, schoolId: 'imperatriz', schoolName: 'Imperatriz Leopoldinense', carnavalescos: ['Amaury Jório'], entryType: 'individual', leagueOrRound: 'AESB' },
+  { year: 1962, schoolId: 'independentes_cordovil', schoolName: 'Independentes do Leblon (Independentes de Cordovil)', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESEG', notes: 'Carnavalesco não registrado nos arquivos históricos (*).' },
+  { year: 1963, schoolId: 'santa_cruz', schoolName: 'Acadêmicos de Santa Cruz', carnavalescos: ['Abílio Correia de Souza'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1964, schoolId: 'sao_clemente', schoolName: 'São Clemente', carnavalescos: ['Ivo da Rocha Gomes'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1965, schoolId: 'estacio_de_sa', schoolName: 'Unidos de São Carlos (Estácio de Sá)', carnavalescos: ['José Coelho'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1966, schoolId: 'em_cima_da_hora', schoolName: 'Em Cima da Hora', carnavalescos: ['Sebastião Souza de Oliveira'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1967, schoolId: 'jacarezinho', schoolName: 'Unidos do Jacarezinho', carnavalescos: ['Ney Gaspar Gonçalves'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1968, schoolId: 'tuiuti', schoolName: 'Paraíso do Tuiuti', carnavalescos: ['Júlio Mattos'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1969, schoolId: 'cabucu', schoolName: 'Unidos do Cabuçu', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESEG', notes: 'Carnavalesco não registrado nos arquivos históricos (*).' },
+  { year: 1970, schoolId: 'cartolinhas_de_caxias', schoolName: 'Cartolinhas de Caxias', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESEG', notes: 'Carnavalesco não registrado nos arquivos históricos (*).' },
+  { year: 1971, schoolId: 'caprichosos_de_pilares', schoolName: 'Caprichosos de Pilares', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESEG', notes: 'Carnavalesco não registrado nos arquivos históricos (*).' },
+  { year: 1972, schoolId: 'imperio_de_campo_grande', schoolName: 'Império de Campo Grande', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESEG', notes: 'Carnavalesco não registrado nos arquivos históricos.' },
+  { year: 1973, schoolId: 'santa_cruz', schoolName: 'Acadêmicos de Santa Cruz', carnavalescos: ['Wilson Paixão'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1974, schoolId: 'unidos_padre_miguel', schoolName: 'Unidos de Padre Miguel', carnavalescos: ['Luiz Caetano'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1975, schoolId: 'arranco', schoolName: 'Arranco', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESEG', notes: 'Carnavalesco não registrado nos arquivos históricos (*).' },
+  { year: 1976, schoolId: 'arrastao_cascadura', schoolName: 'Arrastão de Cascadura', carnavalescos: ['Luiz Fernandes', 'Ricardo Aquino'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1977, schoolId: 'engenho_da_rainha', schoolName: 'Acadêmicos do Engenho da Rainha', carnavalescos: ['Hércules de Lima'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1978, schoolId: 'em_cima_da_hora', schoolName: 'Em Cima da Hora', carnavalescos: ['Ney Roriz'], entryType: 'individual', leagueOrRound: 'AESEG' },
+  { year: 1979, schoolId: 'imperio_da_tijuca', schoolName: 'Império da Tijuca', carnavalescos: ['Mário Barcellos'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1980, schoolId: 'santa_cruz', schoolName: 'Acadêmicos de Santa Cruz', carnavalescos: ['José Lima Galvão'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1981, schoolId: 'unidos_da_ponte', schoolName: 'Unidos da Ponte', carnavalescos: ['Mário Barcellos'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1982, schoolId: 'jacarezinho', schoolName: 'Unidos do Jacarezinho', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESCRJ', notes: 'Carnavalesco não registrado nos arquivos históricos (*).' },
+  { year: 1983, schoolId: 'engenho_da_rainha', schoolName: 'Acadêmicos do Engenho da Rainha', carnavalescos: ['Edson Silva Mendes'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1984, schoolId: 'arranco', schoolName: 'Arranco', carnavalescos: ['Hector Higino'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Campeã empatada no 1º lugar.' },
+  { year: 1984, schoolId: 'unidos_padre_miguel', schoolName: 'Unidos de Padre Miguel', carnavalescos: ['Arlindo Rodrigues'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Campeã empatada no 1º lugar.' },
+  { year: 1985, schoolId: 'independentes_cordovil', schoolName: 'Independentes de Cordovil', carnavalescos: ['Paulo César Cardoso'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1986, schoolId: 'tradicao', schoolName: 'Tradição', carnavalescos: ['Viriato Ferreira', 'Maria Augusta', 'Paulino Espírito Santo'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1987, schoolId: 'tuiuti', schoolName: 'Paraíso do Tuiuti', carnavalescos: ['Júlio Mattos'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1988, schoolId: 'arrastao_cascadura', schoolName: 'Arrastão de Cascadura', carnavalescos: ['Joãozinho de Deus'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1989, schoolId: 'viradouro', schoolName: 'Unidos do Viradouro', carnavalescos: ['Júlio Mattos'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1990, schoolId: 'leao_de_nova_iguacu', schoolName: 'Leão de Nova Iguaçu', carnavalescos: ['Lilian Rabello'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1991, schoolId: 'rocinha', schoolName: 'Acadêmicos da Rocinha', carnavalescos: ['Joãosinho Trinta'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1992, schoolId: 'arrastao_cascadura', schoolName: 'Arrastão de Cascadura', carnavalescos: ['Joãozinho de Deus'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1993, schoolId: 'villa_rica', schoolName: 'Unidos da Villa Rica', carnavalescos: ['Antônio Sérgio Carvalho'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1994, schoolId: 'dificil_e_o_nome', schoolName: 'Difícil é o Nome', carnavalescos: ['Paulo Menezes'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1995, schoolId: 'academicos_do_dende', schoolName: 'Acadêmicos do Dendê', carnavalescos: ['Amarildo de Mello'], entryType: 'individual', leagueOrRound: 'LIESGA' },
+  { year: 1996, schoolId: 'arranco', schoolName: 'Arranco', carnavalescos: ['Jorge Freitas'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1997, schoolId: 'lins_imperial', schoolName: 'Lins Imperial', carnavalescos: ['Eduardo Minucci'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1998, schoolId: 'jacarezinho', schoolName: 'Unidos do Jacarezinho', carnavalescos: ['Comissão de Carnaval'], entryType: 'institutional', leagueOrRound: 'AESCRJ' },
+  { year: 1999, schoolId: 'rocinha', schoolName: 'Acadêmicos da Rocinha', carnavalescos: ['Comissão de Carnaval'], entryType: 'institutional', leagueOrRound: 'AESCRJ' },
+  { year: 2000, schoolId: 'leao_de_nova_iguacu', schoolName: 'Leão de Nova Iguaçu', carnavalescos: ['Jaime Cezário'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2001, schoolId: 'rocinha', schoolName: 'Acadêmicos da Rocinha', carnavalescos: ['Luciano Costa'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2002, schoolId: 'cubango', schoolName: 'Acadêmicos do Cubango', carnavalescos: ['Beto Reis'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2003, schoolId: 'lins_imperial', schoolName: 'Lins Imperial', carnavalescos: ['Jorge Caribé'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2004, schoolId: 'vizinha_faladeira', schoolName: 'Vizinha Faladeira', carnavalescos: ['Flávio Policarpo'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2005, schoolId: 'estacio_de_sa', schoolName: 'Estácio de Sá', carnavalescos: ['Sílvio Cunha'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2006, schoolId: 'imperio_da_tijuca', schoolName: 'Império da Tijuca', carnavalescos: ['Sandro Gomes'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2007, schoolId: 'lins_imperial', schoolName: 'Lins Imperial', carnavalescos: ['Eduardo Gonçalves'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2008, schoolId: 'inocentes', schoolName: 'Inocentes de Belford Roxo', carnavalescos: ['Jorge Caribé'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2009, schoolId: 'cubango', schoolName: 'Acadêmicos do Cubango', carnavalescos: ['Sérgio Silva', 'Léo Morais'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Campeã empatada no 1º lugar.' },
+  { year: 2009, schoolId: 'unidos_padre_miguel', schoolName: 'Unidos de Padre Miguel', carnavalescos: ['Edward Moraes', 'Guilherme Alexandre'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Campeã empatada no 1º lugar.' },
+  { year: 2010, schoolId: 'alegria_da_zona_sul', schoolName: 'Alegria da Zona Sul', carnavalescos: ['Lane Santana'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2011, schoolId: 'tuiuti', schoolName: 'Paraíso do Tuiuti', carnavalescos: ['Eduardo Gonçalves'], entryType: 'individual', leagueOrRound: 'LESGA' },
+  { year: 2012, schoolId: 'caprichosos_de_pilares', schoolName: 'Caprichosos de Pilares', carnavalescos: ['Amauri Santos'], entryType: 'individual', leagueOrRound: 'LESGA' },
+  { year: 2013, schoolId: 'em_cima_da_hora', schoolName: 'Em Cima da Hora', carnavalescos: ['Marco Antônio Falleiros'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2014, schoolId: 'unidos_de_bangu', schoolName: 'Unidos de Bangu', carnavalescos: ['Ney Júnior'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2015, schoolId: 'rocinha', schoolName: 'Acadêmicos da Rocinha', carnavalescos: ['Alex Oliveira', 'Christine Moutinho'], entryType: 'individual', leagueOrRound: 'LIERJ' },
+  { year: 2016, schoolId: 'academicos_do_sossego', schoolName: 'Acadêmicos do Sossego', carnavalescos: ['Gabriel Haddad', 'Leonardo Bora'], entryType: 'individual', leagueOrRound: 'LIESB' },
+  { year: 2017, schoolId: 'unidos_de_bangu', schoolName: 'Unidos de Bangu', carnavalescos: ['Guilherme Diniz', 'Rodrigo Marques'], entryType: 'individual', leagueOrRound: 'LIESB' },
+  { year: 2018, schoolId: 'unidos_da_ponte', schoolName: 'Unidos da Ponte', carnavalescos: ['Lucas Milato'], entryType: 'individual', leagueOrRound: 'LIESB' },
+  { year: 2019, schoolId: 'vigario_geral', schoolName: 'Acadêmicos de Vigário Geral', carnavalescos: ['Alexandre Costa', 'Marcus Vinícius do Val', 'Lino Sales'], entryType: 'individual', leagueOrRound: 'LIESB' },
+  { year: 2020, schoolId: 'lins_imperial', schoolName: 'Lins Imperial', carnavalescos: ['Eduardo Minucci', 'Raí Menezes'], entryType: 'individual', leagueOrRound: 'Especial da Intendente (LIESB)' },
+  { year: 2020, schoolId: 'tradicao', schoolName: 'Tradição', carnavalescos: ['Adenil Silva'], entryType: 'individual', leagueOrRound: 'LIVRES' },
+  // 2021: Sem desfile oficial devido à pandemia de COVID-19
+  { year: 2022, schoolId: 'uniao_de_jacarepagua', schoolName: 'União de Jacarepaguá', carnavalescos: ['Lucas Lopes'], entryType: 'individual', leagueOrRound: 'Série Prata (Superliga)' },
+  { year: 2022, schoolId: 'engenho_da_rainha', schoolName: 'Acadêmicos do Engenho da Rainha', carnavalescos: ['Leo Jesus'], entryType: 'individual', leagueOrRound: 'LIVRES' },
+  { year: 2023, schoolId: 'sereno_campo_grande', schoolName: 'Sereno de Campo Grande', carnavalescos: ['Thiago Avhis'], entryType: 'individual', leagueOrRound: 'Série Prata (Superliga)' },
+  { year: 2023, schoolId: 'vizinha_faladeira', schoolName: 'Vizinha Faladeira', carnavalescos: ['Jean Rodrigues'], entryType: 'individual', leagueOrRound: 'LIVRES' },
+  { year: 2024, schoolId: 'tradicao', schoolName: 'Tradição', carnavalescos: ['Leandro Valente'], entryType: 'individual', leagueOrRound: 'Superliga' },
+  { year: 2025, schoolId: 'jacarezinho', schoolName: 'Unidos do Jacarezinho', carnavalescos: ['Carlos Eduardo'], entryType: 'individual', leagueOrRound: 'Superliga' },
+  { year: 2026, schoolId: 'santa_cruz', schoolName: 'Acadêmicos de Santa Cruz', carnavalescos: ['Lane Santana', 'Rodrigo Bonan', 'Márcio Pessoah', 'Maria Clara Vianna'], entryType: 'individual', leagueOrRound: 'Superliga' }
+];
+
 const CARNAVALESCO_ALIASES: Record<string, string> = {
   'tarcisio zanon': 'Tarcísio Zanon',
   'nelson de andrade': 'Nelson de Andrade',
@@ -520,20 +792,27 @@ const CARNAVALESCO_ALIASES: Record<string, string> = {
   'laila': 'Laíla',
   'rosa magalhaes': 'Rosa Magalhães',
   'silvio cunha': 'Sílvio Cunha',
+  'sylvio cunha': 'Sílvio Cunha',
   'joao quadrado': 'João Quadrado',
   'mario pereira': 'Mário Pereira',
   'abilio correia de souza': 'Abílio Correia de Souza',
+  'ivo rocha gomes': 'Ivo da Rocha Gomes',
+  'ivo da rocha gomes': 'Ivo da Rocha Gomes',
   'jose coelho': 'José Coelho',
   'chicao': 'Chicão',
   'sebastiao souza de oliveira': 'Sebastião Souza de Oliveira',
   'walter belisario': 'Walter Belisário',
   'mario barcellos': 'Mário Barcellos',
+  'mario barcelos': 'Mário Barcellos',
+  'luis fernandes': 'Luiz Fernandes',
+  'luiz fernandes': 'Luiz Fernandes',
   'jose felix': 'José Félix',
   'celia de oliveira': 'Célia de Oliveira',
   'paulo luis': 'Paulo Luís',
   'cesar azevedo': 'César Azevedo',
   'sonia regina': 'Sônia Regina',
-  'antonio sergio': 'Antônio Sérgio',
+  'antonio sergio': 'Antônio Sérgio Carvalho',
+  'antonio sergio carvalho': 'Antônio Sérgio Carvalho',
   'maria jose (zeze)': 'Maria José (Zezé)',
   'orlando junior': 'Orlando Júnior',
   'joao luis de moura': 'João Luís de Moura',
@@ -542,6 +821,24 @@ const CARNAVALESCO_ALIASES: Record<string, string> = {
   'marcia lage': 'Márcia Lage',
   'wagner goncalves': 'Wagner Gonçalves',
   'junior pernambucano': 'Júnior Pernambucano',
+  'amaury jorio': 'Amaury Jório',
+  'ney gaspar goncalves': 'Ney Gaspar Gonçalves',
+  'wilson paixao': 'Wilson Paixão',
+  'hercules de lima': 'Hércules de Lima',
+  'jose lima galvao': 'José Lima Galvão',
+  'joaozinho de deus': 'Joãozinho de Deus',
+  'jaime cezario': 'Jaime Cezário',
+  'jorge caribe': 'Jorge Caribé',
+  'flavio policarpo': 'Flávio Policarpo',
+  'eduardo goncalves': 'Eduardo Gonçalves',
+  'sergio silva': 'Sérgio Silva',
+  'leo morais': 'Léo Morais',
+  'marco antonio falleiros': 'Marco Antônio Falleiros',
+  'ney junior': 'Ney Júnior',
+  'marcus vinicius do val': 'Marcus Vinícius do Val',
+  'rai menezes': 'Raí Menezes',
+  'marcio pessoah': 'Márcio Pessoah',
+  'comissao de carnaval': 'Comissão de Carnaval',
   'direcao de carnaval': 'Direção de Carnaval',
   'funcionarios da casa da moeda': 'Funcionários da Casa da Moeda',
   'liga da defesa nacional': 'Liga da Defesa Nacional'
@@ -595,7 +892,7 @@ export interface YearChampionCarnavalescoInfo {
   carnavalescos: string[];
   displayLabel: string;
   entryType: CarnavalescoEntryType;
-  divisionTier?: 'especial' | 'ouro';
+  divisionTier?: 'especial' | 'ouro' | 'prata';
   leagueOrRound?: string;
   notes?: string;
   isInGame?: boolean;
@@ -739,7 +1036,76 @@ export function getOuroChampionCarnavalescosByYear(
   });
 }
 
-export type CarnavalescosRankingScope = 'especial' | 'ouro' | 'all';
+/**
+ * Retorna os carnavalescos campeões da 3ª divisão (Série Prata) para um ano específico (1960–2026 + anos simulados >= 2027).
+ */
+export function getPrataChampionCarnavalescosByYear(
+  year: number,
+  inGameHistory: YearHistory[] = [],
+  schools: School[] = []
+): YearChampionCarnavalescoInfo[] {
+  const histRecords = PRATA_CARNAVALESCOS_CAMPEOES_HISTORICO.filter((r) => r.year === year);
+  if (histRecords.length > 0 && year <= 2026) {
+    return histRecords.map((r) => ({
+      year: r.year,
+      schoolId: r.schoolId,
+      schoolName: r.schoolName,
+      carnavalescos: r.carnavalescos,
+      displayLabel:
+        r.entryType === 'unknown'
+          ? 'Não registrado'
+          : r.carnavalescos.join(', '),
+      entryType: r.entryType,
+      divisionTier: 'prata',
+      leagueOrRound: r.leagueOrRound,
+      notes: r.notes,
+      isInGame: false
+    }));
+  }
+
+  const simRecord = inGameHistory.find((h) => h.year === year);
+  if (!simRecord || !simRecord.prataStandings || simRecord.prataStandings.length === 0) {
+    return [];
+  }
+
+  const champStandings = simRecord.prataStandings.filter((s) => s.rank === 1);
+  if (champStandings.length === 0) return [];
+
+  return champStandings.map((st) => {
+    let names: string[] = [];
+    if (simRecord.prataChampionCarnavalescoNames && simRecord.prataChampionCarnavalescoNames.length > 0) {
+      names = simRecord.prataChampionCarnavalescoNames.map(canonicalizeCarnavalescoName).filter(Boolean);
+    } else if (simRecord.prataChampionCarnavalesco) {
+      names = simRecord.prataChampionCarnavalesco
+        .split(/\s*,\s*|\s+&\s+|\s+e\s+/)
+        .map(canonicalizeCarnavalescoName)
+        .filter(Boolean);
+    } else {
+      const matchedSchool = schools.find(
+        (sch) =>
+          (st.schoolId && sch.id === st.schoolId) ||
+          cleanSchoolName(sch).toLowerCase() === st.schoolName.toLowerCase()
+      );
+      if (matchedSchool?.staff?.carnavalesco) {
+        names = extractCarnavalescoNamesFromStaff(matchedSchool.staff.carnavalesco);
+      }
+    }
+
+    return {
+      year,
+      schoolId: st.schoolId || '',
+      schoolName: st.schoolName,
+      carnavalescos: names,
+      displayLabel: names.length > 0 ? names.join(', ') : 'Carnavalesco não registrado',
+      entryType: names.length > 0 ? 'individual' : 'unknown',
+      divisionTier: 'prata',
+      leagueOrRound: 'Superliga',
+      isInGame: true
+    };
+  });
+}
+
+export type CarnavalescosRankingScope = 'especial' | 'ouro' | 'prata' | 'all';
 
 export interface CarnavalescoTitleDetail {
   year: number;
@@ -749,7 +1115,7 @@ export interface CarnavalescoTitleDetail {
   enredo?: string;
   coCreators: string[];
   isSolo: boolean;
-  divisionTier: 'especial' | 'ouro';
+  divisionTier: 'especial' | 'ouro' | 'prata';
   divisionName: string;
   organizer: string;
   leagueOrRound?: string;
@@ -788,7 +1154,7 @@ function resolveHistoricalEnredoForSchool(
   schoolName: string,
   schoolsMap: Map<string, School>,
   inGameHistory: YearHistory[],
-  divisionTier: 'especial' | 'ouro'
+  divisionTier: 'especial' | 'ouro' | 'prata'
 ): string | undefined {
   const simYear = inGameHistory.find((h) => h.year === year);
   if (simYear?.schoolEnredos) {
@@ -800,6 +1166,12 @@ function resolveHistoricalEnredoForSchool(
       (r) => r.schoolId === schoolId || r.schoolName.toLowerCase() === schoolName.toLowerCase()
     );
     if (ouroRow?.enredo) return ouroRow.enredo;
+  }
+  if (divisionTier === 'prata' && OFFICIAL_PRATA_HISTORICAL_STANDINGS[year]) {
+    const prataRow = OFFICIAL_PRATA_HISTORICAL_STANDINGS[year].find(
+      (r) => r.schoolId === schoolId || r.schoolName.toLowerCase() === schoolName.toLowerCase()
+    );
+    if (prataRow?.enredo) return prataRow.enredo;
   }
   const school = schoolsMap.get(schoolId) || Array.from(schoolsMap.values()).find(
     (s) => cleanSchoolName(s).toLowerCase() === schoolName.toLowerCase()
@@ -879,6 +1251,33 @@ export function computeCarnavalescosRanking(
     });
   }
 
+  if (scope === 'prata' || scope === 'all') {
+    PRATA_CARNAVALESCOS_CAMPEOES_HISTORICO.forEach((r) => {
+      allChampionRecords.push({
+        year: r.year,
+        schoolId: r.schoolId,
+        schoolName: r.schoolName,
+        carnavalescos: r.carnavalescos.map(canonicalizeCarnavalescoName),
+        displayLabel: r.carnavalescos.join(', '),
+        entryType: r.entryType,
+        divisionTier: 'prata',
+        leagueOrRound: r.leagueOrRound,
+        notes: r.notes,
+        isInGame: false
+      });
+    });
+
+    const simulatedPrataYearsAdded = new Set<number>();
+    inGameHistory.forEach((h) => {
+      if (!h.year || h.year <= 2026 || simulatedPrataYearsAdded.has(h.year)) return;
+      const simEntries = getPrataChampionCarnavalescosByYear(h.year, inGameHistory, schools);
+      if (simEntries.length > 0) {
+        simulatedPrataYearsAdded.add(h.year);
+        allChampionRecords.push(...simEntries);
+      }
+    });
+  }
+
   const aggregator = new Map<
     string,
     {
@@ -894,7 +1293,8 @@ export function computeCarnavalescosRanking(
   const catalogedYearsSet = new Set<string>();
 
   allChampionRecords.forEach((rec) => {
-    const tier: 'especial' | 'ouro' = rec.divisionTier === 'ouro' ? 'ouro' : 'especial';
+    const tier: 'especial' | 'ouro' | 'prata' =
+      rec.divisionTier === 'prata' ? 'prata' : rec.divisionTier === 'ouro' ? 'ouro' : 'especial';
     catalogedYearsSet.add(`${tier}::${rec.year}`);
     if (rec.entryType === 'unknown' || rec.carnavalescos.length === 0) {
       unregisteredRecordsCount += 1;
@@ -902,7 +1302,11 @@ export function computeCarnavalescosRanking(
     }
 
     const divMeta =
-      tier === 'ouro' ? getOuroDivisionMetadata(rec.year) : getTopDivisionMetadata(rec.year);
+      tier === 'prata'
+        ? getPrataDivisionMetadata(rec.year)
+        : tier === 'ouro'
+        ? getOuroDivisionMetadata(rec.year)
+        : getTopDivisionMetadata(rec.year);
     const schoolObj =
       schoolsMap.get(rec.schoolId) ||
       schools.find((s) => cleanSchoolName(s).toLowerCase() === rec.schoolName.toLowerCase());

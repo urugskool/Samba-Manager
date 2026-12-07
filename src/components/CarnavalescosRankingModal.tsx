@@ -192,7 +192,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                   ? `Palmarés da 1ª Divisão • 1932–${latestCompletedYear}`
                   : divisionScope === 'ouro'
                   ? `Palmarés da 2ª Divisão (Série Ouro) • 1952–${latestCompletedYear}`
-                  : `Palmarés Unificado (1ª e 2ª Divisões) • 1932–${latestCompletedYear}`}
+                  : divisionScope === 'prata'
+                  ? `Palmarés da 3ª Divisão (Série Prata) • 1960–${latestCompletedYear}`
+                  : `Palmarés Unificado (1ª, 2ª e 3ª Divisões) • 1932–${latestCompletedYear}`}
               </span>
             </div>
             <h2 className="text-lg sm:text-xl font-black text-white mt-0.5 truncate">
@@ -238,6 +240,17 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
               </button>
               <button
                 type="button"
+                onClick={() => handleScopeChange('prata')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  divisionScope === 'prata'
+                    ? 'bg-slate-200 text-slate-950 font-black'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                3ª Divisão (Série Prata)
+              </button>
+              <button
+                type="button"
                 onClick={() => handleScopeChange('all')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
                   divisionScope === 'all'
@@ -245,7 +258,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                Ambas (Geral)
+                Todas (Geral)
               </button>
             </div>
 
@@ -310,14 +323,18 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                     ? 'Grupo Especial'
                     : divisionScope === 'ouro'
                     ? 'Série Ouro'
-                    : 'Especial & Ouro'}
+                    : divisionScope === 'prata'
+                    ? 'Série Prata'
+                    : 'Especial, Ouro & Prata'}
                 </span>
                 <span className="text-[11px] font-mono text-slate-400 shrink-0">
                   {divisionScope === 'especial'
                     ? `LIESA (1990–${latestCompletedYear})`
                     : divisionScope === 'ouro'
                     ? `LIGA RJ (2022–${latestCompletedYear})`
-                    : 'LIESA & LIGA RJ'}
+                    : divisionScope === 'prata'
+                    ? `Superliga (2022–${latestCompletedYear})`
+                    : 'LIESA, LIGA RJ & Superliga'}
                 </span>
               </div>
             </div>
@@ -603,10 +620,16 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                                                     className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
                                                       title.divisionTier === 'especial'
                                                         ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-                                                        : 'bg-blue-500/15 text-blue-300 border-blue-500/40'
+                                                        : title.divisionTier === 'ouro'
+                                                        ? 'bg-blue-500/15 text-blue-300 border-blue-500/40'
+                                                        : 'bg-slate-400/15 text-slate-200 border-slate-400/40'
                                                     }`}
                                                   >
-                                                    {title.divisionTier === 'especial' ? '1ª Div.' : '2ª Div.'}
+                                                    {title.divisionTier === 'especial'
+                                                      ? '1ª Div.'
+                                                      : title.divisionTier === 'ouro'
+                                                      ? '2ª Div.'
+                                                      : '3ª Div.'}
                                                   </span>
                                                 )}
                                                 {title.isInGame && (
@@ -667,7 +690,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                   • Em títulos conquistados em dupla ou comissão de carnaval, cada carnavalesco integrante recebe 1 título na soma total, com discriminação clara entre conquistas <strong>Solo</strong> e <strong>Dupla / Comissão</strong>.
                 </p>
                 <p>
-                  • Edições sem julgamento oficial (<strong>1938</strong> e <strong>1952</strong> na 1ª divisão) e sem desfile (<strong>2021</strong> pela pandemia de COVID-19) não geram títulos. Na 1ª divisão em <strong>1984</strong>, a dobradinha da Mangueira conta como 1 conquista da edição para Max Lopes. Títulos sem autoria documentada nos arquivos (<strong>1934 A Hora</strong> e <strong>1950 UGESB</strong> na 1ª divisão; registros marcados com <strong>*</strong> entre <strong>1952 e 1963</strong> na 2ª divisão) não são atribuídos artificialmente.
+                  • Edições sem julgamento oficial (<strong>1938</strong> e <strong>1952</strong> na 1ª divisão) e sem desfile (<strong>2021</strong> pela pandemia de COVID-19) não geram títulos. Na 1ª divisão em <strong>1984</strong>, a dobradinha da Mangueira conta como 1 conquista da edição para Max Lopes. Na 3ª divisão, as conquistas de <strong>1998</strong> e <strong>1999</strong> registradas como <em>Comissão de Carnaval</em> aparecem em <strong>Direções / Entidades</strong>, e títulos sem autoria documentada nos arquivos (<strong>1934 A Hora</strong> e <strong>1950 UGESB</strong> na 1ª divisão; registros marcados com <strong>*</strong> entre <strong>1952 e 1963</strong> na 2ª divisão e entre <strong>1962 e 1982</strong> na 3ª divisão) não são atribuídos artificialmente.
                 </p>
               </div>
           </>

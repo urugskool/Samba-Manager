@@ -1705,6 +1705,9 @@ export class SimulationEngine {
     const ouroChampStaffCarnavalesco = ouroChamp?.staff?.carnavalesco;
     const ouroChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(ouroChampStaffCarnavalesco);
 
+    const prataChampStaffCarnavalesco = prataChamp?.staff?.carnavalesco;
+    const prataChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(prataChampStaffCarnavalesco);
+
     const cleanedNewSchoolNames = newSchoolNames.map(n => cleanSchoolName(n));
 
     const historyRecord: YearHistory = {
@@ -1726,6 +1729,11 @@ export class SimulationEngine {
       ouroRelegated: ouroRelegatedNames.map(n => cleanSchoolName(n)),
       prataChampion: prataChamp ? cleanSchoolName(prataChamp) : 'Desconhecida',
       prataPromoted: prataPromotedNames.map(n => cleanSchoolName(n)),
+      prataChampionCarnavalesco:
+        prataChampCarnavalescoNames.length > 0
+          ? prataChampCarnavalescoNames.join(', ')
+          : prataChampStaffCarnavalesco?.name,
+      prataChampionCarnavalescoNames: prataChampCarnavalescoNames,
       prataRelegated: prataRelegatedNames.map(n => cleanSchoolName(n)),
       bronzeChampion: bronzeChamp ? cleanSchoolName(bronzeChamp) : 'Desconhecida',
       bronzePromoted: bronzePromotedNames.map(n => cleanSchoolName(n)),
