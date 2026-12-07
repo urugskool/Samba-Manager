@@ -235,6 +235,9 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('acadêmicos de bonsucesso') || name.includes('academicos de bonsucesso') || clean === 'academicos_de_bonsucesso') return 'academicos_de_bonsucesso';
   if (name.includes('paz, música e alegria') || name.includes('paz musica e alegria') || clean === 'paz_musica_e_alegria') return 'paz_musica_e_alegria';
   if (name.includes('aprendizes da gávea') || name.includes('aprendizes da gavea') || clean === 'aprendizes_da_gavea') return 'aprendizes_da_gavea';
+  if (name.includes('coqueiro') || clean === 'unidos_do_coqueiro') return 'unidos_do_coqueiro';
+  if (name.includes('paraíso da floresta') || name.includes('paraiso da floresta') || clean === 'paraiso_da_floresta') return 'paraiso_da_floresta';
+  if (name.includes('boa união') || name.includes('boa uniao') || name.includes('coelho da rocha') || clean === 'boa_uniao_de_coelho_da_rocha') return 'boa_uniao_de_coelho_da_rocha';
 
   return clean || name.replace(/\s+/g, '_');
 }

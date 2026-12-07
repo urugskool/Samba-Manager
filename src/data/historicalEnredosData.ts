@@ -5126,7 +5126,52 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_da_ilha: 'Homenagem a Catulo da Paixão Cearense',
     uniao_da_ilha_do_governador: 'Homenagem a Catulo da Paixão Cearense',
     unidos_da_vila_sao_luis: 'Reminiscências da história do Brasil',
-    vila_sao_luis: 'Reminiscências da história do Brasil'
+    vila_sao_luis: 'Reminiscências da história do Brasil',
+
+    // Série Prata (Grupo 3) 1962
+    independentes_cordovil: 'As Coisas Belas da Primavera',
+    independentes_de_cordovil: 'As Coisas Belas da Primavera',
+    independentes_do_leblon: 'As Coisas Belas da Primavera',
+    cordovil: 'As Coisas Belas da Primavera',
+    leblon: 'As Coisas Belas da Primavera',
+    unidos_de_nilopolis: 'Os Três Primeiros Governadores Gerais do Brasil',
+    engenho_da_rainha: 'No Mundo dos Sonhos',
+    academicos_do_engenho_da_rainha: 'No Mundo dos Sonhos',
+    sao_clemente: 'Riquezas do Brasil',
+    estacio_de_sa: 'História da Música Brasileira',
+    unidos_de_sao_carlos: 'História da Música Brasileira',
+    sao_carlos: 'História da Música Brasileira',
+    estacio: 'História da Música Brasileira',
+    unidos_da_ponte: 'Homenagem ao Pai da Aviação',
+    ponte: 'Homenagem ao Pai da Aviação',
+    unidos_do_morro_azul: 'Brasil e Suas Três Capitais',
+    morro_azul: 'Brasil e Suas Três Capitais',
+    academicos_do_engenho_de_dentro: 'O Guarani',
+    independentes_do_zumbi: 'Villa Rica nos Conta Histórias',
+    zumbi: 'Villa Rica nos Conta Histórias',
+    vila_santa_tereza: 'Felipe dos Santos',
+    unidos_da_vila_santa_tereza: 'Felipe dos Santos',
+    imperio_de_campo_grande: 'Festa da Abolição',
+    aprendizes_da_gavea: 'Brasil Império',
+    aprendizes_gavea: 'Brasil Império',
+    gavea: 'Brasil Império',
+    aprendizes_boca_do_mato: 'Café',
+    academicos_de_bonsucesso: 'Exaltação ao Estado da Guanabara',
+    unidos_do_jacare: 'Carnaval Antigo',
+    em_cima_da_hora: 'Independência do Brasil',
+    unidos_do_eden: 'Homens que Fizeram o Brasil',
+    independentes_de_mesquita: 'Glória às Letras, Música e Artes do Brasil Império',
+    unidos_do_coqueiro: 'O Literato, o Músico e o Poeta',
+    coqueiro: 'O Literato, o Músico e o Poeta',
+    uniao_vaz_lobo: 'O Progresso da Indústria no Brasil',
+    uniao_de_vaz_lobo: 'O Progresso da Indústria no Brasil',
+    vaz_lobo: 'O Progresso da Indústria no Brasil',
+    unidos_do_jardim: 'Exaltação a Machado de Assis',
+    jardim: 'Exaltação a Machado de Assis',
+    cartolinhas_de_caxias: 'Sonho de Um Patriarca',
+    cartolinhas: 'Sonho de Um Patriarca',
+    paraiso_da_floresta: 'Aos Autores do Hino Nacional',
+    universitaria_de_rocha_miranda: 'Inconfidência Mineira'
   },
   1961: {
     // Grupo Especial 1961
@@ -5185,7 +5230,41 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_nilopolis: 'Guanabara em Foco',
     nilopolis: 'Guanabara em Foco',
     cartolinhas_de_caxias: 'Iracema',
-    cartolinhas: 'Iracema'
+    cartolinhas: 'Iracema',
+    // Série Prata (Grupo 3) 1961
+    imperatriz: 'Riquezas e Maravilhas do Brasil',
+    imperatriz_leopoldinense: 'Riquezas e Maravilhas do Brasil',
+    uniao_da_ilha: 'Rio Sempre Rio',
+    uniao_da_ilha_do_governador: 'Rio Sempre Rio',
+    ilha: 'Rio Sempre Rio',
+    independentes_cordovil: 'Musas Inspiradoras',
+    independentes_de_cordovil: 'Musas Inspiradoras',
+    independentes_do_leblon: 'Musas Inspiradoras',
+    independentes_do_zumbi: 'José de Alencar e Suas Obras',
+    zumbi: 'José de Alencar e Suas Obras',
+    unidos_do_jacare: 'Trabalho na Roça',
+    unidos_do_eden: 'Exaltação a Manuel da Cunha',
+    vila_santa_tereza: 'Os Inconfidentes',
+    unidos_da_vila_santa_tereza: 'Os Inconfidentes',
+    estacio_de_sa: 'Música, Poesia e Arte',
+    estacio: 'Música, Poesia e Arte',
+    unidos_de_sao_carlos: 'Música, Poesia e Arte',
+    academicos_de_bonsucesso: 'D. Pedro II, o Magnânimo',
+    paraiso_da_floresta: 'Francisco Alves, o Rei da Voz',
+    universitaria_de_rocha_miranda: 'Riquezas do Brasil Gigante',
+    unidos_do_coqueiro: 'Um Pouco de Gonçalves Dias',
+    unidos_da_ponte: 'Exaltação ao Estado da Guanabara',
+    ponte: 'Exaltação ao Estado da Guanabara',
+    unidos_do_jardim: 'Exaltação ao Marechal Deodoro',
+    jardim: 'Exaltação ao Marechal Deodoro',
+    engenho_da_rainha: 'Metamorfose Carioca',
+    academicos_do_engenho_da_rainha: 'Metamorfose Carioca',
+    academicos_do_engenho_de_dentro: 'Homenagem à Imprensa Carioca',
+    imperio_de_campo_grande: 'Brasil, Terra de Brasões, Berço de Heróis',
+    boa_uniao_de_coelho_da_rocha: 'Visconde de Cairu, Economista e Patrono do Comércio',
+    aprendizes_da_gavea: 'Exaltação a Rondon',
+    independentes_de_mesquita: 'Brasília, Sonho e Realidade',
+    unidos_do_morro_azul: 'Conquista das Minas'
   },
   1960: {
     // Grupo Especial 1960
@@ -5243,7 +5322,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_morro_azul: 'Três Gigantes do Patriotismo',
     morro_azul: 'Três Gigantes do Patriotismo',
     unidos_da_ponte: 'Exaltação ao Estado do Rio de Janeiro',
-    ponte: 'Exaltação ao Estado do Rio de Janeiro'
+    ponte: 'Exaltação ao Estado do Rio de Janeiro',
+    // Série Prata (Grupo 3) 1960
+    vila_isabel: 'Poeta dos Escravos',
+    unidos_de_vila_isabel: 'Poeta dos Escravos',
+    uniao_vaz_lobo: 'Brasília - Mundo Novo',
+    vaz_lobo: 'Brasília - Mundo Novo',
+    uniao_da_ilha: 'Homenagem às Forças Armadas',
+    uniao_da_ilha_do_governador: 'Homenagem às Forças Armadas',
+    ilha: 'Homenagem às Forças Armadas',
+    independentes_de_mesquita: 'Vultos Heróicos de Passado Exemplar',
+    imperatriz: 'Homenagem à Academia Brasileira de Letras',
+    imperatriz_leopoldinense: 'Homenagem à Academia Brasileira de Letras',
+    aprendizes_da_gavea: 'Brasil na Guerra',
+    vila_santa_tereza: 'Fundação da Cidade do Rio de Janeiro',
+    unidos_da_vila_santa_tereza: 'Fundação da Cidade do Rio de Janeiro',
+    paraiso_da_floresta: 'Petrópolis - Cidade das Flores',
+    engenho_da_rainha: 'Símbolos da Pátria',
+    academicos_do_engenho_da_rainha: 'Símbolos da Pátria',
+    unidos_do_eden: 'Vultos Inesquecíveis',
+    alunos_da_penha_circular: 'Brasília, Futuro do Brasil',
+    imperio_de_campo_grande: 'O Guarani',
+    alem_do_horizonte: 'Exército e Suas Efemérides da Segunda Guerra',
+    capricho_do_centenario: 'Raposo Tavares'
   },
   1959: {
     // Grupo Especial 1959
@@ -6375,6 +6476,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('santo_antonio')) return 'unidos_de_santo_antonio';
     if (id.includes('arapa')) return 'unidos_do_arapa';
     if (id.includes('paraiso_de_santa_teresa') || id.includes('paraiso_de_santa_tereza')) return 'paraiso_de_santa_teresa';
+    if (id.includes('boa_uniao') || id.includes('coelho_da_rocha')) return 'boa_uniao_de_coelho_da_rocha';
+    if (id.includes('alunos_da_penha')) return 'alunos_da_penha_circular';
+    if (id.includes('aprendizes_da_penha')) return 'aprendizes_da_penha_circular';
+    if (id.includes('alem_do_horizonte')) return 'alem_do_horizonte';
     if (id.includes('santa_tereza') || id.includes('santa_theresa')) return 'vila_santa_tereza';
     if (id === 'azul_e_branco_salgueiro' || id.includes('azul_e_branco_salgueiro')) return 'azul_e_branco_salgueiro';
     if (id === 'unidos_do_salgueiro' || id.includes('unidos_do_salgueiro')) return 'unidos_do_salgueiro';
@@ -6576,6 +6681,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('modelo unidos do riachuelo') || n.includes('mocidade unidos do riachuelo')) return 'mocidade_unidos_do_riachuelo';
   if (n.includes('paraíso de campo grande') || n.includes('paraiso de campo grande')) return 'paraiso_de_campo_grande';
   if (n.includes('união de madureira') || n.includes('uniao de madureira')) return 'uniao_de_madureira';
+  if (n.includes('universitária') || n.includes('universitaria')) return 'universitaria_de_rocha_miranda';
   if (n.includes('união de rocha miranda') || n.includes('uniao de rocha miranda')) return 'uniao_de_rocha_miranda';
   if (n.includes('rocha miranda')) return 'unidos_de_rocha_miranda';
   if (n.includes('rainha das pretas')) return 'rainha_das_pretas';
@@ -6639,6 +6745,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('coração das morenas') || n.includes('coracao das morenas')) return 'coracao_das_morenas';
   if (n.includes('baianinhas')) return 'baianinhas_brasileiras';
   if (n.includes('paraíso de santa teresa') || n.includes('paraiso de santa teresa') || n.includes('paraíso de santa tereza') || n.includes('paraiso de santa tereza')) return 'paraiso_de_santa_teresa';
+  if (n.includes('boa união') || n.includes('boa uniao') || n.includes('coelho da rocha')) return 'boa_uniao_de_coelho_da_rocha';
+  if (n.includes('alunos da penha')) return 'alunos_da_penha_circular';
+  if (n.includes('aprendizes da penha') || n.includes('penha circular')) return 'aprendizes_da_penha_circular';
+  if (n.includes('além do horizonte') || n.includes('alem do horizonte')) return 'alem_do_horizonte';
   if (n.includes('santa tereza') || n.includes('santa theresa')) return 'vila_santa_tereza';
   if (n.includes('flamanguaça') || n.includes('flamanguaca') || n.includes('fla manguaça') || n.includes('fla manguaca')) return 'fla_manguaca';
   if (n.includes('império da uva') || n.includes('imperio da uva')) return 'imperio_da_uva';

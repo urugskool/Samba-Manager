@@ -566,6 +566,10 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('acadêmicos de bonsucesso') || raw.includes('academicos de bonsucesso') || raw.includes('academicos_de_bonsucesso')) return 'academicos_de_bonsucesso';
   if (raw.includes('morro azul') || raw.includes('unidos_do_morro_azul')) return 'unidos_do_morro_azul';
   if (raw.includes('paz, música e alegria') || raw.includes('paz musica e alegria') || raw.includes('paz_musica_e_alegria')) return 'paz_musica_e_alegria';
+  if (raw.includes('boa união') || raw.includes('boa uniao') || raw.includes('coelho da rocha') || raw.includes('boa_uniao_de_coelho_da_rocha')) return 'boa_uniao_de_coelho_da_rocha';
+  if (raw.includes('alunos da penha') || raw.includes('alunos_da_penha_circular')) return 'alunos_da_penha_circular';
+  if (raw.includes('aprendizes da penha') || raw.includes('aprendizes_da_penha_circular')) return 'aprendizes_da_penha_circular';
+  if (raw.includes('além do horizonte') || raw.includes('alem do horizonte') || raw.includes('alem_do_horizonte')) return 'alem_do_horizonte';
   return (schoolId || '').toLowerCase().trim();
 }
 

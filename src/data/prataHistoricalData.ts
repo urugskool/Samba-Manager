@@ -7688,6 +7688,440 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       schoolName: 'Capricho do Centenário',
       statusDescription: '26º Lugar'
     }
+  ],
+  1962: [
+    {
+      rank: 1,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes do Leblon (Independentes de Cordovil)',
+      enredo: 'As Coisas Belas da Primavera',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Os Três Primeiros Governadores Gerais do Brasil',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'No Mundo dos Sonhos',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'Riquezas do Brasil',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'estacio_de_sa',
+      schoolName: 'Unidos de São Carlos (Estácio de Sá)',
+      enredo: 'História da Música Brasileira',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Homenagem ao Pai da Aviação',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_morro_azul',
+      schoolName: 'Unidos do Morro Azul',
+      enredo: 'Brasil e Suas Três Capitais',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'academicos_do_engenho_de_dentro',
+      schoolName: 'Acadêmicos do Engenho de Dentro',
+      enredo: 'O Guarani',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Villa Rica nos Conta Histórias',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Felipe dos Santos',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Festa da Abolição',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'aprendizes_da_gavea',
+      schoolName: 'Aprendizes da Gávea',
+      enredo: 'Brasil Império',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'aprendizes_boca_do_mato',
+      schoolName: 'Aprendizes da Boca do Mato',
+      enredo: 'Café',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'academicos_de_bonsucesso',
+      schoolName: 'Acadêmicos de Bonsucesso',
+      enredo: 'Exaltação ao Estado da Guanabara',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'unidos_do_jacare',
+      schoolName: 'Unidos do Jacaré',
+      enredo: 'Carnaval Antigo',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Independência do Brasil',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'unidos_do_eden',
+      schoolName: 'Unidos do Éden',
+      enredo: 'Homens que Fizeram o Brasil',
+      statusDescription: '17º Lugar'
+    },
+    {
+      rank: 18,
+      schoolId: 'independentes_de_mesquita',
+      schoolName: 'Independentes de Mesquita',
+      enredo: 'Glória às Letras, Música e Artes do Brasil Império',
+      statusDescription: '18º Lugar'
+    },
+    {
+      rank: 19,
+      schoolId: 'unidos_do_coqueiro',
+      schoolName: 'Unidos do Coqueiro',
+      enredo: 'O Literato, o Músico e o Poeta',
+      statusDescription: '19º Lugar'
+    },
+    {
+      rank: 20,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'O Progresso da Indústria no Brasil',
+      statusDescription: '20º Lugar'
+    },
+    {
+      rank: 21,
+      schoolId: 'unidos_do_jardim',
+      schoolName: 'Unidos do Jardim',
+      enredo: 'Exaltação a Machado de Assis',
+      statusDescription: '21º Lugar'
+    },
+    {
+      rank: 22,
+      schoolId: 'cartolinhas_de_caxias',
+      schoolName: 'Cartolinhas de Caxias',
+      enredo: 'Sonho de Um Patriarca',
+      statusDescription: '22º Lugar'
+    },
+    {
+      rank: 23,
+      schoolId: 'paraiso_da_floresta',
+      schoolName: 'Paraíso da Floresta',
+      enredo: 'Aos Autores do Hino Nacional',
+      statusDescription: '23º Lugar'
+    },
+    {
+      rank: 24,
+      schoolId: 'universitaria_de_rocha_miranda',
+      schoolName: 'Universitária de Rocha Miranda',
+      enredo: 'Inconfidência Mineira',
+      statusDescription: '24º Lugar'
+    }
+  ],
+  1961: [
+    {
+      rank: 1,
+      schoolId: 'imperatriz',
+      schoolName: 'Imperatriz Leopoldinense',
+      enredo: 'Riquezas e Maravilhas do Brasil',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'uniao_da_ilha',
+      schoolName: 'União da Ilha do Governador',
+      enredo: 'Rio Sempre Rio',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes do Leblon (Independentes de Cordovil)',
+      enredo: 'Musas Inspiradoras',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'José de Alencar e Suas Obras',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_jacare',
+      schoolName: 'Unidos do Jacaré',
+      enredo: 'Trabalho na Roça',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_do_eden',
+      schoolName: 'Unidos do Éden',
+      enredo: 'Exaltação a Manuel da Cunha',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Os Inconfidentes',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'estacio_de_sa',
+      schoolName: 'Unidos de São Carlos (Estácio de Sá)',
+      enredo: 'Música, Poesia e Arte',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'academicos_de_bonsucesso',
+      schoolName: 'Acadêmicos de Bonsucesso',
+      enredo: 'D. Pedro II, o Magnânimo',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'paraiso_da_floresta',
+      schoolName: 'Paraíso da Floresta',
+      enredo: 'Francisco Alves, o Rei da Voz',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'universitaria_de_rocha_miranda',
+      schoolName: 'Universitária de Rocha Miranda',
+      enredo: 'Riquezas do Brasil Gigante',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_do_coqueiro',
+      schoolName: 'Unidos do Coqueiro',
+      enredo: 'Um Pouco de Gonçalves Dias',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Exaltação ao Estado da Guanabara',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_do_jardim',
+      schoolName: 'Unidos do Jardim',
+      enredo: 'Exaltação ao Marechal Deodoro',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Metamorfose Carioca',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'academicos_do_engenho_de_dentro',
+      schoolName: 'Acadêmicos do Engenho de Dentro',
+      enredo: 'Homenagem à Imprensa Carioca',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Brasil, Terra de Brasões, Berço de Heróis',
+      statusDescription: '17º Lugar'
+    },
+    {
+      rank: 18,
+      schoolId: 'boa_uniao_de_coelho_da_rocha',
+      schoolName: 'Boa União de Coelho da Rocha',
+      enredo: 'Visconde de Cairu, Economista e Patrono do Comércio',
+      statusDescription: '18º Lugar'
+    },
+    {
+      rank: 0,
+      schoolId: 'aprendizes_da_gavea',
+      schoolName: 'Aprendizes da Gávea',
+      enredo: 'Exaltação a Rondon',
+      isHorsConcours: true,
+      statusDescription: 'Desclassificada • Infração a itens do regulamento'
+    },
+    {
+      rank: 0,
+      schoolId: 'independentes_de_mesquita',
+      schoolName: 'Independentes de Mesquita',
+      enredo: 'Brasília, Sonho e Realidade',
+      isHorsConcours: true,
+      statusDescription: 'Desclassificada • Infração a itens do regulamento'
+    },
+    {
+      rank: 0,
+      schoolId: 'unidos_do_morro_azul',
+      schoolName: 'Unidos do Morro Azul',
+      enredo: 'Conquista das Minas',
+      isHorsConcours: true,
+      statusDescription: 'Desclassificada • Infração a itens do regulamento'
+    }
+  ],
+  1960: [
+    {
+      rank: 1,
+      schoolId: 'vila_isabel',
+      schoolName: 'Unidos de Vila Isabel',
+      enredo: 'Poeta dos Escravos',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Brasília - Mundo Novo',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_da_ilha',
+      schoolName: 'União da Ilha do Governador',
+      enredo: 'Homenagem às Forças Armadas',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes do Leblon (Independentes de Cordovil)',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'independentes_de_mesquita',
+      schoolName: 'Independentes de Mesquita',
+      enredo: 'Vultos Heróicos de Passado Exemplar',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperatriz',
+      schoolName: 'Imperatriz Leopoldinense',
+      enredo: 'Homenagem à Academia Brasileira de Letras',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'aprendizes_da_gavea',
+      schoolName: 'Aprendizes da Gávea',
+      enredo: 'Brasil na Guerra',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Fundação da Cidade do Rio de Janeiro',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'paraiso_da_floresta',
+      schoolName: 'Paraíso da Floresta',
+      enredo: 'Petrópolis - Cidade das Flores',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Símbolos da Pátria',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_do_eden',
+      schoolName: 'Unidos do Éden',
+      enredo: 'Vultos Inesquecíveis',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'alunos_da_penha_circular',
+      schoolName: 'Alunos da Penha Circular',
+      enredo: 'Brasília, Futuro do Brasil',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'O Guarani',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'alem_do_horizonte',
+      schoolName: 'Além do Horizonte',
+      enredo: 'Exército e Suas Efemérides da Segunda Guerra',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'capricho_do_centenario',
+      schoolName: 'Capricho do Centenário',
+      enredo: 'Raposo Tavares',
+      statusDescription: '15º Lugar'
+    }
   ]
 };
 
@@ -7927,7 +8361,38 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1966: 'Carnaval de 1966: Em Cima da Hora foi a campeã e Unidos de Manguinhos a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1965: 'Carnaval de 1965: Unidos de São Carlos (Estácio de Sá) foi a campeã e Unidos do Jardim a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1964: 'Carnaval de 1964: São Clemente foi a campeã e Unidos da Vila Santa Tereza a vice-campeã. As três primeiras colocadas — São Clemente, Unidos da Vila Santa Tereza e Paraíso do Tuiuti (3ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1963: 'Carnaval de 1963: Acadêmicos de Santa Cruz foi a campeã e Aprendizes da Boca do Mato a vice-campeã. As quatro primeiras colocadas — Acadêmicos de Santa Cruz, Aprendizes da Boca do Mato, São Clemente (3ª) e Aprendizes da Gávea (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
+  1963: 'Carnaval de 1963: Acadêmicos de Santa Cruz foi a campeã e Aprendizes da Boca do Mato a vice-campeã. As quatro primeiras colocadas — Acadêmicos de Santa Cruz, Aprendizes da Boca do Mato, São Clemente (3ª) e Aprendizes da Gávea (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1962: 'Carnaval de 1962: Independentes do Leblon (Independentes de Cordovil) foi a campeã e Unidos de Nilópolis a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1961: 'Carnaval de 1961: Imperatriz Leopoldinense foi a campeã e União da Ilha do Governador a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). As escolas Aprendizes da Gávea, Independentes de Mesquita e Unidos do Morro Azul foram desclassificadas por infringirem itens do regulamento.',
+  1960: 'Carnaval de 1960: Primeira vez em que é realizado o desfile da Série Prata (terceira divisão). Unidos de Vila Isabel foi a campeã inaugural e União de Vaz Lobo a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão).',
+  1959: 'Carnaval de 1959: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1958: 'Carnaval de 1958: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1957: 'Carnaval de 1957: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1956: 'Carnaval de 1956: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1955: 'Carnaval de 1955: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1954: 'Carnaval de 1954: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1953: 'Carnaval de 1953: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1952: 'Carnaval de 1952: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1951: 'Carnaval de 1951: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1950: 'Carnaval de 1950: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1949: 'Carnaval de 1949: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1948: 'Carnaval de 1948: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1947: 'Carnaval de 1947: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1946: 'Carnaval de 1946: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1945: 'Carnaval de 1945: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1944: 'Carnaval de 1944: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1943: 'Carnaval de 1943: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1942: 'Carnaval de 1942: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1941: 'Carnaval de 1941: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1940: 'Carnaval de 1940: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1939: 'Carnaval de 1939: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1938: 'Carnaval de 1938: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1937: 'Carnaval de 1937: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1936: 'Carnaval de 1936: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1935: 'Carnaval de 1935: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1934: 'Carnaval de 1934: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1933: 'Carnaval de 1933: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.',
+  1932: 'Carnaval de 1932: A Série Prata (terceira divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1960.'
 };
 
 /**

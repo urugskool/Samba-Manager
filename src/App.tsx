@@ -289,7 +289,8 @@ const INITIAL_INACTIVE_SCHOOL_IDS = new Set([
   'academicos_de_bonsucesso',
   'uniao_do_jacarezinho',
   'paz_musica_e_alegria',
-  'paraiso_de_santa_teresa'
+  'paraiso_de_santa_teresa',
+  'boa_uniao_de_coelho_da_rocha'
 ]);
 
 function sanitizeSchoolsData(
