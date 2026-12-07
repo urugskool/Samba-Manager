@@ -18,6 +18,10 @@ import {
   OFFICIAL_PRATA_NOTES_BY_YEAR
 } from '../data/prataHistoricalData';
 import {
+  getHistoricalBronzeCarnavalsList,
+  OFFICIAL_BRONZE_NOTES_BY_YEAR
+} from '../data/bronzeHistoricalData';
+import {
   computeDivisionParticipationsList,
   GroupParticipationRecord
 } from '../services/historicalParticipationsService';
@@ -106,9 +110,11 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
   const [subgroup1949Tab, setSubgroup1949Tab] = useState<'geral' | 'fbes' | 'ugesb'>('geral');
   const [subgroup1934Tab, setSubgroup1934Tab] = useState<'geral' | 'o_pais' | 'a_hora'>('geral');
   const [subgroupPrataTab, setSubgroupPrataTab] = useState<'geral' | 'noite1' | 'noite2' | 'liesb' | 'livres'>('geral');
+  const [subgroupBronzeTab, setSubgroupBronzeTab] = useState<'geral' | 'noite1' | 'noite2' | 'liesb' | 'livres'>('geral');
 
   useEffect(() => {
     setSubgroupPrataTab('geral');
+    setSubgroupBronzeTab('geral');
   }, [selectedPastYear]);
 
   // Atualiza tab quando o modal é aberto
@@ -272,31 +278,43 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
     );
   }, [currentPastPrataCarnaval, searchQuery, subgroupPrataTab]);
 
-  // Dados simulados in-game para Série Bronze e Grupo de Avaliação no ano selecionado
+  // Lista dos carnavais catalogados da Série Bronze
+  const historicalBronzeCarnavals = useMemo(() => {
+    return getHistoricalBronzeCarnavalsList(inGameHistory);
+  }, [inGameHistory]);
+
+  const currentPastBronzeCarnaval = useMemo(() => {
+    return historicalBronzeCarnavals.find((c) => c.year === selectedPastYear);
+  }, [historicalBronzeCarnavals, selectedPastYear]);
+
+  // Colocações filtradas da Série Bronze do carnaval selecionado
+  const filteredPastBronzeStandings = useMemo(() => {
+    if (!currentPastBronzeCarnaval) return [];
+    let baseList = currentPastBronzeCarnaval.standings || [];
+    if (currentPastBronzeCarnaval.subgroups) {
+      if (subgroupBronzeTab === 'noite1' && currentPastBronzeCarnaval.subgroups.noite1) {
+        baseList = currentPastBronzeCarnaval.subgroups.noite1;
+      } else if (subgroupBronzeTab === 'noite2' && currentPastBronzeCarnaval.subgroups.noite2) {
+        baseList = currentPastBronzeCarnaval.subgroups.noite2;
+      } else if (subgroupBronzeTab === 'liesb' && currentPastBronzeCarnaval.subgroups.liesb) {
+        baseList = currentPastBronzeCarnaval.subgroups.liesb;
+      } else if (subgroupBronzeTab === 'livres' && currentPastBronzeCarnaval.subgroups.livres) {
+        baseList = currentPastBronzeCarnaval.subgroups.livres;
+      }
+    }
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return baseList;
+    return baseList.filter(
+      (st) =>
+        st.schoolName.toLowerCase().includes(q) ||
+        (st.enredo && st.enredo.toLowerCase().includes(q))
+    );
+  }, [currentPastBronzeCarnaval, searchQuery, subgroupBronzeTab]);
+
+  // Dados simulados in-game para Grupo de Avaliação no ano selecionado
   const currentInGameYearHistory = useMemo(() => {
     return inGameHistory.find((h) => h.year === selectedPastYear);
   }, [inGameHistory, selectedPastYear]);
-
-  const filteredPastBronzeStandings = useMemo(() => {
-    const baseList = currentInGameYearHistory?.bronzeStandings || [];
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) return baseList;
-    return baseList.filter((st) => {
-      const enr =
-        st.enredo ||
-        getHistoricalEnredo(
-          selectedPastYear,
-          st.schoolId || '',
-          st.schoolName,
-          schools.find((s) => s.id === st.schoolId),
-          inGameHistory
-        );
-      return (
-        st.schoolName.toLowerCase().includes(q) ||
-        (enr && enr.toLowerCase().includes(q))
-      );
-    });
-  }, [currentInGameYearHistory, searchQuery, selectedPastYear, schools, inGameHistory]);
 
   const filteredPastAvaliacaoStandings = useMemo(() => {
     const baseList = currentInGameYearHistory?.avaliacaoStandings || [];
@@ -2067,101 +2085,379 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                 )
               )}
 
-              {/* SÉRIE BRONZE VIEW (Temporadas Simuladas no Save) */}
+              {/* SÉRIE BRONZE VIEW */}
               {pastDivision === 'bronze' && (
-                filteredPastBronzeStandings.length > 0 && currentInGameYearHistory ? (
-                  <div className="space-y-4">
-                    <div className="p-4 rounded-2xl bg-slate-950/80 border border-amber-700/40 flex flex-wrap items-center justify-between gap-3">
-                      <div>
-                        <h3 className="text-base font-black text-amber-400">
-                          Série Bronze • Carnaval {selectedPastYear}
-                        </h3>
-                        <p className="text-xs text-slate-400 mt-0.5">
-                          Campeã: <strong className="text-white">{currentInGameYearHistory.bronzeChampion || filteredPastBronzeStandings[0]?.schoolName}</strong>
-                          {' • '}{filteredPastBronzeStandings.length} agremiações julgadas
-                        </p>
+                currentPastBronzeCarnaval ? (
+                  currentPastBronzeCarnaval.isNoCarnaval ? (
+                    <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-slate-800 text-center space-y-3">
+                      <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-amber-400 mx-auto">
+                        <AlertTriangle className="w-6 h-6 text-amber-400" />
                       </div>
+                      <h3 className="text-lg font-black text-white">Não houve desfiles em {currentPastBronzeCarnaval.year}</h3>
+                      <p className="text-xs text-slate-400 max-w-lg mx-auto">
+                        {currentPastBronzeCarnaval.notes}
+                      </p>
                     </div>
+                  ) : (
+                    <>
+                      {/* Summary Card Série Bronze */}
+                      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/35 border border-amber-700/40 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-700/25 text-amber-300 border border-amber-600/40">
+                              SÉRIE BRONZE • 4ª DIVISÃO
+                            </span>
+                            <span className="text-xs text-slate-300 font-mono font-bold tabular-nums">
+                              Carnaval {currentPastBronzeCarnaval.year}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({currentPastBronzeCarnaval.totalSchools} agremiações)
+                            </span>
+                          </div>
 
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-xl">
-                      <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse text-xs">
-                          <thead>
-                            <tr className="bg-slate-900/90 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800">
-                              <th className="py-3 px-4 w-20">Pos.</th>
-                              <th className="py-3 px-4">Agremiação</th>
-                              <th className="py-3 px-4">Enredo Oficial</th>
-                              <th className="py-3 px-4 text-right w-24">Pontos</th>
-                              <th className="py-3 px-4 text-center">Status</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-800/60 font-medium">
-                            {filteredPastBronzeStandings.map((st, idx) => {
-                              const schoolObj = schools.find(
-                                (s) =>
-                                  (st.schoolId && s.id === st.schoolId) ||
-                                  s.name.toLowerCase() === st.schoolName.toLowerCase()
-                              );
-                              const enredoTitle =
-                                st.enredo ||
-                                getHistoricalEnredo(
-                                  selectedPastYear,
-                                  st.schoolId || '',
-                                  st.schoolName,
-                                  schoolObj,
-                                  inGameHistory
-                                );
-                              const isPromoted = Boolean(
-                                currentInGameYearHistory.bronzePromoted?.includes(st.schoolName) ||
-                                (st.schoolId && currentInGameYearHistory.bronzePromoted?.includes(st.schoolId)) ||
-                                st.rank === 1
-                              );
-                              const isRelegated = Boolean(
-                                currentInGameYearHistory.bronzeRelegated?.includes(st.schoolName) ||
-                                (st.schoolId && currentInGameYearHistory.bronzeRelegated?.includes(st.schoolId))
-                              );
-                              return (
-                                <tr key={`bronze_${st.schoolId || idx}`} className="hover:bg-slate-800/40 transition">
-                                  <td className="py-3 px-4 font-mono font-black text-amber-400">{st.rank}ª</td>
-                                  <td className="py-3 px-4 font-bold text-white">{st.schoolName}</td>
-                                  <td className="py-3 px-4 italic text-slate-300">
-                                    {enredoTitle ? `"${enredoTitle}"` : '—'}
-                                  </td>
-                                  <td className="py-3 px-4 text-right font-mono text-slate-200">
-                                    {typeof st.totalScore === 'number' ? st.totalScore.toFixed(1) : '—'}
-                                  </td>
-                                  <td className="py-3 px-4 text-center whitespace-nowrap">
-                                    {isPromoted ? (
-                                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase">
-                                        {st.rank === 1 ? 'Campeã • Subiu (Prata)' : 'Subiu (Série Prata)'}
-                                      </span>
-                                    ) : isRelegated ? (
-                                      <span className="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase">
-                                        Rebaixada (Avaliação)
-                                      </span>
-                                    ) : (
-                                      <span className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800 text-[10px]">
-                                        Permanece na Série Bronze
-                                      </span>
-                                    )}
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                            <div className="flex items-center gap-1.5">
+                              <Crown className="w-3.5 h-3.5 text-amber-400" />
+                              <span className="text-slate-400">Campeã:</span>
+                              <span className="text-white font-black">{currentPastBronzeCarnaval.championNames.join(' & ')}</span>
+                            </div>
+                            {currentPastBronzeCarnaval.viceChampionNames.length > 0 && (
+                              <div className="flex items-center gap-1.5">
+                                <Medal className="w-3.5 h-3.5 text-slate-300" />
+                                <span className="text-slate-400">Vice:</span>
+                                <span className="text-slate-200 font-bold">{currentPastBronzeCarnaval.viceChampionNames.join(' & ')}</span>
+                              </div>
+                            )}
+                            {currentPastBronzeCarnaval.promotedNames.length > 0 && (
+                              <div className="flex items-center gap-1.5">
+                                <ArrowUpCircle className="w-3.5 h-3.5 text-emerald-400" />
+                                <span className="text-slate-400">Subiram à Série Prata:</span>
+                                <span className="text-emerald-300 font-bold">{currentPastBronzeCarnaval.promotedNames.join(', ')}</span>
+                              </div>
+                            )}
+                            {currentPastBronzeCarnaval.relegatedNames && currentPastBronzeCarnaval.relegatedNames.length > 0 && (
+                              <div className="flex items-center gap-1.5">
+                                <ArrowDownCircle className="w-3.5 h-3.5 text-rose-400" />
+                                <span className="text-slate-400">Rebaixada(s) para o Grupo de Avaliação:</span>
+                                <span className="text-rose-300 font-bold">{currentPastBronzeCarnaval.relegatedNames.join(', ')}</span>
+                              </div>
+                            )}
+                          </div>
+
+                          {currentPastBronzeCarnaval.notes && (
+                            <p className="text-[11px] text-amber-200/90 font-medium italic max-w-3xl pt-1">
+                              {currentPastBronzeCarnaval.notes}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </div>
+
+                      {/* Multi-night / multi-league selector for Série Bronze when applicable */}
+                      {currentPastBronzeCarnaval.subgroups && (
+                        <div className="p-3.5 rounded-2xl bg-slate-950 border border-amber-700/40 space-y-2">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-bold text-amber-200">
+                              {currentPastBronzeCarnaval.subgroups.livres
+                                ? `Competições e Noites de Desfile (${currentPastBronzeCarnaval.year}):`
+                                : `Noites de Desfile (${currentPastBronzeCarnaval.year}):`}
+                            </span>
+                            <span className="text-slate-400 text-[11px]">
+                              {currentPastBronzeCarnaval.subgroups.liesb
+                                ? 'LIESB + LIVRES'
+                                : '2 Noites Competitivas'}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button
+                              onClick={() => {
+                                setSubgroupBronzeTab('geral');
+                                setExpandedSchoolId(null);
+                              }}
+                              className={`p-2 rounded-xl text-left border transition cursor-pointer text-xs ${
+                                subgroupBronzeTab === 'geral'
+                                  ? 'bg-amber-700/20 border-amber-500 text-white'
+                                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                              }`}
+                            >
+                              <div className="font-bold text-amber-200 text-[11px]">Geral ({currentPastBronzeCarnaval.totalSchools} Escolas)</div>
+                              <div className="text-[10px] text-slate-300 truncate">
+                                Campeã: {currentPastBronzeCarnaval.championNames.join(' & ')}
+                              </div>
+                            </button>
+                            {currentPastBronzeCarnaval.subgroups.noite1 && (
+                              <button
+                                onClick={() => {
+                                  setSubgroupBronzeTab('noite1');
+                                  setExpandedSchoolId(null);
+                                }}
+                                className={`p-2 rounded-xl text-left border transition cursor-pointer text-xs ${
+                                  subgroupBronzeTab === 'noite1'
+                                    ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                                }`}
+                              >
+                                <div className="font-bold text-emerald-400 text-[11px]">
+                                  1ª Noite ({currentPastBronzeCarnaval.subgroups.noite1.length} Escolas)
+                                </div>
+                                <div className="text-[10px] text-slate-300 truncate">
+                                  1ª: {currentPastBronzeCarnaval.subgroups.noite1.find((s) => s.rank === 1)?.schoolName || '—'}
+                                </div>
+                              </button>
+                            )}
+                            {currentPastBronzeCarnaval.subgroups.noite2 && (
+                              <button
+                                onClick={() => {
+                                  setSubgroupBronzeTab('noite2');
+                                  setExpandedSchoolId(null);
+                                }}
+                                className={`p-2 rounded-xl text-left border transition cursor-pointer text-xs ${
+                                  subgroupBronzeTab === 'noite2'
+                                    ? 'bg-blue-500/20 border-blue-400 text-white'
+                                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                                }`}
+                              >
+                                <div className="font-bold text-blue-400 text-[11px]">
+                                  2ª Noite ({currentPastBronzeCarnaval.subgroups.noite2.length} Escolas)
+                                </div>
+                                <div className="text-[10px] text-slate-300 truncate">
+                                  1ª: {currentPastBronzeCarnaval.subgroups.noite2.find((s) => s.rank === 1)?.schoolName || '—'}
+                                </div>
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Standings Table Série Bronze */}
+                      <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-xl">
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse text-xs">
+                            <thead>
+                              <tr className="bg-slate-900/90 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <th className="py-3 px-4 w-24">Classificação</th>
+                                <th className="py-3 px-4">Agremiação</th>
+                                <th className="py-3 px-4 hidden md:table-cell">Enredo Oficial</th>
+                                <th className="py-3 px-4 text-center">Movimentação / Status</th>
+                                <th className="py-3 px-3 text-right w-14"></th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-800/60 font-medium">
+                              {filteredPastBronzeStandings.map((st, idx) => {
+                                const isExpanded = expandedSchoolId === `bronze_${subgroupBronzeTab}_${st.schoolId}_${idx}`;
+                                const isUser =
+                                  userSchool &&
+                                  (userSchool.id === st.schoolId ||
+                                    userSchool.name.toLowerCase() === st.schoolName.toLowerCase());
+                                const schoolObj = schools.find(
+                                  (s) =>
+                                    s.id === st.schoolId ||
+                                    s.name.toLowerCase() === st.schoolName.toLowerCase()
+                                );
+                                const enredoTitle =
+                                  st.enredo ||
+                                  getHistoricalEnredo(
+                                    currentPastBronzeCarnaval.year,
+                                    st.schoolId,
+                                    st.schoolName,
+                                    schoolObj,
+                                    inGameHistory
+                                  );
+                                const displayRank = st.rank > 0 ? st.rank : st.nightRank ?? 0;
+                                const isOverallChamp =
+                                  st.rank === 1 &&
+                                  !st.isHorsConcours &&
+                                  (!currentPastBronzeCarnaval.subgroups ||
+                                    currentPastBronzeCarnaval.championNames.some(
+                                      (c) => c === st.schoolName || c.startsWith(`${st.schoolName} (`)
+                                    ));
+                                const isOverallVice =
+                                  !st.isHorsConcours &&
+                                  currentPastBronzeCarnaval.viceChampionNames.some(
+                                    (v) => v === st.schoolName || v.startsWith(`${st.schoolName} (`)
+                                  );
+
+                                return (
+                                  <React.Fragment key={`bronze_${subgroupBronzeTab}_${st.schoolId}_${idx}`}>
+                                    <tr
+                                      onClick={() => toggleExpand(`bronze_${subgroupBronzeTab}_${st.schoolId}_${idx}`)}
+                                      className={`hover:bg-slate-800/40 transition cursor-pointer ${
+                                        isUser ? 'bg-amber-700/15' : ''
+                                      }`}
+                                    >
+                                      <td className="py-3 px-4 whitespace-nowrap">
+                                        <span
+                                          className={`inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black ${
+                                            st.isHorsConcours || displayRank === 0
+                                              ? st.relegated
+                                                ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold text-[10px]'
+                                                : st.statusDescription?.toLowerCase().includes('desclassificad')
+                                                ? 'bg-rose-950/80 text-rose-300 border border-rose-700/50 font-bold text-[10px]'
+                                                : st.statusDescription?.toLowerCase().includes('não desfilou')
+                                                ? 'bg-slate-900 text-slate-400 border border-slate-700 font-bold text-[10px]'
+                                                : 'bg-purple-950/80 text-purple-300 border border-purple-700/50 font-bold text-[10px]'
+                                              : isOverallChamp
+                                              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                                              : st.promoted
+                                              ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 font-black'
+                                              : displayRank === 3
+                                              ? 'bg-amber-700/60 text-amber-200 border border-amber-600/40'
+                                              : st.relegated
+                                              ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold'
+                                              : 'bg-slate-900 text-slate-300 border border-slate-800 font-mono'
+                                          }`}
+                                        >
+                                          {st.relegated && <ArrowDownCircle className="w-3.5 h-3.5 text-rose-400" />}
+                                          {isOverallChamp && <Crown className="w-3.5 h-3.5 text-slate-950 fill-slate-950" />}
+                                          {!isOverallChamp && st.promoted && <ArrowUpCircle className="w-3.5 h-3.5 text-emerald-300" />}
+                                          {st.isHorsConcours || displayRank === 0
+                                            ? st.statusDescription?.toLowerCase().includes('desclassificad')
+                                              ? 'DESC'
+                                              : st.statusDescription?.toLowerCase().includes('não desfilou')
+                                              ? 'ND'
+                                              : 'HC'
+                                            : `${displayRank}ª`}
+                                        </span>
+                                      </td>
+
+                                      <td className="py-3 px-4 font-bold text-white">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                          {schoolObj?.colors && (
+                                            <div
+                                              className="w-3 h-3 rounded-full shrink-0 border border-white/20"
+                                              style={{ backgroundColor: schoolObj.colors.primary }}
+                                            />
+                                          )}
+                                          <span className={isUser ? 'text-amber-300' : ''}>{st.schoolName}</span>
+                                          {st.night && subgroupBronzeTab === 'geral' && (
+                                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">
+                                              {st.night}
+                                            </span>
+                                          )}
+                                          {isUser && (
+                                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-700/30 text-amber-200 font-bold border border-amber-600/40">
+                                              Sua Escola
+                                            </span>
+                                          )}
+                                        </div>
+                                        {enredoTitle && (
+                                          <div className="md:hidden text-[11px] font-normal italic text-slate-400 mt-0.5 line-clamp-1">
+                                            "{enredoTitle}"
+                                          </div>
+                                        )}
+                                      </td>
+
+                                      <td className="py-3 px-4 text-slate-300 italic text-[11px] max-w-xs truncate hidden md:table-cell" title={enredoTitle}>
+                                        {enredoTitle ? `"${enredoTitle}"` : '—'}
+                                      </td>
+
+                                      <td className="py-3 px-4 text-center whitespace-nowrap">
+                                        {st.isHorsConcours || displayRank === 0 ? (
+                                          st.relegated ? (
+                                            <span className="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                              <ArrowDownCircle className="w-3.5 h-3.5 text-rose-400" />
+                                              <span>Não Desfilou (Rebaixada)</span>
+                                            </span>
+                                          ) : st.statusDescription?.toLowerCase().includes('desclassificad') ? (
+                                            <span className="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                              <span>Desclassificada</span>
+                                            </span>
+                                          ) : (
+                                            <span className="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                              <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                                              <span>Hors concours</span>
+                                            </span>
+                                          )
+                                        ) : st.promoted || isOverallChamp ? (
+                                          <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                            <ArrowUpCircle className="w-3.5 h-3.5 text-emerald-400" />
+                                            <span>
+                                              {isOverallChamp
+                                                ? 'Campeã • Subiu (Série Prata)'
+                                                : isOverallVice
+                                                ? 'Vice • Subiu (Série Prata)'
+                                                : 'Subiu (Série Prata)'}
+                                            </span>
+                                          </span>
+                                        ) : st.relegated ? (
+                                          <span className="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                            <ArrowDownCircle className="w-3.5 h-3.5 text-rose-400" />
+                                            <span>Rebaixada (Grupo de Avaliação)</span>
+                                          </span>
+                                        ) : (
+                                          <span className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-medium">
+                                            Permanece na Série Bronze
+                                          </span>
+                                        )}
+                                      </td>
+
+                                      <td className="py-3 px-3 text-right">
+                                        <ChevronRight
+                                          className={`w-4 h-4 text-slate-500 transition-transform ${
+                                            isExpanded ? 'rotate-90 text-amber-400' : ''
+                                          }`}
+                                        />
+                                      </td>
+                                    </tr>
+
+                                    {isExpanded && (
+                                      <tr className="bg-slate-900/80">
+                                        <td colSpan={5} className="p-4 border-t border-slate-800 space-y-2">
+                                          <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2">
+                                            <div>
+                                              <span className="text-slate-400">Enredo Oficial de {currentPastBronzeCarnaval.year}: </span>
+                                              <span className="text-white font-bold italic">
+                                                {enredoTitle ? `"${enredoTitle}"` : 'Registro em catálogo'}
+                                              </span>
+                                            </div>
+                                            {st.statusDescription && (
+                                              <div className="text-[11px] text-amber-300 font-medium">
+                                                {st.statusDescription}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    )}
+                                  </React.Fragment>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </>
+                  )
                 ) : (
-                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-slate-700 text-center space-y-3">
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-amber-700/40 text-center space-y-3">
                     <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-amber-400 mx-auto">
                       <Info className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-black text-white">Série Bronze ({selectedPastYear})</h3>
+                    <h3 className="text-lg font-black text-white">Série Bronze em Catalogação ({selectedPastYear})</h3>
                     <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                      Os resultados completos com enredos da Série Bronze ficam registrados aqui automaticamente para todas as temporadas concluídas no seu save (a partir de 2027).
+                      {OFFICIAL_BRONZE_NOTES_BY_YEAR[selectedPastYear] ||
+                        `Os resultados e enredos da Série Bronze (Quarta Divisão) para o Carnaval de ${selectedPastYear} ainda estão sendo catalogados.`}
                     </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(2026);
+                          setSelectedDecade('recentes');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver Carnaval 2026 (Série Bronze)
+                      </button>
+                      <button
+                        onClick={() => {
+                          setPastDivision('especial');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                      >
+                        Ver Grupo Especial ({selectedPastYear})
+                      </button>
+                    </div>
                   </div>
                 )
               )}

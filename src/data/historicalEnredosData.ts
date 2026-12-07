@@ -105,9 +105,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     chatuba: 'BenEdita do povo',
     vizinha_faladeira: 'A Voz que vem do Mar é Ancestral',
     leao_de_nova_iguacu: 'Maria Felipa',
-    caprichosos_de_pilares: 'Caprichando no Samba',
-    sereno_campo_grande: 'O Sertão de Suassuna',
-    leao_zona_oeste: 'A Dança dos Quatro Cantos',
+    sereno_campo_grande: 'Com olhar da coruja, enxergamos além da escuridão',
+    leao_zona_oeste: 'O Rei Que O Samba Sonhou!',
+    leao_de_quintino: 'O Rei Que O Samba Sonhou!',
+    rosa_de_ouro: 'Deixe-me ir: Rosa de Ouro canta Candeia: A Luz que Iluminou o Samba!',
+    unidos_de_cosmos: 'Ahama: É Preciso Resgatar Para Resistir',
+    boi_da_ilha: 'Orun-Ayê – O Reencontro',
+    cabucu: 'A Saga dos Tupinambás a Guaranis - No Olhar do Tempo, Escute o Cheiro da Chuva na Aldeia Maricá Cabuçu',
+    vicente_de_carvalho: 'Anavantur, Anarriê! Vem com a Mocidade dançar quadrilha, que o samba hoje é balancê!',
+    academicos_do_recreio: 'Nosso Lar Aiyê dos Orixás',
+    alegria_de_copacabana: 'Tranca-Rua',
+    imperadores_rubro_negros: 'Nigredo e Rubedo: Alquimia em preto e vermelho',
+    novo_imperio: 'No canto sagrado dos pajés e curandeiros: A cura que brota da floresta',
+    uniao_cruzmaltina: 'A parábola de Miguel: O homem da Camisa Preta',
+    caprichosos_de_pilares: 'Que Valha a Nossa Voz',
+    flor_da_mina: 'Tereza de Benguela – A escrava que virou rainha',
+    villa_rica: 'O Poeta do Sertão',
+    unidos_da_villa_rica: 'O Poeta do Sertão',
+    unidos_da_vila_kennedy: 'O grito da Favela, o Brasil que deu certo',
+    unidos_da_barra_da_tijuca: 'Enquanto Houver Sonho Há Esperança',
+    concentra_imperial: 'Nem Toda Rosa é Vermelha, das Espécies Surge a Magalhães',
+    imperio_bras_de_pina: 'Nas Asas do Gavião, o Violão – Alma Musical do Brasil',
+    academicos_do_peixe: 'O que que o meu samba tem…',
     casa_de_malandro: 'No Compasso da Boêmia'
   },
   2025: {
@@ -187,7 +206,35 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     leao_de_nova_iguacu: 'O Grande Obá',
     flor_da_mina: 'Vento que Venta Lá, Venta Cá. Salve o Caboclo Ventania',
     alegria_de_copacabana: 'Carnaval, a Alegria de Copacabana',
-    rocinha: 'O Menor Espetáculo da Terra'
+    rocinha: 'O Menor Espetáculo da Terra',
+    // Série Bronze 2025 (1ª Noite e 2ª Noite)
+    curicica: 'A Curicica Festeja a Cultura Brasileira',
+    uniao_do_parque_curicica: 'A Curicica Festeja a Cultura Brasileira',
+    lins_imperial: 'Galanga Muzinga – A Saga de Chico Rei',
+    unidos_de_cosmos: 'Eu Quero!',
+    villa_rica: 'Façam Suas Apostas, a Sorte Foi Lançada!',
+    unidos_da_villa_rica: 'Façam Suas Apostas, a Sorte Foi Lançada!',
+    imperadores_rubro_negros: 'Mãe Edelzuita de Oxaguian, a Guardiã da Fé. Início, Meio e a Continuidade',
+    academicos_do_recreio: 'Toda Ação Tem Uma Reação em Nosso Ambiente',
+    leao_zona_oeste: 'Caminhos do Bem: Tião Casemiro, a Voz de Ouro da Umbanda, Canta para o Leão',
+    leao_de_quintino: 'Caminhos do Bem: Tião Casemiro, a Voz de Ouro da Umbanda, Canta para o Leão',
+    imperio_bras_de_pina: 'Numa Folha Qualquer',
+    raca_rubro_negra: 'Negro Sim, de Sangue Rubro, Sou Raça! Na Luta por Anastácias sem Mordaça!',
+    bangay: 'Nordestino é Sinônimo de Luta, Cultura e Tradição',
+    arame_de_ricardo: 'A Dama do Paço e o Arame Anunciam: Balança Sambada, Vem Aí o Cortejo da Coroação',
+    academicos_do_dende: 'David Miranda – Um Legado de Resistência',
+    siri_de_ramos: 'Sons e Ritmos da Capital da Encantaria',
+    unidos_da_vila_kennedy: 'Tony Garrido, o Nosso Orfeu Negro',
+    cabucu: 'Há Quem Passe Pela África, Veja Quem é Você?',
+    unidos_do_cabucu: 'Há Quem Passe Pela África, Veja Quem é Você?',
+    vicente_de_carvalho: 'Olê Muié Rendeira. Olê Muié Rendá. Tu Me Ensina a Fazê Renda Que Eu Te Ensino a Sambá',
+    academicos_do_peixe: 'Nem tudo que cai na rede é Peixe!',
+    caprichosos_de_pilares: 'Jackson Martins, a Estrela Que Não se Apagou!',
+    uniao_cruzmaltina: 'De Um Mundo Sem Cor, a Força Jovem Faz de uma Folha em Branco, Nascer uma Nova História',
+    forca_jovem: 'De Um Mundo Sem Cor, a Força Jovem Faz de uma Folha em Branco, Nascer uma Nova História',
+    imperio_ricardense: 'Era Uma Vez… Lendas e Folclore de uma Terra Chamada Brasil',
+    gato_de_bonsucesso: 'Histórias de Gatos – Lendas e Curiosidades de um Felino Amado',
+    academicos_de_jacarepagua: 'Caminhos Abertos Para a Boa Sorte'
   },
   2024: {
     viradouro: 'Arroboboi, Dangbé',
@@ -6548,6 +6595,13 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('uniao_do_jacarezinho')) return 'uniao_do_jacarezinho';
     if (id.includes('morro_azul')) return 'unidos_do_morro_azul';
     if (id.includes('paz_musica_e_alegria')) return 'paz_musica_e_alegria';
+    if (id.includes('imperio_bras_de_pina')) return 'imperio_bras_de_pina';
+    if (id.includes('boi_da_ilha')) return 'boi_da_ilha';
+    if (id.includes('leao_zona_oeste') || id.includes('leao_de_quintino')) return 'leao_zona_oeste';
+    if (id.includes('academicos_do_recreio')) return 'academicos_do_recreio';
+    if (id.includes('bangay')) return 'bangay';
+    if (id.includes('imperio_ricardense')) return 'imperio_ricardense';
+    if (id.includes('gato_de_bonsucesso')) return 'gato_de_bonsucesso';
     return id;
   }
   if (!rawName) return '';
@@ -6622,6 +6676,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('recreio de são carlos') || n.includes('recreio de sao carlos')) return 'recreio_de_sao_carlos';
   if (n.includes('estácio') || n.includes('são carlos') || n.includes('estacio')) return 'estacio_de_sa';
   if (n.includes('clemente')) return 'sao_clemente';
+  if (n.includes('boi da ilha')) return 'boi_da_ilha';
   if (n.includes('ilha')) return 'uniao_da_ilha';
   if (n.includes('pedra')) return 'porto_da_pedra';
   if (n.includes('caprichosos')) return 'caprichosos_de_pilares';
@@ -6647,9 +6702,12 @@ function normalizeId(rawId?: string, rawName?: string): string {
   }
   if (n.includes('cima da hora')) return 'em_cima_da_hora';
   if (n.includes('flor da infância') || n.includes('flor da infancia')) return 'flor_da_infancia_bras_de_pina';
+  if (n.includes('império de brás de pina') || n.includes('imperio de bras de pina')) return 'imperio_bras_de_pina';
   if (n.includes('unidos de brás de pina') || n.includes('unidos de bras de pina')) return 'unidos_de_bras_de_pina';
   if (n.includes('união de brás de pina') || n.includes('uniao de bras de pina')) return 'uniao_de_bras_de_pina';
   if (n.includes('tupy') || n.includes('brás de pina') || n.includes('bras de pina')) return 'tupy_bras_de_pina';
+  if (n.includes('leão de quintino') || n.includes('leao de quintino') || n.includes('leão da zona oeste') || n.includes('leao da zona oeste')) return 'leao_zona_oeste';
+  if (n.includes('acadêmicos do recreio') || n.includes('academicos do recreio')) return 'academicos_do_recreio';
   if (n.includes('império de campo grande') || n.includes('imperio de campo grande')) return 'imperio_de_campo_grande';
   if (n.includes('império de jacarepaguá') || n.includes('imperio de jacarepagua') || n.includes('império da jacarepaguá') || n.includes('imperio da jacarepagua')) return 'imperio_de_jacarepagua';
   if (n.includes('corações unidos') || n.includes('coracoes unidos')) return 'coracoes_unidos_jacarepagua';
@@ -6808,6 +6866,12 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('união do jacarezinho') || n.includes('uniao do jacarezinho')) return 'uniao_do_jacarezinho';
   if (n.includes('morro azul')) return 'unidos_do_morro_azul';
   if (n.includes('paz, música e alegria') || n.includes('paz musica e alegria')) return 'paz_musica_e_alegria';
+  if (n.includes('bangay')) return 'bangay';
+  if (n.includes('império ricardense') || n.includes('imperio ricardense')) return 'imperio_ricardense';
+  if (n.includes('gato de bonsucesso')) return 'gato_de_bonsucesso';
+  if (n.includes('império de brás de pina') || n.includes('imperio de bras de pina')) return 'imperio_bras_de_pina';
+  if (n.includes('leão de quintino') || n.includes('leao de quintino') || n.includes('leão da zona oeste') || n.includes('leao da zona oeste')) return 'leao_zona_oeste';
+  if (n.includes('acadêmicos do recreio') || n.includes('academicos do recreio')) return 'academicos_do_recreio';
   return '';
 }
 

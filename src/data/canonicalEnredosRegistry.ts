@@ -356,25 +356,129 @@ export const CANONICAL_2026_ENREDOS: Record<string, CanonicalEnredoInfo> = {
     synopsis: 'A bravura da heroína negra Maria Felipa de Oliveira na luta pela Independência na Bahia.'
   },
 
-  // DEMAIS AGREMIAÇÕES TRADICIONAIS
-  caprichosos_de_pilares: {
-    schoolId: 'caprichosos_de_pilares',
-    title: 'Caprichando no Samba',
-    themeType: 'Tradicional',
-    synopsis: 'A irreverência histórica do bairro de Pilares, o trem da Central e a garra caprichosa no Carnaval.'
-  },
+  // SÉRIE BRONZE (2026)
   sereno_campo_grande: {
     schoolId: 'sereno_campo_grande',
-    title: 'O Sertão de Suassuna',
-    themeType: 'Cultural',
-    synopsis: 'O Movimento Armorial e o auto teatral encantado de Ariano Suassuna.'
+    title: 'Com olhar da coruja, enxergamos além da escuridão',
+    themeType: 'Simbólico & Cultural',
+    synopsis: 'A sabedoria e a visão aguçada da coruja, símbolo do Sereno de Campo Grande, enxergando luz e caminhos além da escuridão.'
   },
   leao_zona_oeste: {
     schoolId: 'leao_zona_oeste',
-    title: 'A Dança dos Quatro Cantos',
-    themeType: 'Cultural',
-    synopsis: 'A fusão dos ritmos do folclore regional brasileiro.'
+    title: 'O Rei Que O Samba Sonhou!',
+    themeType: 'Samba & Homenagem',
+    synopsis: 'A celebração do Leão de Quintino (Leão da Zona Oeste) ao grande rei imaginado e cantado pelo povo do samba.'
   },
+  rosa_de_ouro: {
+    schoolId: 'rosa_de_ouro',
+    title: 'Deixe-me ir: Rosa de Ouro canta Candeia: A Luz que Iluminou o Samba!',
+    themeType: 'Homenagem & Samba',
+    synopsis: 'Tributo à obra, à militância cultural e à genialidade do mestre Candeia, farol eterno do samba carioca.'
+  },
+  unidos_de_cosmos: {
+    schoolId: 'unidos_de_cosmos',
+    title: 'Ahama: É Preciso Resgatar Para Resistir',
+    themeType: 'Afro-Brasileiro & Resistência',
+    synopsis: 'O resgate da memória ancestral como força vital de identidade, cultura e resistência popular.'
+  },
+  boi_da_ilha: {
+    schoolId: 'boi_da_ilha',
+    title: 'Orun-Ayê – O Reencontro',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'O reencontro sagrado entre o Orun (mundo espiritual) e o Ayê (mundo terreno) na cosmologia iorubá.'
+  },
+  cabucu: {
+    schoolId: 'cabucu',
+    title: 'A Saga dos Tupinambás a Guaranis - No Olhar do Tempo, Escute o Cheiro da Chuva na Aldeia Maricá Cabuçu',
+    themeType: 'Indígena & Histórico',
+    synopsis: 'A travessia ancestral dos povos Tupinambás e Guaranis e a memória viva da aldeia Maricá Cabuçu.'
+  },
+  vicente_de_carvalho: {
+    schoolId: 'vicente_de_carvalho',
+    title: 'Anavantur, Anarriê! Vem com a Mocidade dançar quadrilha, que o samba hoje é balancê!',
+    themeType: 'Folclórico & Festas Populares',
+    synopsis: 'O encontro festivo das quadrilhas juninas com o ritmo contagiante do samba em Vicente de Carvalho.'
+  },
+  academicos_do_recreio: {
+    schoolId: 'academicos_do_recreio',
+    title: 'Nosso Lar Aiyê dos Orixás',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A terra como morada sagrada abençoada e regida pela força ancestral dos Orixás.'
+  },
+  alegria_de_copacabana: {
+    schoolId: 'alegria_de_copacabana',
+    title: 'Tranca-Rua',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A mística, a proteção das encruzilhadas e o axé do guardião Seu Tranca-Rua na umbanda.'
+  },
+  imperadores_rubro_negros: {
+    schoolId: 'imperadores_rubro_negros',
+    title: 'Nigredo e Rubedo: Alquimia em preto e vermelho',
+    themeType: 'Místico & Simbólico',
+    synopsis: 'As etapas alquímicas do Nigredo e do Rubedo transformadas em poesia carnavalesca nas cores preto e vermelho.'
+  },
+  novo_imperio: {
+    schoolId: 'novo_imperio',
+    title: 'No canto sagrado dos pajés e curandeiros: A cura que brota da floresta',
+    themeType: 'Indígena & Cultural',
+    synopsis: 'Os cantos de cura, as ervas sagradas e a sabedoria milenar dos pajés e curandeiros das matas.'
+  },
+  uniao_cruzmaltina: {
+    schoolId: 'uniao_cruzmaltina',
+    title: 'A parábola de Miguel: O homem da Camisa Preta',
+    themeType: 'Histórico & Social',
+    synopsis: 'A trajetória simbólica e a luta por igualdade evocadas pela história dos Camisas Negras.'
+  },
+  caprichosos_de_pilares: {
+    schoolId: 'caprichosos_de_pilares',
+    title: 'Que Valha a Nossa Voz',
+    themeType: 'Social & Identidade',
+    synopsis: 'O grito de afirmação, resistência e orgulho comunitário da Caprichosos de Pilares na avenida.'
+  },
+  flor_da_mina: {
+    schoolId: 'flor_da_mina',
+    title: 'Tereza de Benguela – A escrava que virou rainha',
+    themeType: 'Histórico & Afro-Brasileiro',
+    synopsis: 'A liderança lendária de Tereza de Benguela, rainha e estrategista do Quilombo do Quariterê.'
+  },
+  villa_rica: {
+    schoolId: 'villa_rica',
+    title: 'O Poeta do Sertão',
+    themeType: 'Cultural & Nordestino',
+    synopsis: 'Os versos, a cantoria e a beleza poética que ecoam pelas terras do sertão brasileiro.'
+  },
+  unidos_da_vila_kennedy: {
+    schoolId: 'unidos_da_vila_kennedy',
+    title: 'O grito da Favela, o Brasil que deu certo',
+    themeType: 'Social & Popular',
+    synopsis: 'A força criativa, a superação e o protagonismo das favelas como retrato do Brasil que dá certo.'
+  },
+  unidos_da_barra_da_tijuca: {
+    schoolId: 'unidos_da_barra_da_tijuca',
+    title: 'Enquanto Houver Sonho Há Esperança',
+    themeType: 'Poético & Social',
+    synopsis: 'Uma mensagem de fé, perseverança e esperança renovada através do poder de sonhar.'
+  },
+  concentra_imperial: {
+    schoolId: 'concentra_imperial',
+    title: 'Nem Toda Rosa é Vermelha, das Espécies Surge a Magalhães',
+    themeType: 'Cultural & Homenagem',
+    synopsis: 'A diversidade simbólica das rosas celebrando a criatividade e o legado carnavalesco de Rosa Magalhães.'
+  },
+  imperio_bras_de_pina: {
+    schoolId: 'imperio_bras_de_pina',
+    title: 'Nas Asas do Gavião, o Violão – Alma Musical do Brasil',
+    themeType: 'Musical & Cultural',
+    synopsis: 'O violão brasileiro conduzido nas asas do gavião por choros, serenatas, bossas e sambas.'
+  },
+  academicos_do_peixe: {
+    schoolId: 'academicos_do_peixe',
+    title: 'O que que o meu samba tem…',
+    themeType: 'Samba & Tradicional',
+    synopsis: 'O balanço, o tempero e a identidade irresistível do samba raiz celebrados pelo Acadêmicos do Peixe.'
+  },
+
+  // DEMAIS AGREMIAÇÕES TRADICIONAIS
   casa_de_malandro: {
     schoolId: 'casa_de_malandro',
     title: 'No Compasso da Boêmia',
@@ -462,6 +566,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('padre miguel') && !raw.includes('mocidade')) return 'unidos_padre_miguel';
   if (raw === 'upm' || raw.includes('padre_miguel')) return 'unidos_padre_miguel';
   if (raw.includes('porto da pedra') || raw.includes('pedra')) return 'porto_da_pedra';
+  if (raw.includes('boi da ilha') || raw.includes('boi_da_ilha')) return 'boi_da_ilha';
   if (raw.includes('ilha do governador') || raw.includes('uniao da ilha') || raw.includes('união da ilha')) return 'uniao_da_ilha';
   if (raw.includes('estácio') || raw.includes('estacio') || raw.includes('são carlos')) return 'estacio_de_sa';
   // Distinção fundamental: Em Cima da Hora do Catumbi (inativa) vs Em Cima da Hora de Cavalcanti (fundada em 1958)
@@ -498,7 +603,29 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('lins imperial') || raw.includes('lins')) return 'lins_imperial';
   if (raw.includes('sossego')) return 'academicos_do_sossego';
   if (raw.includes('sereno')) return 'sereno_campo_grande';
-  if (raw.includes('leão da zona oeste') || raw.includes('leao da zona oeste')) return 'leao_zona_oeste';
+  if (
+    raw.includes('leão da zona oeste') ||
+    raw.includes('leao da zona oeste') ||
+    raw.includes('leão de quintino') ||
+    raw.includes('leao de quintino') ||
+    raw.includes('leao_zona_oeste') ||
+    raw.includes('leao_de_quintino')
+  ) {
+    return 'leao_zona_oeste';
+  }
+  if (raw.includes('rosa de ouro') || raw.includes('rosa_de_ouro')) return 'rosa_de_ouro';
+  if (raw.includes('unidos de cosmos') || raw.includes('unidos_de_cosmos') || raw.includes('cosmos')) return 'unidos_de_cosmos';
+  if (raw.includes('vicente de carvalho') || raw.includes('vicente_de_carvalho')) return 'vicente_de_carvalho';
+  if (raw.includes('acadêmicos do recreio') || raw.includes('academicos do recreio') || raw.includes('academicos_do_recreio')) return 'academicos_do_recreio';
+  if (raw.includes('alegria de copacabana') || raw.includes('alegria_de_copacabana')) return 'alegria_de_copacabana';
+  if (raw.includes('novo império') || raw.includes('novo imperio') || raw.includes('novo_imperio')) return 'novo_imperio';
+  if (raw.includes('união cruzmaltina') || raw.includes('uniao cruzmaltina') || raw.includes('uniao_cruzmaltina')) return 'uniao_cruzmaltina';
+  if (raw.includes('flor da mina') || raw.includes('flor_da_mina')) return 'flor_da_mina';
+  if (raw.includes('villa rica') || raw.includes('vila rica') || raw.includes('villa_rica')) return 'villa_rica';
+  if (raw.includes('vila kennedy') || raw.includes('vila_kennedy')) return 'unidos_da_vila_kennedy';
+  if (raw.includes('unidos da barra da tijuca') || raw.includes('unidos_da_barra_da_tijuca')) return 'unidos_da_barra_da_tijuca';
+  if (raw.includes('concentra imperial') || raw.includes('concentra_imperial')) return 'concentra_imperial';
+  if (raw.includes('acadêmicos do peixe') || raw.includes('academicos do peixe') || raw.includes('academicos_do_peixe')) return 'academicos_do_peixe';
   if (raw.includes('casa de malandro')) return 'casa_de_malandro';
   if (raw.includes('curicica')) return 'curicica';
   if (raw.includes('engenho da rainha')) return 'engenho_da_rainha';
@@ -526,6 +653,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('união de jacarepaguá') || raw.includes('uniao de jacarepagua') || raw === 'jacarepagua' || raw === 'jacarepaguá' || raw === 'uniao_jacarepagua' || raw === 'uniao_de_jacarepagua') return 'uniao_de_jacarepagua';
   if (raw.includes('cordovil') || raw.includes('leblon')) return 'independentes_cordovil';
   if (raw.includes('cabuçu') || raw.includes('cabucu')) return 'cabucu';
+  if (raw.includes('império de brás de pina') || raw.includes('imperio de bras de pina') || raw.includes('imperio_bras_de_pina')) return 'imperio_bras_de_pina';
   if (raw.includes('tupy') || raw.includes('bras de pina') || raw.includes('brás de pina')) return 'tupy_bras_de_pina';
   if (raw.includes('aprendizes da gávea') || raw.includes('aprendizes da gavea') || raw.includes('gavea') || raw.includes('gávea')) return 'aprendizes_da_gavea';
   if (raw.includes('manguinhos')) return 'unidos_de_manguinhos';
@@ -570,6 +698,13 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('alunos da penha') || raw.includes('alunos_da_penha_circular')) return 'alunos_da_penha_circular';
   if (raw.includes('aprendizes da penha') || raw.includes('aprendizes_da_penha_circular')) return 'aprendizes_da_penha_circular';
   if (raw.includes('além do horizonte') || raw.includes('alem do horizonte') || raw.includes('alem_do_horizonte')) return 'alem_do_horizonte';
+  if (raw.includes('bangay')) return 'bangay';
+  if (raw.includes('império ricardense') || raw.includes('imperio ricardense') || raw.includes('imperio_ricardense')) return 'imperio_ricardense';
+  if (raw.includes('gato de bonsucesso') || raw.includes('gato_de_bonsucesso')) return 'gato_de_bonsucesso';
+  if (raw.includes('força jovem') || raw.includes('forca jovem') || raw.includes('forca_jovem') || raw.includes('união cruzmaltina') || raw.includes('uniao cruzmaltina') || raw.includes('uniao_cruzmaltina')) return 'uniao_cruzmaltina';
+  if (raw.includes('arame de ricardo') || raw.includes('arame_de_ricardo')) return 'arame_de_ricardo';
+  if (raw.includes('raça rubro') || raw.includes('raca rubro') || raw.includes('raca_rubro_negra')) return 'raca_rubro_negra';
+  if (raw.includes('acadêmicos de jacarepaguá') || raw.includes('academicos de jacarepagua') || raw.includes('academicos_de_jacarepagua')) return 'academicos_de_jacarepagua';
   return (schoolId || '').toLowerCase().trim();
 }
 
