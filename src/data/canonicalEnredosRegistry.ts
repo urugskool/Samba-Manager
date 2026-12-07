@@ -488,6 +488,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('inocentes') || raw.includes('belford')) return 'inocentes';
   if (raw.includes('santa cruz')) return 'santa_cruz';
   if (raw.includes('vigário') || raw.includes('vigario')) return 'vigario_geral';
+  if (raw.includes('união do jacarezinho') || raw.includes('uniao do jacarezinho') || raw.includes('uniao_do_jacarezinho')) return 'uniao_do_jacarezinho';
   if (raw.includes('jacarezinho')) return 'jacarezinho';
   if (raw.includes('clemente')) return 'sao_clemente';
   if (raw.includes('caprichosos')) return 'caprichosos_de_pilares';
@@ -503,6 +504,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('engenho da rainha')) return 'engenho_da_rainha';
   if (raw.includes('aprendizes de lucas') || raw.includes('aprendizes_de_lucas')) return 'aprendizes_de_lucas';
   if (raw.includes('capela')) return 'unidos_da_capela';
+  if (raw.includes('capricho do centenário') || raw.includes('capricho do centenario') || raw.includes('capricho_do_centenario')) return 'capricho_do_centenario';
   if (raw.includes('centenário') || raw.includes('centenario')) return 'uniao_do_centenario';
   if (raw.includes('unidos de lucas') || raw.includes('lucas')) return 'unidos_de_lucas';
   if (raw.includes('olaria')) return 'independentes_olaria';
@@ -532,6 +534,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('união do cruzeiro') || raw.includes('uniao do cruzeiro') || raw.includes('uniao_do_cruzeiro')) return 'uniao_do_cruzeiro';
   if (raw.includes('santo antônio') || raw.includes('santo antonio') || raw.includes('santo_antonio')) return 'unidos_de_santo_antonio';
   if (raw.includes('arapá') || raw.includes('arapa')) return 'unidos_do_arapa';
+  if (raw.includes('paraíso de santa teresa') || raw.includes('paraiso de santa teresa') || raw.includes('paraiso_de_santa_teresa')) return 'paraiso_de_santa_teresa';
   if (raw.includes('santa tereza') || raw.includes('santa theresa') || raw.includes('santa_tereza')) return 'vila_santa_tereza';
   if (raw.includes('império da uva') || raw.includes('imperio da uva') || raw.includes('imperio_da_uva')) return 'imperio_da_uva';
   if (raw.includes('renascer de nova iguaçu') || raw.includes('renascer de nova iguacu') || raw.includes('renascer_de_nova_iguacu')) return 'renascer_de_nova_iguacu';
@@ -556,6 +559,13 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('unidos da zona sul') || raw.includes('unidos_da_zona_sul')) return 'unidos_da_zona_sul';
   if (raw.includes('unidos do éden') || raw.includes('unidos do eden') || raw.includes('unidos_do_eden')) return 'unidos_do_eden';
   if (raw.includes('sai quem pode') || raw.includes('sai_quem_pode')) return 'sai_quem_pode';
+  if (raw.includes('unidos do jacaré') || raw.includes('unidos do jacare') || raw.includes('unidos_do_jacare')) return 'unidos_do_jacare';
+  if (raw.includes('unidos da piedade') || raw.includes('unidos_da_piedade')) return 'unidos_da_piedade';
+  if (raw.includes('união da piedade') || raw.includes('uniao da piedade') || raw.includes('uniao_da_piedade')) return 'uniao_da_piedade';
+  if (raw.includes('acadêmicos do engenho de dentro') || raw.includes('academicos do engenho de dentro') || raw.includes('academicos_do_engenho_de_dentro')) return 'academicos_do_engenho_de_dentro';
+  if (raw.includes('acadêmicos de bonsucesso') || raw.includes('academicos de bonsucesso') || raw.includes('academicos_de_bonsucesso')) return 'academicos_de_bonsucesso';
+  if (raw.includes('morro azul') || raw.includes('unidos_do_morro_azul')) return 'unidos_do_morro_azul';
+  if (raw.includes('paz, música e alegria') || raw.includes('paz musica e alegria') || raw.includes('paz_musica_e_alegria')) return 'paz_musica_e_alegria';
   return (schoolId || '').toLowerCase().trim();
 }
 

@@ -7064,6 +7064,630 @@ export const OFFICIAL_PRATA_HISTORICAL_STANDINGS: Record<number, PrataStandingRe
       enredo: 'Carta Imperial',
       statusDescription: '22º Lugar'
     }
+  ],
+  1966: [
+    {
+      rank: 1,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Esplendor de uma época: missão artística francesa em 1816',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Homenagem a D. Pedro I ou O grito do Ipiranga',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'beija_flor',
+      schoolName: 'Beija-Flor de Nilópolis',
+      enredo: 'Fatos que culminaram com a Independência do Brasil',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_da_ilha',
+      schoolName: 'União da Ilha do Governador',
+      enredo: 'Imagens do Brasil',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Viagem pitoresca à história do Brasil',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'capricho_do_centenario',
+      schoolName: 'Capricho do Centenário',
+      enredo: 'Os bandeirantes',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Teatro da ópera dos vivos',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'O negro na civilização brasileira',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Exaltação à Marinha',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'aprendizes_boca_do_mato',
+      schoolName: 'Aprendizes da Boca do Mato',
+      enredo: 'Redentores da escravidão no Brasil',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_do_jacare',
+      schoolName: 'Unidos do Jacaré',
+      enredo: 'Liberdade da cor',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Entradas e bandeiras',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Exaltação a Cabo Frio',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'independentes_de_mesquita',
+      schoolName: 'Independentes de Mesquita',
+      enredo: 'Fundação da primeira cidade do Brasil',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'cartolinhas_de_caxias',
+      schoolName: 'Cartolinhas de Caxias',
+      enredo: 'Poetas do Brasil e suas jóias literárias',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'unidos_da_vila_sao_luis',
+      schoolName: 'Unidos da Vila São Luís',
+      enredo: 'Uma só bandeira',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Marília de Dirceu',
+      statusDescription: '17º Lugar'
+    },
+    {
+      rank: 18,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Marquesa de Santos',
+      statusDescription: '18º Lugar'
+    },
+    {
+      rank: 19,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Das bandeiras ao garimpo',
+      statusDescription: '19º Lugar'
+    },
+    {
+      rank: 20,
+      schoolId: 'uniao_da_piedade',
+      schoolName: 'União da Piedade',
+      enredo: 'Arte, ciência e cultura',
+      statusDescription: '20º Lugar'
+    },
+    {
+      rank: 21,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      statusDescription: '21º Lugar'
+    },
+    {
+      rank: 22,
+      schoolId: 'sai_quem_pode',
+      schoolName: 'Sai Quem Pode',
+      enredo: 'Abolição da escravatura',
+      statusDescription: '22º Lugar'
+    },
+    {
+      rank: 23,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Osvaldo Cruz, o saneador da cidade',
+      statusDescription: '23º Lugar'
+    },
+    {
+      rank: 24,
+      schoolId: 'academicos_do_engenho_de_dentro',
+      schoolName: 'Acadêmicos do Engenho de Dentro',
+      enredo: 'Costumes e tradições do Rio Grande do Sul',
+      statusDescription: '24º Lugar'
+    },
+    {
+      rank: 25,
+      schoolId: 'academicos_de_bonsucesso',
+      schoolName: 'Acadêmicos de Bonsucesso',
+      statusDescription: '25º Lugar'
+    }
+  ],
+  1965: [
+    {
+      rank: 1,
+      schoolId: 'estacio_de_sa',
+      schoolName: 'Unidos de São Carlos (Estácio de Sá)',
+      enredo: 'História do Teatro Municipal',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_do_jardim',
+      schoolName: 'Unidos do Jardim',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'beija_flor',
+      schoolName: 'Beija-Flor de Nilópolis',
+      enredo: 'Lei do Ventre Livre',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Carnaval do Rio Através dos Séculos',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'uniao_da_ilha',
+      schoolName: 'União da Ilha do Governador',
+      enredo: 'De Estácio a Lacerda',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: '4.° Centenário',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Homenagem ao Corpo de Bombeiros',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'capricho_do_centenario',
+      schoolName: 'Capricho do Centenário',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'aprendizes_boca_do_mato',
+      schoolName: 'Aprendizes da Boca do Mato',
+      enredo: 'Construtores da Cidade do Rio de Janeiro',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_jacare',
+      schoolName: 'Unidos do Jacaré',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_da_vila_sao_luis',
+      schoolName: 'Unidos da Vila São Luís',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'academicos_do_engenho_de_dentro',
+      schoolName: 'Acadêmicos do Engenho de Dentro',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'A Cidade que o Rei Encontrou',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'uniao_da_piedade',
+      schoolName: 'União da Piedade',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Transportes Coletivos do Rio de Ontem e de Hoje',
+      statusDescription: '17º Lugar'
+    },
+    {
+      rank: 18,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      statusDescription: '18º Lugar'
+    },
+    {
+      rank: 19,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Rio em Três Fases',
+      statusDescription: '19º Lugar'
+    },
+    {
+      rank: 20,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Praça XI em Verde e Branco',
+      statusDescription: '20º Lugar'
+    },
+    {
+      rank: 21,
+      schoolId: 'independentes_de_mesquita',
+      schoolName: 'Independentes de Mesquita',
+      statusDescription: '21º Lugar'
+    },
+    {
+      rank: 22,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      statusDescription: '22º Lugar'
+    },
+    {
+      rank: 23,
+      schoolId: 'cartolinhas_de_caxias',
+      schoolName: 'Cartolinhas de Caxias',
+      statusDescription: '23º Lugar'
+    },
+    {
+      rank: 24,
+      schoolId: 'unidos_do_eden',
+      schoolName: 'Unidos do Éden',
+      statusDescription: '24º Lugar'
+    },
+    {
+      rank: 25,
+      schoolId: 'uniao_do_jacarezinho',
+      schoolName: 'União do Jacarezinho',
+      statusDescription: '25º Lugar'
+    },
+    {
+      rank: 26,
+      schoolId: 'viradouro',
+      schoolName: 'Unidos do Viradouro',
+      enredo: 'Rio Quarto Centenário',
+      statusDescription: '26º Lugar'
+    }
+  ],
+  1964: [
+    {
+      rank: 1,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'Rio dos Vices Reis',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Y Juca Pyrama',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Uma Formatura nas Agulhas Negras',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Quilombo dos Palmares',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'aprendizes_boca_do_mato',
+      schoolName: 'Aprendizes da Boca do Mato',
+      enredo: 'Rio Antigo e Suas Artes',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'O Grito do Ipiranga',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_da_piedade',
+      schoolName: 'União da Piedade',
+      enredo: 'Coroação de D. Pedro I',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'estacio_de_sa',
+      schoolName: 'Unidos de São Carlos (Estácio de Sá)',
+      enredo: 'História da Música Brasileira',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_vila_sao_luis',
+      schoolName: 'Unidos da Vila São Luís',
+      enredo: 'A Pesca e o Crustáceo',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_da_ilha',
+      schoolName: 'União da Ilha do Governador',
+      enredo: 'Riquezas do Brasil',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_do_jardim',
+      schoolName: 'Unidos do Jardim',
+      enredo: 'O Anhanguera',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Apoteose Econômica e Financeira do Império ou Visconde de Mauá',
+      statusDescription: '12º Lugar'
+    }
+  ],
+  1963: [
+    {
+      rank: 1,
+      schoolId: 'santa_cruz',
+      schoolName: 'Acadêmicos de Santa Cruz',
+      enredo: 'Rio Antigo',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'aprendizes_boca_do_mato',
+      schoolName: 'Aprendizes da Boca do Mato',
+      enredo: 'Artes e Nobreza de Vila Rica',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 3,
+      schoolId: 'sao_clemente',
+      schoolName: 'São Clemente',
+      enredo: 'Rio de Antanho',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 4,
+      schoolId: 'aprendizes_da_gavea',
+      schoolName: 'Aprendizes da Gávea',
+      enredo: 'Da Fundação à Guanabara',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Ouro'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_morro_azul',
+      schoolName: 'Unidos do Morro Azul',
+      enredo: 'Romance em Primavera',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'academicos_do_engenho_de_dentro',
+      schoolName: 'Acadêmicos do Engenho de Dentro',
+      enredo: 'Os Que Não Voltaram - Homenagem à Marinha',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_da_piedade',
+      schoolName: 'União da Piedade',
+      enredo: 'Transmigração da Família Real',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Ouro Verde - O Café',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'estacio_de_sa',
+      schoolName: 'Unidos de São Carlos (Estácio de Sá)',
+      enredo: 'Bahia, Quatro Séculos em Desfile',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_da_ilha',
+      schoolName: 'União da Ilha do Governador',
+      enredo: 'Garimpeiros do Araguaia',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Homenagem ao Barão de Mauá',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_da_vila_sao_luis',
+      schoolName: 'Unidos da Vila São Luís',
+      enredo: 'Tentação do Jogo',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Galeria de Monarquistas e Republicanos',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_do_jardim',
+      schoolName: 'Unidos do Jardim',
+      enredo: 'Cachoeira de Paulo Afonso',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'independentes_do_zumbi',
+      schoolName: 'Independentes do Zumbi',
+      enredo: 'Páginas Imortais da Nossa História',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Caçadores de Esmeralda',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'unidos_do_eden',
+      schoolName: 'Unidos do Éden',
+      enredo: 'Visconde de Cairú',
+      statusDescription: '17º Lugar'
+    },
+    {
+      rank: 18,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Glória a Villa-Lobos',
+      statusDescription: '18º Lugar'
+    },
+    {
+      rank: 19,
+      schoolId: 'paz_musica_e_alegria',
+      schoolName: 'Paz, Música e Alegria',
+      enredo: 'A Revolta de Bequiman',
+      statusDescription: '19º Lugar'
+    },
+    {
+      rank: 20,
+      schoolId: 'unidos_do_jacare',
+      schoolName: 'Unidos do Jacaré',
+      enredo: 'Transmigração da Família Real',
+      statusDescription: '20º Lugar'
+    },
+    {
+      rank: 21,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Vício',
+      statusDescription: '21º Lugar'
+    },
+    {
+      rank: 22,
+      schoolId: 'paraiso_de_santa_teresa',
+      schoolName: 'Paraíso de Santa Teresa',
+      statusDescription: '22º Lugar'
+    },
+    {
+      rank: 23,
+      schoolId: 'inferno_verde',
+      schoolName: 'Inferno Verde',
+      enredo: 'Sonho de Bandeirante',
+      statusDescription: '23º Lugar'
+    },
+    {
+      rank: 24,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Insurreição Pernambucana',
+      statusDescription: '24º Lugar'
+    },
+    {
+      rank: 25,
+      schoolId: 'independentes_de_mesquita',
+      schoolName: 'Independentes de Mesquita',
+      enredo: 'Proclamação da República',
+      statusDescription: '25º Lugar'
+    },
+    {
+      rank: 26,
+      schoolId: 'capricho_do_centenario',
+      schoolName: 'Capricho do Centenário',
+      statusDescription: '26º Lugar'
+    }
   ]
 };
 
@@ -7299,7 +7923,11 @@ export const OFFICIAL_PRATA_NOTES_BY_YEAR: Record<number, string> = {
   1970: 'Carnaval de 1970: Cartolinhas de Caxias foi a campeã e União da Ilha do Governador a vice-campeã. As três primeiras colocadas — Cartolinhas de Caxias, União da Ilha do Governador e Unidos de Manguinhos (3ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1969: 'Carnaval de 1969: Unidos do Cabuçu foi a campeã e União de Vaz Lobo a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
   1968: 'Carnaval de 1968: Paraíso do Tuiuti foi a campeã e União do Centenário a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
-  1967: 'Carnaval de 1967: Unidos do Jacarezinho foi a campeã e Beija-Flor de Nilópolis a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
+  1967: 'Carnaval de 1967: Unidos do Jacarezinho foi a campeã e Beija-Flor de Nilópolis a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1966: 'Carnaval de 1966: Em Cima da Hora foi a campeã e Unidos de Manguinhos a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1965: 'Carnaval de 1965: Unidos de São Carlos (Estácio de Sá) foi a campeã e Unidos do Jardim a vice-campeã, ambas garantindo acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1964: 'Carnaval de 1964: São Clemente foi a campeã e Unidos da Vila Santa Tereza a vice-campeã. As três primeiras colocadas — São Clemente, Unidos da Vila Santa Tereza e Paraíso do Tuiuti (3ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.',
+  1963: 'Carnaval de 1963: Acadêmicos de Santa Cruz foi a campeã e Aprendizes da Boca do Mato a vice-campeã. As quatro primeiras colocadas — Acadêmicos de Santa Cruz, Aprendizes da Boca do Mato, São Clemente (3ª) e Aprendizes da Gávea (4ª) — garantiram acesso à Série Ouro (segunda divisão). Não houve rebaixamento neste ano.'
 };
 
 /**

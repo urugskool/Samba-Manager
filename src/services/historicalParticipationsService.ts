@@ -58,10 +58,12 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('vigário') || name.includes('vigario')) return 'vigario_geral';
   if (name.includes('ponte')) return 'unidos_da_ponte';
   if (name.includes('jardim bangu') || clean.includes('jardim_bangu')) return 'academicos_do_jardim_bangu';
+  if (name.includes('unidos do jardim') || clean === 'unidos_do_jardim') return 'unidos_do_jardim';
   if (name.includes('passa régua') || name.includes('passa regua') || clean === 'passa_regua') return 'passa_regua';
   if (name.includes('bangu')) return 'unidos_de_bangu';
   if (name.includes('arranco')) return 'arranco';
   if (name.includes('inocentes')) return 'inocentes';
+  if (name.includes('união do jacarezinho') || name.includes('uniao do jacarezinho') || clean === 'uniao_do_jacarezinho') return 'uniao_do_jacarezinho';
   if (name.includes('jacarezinho')) return 'jacarezinho';
   if (name.includes('portela')) return 'portela';
   if (name.includes('mangueira')) return 'mangueira';
@@ -157,6 +159,7 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('caprichosos')) return 'caprichosos_de_pilares';
   if (name.includes('lucas')) return 'unidos_de_lucas';
   if (name.includes('sereno') || clean.includes('sereno')) return 'sereno_campo_grande';
+  if (name.includes('paraíso de santa teresa') || name.includes('paraiso de santa teresa') || clean === 'paraiso_de_santa_teresa') return 'paraiso_de_santa_teresa';
   if (name.includes('santa tereza') || name.includes('santa teresa') || clean.includes('santa_tereza')) return 'vila_santa_tereza';
   if (name.includes('vizinha') || clean.includes('vizinha')) return 'vizinha_faladeira';
   if (name.includes('união de jacarepaguá') || name.includes('uniao de jacarepagua') || clean.includes('uniao_de_jacarepagua') || clean.includes('uniao_jacarepagua')) return 'uniao_de_jacarepagua';
@@ -228,6 +231,10 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('união do centenário') || name.includes('uniao do centenario') || clean === 'uniao_do_centenario') return 'uniao_do_centenario';
   if (name.includes('unidos do éden') || name.includes('unidos do eden') || clean === 'unidos_do_eden') return 'unidos_do_eden';
   if (name.includes('sai quem pode') || clean === 'sai_quem_pode') return 'sai_quem_pode';
+  if (name.includes('acadêmicos do engenho de dentro') || name.includes('academicos do engenho de dentro') || clean === 'academicos_do_engenho_de_dentro') return 'academicos_do_engenho_de_dentro';
+  if (name.includes('acadêmicos de bonsucesso') || name.includes('academicos de bonsucesso') || clean === 'academicos_de_bonsucesso') return 'academicos_de_bonsucesso';
+  if (name.includes('paz, música e alegria') || name.includes('paz musica e alegria') || clean === 'paz_musica_e_alegria') return 'paz_musica_e_alegria';
+  if (name.includes('aprendizes da gávea') || name.includes('aprendizes da gavea') || clean === 'aprendizes_da_gavea') return 'aprendizes_da_gavea';
 
   return clean || name.replace(/\s+/g, '_');
 }

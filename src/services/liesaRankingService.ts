@@ -2677,6 +2677,7 @@ function resolveSchoolId(rawId?: string, rawName?: string, schoolsMap?: Map<stri
   if (nameNorm.includes('arrastão') || nameNorm.includes('arrastao')) return 'arrastao_cascadura';
   if (nameNorm.includes('arranco')) return 'arranco';
   if (nameNorm.includes('unidos do jacaré') || nameNorm.includes('unidos do jacare')) return 'unidos_do_jacare';
+  if (nameNorm.includes('união do jacarezinho') || nameNorm.includes('uniao do jacarezinho')) return 'uniao_do_jacarezinho';
   if (nameNorm.includes('jacarezinho')) return 'jacarezinho';
   if (nameNorm.includes('império de jacarepaguá') || nameNorm.includes('imperio de jacarepagua') || nameNorm.includes('império da jacarepaguá') || nameNorm.includes('imperio da jacarepagua')) return 'imperio_de_jacarepagua';
   if (nameNorm.includes('jacarepaguá') || nameNorm.includes('jacarepagua')) return 'uniao_de_jacarepagua';

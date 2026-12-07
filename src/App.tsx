@@ -284,7 +284,12 @@ const INITIAL_INACTIVE_SCHOOL_IDS = new Set([
   'inferno_verde',
   'unidos_da_zona_sul',
   'unidos_do_eden',
-  'sai_quem_pode'
+  'sai_quem_pode',
+  'academicos_do_engenho_de_dentro',
+  'academicos_de_bonsucesso',
+  'uniao_do_jacarezinho',
+  'paz_musica_e_alegria',
+  'paraiso_de_santa_teresa'
 ]);
 
 function sanitizeSchoolsData(

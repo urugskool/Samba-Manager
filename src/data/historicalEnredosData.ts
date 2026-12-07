@@ -4809,7 +4809,45 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_do_centenario: 'Sua Majestade, o Carnaval',
     centenario: 'Sua Majestade, o Carnaval',
     tuiuti: 'Sonho de uma Noite de Carnaval',
-    paraiso_do_tuiuti: 'Sonho de uma Noite de Carnaval'
+    paraiso_do_tuiuti: 'Sonho de uma Noite de Carnaval',
+
+    // Série Prata (Grupo 3) 1966
+    em_cima_da_hora: 'Esplendor de uma época: missão artística francesa em 1816',
+    unidos_de_manguinhos: 'Homenagem a D. Pedro I ou O grito do Ipiranga',
+    manguinhos: 'Homenagem a D. Pedro I ou O grito do Ipiranga',
+    beija_flor: 'Fatos que culminaram com a Independência do Brasil',
+    beija_flor_de_nilopolis: 'Fatos que culminaram com a Independência do Brasil',
+    uniao_da_ilha: 'Imagens do Brasil',
+    uniao_da_ilha_do_governador: 'Imagens do Brasil',
+    unidos_de_bangu: 'Viagem pitoresca à história do Brasil',
+    bangu: 'Viagem pitoresca à história do Brasil',
+    capricho_do_centenario: 'Os bandeirantes',
+    imperio_do_maranga: 'Teatro da ópera dos vivos',
+    maranga: 'Teatro da ópera dos vivos',
+    engenho_da_rainha: 'O negro na civilização brasileira',
+    academicos_do_engenho_da_rainha: 'O negro na civilização brasileira',
+    independentes_do_zumbi: 'Exaltação à Marinha',
+    zumbi: 'Exaltação à Marinha',
+    aprendizes_boca_do_mato: 'Redentores da escravidão no Brasil',
+    unidos_do_jacare: 'Liberdade da cor',
+    imperio_de_campo_grande: 'Entradas e bandeiras',
+    uniao_vaz_lobo: 'Exaltação a Cabo Frio',
+    uniao_de_vaz_lobo: 'Exaltação a Cabo Frio',
+    vaz_lobo: 'Exaltação a Cabo Frio',
+    independentes_de_mesquita: 'Fundação da primeira cidade do Brasil',
+    cartolinhas_de_caxias: 'Poetas do Brasil e suas jóias literárias',
+    cartolinhas: 'Poetas do Brasil e suas jóias literárias',
+    unidos_da_vila_sao_luis: 'Uma só bandeira',
+    unidos_de_nilopolis: 'Marília de Dirceu',
+    unidos_do_uraiti: 'Marquesa de Santos',
+    uraiti: 'Marquesa de Santos',
+    vila_santa_tereza: 'Das bandeiras ao garimpo',
+    unidos_da_vila_santa_tereza: 'Das bandeiras ao garimpo',
+    uniao_da_piedade: 'Arte, ciência e cultura',
+    sai_quem_pode: 'Abolição da escravatura',
+    unidos_da_ponte: 'Osvaldo Cruz, o saneador da cidade',
+    ponte: 'Osvaldo Cruz, o saneador da cidade',
+    academicos_do_engenho_de_dentro: 'Costumes e tradições do Rio Grande do Sul'
   },
   1965: {
     // Grupo Especial 1965
@@ -4855,7 +4893,32 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     imperio_do_maranga: 'Exaltação ao IV centenário do Rio de Janeiro',
     maranga: 'Exaltação ao IV centenário do Rio de Janeiro',
     vila_santa_tereza: 'Rio Antigo',
-    unidos_da_vila_santa_tereza: 'Rio Antigo'
+    unidos_da_vila_santa_tereza: 'Rio Antigo',
+
+    // Série Prata (Grupo 3) 1965
+    estacio_de_sa: 'História do Teatro Municipal',
+    unidos_de_sao_carlos: 'História do Teatro Municipal',
+    sao_carlos: 'História do Teatro Municipal',
+    estacio: 'História do Teatro Municipal',
+    beija_flor: 'Lei do Ventre Livre',
+    beija_flor_de_nilopolis: 'Lei do Ventre Livre',
+    em_cima_da_hora: 'Carnaval do Rio Através dos Séculos',
+    uniao_da_ilha: 'De Estácio a Lacerda',
+    uniao_da_ilha_do_governador: 'De Estácio a Lacerda',
+    unidos_de_bangu: '4.° Centenário',
+    bangu: '4.° Centenário',
+    unidos_de_manguinhos: 'Homenagem ao Corpo de Bombeiros',
+    manguinhos: 'Homenagem ao Corpo de Bombeiros',
+    aprendizes_boca_do_mato: 'Construtores da Cidade do Rio de Janeiro',
+    unidos_de_nilopolis: 'A Cidade que o Rei Encontrou',
+    unidos_da_ponte: 'Transportes Coletivos do Rio de Ontem e de Hoje',
+    ponte: 'Transportes Coletivos do Rio de Ontem e de Hoje',
+    engenho_da_rainha: 'Rio em Três Fases',
+    academicos_do_engenho_da_rainha: 'Rio em Três Fases',
+    unidos_do_uraiti: 'Praça XI em Verde e Branco',
+    uraiti: 'Praça XI em Verde e Branco',
+    viradouro: 'Rio Quarto Centenário',
+    unidos_do_viradouro: 'Rio Quarto Centenário'
   },
   1964: {
     // Grupo Especial 1964
@@ -4899,7 +4962,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     beija_flor: 'Café, riqueza do Brasil',
     beija_flor_de_nilopolis: 'Café, riqueza do Brasil',
     unidos_de_bangu: 'Jóias da poesia',
-    bangu: 'Jóias da poesia'
+    bangu: 'Jóias da poesia',
+
+    // Série Prata (Grupo 3) 1964
+    sao_clemente: 'Rio dos Vices Reis',
+    vila_santa_tereza: 'Y Juca Pyrama',
+    unidos_da_vila_santa_tereza: 'Y Juca Pyrama',
+    tuiuti: 'Uma Formatura nas Agulhas Negras',
+    paraiso_do_tuiuti: 'Uma Formatura nas Agulhas Negras',
+    unidos_de_nilopolis: 'Quilombo dos Palmares',
+    aprendizes_boca_do_mato: 'Rio Antigo e Suas Artes',
+    independentes_do_zumbi: 'O Grito do Ipiranga',
+    zumbi: 'O Grito do Ipiranga',
+    uniao_da_piedade: 'Coroação de D. Pedro I',
+    estacio_de_sa: 'História da Música Brasileira',
+    unidos_de_sao_carlos: 'História da Música Brasileira',
+    sao_carlos: 'História da Música Brasileira',
+    estacio: 'História da Música Brasileira',
+    unidos_da_vila_sao_luis: 'A Pesca e o Crustáceo',
+    uniao_da_ilha: 'Riquezas do Brasil',
+    uniao_da_ilha_do_governador: 'Riquezas do Brasil',
+    unidos_do_jardim: 'O Anhanguera',
+    jardim: 'O Anhanguera',
+    em_cima_da_hora: 'Apoteose Econômica e Financeira do Império ou Visconde de Mauá'
   },
   1963: {
     // Grupo Especial 1963
@@ -4945,7 +5030,49 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     tupy: 'Vinte anos a serviço do carnaval',
     imperio_do_maranga: 'Exaltação ao Barão do Rio Branco',
     maranga: 'Exaltação ao Barão do Rio Branco',
-    unidos_de_nilopolis: 'O Último baile imperial da Ilha Fiscal'
+    unidos_de_nilopolis: 'O Último baile imperial da Ilha Fiscal',
+
+    // Série Prata (Grupo 3) 1963
+    santa_cruz: 'Rio Antigo',
+    academicos_de_santa_cruz: 'Rio Antigo',
+    aprendizes_boca_do_mato: 'Artes e Nobreza de Vila Rica',
+    sao_clemente: 'Rio de Antanho',
+    aprendizes_da_gavea: 'Da Fundação à Guanabara',
+    aprendizes_gavea: 'Da Fundação à Guanabara',
+    gavea: 'Da Fundação à Guanabara',
+    unidos_do_morro_azul: 'Romance em Primavera',
+    morro_azul: 'Romance em Primavera',
+    academicos_do_engenho_de_dentro: 'Os Que Não Voltaram - Homenagem à Marinha',
+    uniao_da_piedade: 'Transmigração da Família Real',
+    uniao_vaz_lobo: 'Ouro Verde - O Café',
+    uniao_de_vaz_lobo: 'Ouro Verde - O Café',
+    vaz_lobo: 'Ouro Verde - O Café',
+    estacio_de_sa: 'Bahia, Quatro Séculos em Desfile',
+    unidos_de_sao_carlos: 'Bahia, Quatro Séculos em Desfile',
+    sao_carlos: 'Bahia, Quatro Séculos em Desfile',
+    estacio: 'Bahia, Quatro Séculos em Desfile',
+    uniao_da_ilha: 'Garimpeiros do Araguaia',
+    uniao_da_ilha_do_governador: 'Garimpeiros do Araguaia',
+    unidos_da_ponte: 'Homenagem ao Barão de Mauá',
+    ponte: 'Homenagem ao Barão de Mauá',
+    unidos_da_vila_sao_luis: 'Tentação do Jogo',
+    engenho_da_rainha: 'Galeria de Monarquistas e Republicanos',
+    academicos_do_engenho_da_rainha: 'Galeria de Monarquistas e Republicanos',
+    unidos_do_jardim: 'Cachoeira de Paulo Afonso',
+    jardim: 'Cachoeira de Paulo Afonso',
+    independentes_do_zumbi: 'Páginas Imortais da Nossa História',
+    zumbi: 'Páginas Imortais da Nossa História',
+    vila_santa_tereza: 'Caçadores de Esmeralda',
+    unidos_da_vila_santa_tereza: 'Caçadores de Esmeralda',
+    unidos_do_eden: 'Visconde de Cairú',
+    tuiuti: 'Glória a Villa-Lobos',
+    paraiso_do_tuiuti: 'Glória a Villa-Lobos',
+    paz_musica_e_alegria: 'A Revolta de Bequiman',
+    unidos_do_jacare: 'Transmigração da Família Real',
+    imperio_de_campo_grande: 'Vício',
+    inferno_verde: 'Sonho de Bandeirante',
+    em_cima_da_hora: 'Insurreição Pernambucana',
+    independentes_de_mesquita: 'Proclamação da República'
   },
   1962: {
     // Grupo Especial 1962
@@ -6247,6 +6374,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('cruzeiro')) return 'uniao_do_cruzeiro';
     if (id.includes('santo_antonio')) return 'unidos_de_santo_antonio';
     if (id.includes('arapa')) return 'unidos_do_arapa';
+    if (id.includes('paraiso_de_santa_teresa') || id.includes('paraiso_de_santa_tereza')) return 'paraiso_de_santa_teresa';
     if (id.includes('santa_tereza') || id.includes('santa_theresa')) return 'vila_santa_tereza';
     if (id === 'azul_e_branco_salgueiro' || id.includes('azul_e_branco_salgueiro')) return 'azul_e_branco_salgueiro';
     if (id === 'unidos_do_salgueiro' || id.includes('unidos_do_salgueiro')) return 'unidos_do_salgueiro';
@@ -6307,6 +6435,14 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('independentes_de_mesquita')) return 'independentes_de_mesquita';
     if (id.includes('unidos_do_eden')) return 'unidos_do_eden';
     if (id.includes('sai_quem_pode')) return 'sai_quem_pode';
+    if (id.includes('unidos_do_jacare') && !id.includes('jacarezinho') && !id.includes('jacarepagua')) return 'unidos_do_jacare';
+    if (id.includes('unidos_da_piedade')) return 'unidos_da_piedade';
+    if (id.includes('uniao_da_piedade')) return 'uniao_da_piedade';
+    if (id.includes('academicos_do_engenho_de_dentro') || id.includes('engenho_de_dentro')) return 'academicos_do_engenho_de_dentro';
+    if (id.includes('academicos_de_bonsucesso')) return 'academicos_de_bonsucesso';
+    if (id.includes('uniao_do_jacarezinho')) return 'uniao_do_jacarezinho';
+    if (id.includes('morro_azul')) return 'unidos_do_morro_azul';
+    if (id.includes('paz_musica_e_alegria')) return 'paz_musica_e_alegria';
     return id;
   }
   if (!rawName) return '';
@@ -6502,6 +6638,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('irajá') || n.includes('iraja')) return 'unidos_do_iraja';
   if (n.includes('coração das morenas') || n.includes('coracao das morenas')) return 'coracao_das_morenas';
   if (n.includes('baianinhas')) return 'baianinhas_brasileiras';
+  if (n.includes('paraíso de santa teresa') || n.includes('paraiso de santa teresa') || n.includes('paraíso de santa tereza') || n.includes('paraiso de santa tereza')) return 'paraiso_de_santa_teresa';
   if (n.includes('santa tereza') || n.includes('santa theresa')) return 'vila_santa_tereza';
   if (n.includes('flamanguaça') || n.includes('flamanguaca') || n.includes('fla manguaça') || n.includes('fla manguaca')) return 'fla_manguaca';
   if (n.includes('império da uva') || n.includes('imperio da uva')) return 'imperio_da_uva';
@@ -6553,6 +6690,14 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('independentes de mesquita')) return 'independentes_de_mesquita';
   if (n.includes('unidos do éden') || n.includes('unidos do eden')) return 'unidos_do_eden';
   if (n.includes('sai quem pode')) return 'sai_quem_pode';
+  if (n.includes('unidos do jacaré') || n.includes('unidos do jacare')) return 'unidos_do_jacare';
+  if (n.includes('unidos da piedade')) return 'unidos_da_piedade';
+  if (n.includes('união da piedade') || n.includes('uniao da piedade')) return 'uniao_da_piedade';
+  if (n.includes('acadêmicos do engenho de dentro') || n.includes('academicos do engenho de dentro')) return 'academicos_do_engenho_de_dentro';
+  if (n.includes('acadêmicos de bonsucesso') || n.includes('academicos de bonsucesso')) return 'academicos_de_bonsucesso';
+  if (n.includes('união do jacarezinho') || n.includes('uniao do jacarezinho')) return 'uniao_do_jacarezinho';
+  if (n.includes('morro azul')) return 'unidos_do_morro_azul';
+  if (n.includes('paz, música e alegria') || n.includes('paz musica e alegria')) return 'paz_musica_e_alegria';
   return '';
 }
 
@@ -6591,6 +6736,35 @@ export function getHistoricalEnredo(
       const histYear = inGameHistory.find((h) => h.year === year);
       if (histYear?.schoolEnredos) {
         const match = histYear.schoolEnredos['imperio_de_jacarepagua'] || histYear.schoolEnredos['imperio_da_jacarepagua'];
+        if (match) return match;
+      }
+    }
+    if (schoolObj?.enredoHistory && schoolObj.enredoHistory.length > 0) {
+      const match = schoolObj.enredoHistory.find((h) => h.year === year);
+      if (match?.enredo) return match.enredo;
+    }
+    return undefined;
+  }
+
+  // Isolamento estrito: União do Jacarezinho (participante de 1965, inativa) é distinta da Unidos do Jacarezinho (fundada em 1966)
+  const isUniaoDoJacarezinhoTarget =
+    key === 'uniao_do_jacarezinho' ||
+    schoolId === 'uniao_do_jacarezinho' ||
+    canonKey === 'uniao_do_jacarezinho' ||
+    (schoolName &&
+      (schoolName.toLowerCase().includes('união do jacarezinho') ||
+        schoolName.toLowerCase().includes('uniao do jacarezinho')));
+
+  if (isUniaoDoJacarezinhoTarget) {
+    const yrRecs = HISTORICAL_ENREDOS_BY_YEAR[year];
+    if (yrRecs) {
+      const enredo = yrRecs['uniao_do_jacarezinho'];
+      if (enredo) return enredo;
+    }
+    if (inGameHistory && inGameHistory.length > 0) {
+      const histYear = inGameHistory.find((h) => h.year === year);
+      if (histYear?.schoolEnredos) {
+        const match = histYear.schoolEnredos['uniao_do_jacarezinho'];
         if (match) return match;
       }
     }
@@ -7268,6 +7442,53 @@ export function getSchoolHistoricalEnredosList(
     }
 
     return catumbiEnredos.sort((a, b) => b.year - a.year);
+  }
+
+  // União do Jacarezinho (inativa, 1965): agremiação histórica independente e sem vínculo com a Unidos do Jacarezinho (fundada em 1966).
+  const isUniaoDoJacarezinho =
+    key === 'uniao_do_jacarezinho' ||
+    schoolId === 'uniao_do_jacarezinho' ||
+    canonKey === 'uniao_do_jacarezinho' ||
+    (schoolName &&
+      (schoolName.toLowerCase().includes('união do jacarezinho') ||
+        schoolName.toLowerCase().includes('uniao do jacarezinho')));
+
+  if (isUniaoDoJacarezinho) {
+    const uniaoJacarezinhoEnredos: { year: number; enredo: string }[] = [];
+    const years = Object.keys(HISTORICAL_ENREDOS_BY_YEAR)
+      .map(Number)
+      .sort((a, b) => b - a);
+
+    years.forEach((yr) => {
+      const yearRecords = HISTORICAL_ENREDOS_BY_YEAR[yr];
+      if (yearRecords) {
+        const enredo = yearRecords['uniao_do_jacarezinho'];
+        if (enredo) {
+          uniaoJacarezinhoEnredos.push({ year: yr, enredo });
+        }
+      }
+    });
+
+    if (inGameHistory && inGameHistory.length > 0) {
+      inGameHistory.forEach((h) => {
+        if (h.schoolEnredos && h.schoolEnredos['uniao_do_jacarezinho']) {
+          const match = h.schoolEnredos['uniao_do_jacarezinho'];
+          if (match && !uniaoJacarezinhoEnredos.some((e) => e.year === h.year)) {
+            uniaoJacarezinhoEnredos.push({ year: h.year, enredo: match });
+          }
+        }
+      });
+    }
+
+    if (schoolObj?.enredoHistory && schoolObj.enredoHistory.length > 0) {
+      schoolObj.enredoHistory.forEach((item) => {
+        if (item.year && item.enredo && !uniaoJacarezinhoEnredos.some((e) => e.year === item.year)) {
+          uniaoJacarezinhoEnredos.push({ year: item.year, enredo: item.enredo });
+        }
+      });
+    }
+
+    return uniaoJacarezinhoEnredos.sort((a, b) => b.year - a.year);
   }
 
   const isEscolaTuiuti =
