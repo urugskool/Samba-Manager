@@ -586,7 +586,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     imperadores_rubro_negros: 'Olelé, Olelé: uma Herança do Continente Africano',
     chatuba: 'Cortejo aos Reis do Congo',
     siri_de_ramos: 'Entre percussão, coração e a coroa que te rege, mestre Beto é nota 10!',
-    feitico_carioca: 'O Circo do Zé Povão: o Picadeiro Brasileiro'
+    feitico_carioca: 'O Circo do Zé Povão: o Picadeiro Brasileiro',
+
+    // Série Bronze 2022 (Superliga)
+    arrastao_cascadura: 'Frevança',
+    uniao_cruzmaltina: 'O Meu Coração É a Tua Morada',
+    academicos_do_peixe: 'Nós Vamos Invadir Sua Praia',
+    santa_marta: 'Furacão... do Meu Samba, Inspiração!',
+    mocidade_unida_do_santa_marta: 'Furacão... do Meu Samba, Inspiração!',
+    academicos_do_dende: 'Uma Viagem Encantada ao Imaginário Infantil',
+    academicos_de_jacarepagua: 'Okê Caboclo! Salve as Matas do Meu Brasil',
+    guerreiros_tricolores: 'Forjados nas Cores do Guerreiro, Nosso Lema É Vencer ou Vencer!',
+    vicente_de_carvalho: 'Lunda Semba - A Voz do Morro Agoniza mas não Morre',
+    mocidade_de_vicente_de_carvalho: 'Lunda Semba - A Voz do Morro Agoniza mas não Morre',
+    academicos_do_jardim_bangu: 'Entre Lendas, Culturas e Mistérios, Jardim Bangu Desagua Num Rio-mar de Amor',
+    imperio_ricardense: 'Ticuna - As Encatarias do Povo Pescado por Yoi nas Sagradas Águas Vermelhas do Igarapé Eware',
+    unidos_de_manguinhos: 'Maria Helena - A Imperatriz da Passarela',
+
+    // Grupo C 2022 (LIVRES)
+    boi_da_ilha: 'Ito... nas Asas do Amor, Faz da Vida Melodia',
+    mocidade_do_porto: 'Quiva e Laiá, Itaguaí! Memórias de Uma Cidade Indígena',
+    uniao_do_vilar_carioca: 'Da Magia de Um Olhar Surge o Circo no Vilar'
   },
   2020: {
     // Grupo Especial 2020
@@ -6664,6 +6684,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('tpm_madureira') || id.includes('turma_da_paz')) return 'tpm_madureira';
     if (id.includes('unidos_do_cabral')) return 'unidos_do_cabral';
     if (id.includes('imperio_petropolis') || id.includes('imperio_de_petropolis')) return 'imperio_petropolis';
+    if (id.includes('mocidade_do_porto')) return 'mocidade_do_porto';
+    if (id.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
     return id;
   }
   if (!rawName) return '';
@@ -6717,6 +6739,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('uraiti')) return 'unidos_do_uraiti';
   if (n.includes('mocidade unidos do riachuelo') || n.includes('modelo unidos do riachuelo')) return 'mocidade_unidos_do_riachuelo';
   if (n.includes('mocidade louca')) return 'mocidade_louca_sao_cristovao';
+  if (n.includes('mocidade do porto')) return 'mocidade_do_porto';
   if (n.includes('vicente de carvalho')) return 'vicente_de_carvalho';
   if (n.includes('praça seca') || n.includes('praca seca')) return 'imperio_da_praca_seca';
   const nTrim = n.trim();
@@ -6938,6 +6961,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('turma da paz')) return 'tpm_madureira';
   if (n.includes('unidos do cabral')) return 'unidos_do_cabral';
   if (n.includes('império de petrópolis') || n.includes('imperio de petropolis')) return 'imperio_petropolis';
+  if (n.includes('vilar carioca')) return 'uniao_do_vilar_carioca';
   return '';
 }
 

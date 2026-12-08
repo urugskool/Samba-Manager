@@ -540,6 +540,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('mocidade unidos do riachuelo') || raw.includes('mocidade_unidos_do_riachuelo') || raw.includes('modelo unidos do riachuelo')) return 'mocidade_unidos_do_riachuelo';
   if (raw.includes('mocidade unida da mineira') || raw.includes('mocidade_unida_da_mineira')) return 'grbc_mocidade_unida_da_mineira';
   if (raw.includes('mocidade louca') || raw.includes('mocidade_louca')) return 'mocidade_louca_sao_cristovao';
+  if (raw.includes('mocidade do porto') || raw.includes('mocidade_do_porto')) return 'mocidade_do_porto';
   if (raw.includes('vicente de carvalho') || raw.includes('vicente_de_carvalho')) return 'vicente_de_carvalho';
   if (raw.includes('praça seca') || raw.includes('praca seca') || raw.includes('praca_seca')) return 'imperio_da_praca_seca';
   const idClean = (schoolId || '').toLowerCase().trim();
@@ -709,6 +710,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('turma da paz') || raw.includes('tpm_madureira')) return 'tpm_madureira';
   if (raw.includes('unidos do cabral') || raw.includes('unidos_do_cabral')) return 'unidos_do_cabral';
   if (raw.includes('império de petrópolis') || raw.includes('imperio de petropolis') || raw.includes('imperio_petropolis')) return 'imperio_petropolis';
+  if (raw.includes('vilar carioca') || raw.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
   return (schoolId || '').toLowerCase().trim();
 }
 

@@ -110,7 +110,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
   const [subgroup1949Tab, setSubgroup1949Tab] = useState<'geral' | 'fbes' | 'ugesb'>('geral');
   const [subgroup1934Tab, setSubgroup1934Tab] = useState<'geral' | 'o_pais' | 'a_hora'>('geral');
   const [subgroupPrataTab, setSubgroupPrataTab] = useState<'geral' | 'noite1' | 'noite2' | 'liesb' | 'livres'>('geral');
-  const [subgroupBronzeTab, setSubgroupBronzeTab] = useState<'geral' | 'noite1' | 'noite2' | 'liesb' | 'livres'>('geral');
+  const [subgroupBronzeTab, setSubgroupBronzeTab] = useState<'geral' | 'noite1' | 'noite2' | 'superliga' | 'liesb' | 'livres'>('geral');
 
   useEffect(() => {
     setSubgroupPrataTab('geral');
@@ -296,6 +296,8 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
         baseList = currentPastBronzeCarnaval.subgroups.noite1;
       } else if (subgroupBronzeTab === 'noite2' && currentPastBronzeCarnaval.subgroups.noite2) {
         baseList = currentPastBronzeCarnaval.subgroups.noite2;
+      } else if (subgroupBronzeTab === 'superliga' && currentPastBronzeCarnaval.subgroups.superliga) {
+        baseList = currentPastBronzeCarnaval.subgroups.superliga;
       } else if (subgroupBronzeTab === 'liesb' && currentPastBronzeCarnaval.subgroups.liesb) {
         baseList = currentPastBronzeCarnaval.subgroups.liesb;
       } else if (subgroupBronzeTab === 'livres' && currentPastBronzeCarnaval.subgroups.livres) {
@@ -2162,7 +2164,9 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                                 : `Noites de Desfile (${currentPastBronzeCarnaval.year}):`}
                             </span>
                             <span className="text-slate-400 text-[11px]">
-                              {currentPastBronzeCarnaval.subgroups.liesb
+                              {currentPastBronzeCarnaval.subgroups.superliga && currentPastBronzeCarnaval.subgroups.livres
+                                ? 'Superliga (Série Bronze) + LIVRES (Grupo C)'
+                                : currentPastBronzeCarnaval.subgroups.liesb
                                 ? 'LIESB + LIVRES'
                                 : '2 Noites Competitivas'}
                             </span>
@@ -2184,6 +2188,46 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                                 Campeã: {currentPastBronzeCarnaval.championNames.join(' & ')}
                               </div>
                             </button>
+                            {currentPastBronzeCarnaval.subgroups.superliga && (
+                              <button
+                                onClick={() => {
+                                  setSubgroupBronzeTab('superliga');
+                                  setExpandedSchoolId(null);
+                                }}
+                                className={`p-2 rounded-xl text-left border transition cursor-pointer text-xs ${
+                                  subgroupBronzeTab === 'superliga'
+                                    ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                                }`}
+                              >
+                                <div className="font-bold text-emerald-400 text-[11px]">
+                                  Série Bronze • Superliga ({currentPastBronzeCarnaval.subgroups.superliga.length} Escolas)
+                                </div>
+                                <div className="text-[10px] text-slate-300 truncate">
+                                  1ª: {currentPastBronzeCarnaval.subgroups.superliga.find((s) => s.rank === 1)?.schoolName || '—'}
+                                </div>
+                              </button>
+                            )}
+                            {currentPastBronzeCarnaval.subgroups.liesb && (
+                              <button
+                                onClick={() => {
+                                  setSubgroupBronzeTab('liesb');
+                                  setExpandedSchoolId(null);
+                                }}
+                                className={`p-2 rounded-xl text-left border transition cursor-pointer text-xs ${
+                                  subgroupBronzeTab === 'liesb'
+                                    ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                                }`}
+                              >
+                                <div className="font-bold text-emerald-400 text-[11px]">
+                                  LIESB ({currentPastBronzeCarnaval.subgroups.liesb.length} Escolas)
+                                </div>
+                                <div className="text-[10px] text-slate-300 truncate">
+                                  1ª: {currentPastBronzeCarnaval.subgroups.liesb.find((s) => s.rank === 1)?.schoolName || '—'}
+                                </div>
+                              </button>
+                            )}
                             {currentPastBronzeCarnaval.subgroups.noite1 && (
                               <button
                                 onClick={() => {
@@ -2221,6 +2265,26 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                                 </div>
                                 <div className="text-[10px] text-slate-300 truncate">
                                   1ª: {currentPastBronzeCarnaval.subgroups.noite2.find((s) => s.rank === 1)?.schoolName || '—'}
+                                </div>
+                              </button>
+                            )}
+                            {currentPastBronzeCarnaval.subgroups.livres && (
+                              <button
+                                onClick={() => {
+                                  setSubgroupBronzeTab('livres');
+                                  setExpandedSchoolId(null);
+                                }}
+                                className={`p-2 rounded-xl text-left border transition cursor-pointer text-xs ${
+                                  subgroupBronzeTab === 'livres'
+                                    ? 'bg-amber-500/20 border-amber-400 text-white'
+                                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                                }`}
+                              >
+                                <div className="font-bold text-amber-400 text-[11px]">
+                                  Grupo C • LIVRES ({currentPastBronzeCarnaval.subgroups.livres.length} Escolas)
+                                </div>
+                                <div className="text-[10px] text-slate-300 truncate">
+                                  1ª: {currentPastBronzeCarnaval.subgroups.livres.find((s) => s.rank === 1)?.schoolName || '—'}
                                 </div>
                               </button>
                             )}
@@ -2328,6 +2392,17 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                                             />
                                           )}
                                           <span className={isUser ? 'text-amber-300' : ''}>{st.schoolName}</span>
+                                          {st.league && subgroupBronzeTab === 'geral' && (
+                                            <span
+                                              className={`text-[10px] px-1.5 py-0.2 rounded border font-bold ${
+                                                st.league === 'LIVRES'
+                                                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                                                  : 'bg-slate-800 text-slate-300 border-slate-700'
+                                              }`}
+                                            >
+                                              {st.league === 'LIVRES' ? 'LIVRES • Grupo C' : st.league}
+                                            </span>
+                                          )}
                                           {st.night && subgroupBronzeTab === 'geral' && (
                                             <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">
                                               {st.night}

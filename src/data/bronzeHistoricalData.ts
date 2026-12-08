@@ -28,6 +28,7 @@ export interface BronzeHistoricalCarnaval {
   subgroups?: {
     noite1?: BronzeStandingRecord[];
     noite2?: BronzeStandingRecord[];
+    superliga?: BronzeStandingRecord[];
     liesb?: BronzeStandingRecord[];
     livres?: BronzeStandingRecord[];
   };
@@ -847,6 +848,128 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: 'Não desfilou (2ª Noite) • Rebaixada para o Grupo de Avaliação'
     }
+  ],
+  2022: [
+    // Série Bronze — Superliga
+    {
+      rank: 1,
+      league: 'Superliga',
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Frevança',
+      promoted: true,
+      statusDescription: 'Campeã (Série Bronze • Superliga) • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      league: 'Superliga',
+      schoolId: 'uniao_cruzmaltina',
+      schoolName: 'União Cruzmaltina',
+      enredo: 'O Meu Coração É a Tua Morada',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Série Bronze • Superliga) • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      league: 'Superliga',
+      schoolId: 'academicos_do_peixe',
+      schoolName: 'Acadêmicos do Peixe',
+      enredo: 'Nós Vamos Invadir Sua Praia',
+      promoted: true,
+      statusDescription: '3ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      league: 'Superliga',
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Furacão... do Meu Samba, Inspiração!',
+      promoted: true,
+      statusDescription: '4ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      league: 'Superliga',
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Uma Viagem Encantada ao Imaginário Infantil',
+      promoted: true,
+      statusDescription: '5ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+    },
+    {
+      rank: 6,
+      league: 'Superliga',
+      schoolId: 'academicos_de_jacarepagua',
+      schoolName: 'Acadêmicos de Jacarepaguá',
+      enredo: 'Okê Caboclo! Salve as Matas do Meu Brasil',
+      promoted: true,
+      statusDescription: '6ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+    },
+    {
+      rank: 7,
+      league: 'Superliga',
+      schoolId: 'guerreiros_tricolores',
+      schoolName: 'Guerreiros Tricolores',
+      enredo: 'Forjados nas Cores do Guerreiro, Nosso Lema É Vencer ou Vencer!',
+      statusDescription: '7ª (Série Bronze • Superliga)'
+    },
+    {
+      rank: 8,
+      league: 'Superliga',
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Lunda Semba - A Voz do Morro Agoniza mas não Morre',
+      statusDescription: '8ª (Série Bronze • Superliga)'
+    },
+    {
+      rank: 9,
+      league: 'Superliga',
+      schoolId: 'academicos_do_jardim_bangu',
+      schoolName: 'Acadêmicos do Jardim Bangu',
+      enredo: 'Entre Lendas, Culturas e Mistérios, Jardim Bangu Desagua Num Rio-mar de Amor',
+      statusDescription: '9ª (Série Bronze • Superliga)'
+    },
+    {
+      rank: 10,
+      league: 'Superliga',
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'Ticuna - As Encatarias do Povo Pescado por Yoi nas Sagradas Águas Vermelhas do Igarapé Eware',
+      statusDescription: '10ª (Série Bronze • Superliga)'
+    },
+    {
+      rank: 11,
+      league: 'Superliga',
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Maria Helena - A Imperatriz da Passarela',
+      statusDescription: '11ª (Série Bronze • Superliga)'
+    },
+    // Grupo C — LIVRES
+    {
+      rank: 1,
+      league: 'LIVRES',
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Ito... nas Asas do Amor, Faz da Vida Melodia',
+      statusDescription: 'Campeã do Grupo C (LIVRES)'
+    },
+    {
+      rank: 2,
+      league: 'LIVRES',
+      schoolId: 'mocidade_do_porto',
+      schoolName: 'Mocidade do Porto',
+      enredo: 'Quiva e Laiá, Itaguaí! Memórias de Uma Cidade Indígena',
+      statusDescription: 'Vice-Campeã do Grupo C (LIVRES)'
+    },
+    {
+      rank: 3,
+      league: 'LIVRES',
+      schoolId: 'uniao_do_vilar_carioca',
+      schoolName: 'União do Vilar Carioca',
+      enredo: 'Da Magia de Um Olhar Surge o Circo no Vilar',
+      statusDescription: '3ª colocada do Grupo C (LIVRES)'
+    }
   ]
 };
 
@@ -1447,6 +1570,130 @@ export const OFFICIAL_BRONZE_HISTORICAL_SUBGROUPS: Record<
         statusDescription: 'Não desfilou (2ª Noite) • Rebaixada para o Grupo de Avaliação'
       }
     ]
+  },
+  2022: {
+    superliga: [
+      {
+        rank: 1,
+        league: 'Superliga',
+        schoolId: 'arrastao_cascadura',
+        schoolName: 'Arrastão de Cascadura',
+        enredo: 'Frevança',
+        promoted: true,
+        statusDescription: 'Campeã (Série Bronze • Superliga) • Subiu para a Série Prata'
+      },
+      {
+        rank: 2,
+        league: 'Superliga',
+        schoolId: 'uniao_cruzmaltina',
+        schoolName: 'União Cruzmaltina',
+        enredo: 'O Meu Coração É a Tua Morada',
+        promoted: true,
+        statusDescription: 'Vice-Campeã (Série Bronze • Superliga) • Subiu para a Série Prata'
+      },
+      {
+        rank: 3,
+        league: 'Superliga',
+        schoolId: 'academicos_do_peixe',
+        schoolName: 'Acadêmicos do Peixe',
+        enredo: 'Nós Vamos Invadir Sua Praia',
+        promoted: true,
+        statusDescription: '3ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+      },
+      {
+        rank: 4,
+        league: 'Superliga',
+        schoolId: 'santa_marta',
+        schoolName: 'Mocidade Unida do Santa Marta',
+        enredo: 'Furacão... do Meu Samba, Inspiração!',
+        promoted: true,
+        statusDescription: '4ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+      },
+      {
+        rank: 5,
+        league: 'Superliga',
+        schoolId: 'academicos_do_dende',
+        schoolName: 'Acadêmicos do Dendê',
+        enredo: 'Uma Viagem Encantada ao Imaginário Infantil',
+        promoted: true,
+        statusDescription: '5ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+      },
+      {
+        rank: 6,
+        league: 'Superliga',
+        schoolId: 'academicos_de_jacarepagua',
+        schoolName: 'Acadêmicos de Jacarepaguá',
+        enredo: 'Okê Caboclo! Salve as Matas do Meu Brasil',
+        promoted: true,
+        statusDescription: '6ª (Série Bronze • Superliga) • Subiu para a Série Prata'
+      },
+      {
+        rank: 7,
+        league: 'Superliga',
+        schoolId: 'guerreiros_tricolores',
+        schoolName: 'Guerreiros Tricolores',
+        enredo: 'Forjados nas Cores do Guerreiro, Nosso Lema É Vencer ou Vencer!',
+        statusDescription: '7ª (Série Bronze • Superliga)'
+      },
+      {
+        rank: 8,
+        league: 'Superliga',
+        schoolId: 'vicente_de_carvalho',
+        schoolName: 'Mocidade de Vicente de Carvalho',
+        enredo: 'Lunda Semba - A Voz do Morro Agoniza mas não Morre',
+        statusDescription: '8ª (Série Bronze • Superliga)'
+      },
+      {
+        rank: 9,
+        league: 'Superliga',
+        schoolId: 'academicos_do_jardim_bangu',
+        schoolName: 'Acadêmicos do Jardim Bangu',
+        enredo: 'Entre Lendas, Culturas e Mistérios, Jardim Bangu Desagua Num Rio-mar de Amor',
+        statusDescription: '9ª (Série Bronze • Superliga)'
+      },
+      {
+        rank: 10,
+        league: 'Superliga',
+        schoolId: 'imperio_ricardense',
+        schoolName: 'Império Ricardense',
+        enredo: 'Ticuna - As Encatarias do Povo Pescado por Yoi nas Sagradas Águas Vermelhas do Igarapé Eware',
+        statusDescription: '10ª (Série Bronze • Superliga)'
+      },
+      {
+        rank: 11,
+        league: 'Superliga',
+        schoolId: 'unidos_de_manguinhos',
+        schoolName: 'Unidos de Manguinhos',
+        enredo: 'Maria Helena - A Imperatriz da Passarela',
+        statusDescription: '11ª (Série Bronze • Superliga)'
+      }
+    ],
+    livres: [
+      {
+        rank: 1,
+        league: 'LIVRES',
+        schoolId: 'boi_da_ilha',
+        schoolName: 'Boi da Ilha do Governador',
+        enredo: 'Ito... nas Asas do Amor, Faz da Vida Melodia',
+        statusDescription: 'Campeã do Grupo C (LIVRES)'
+      },
+      {
+        rank: 2,
+        league: 'LIVRES',
+        schoolId: 'mocidade_do_porto',
+        schoolName: 'Mocidade do Porto',
+        enredo: 'Quiva e Laiá, Itaguaí! Memórias de Uma Cidade Indígena',
+        statusDescription: 'Vice-Campeã do Grupo C (LIVRES)'
+      },
+      {
+        rank: 3,
+        league: 'LIVRES',
+        schoolId: 'uniao_do_vilar_carioca',
+        schoolName: 'União do Vilar Carioca',
+        enredo: 'Da Magia de Um Olhar Surge o Circo no Vilar',
+        statusDescription: '3ª colocada do Grupo C (LIVRES)'
+      }
+    ]
   }
 };
 
@@ -1457,7 +1704,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2026: 'Carnaval de 2026: O desfile ocorreu em duas noites e as 3 últimas colocadas de cada noite foram rebaixadas para o Grupo de Avaliação (motivo pelo qual a 14ª colocada Flor da Mina do Andaraí foi rebaixada enquanto a 15ª colocada Unidos da Villa Rica permaneceu). As 5 primeiras colocadas subiram para a Série Prata.',
   2025: 'Carnaval de 2025: O desfile ocorreu em duas noites, com União do Parque Curicica campeã geral e Lins Imperial vice-campeã geral. As 2 melhores colocadas de cada noite subiram para a Série Prata (União do Parque Curicica, Lins Imperial, Acadêmicos do Dendê e Siri de Ramos) e as 3 piores de cada noite foram rebaixadas para o Grupo de Avaliação.',
   2024: 'Carnaval de 2024: As 2 primeiras colocadas de cada noite subiram para a Série Prata — Boi da Ilha do Governador (campeã geral), Império de Nova Iguaçu (vice-campeã geral), Alegria do Vilar e Chatuba de Mesquita. As 3 últimas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Unidos de São Cristóvão, que não desfilou).',
-  2023: 'Carnaval de 2023: O desfile ocorreu em duas noites, com Fla Manguaça campeã geral e Tubarão de Mesquita vice-campeã geral. As 2 primeiras colocadas de cada noite e a terceira melhor colocada subiram para a Série Prata (Fla Manguaça, Tubarão de Mesquita, Unidos da Barra da Tijuca, Concentra Imperial e Feitiço Carioca). As 2 últimas colocadas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Império de Petrópolis, que não desfilou).'
+  2023: 'Carnaval de 2023: O desfile ocorreu em duas noites, com Fla Manguaça campeã geral e Tubarão de Mesquita vice-campeã geral. As 2 primeiras colocadas de cada noite e a terceira melhor colocada subiram para a Série Prata (Fla Manguaça, Tubarão de Mesquita, Unidos da Barra da Tijuca, Concentra Imperial e Feitiço Carioca). As 2 últimas colocadas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Império de Petrópolis, que não desfilou).',
+  2022: 'Carnaval de 2022: Houve dois desfiles na Quarta Divisão — o primeiro organizado pela Superliga (Série Bronze), onde as 6 primeiras colocadas subiram para a Série Prata (Arrastão de Cascadura, União Cruzmaltina, Acadêmicos do Peixe, Mocidade Unida do Santa Marta, Acadêmicos do Dendê e Acadêmicos de Jacarepaguá), e o segundo chamado de Grupo C, organizado pela LIVRES, com 3 escolas participantes (vencido pelo Boi da Ilha do Governador). Não houve rebaixamento nesse ano.'
 };
 
 /**
