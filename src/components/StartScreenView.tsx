@@ -23,11 +23,14 @@ import {
   Coins,
   Heart,
   RotateCcw,
-  AlertTriangle
+  AlertTriangle,
+  Scissors
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { SchoolCreationEditor } from './SchoolCreationEditor';
 import { CreateMirimSchoolParams, MirimSchool } from '../types/mirim';
+import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
+import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
 
 interface StartScreenViewProps {
   currentYear: number;
@@ -41,6 +44,7 @@ interface StartScreenViewProps {
   onStartGame: (selectedSchoolId: string | null, managerName: string, customSchool?: School) => void;
   onCreateMirimFromStart?: (params: CreateMirimSchoolParams, managerName: string) => void;
   onResetSave?: () => void;
+  onOpenPavilhaoAtelie?: (schoolId?: string) => void;
   initialSchoolId?: string | null;
   initialSpectator?: boolean;
   initialMode?: 'manage' | 'create' | 'spectator';
@@ -58,6 +62,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
   onStartGame,
   onCreateMirimFromStart,
   onResetSave,
+  onOpenPavilhaoAtelie,
   initialSchoolId = null,
   initialSpectator = false,
   initialMode
@@ -452,17 +457,25 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                             : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
                         }`}
                       >
-                        {/* School Color Emblem */}
-                        <div
-                          className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shadow border flex-shrink-0"
-                          style={{
-                            backgroundColor: school.colors.primary,
-                            color: school.colors.text,
-                            borderColor: school.colors.border || '#fff'
-                          }}
-                        >
-                          {cleanSchoolName(school).charAt(0)}
-                        </div>
+                        {/* School Pavilhão or Color Emblem */}
+                        {getActiveSchoolPavilhaoImage(school) ? (
+                          <SchoolPavilhaoBadge
+                            school={school}
+                            size="sm"
+                            className="w-12 h-8 rounded-lg"
+                          />
+                        ) : (
+                          <div
+                            className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shadow border flex-shrink-0"
+                            style={{
+                              backgroundColor: school.colors.primary,
+                              color: school.colors.text,
+                              borderColor: school.colors.border || '#fff'
+                            }}
+                          >
+                            {cleanSchoolName(school).charAt(0)}
+                          </div>
+                        )}
 
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex items-center justify-between gap-1">
@@ -535,6 +548,32 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                         <div className="text-[11px] text-slate-300 font-medium">
                           Fundação: {currentSchool.foundationYear} • Bairro: {currentSchool.neighborhood}
                         </div>
+                        {getActiveSchoolPavilhaoImage(currentSchool) && (
+                          <div className="pt-2 flex justify-center">
+                            <SchoolPavilhaoBadge
+                              school={currentSchool}
+                              size="lg"
+                              showEmbroideredTag
+                              onClick={() => onOpenPavilhaoAtelie?.(currentSchool.id)}
+                            />
+                          </div>
+                        )}
+                        {onOpenPavilhaoAtelie && (
+                          <div className="pt-1.5 flex justify-center">
+                            <button
+                              type="button"
+                              onClick={() => onOpenPavilhaoAtelie(currentSchool.id)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/50 hover:bg-black/70 text-amber-300 border border-amber-400/40 text-[11px] font-bold transition cursor-pointer"
+                            >
+                              <Scissors className="w-3.5 h-3.5 text-amber-400" />
+                              <span>
+                                {getActiveSchoolPavilhaoImage(currentSchool)
+                                  ? 'Editar Pavilhão Bordado'
+                                  : 'Enviar & Bordar Pavilhão'}
+                              </span>
+                            </button>
+                          </div>
+                        )}
                       </div>
 
                       {/* Enredo Preview */}

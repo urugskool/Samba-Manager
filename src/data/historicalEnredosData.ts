@@ -324,7 +324,37 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_do_dende: 'Na Beleza das Flores e no Brilho das Cores, Mulheres Guerreiras do Nosso Brasil',
     lins_imperial: 'Jovelina, A Pérola Negra do Samba!',
     uniao_cruzmaltina: 'São Januário, a Força de um povo',
-    forca_jovem: 'São Januário, a Força de um povo'
+    forca_jovem: 'São Januário, a Força de um povo',
+    // Série Bronze 2024 (1ª Noite e 2ª Noite)
+    imperio_nova_iguacu: 'O tigre da a sorte grande. Aposta!',
+    alegria_do_vilar: 'Para Sempre Jorge Lafond',
+    unidos_de_cosmos: 'A revolução da bicharada',
+    bangay: 'A lendária ilha e o reino perdido',
+    imperio_ricardense: 'Oxi - Patativa do Assaré: um poema de amor ao Nordeste',
+    raca_rubro_negra: 'Kizomba, Festa da Raça',
+    villa_rica: 'Mulheres do Brasil!',
+    unidos_da_villa_rica: 'Mulheres do Brasil!',
+    imperio_bras_de_pina: 'No olhar de um menino, o esplendor dos Rouxinóis',
+    gato_de_bonsucesso: 'Abre-te, Sésamo!',
+    rosa_de_ouro: 'Bahia! E povo na rua cantando... É feito uma reza, uma ritual',
+    mocidade_cidade_de_deus: 'Sou Mocidade, sou romeiro. Meu padroeiro é santo casamenteiro!',
+    mocidade_unida_da_cidade_de_deus: 'Sou Mocidade, sou romeiro. Meu padroeiro é santo casamenteiro!',
+    dificil_e_o_nome: 'A grande estrela, o Sol',
+    boi_da_ilha: 'Boi, bonito e barato',
+    chatuba: 'Estava a toa na vida, minha Chatuba chamou! Para ver o circo passar cantando coisas de amor...',
+    chatuba_de_mesquita: 'Estava a toa na vida, minha Chatuba chamou! Para ver o circo passar cantando coisas de amor...',
+    curicica: 'Lendas, mistérios e magias! Não creio, mas... sei lá né?',
+    uniao_do_parque_curicica: 'Lendas, mistérios e magias! Não creio, mas... sei lá né?',
+    vicente_de_carvalho: 'Morena, menina danada, minha mulata apaixonada!',
+    cabucu: 'Será que sempre deu camelo na cabeça?',
+    unidos_do_cabucu: 'Será que sempre deu camelo na cabeça?',
+    imperadores_rubro_negros: 'É lixo, é resto, é trapo, resíduo, mulambo, farrapo: reciclar é a magia de renascer!',
+    academicos_do_peixe: 'Não me leva mal, hoje é carnaval!',
+    siri_de_ramos: 'Doce infância',
+    academicos_do_jardim_bangu: 'Flores, um culto aos deuses!',
+    guerreiros_tricolores: 'Guerreiros do destino. A história de um ideal além dos tempos',
+    tpm_madureira: 'Lugar de mulher é onde ela quiser!',
+    turma_da_paz_de_madureira: 'Lugar de mulher é onde ela quiser!'
   },
   2023: {
     // Grupo Especial 2023
@@ -426,7 +456,35 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     siri_de_ramos: 'Personalidade mulher',
     mensageiros_da_paz: 'Contos e resistência de um povo',
     garras_do_tigre: 'Belém do Pará - Um show de brasilidade',
-    academia_niteroi_de_samba: 'A alegria que renasce das cinzas'
+    academia_niteroi_de_samba: 'A alegria que renasce das cinzas',
+
+    // Série Bronze 2023 (1ª e 2ª Noites)
+    tubarao_mesquita: 'Levanta Baixada! Samba Sua Arte!',
+    unidos_da_barra_da_tijuca: 'Icamiabas',
+    feitico_carioca: 'Xoroquê',
+    imperadores_rubro_negros: 'Nunes, o Rei das Grandes Decisões',
+    vicente_de_carvalho: 'Brasil - Meu País Tropical',
+    mocidade_de_vicente_de_carvalho: 'Brasil - Meu País Tropical',
+    mocidade_cidade_de_deus: 'Das Lavouras da África Ancestral à Economia Informal do Brasil Imperial - "Trabáiaaa, Trabáiaaa, Negôôô..."',
+    mocidade_unida_da_cidade_de_deus: 'Das Lavouras da África Ancestral à Economia Informal do Brasil Imperial - "Trabáiaaa, Trabáiaaa, Negôôô..."',
+    cabucu: 'Noca da Portela e Todos os Sambas de Leopoldina à Sapucaí',
+    unidos_do_cabucu: 'Noca da Portela e Todos os Sambas de Leopoldina à Sapucaí',
+    gato_de_bonsucesso: 'Fé - Move a Maré do Meu Destino',
+    guerreiros_tricolores: 'Herdeiros de Chico Guanabara',
+    unidos_da_vila_kennedy: 'Que Rei Sou Eu? Que Rei É você? Na Terra da Folia, Quem Manda É a Alegria',
+    unidos_de_manguinhos: 'Ìràwò Quilombo Manguinhos: Aqui Brilham Nossas Estrelas',
+    fla_manguaca: 'Os Orixás Te Recebem em Festa... Rogai Por Nós, São Judas Tadeu',
+    concentra_imperial: 'Çape-Tyba',
+    villa_rica: 'Ouro Negro',
+    unidos_da_villa_rica: 'Ouro Negro',
+    academicos_do_jardim_bangu: 'Dandara - O Preço da Liberdade',
+    bangay: 'Yabás - Grandes Rainhas Afro-Brasileiras',
+    imperio_ricardense: 'Kianga - O Eterno Pôr do Sol',
+    chatuba: 'Eis o Malandro Dicró pela Lapa Outra Vez...',
+    chatuba_de_mesquita: 'Eis o Malandro Dicró pela Lapa Outra Vez...',
+    dificil_e_o_nome: 'Escrava Anastácia',
+    boi_da_ilha: 'Eu Tenho Um Segredo: O Olhar É a Chave do Meu Mundo',
+    unidos_do_cabral: 'Doçura, Firmeza e Bravura... 70 Anos de Um Cabral Cheio de Histórias pra Contar!'
   },
   2022: {
     // Grupo Especial 2022
@@ -6602,6 +6660,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('bangay')) return 'bangay';
     if (id.includes('imperio_ricardense')) return 'imperio_ricardense';
     if (id.includes('gato_de_bonsucesso')) return 'gato_de_bonsucesso';
+    if (id.includes('guerreiros_tricolores')) return 'guerreiros_tricolores';
+    if (id.includes('tpm_madureira') || id.includes('turma_da_paz')) return 'tpm_madureira';
+    if (id.includes('unidos_do_cabral')) return 'unidos_do_cabral';
+    if (id.includes('imperio_petropolis') || id.includes('imperio_de_petropolis')) return 'imperio_petropolis';
     return id;
   }
   if (!rawName) return '';
@@ -6872,6 +6934,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('império de brás de pina') || n.includes('imperio de bras de pina')) return 'imperio_bras_de_pina';
   if (n.includes('leão de quintino') || n.includes('leao de quintino') || n.includes('leão da zona oeste') || n.includes('leao da zona oeste')) return 'leao_zona_oeste';
   if (n.includes('acadêmicos do recreio') || n.includes('academicos do recreio')) return 'academicos_do_recreio';
+  if (n.includes('guerreiros tricolores')) return 'guerreiros_tricolores';
+  if (n.includes('turma da paz')) return 'tpm_madureira';
+  if (n.includes('unidos do cabral')) return 'unidos_do_cabral';
+  if (n.includes('império de petrópolis') || n.includes('imperio de petropolis')) return 'imperio_petropolis';
   return '';
 }
 

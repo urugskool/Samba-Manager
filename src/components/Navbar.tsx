@@ -30,11 +30,14 @@ import {
   Newspaper,
   ArrowLeftRight,
   HardDrive,
-  GraduationCap
+  GraduationCap,
+  Flag
 } from 'lucide-react';
 import { SeasonCycleService } from '../services/seasonCycleService';
 import { SeasonMonthId } from '../types/seasonCycle';
 import { soundService } from '../services/soundService';
+import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
+import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
 
 interface NavbarProps {
   currentYear: number;
@@ -62,6 +65,7 @@ interface NavbarProps {
   onOpenNewsPortal?: () => void;
   onOpenTransferHistory?: () => void;
   onOpenSaveModal?: () => void;
+  onOpenPavilhaoAtelie?: () => void;
 }
 
 interface NavbarTabItem {
@@ -99,7 +103,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenLiesaRanking,
   onOpenNewsPortal,
   onOpenTransferHistory,
-  onOpenSaveModal
+  onOpenSaveModal,
+  onOpenPavilhaoAtelie
 }) => {
   const [showResetConfirm, setShowResetConfirm] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
@@ -223,16 +228,25 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* User School or Spectator Info */}
           {userSchool && !isSpectatorMode ? (
             <div className="flex items-center gap-2 sm:gap-3 bg-slate-900/90 border border-slate-800 rounded-xl px-2 sm:px-3 py-1 sm:py-1.5 shadow-inner max-w-[200px] sm:max-w-none">
-              <div
-                className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center font-bold text-xs shadow shrink-0"
-                style={{
-                  backgroundColor: userSchool.colors.primary,
-                  color: userSchool.colors.text,
-                  border: `1.5px solid ${userSchool.colors.border || '#fff'}`
-                }}
-              >
-                {cleanSchoolName(userSchool).charAt(0)}
-              </div>
+              {getActiveSchoolPavilhaoImage(userSchool) ? (
+                <SchoolPavilhaoBadge
+                  school={userSchool}
+                  size="xs"
+                  onClick={onOpenPavilhaoAtelie}
+                  title="Clique para abrir o Ateliê do Pavilhão Bordado"
+                />
+              ) : (
+                <div
+                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center font-bold text-xs shadow shrink-0"
+                  style={{
+                    backgroundColor: userSchool.colors.primary,
+                    color: userSchool.colors.text,
+                    border: `1.5px solid ${userSchool.colors.border || '#fff'}`
+                  }}
+                >
+                  {cleanSchoolName(userSchool).charAt(0)}
+                </div>
+              )}
 
               <div className="text-left min-w-0">
                 <div className="flex items-center gap-1">
@@ -313,6 +327,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               {voiceEnabled ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
               <span className="hidden lg:inline">Voz Apuração</span>
             </button>
+
+            {/* Ateliê de Pavilhões Bordados quick access button */}
+            {onOpenPavilhaoAtelie && (
+              <button
+                onClick={onOpenPavilhaoAtelie}
+                title="Ateliê de Pavilhões • Enviar bandeira e gerar versão bordada de cada escola"
+                className="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500/20 to-rose-500/15 hover:from-amber-500/30 hover:to-rose-500/25 text-amber-200 hover:text-white border border-amber-400/40 transition items-center gap-1.5 text-xs font-bold cursor-pointer shadow-sm"
+              >
+                <Flag className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden xl:inline">Pavilhões</span>
+              </button>
+            )}
 
             {/* Ranking LIESA quick access button */}
             {onOpenLiesaRanking && (
@@ -590,6 +616,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Gerenciador de Saves (IndexedDB)</span>
+                </button>
+              )}
+
+              {onOpenPavilhaoAtelie && (
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenPavilhaoAtelie();
+                  }}
+                  className="py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Flag className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Pavilhões</span>
                 </button>
               )}
 

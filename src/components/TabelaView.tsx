@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { School, DivisionId, YearHistory } from '../types/carnaval';
 import { QUESITOS, getSchoolConsolidatedStats, INITIAL_HISTORY } from '../data/carnavalData';
-import { Trophy, History, Shield, ArrowUp, ArrowDown, Star, ChevronDown, ChevronUp, RefreshCw, Crown, BookOpen } from 'lucide-react';
+import { Trophy, History, Shield, ArrowUp, ArrowDown, Star, ChevronDown, ChevronUp, RefreshCw, Crown, BookOpen, Flag, Scissors, Sparkles } from 'lucide-react';
 import {
   cleanSchoolName,
   getSchoolCorporateName,
@@ -10,6 +10,8 @@ import {
   getSchoolCalledName
 } from '../utils/schoolNameUtils';
 import { getSchoolHistoricalEnredosList, getHistoricalEnredo } from '../data/historicalEnredosData';
+import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
+import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
 
 interface TabelaViewProps {
   currentYear: number;
@@ -23,6 +25,7 @@ interface TabelaViewProps {
   history: YearHistory[];
   onReactivateSchool?: (schoolId: string) => void;
   onOpenLiesaRanking?: () => void;
+  onOpenPavilhaoAtelie?: (schoolId?: string) => void;
 }
 
 export const TabelaView: React.FC<TabelaViewProps> = ({
@@ -36,7 +39,8 @@ export const TabelaView: React.FC<TabelaViewProps> = ({
   userSchool,
   history,
   onReactivateSchool,
-  onOpenLiesaRanking
+  onOpenLiesaRanking,
+  onOpenPavilhaoAtelie
 }) => {
   const [selectedDivision, setSelectedDivision] = useState<DivisionId | 'inativas'>('especial');
   const [activeTab, setActiveTab] = useState<'current' | 'history'>('current');
@@ -285,29 +289,44 @@ export const TabelaView: React.FC<TabelaViewProps> = ({
           </p>
         </div>
 
-        {/* View Switcher: Current Table vs Historical Record */}
-        <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
-          <button
-            onClick={() => setActiveTab('current')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
-              activeTab === 'current'
-                ? 'bg-amber-500 text-slate-950 font-black'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            Tabela Atual {currentYear}
-          </button>
-          <button
-            onClick={() => setActiveTab('history')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
-              activeTab === 'history'
-                ? 'bg-amber-500 text-slate-950 font-black'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <History className="w-3.5 h-3.5" />
-            <span>Temporadas ({history.length})</span>
-          </button>
+        {/* View Switcher: Current Table vs Historical Record + Ateliê de Pavilhões */}
+        <div className="flex flex-wrap items-center gap-2">
+          {onOpenPavilhaoAtelie && (
+            <button
+              type="button"
+              onClick={() => onOpenPavilhaoAtelie(userSchool?.id)}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-rose-500/15 hover:from-amber-500/30 hover:to-rose-500/25 text-amber-200 border border-amber-400/40 text-xs font-black transition flex items-center gap-1.5 cursor-pointer shadow-sm"
+            >
+              <Scissors className="w-3.5 h-3.5 text-amber-300" />
+              <span>Ateliê de Pavilhões</span>
+              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-mono">
+                {allSchools.filter((s) => Boolean(getActiveSchoolPavilhaoImage(s))).length}
+              </span>
+            </button>
+          )}
+          <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+            <button
+              onClick={() => setActiveTab('current')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
+                activeTab === 'current'
+                  ? 'bg-amber-500 text-slate-950 font-black'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              Tabela Atual {currentYear}
+            </button>
+            <button
+              onClick={() => setActiveTab('history')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                activeTab === 'history'
+                  ? 'bg-amber-500 text-slate-950 font-black'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <History className="w-3.5 h-3.5" />
+              <span>Temporadas ({history.length})</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -554,13 +573,25 @@ export const TabelaView: React.FC<TabelaViewProps> = ({
                         {index + 1}
                       </div>
 
-                      <div
-                        className="w-4 h-4 rounded-full border flex-shrink-0"
-                        style={{
-                          backgroundColor: school.colors.primary,
-                          borderColor: school.colors.border || '#fff'
-                        }}
-                      />
+                      {getActiveSchoolPavilhaoImage(school) ? (
+                        <SchoolPavilhaoBadge
+                          school={school}
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenPavilhaoAtelie?.(school.id);
+                          }}
+                          title={`Pavilhão Bordado de ${cleanSchoolName(school)} — clique para editar`}
+                        />
+                      ) : (
+                        <div
+                          className="w-4 h-4 rounded-full border flex-shrink-0"
+                          style={{
+                            backgroundColor: school.colors.primary,
+                            borderColor: school.colors.border || '#fff'
+                          }}
+                        />
+                      )}
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -687,6 +718,75 @@ export const TabelaView: React.FC<TabelaViewProps> = ({
                             </div>
                           )}
                         </div>
+                      </div>
+
+                      {/* Pavilhão Oficial da Escola (Original + Versão Bordado/Artesanato) */}
+                      <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {getActiveSchoolPavilhaoImage(school) ? (
+                            <div className="flex items-center gap-2 shrink-0">
+                              <SchoolPavilhaoBadge
+                                school={school}
+                                size="lg"
+                                showEmbroideredTag
+                                onClick={() => onOpenPavilhaoAtelie?.(school.id)}
+                              />
+                              {school.customPavilhaoOriginal && school.customPavilhaoEmbroidered && (
+                                <div className="hidden md:block space-y-1">
+                                  <span className="text-[9px] text-slate-500 uppercase font-bold block">Original</span>
+                                  <img
+                                    src={school.customPavilhaoOriginal}
+                                    alt={`Original ${cleanSchoolName(school)}`}
+                                    referrerPolicy="no-referrer"
+                                    className="w-16 aspect-[3/2] rounded-lg object-cover border border-slate-700"
+                                  />
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div
+                              className="w-20 aspect-[3/2] rounded-lg border-2 border-dashed flex flex-col items-center justify-center shrink-0 text-slate-400"
+                              style={{
+                                backgroundColor: `${school.colors.primary}20`,
+                                borderColor: school.colors.border || '#475569'
+                              }}
+                            >
+                              <Flag className="w-4 h-4 text-amber-400/80" />
+                              <span className="text-[8px] font-bold uppercase mt-0.5">Pavilhão</span>
+                            </div>
+                          )}
+
+                          <div className="min-w-0 space-y-0.5">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="text-[11px] font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
+                                <Sparkles className="w-3 h-3" />
+                                Pavilhão Oficial (Bordado / Artesanato)
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-slate-400 leading-snug">
+                              {getActiveSchoolPavilhaoImage(school)
+                                ? `Pavilhão cadastrado e bordado artesanalmente${
+                                    school.customPavilhaoUpdatedAt ? ` em ${school.customPavilhaoUpdatedAt}` : ''
+                                  }.`
+                                : `Envie a imagem da bandeira de ${cleanSchoolName(school)} para gerar a versão estilo bordado/artesanato.`}
+                            </p>
+                          </div>
+                        </div>
+
+                        {onOpenPavilhaoAtelie && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenPavilhaoAtelie(school.id)}
+                            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black transition flex items-center gap-1.5 cursor-pointer shrink-0 self-start sm:self-center shadow-md shadow-amber-500/20"
+                          >
+                            <Scissors className="w-3.5 h-3.5" />
+                            <span>
+                              {getActiveSchoolPavilhaoImage(school)
+                                ? 'Editar / Trocar Bordado'
+                                : 'Enviar & Bordar Pavilhão'}
+                            </span>
+                          </button>
+                        )}
                       </div>
 
                       {/* Quadro Histórico de Títulos e Glórias */}

@@ -61,6 +61,12 @@ import { DemonstrativoFinanceiroService } from './services/demonstrativoFinancei
 import { EscolasMirinsView, MirimSubTab } from './components/EscolasMirinsView';
 import { MirimService } from './services/mirimService';
 import { CreateMirimSchoolParams, MirimParadeSlotId, MirimSchool } from './types/mirim';
+import { PavilhaoAtelieModal } from './components/PavilhaoAtelieModal';
+import {
+  pavilhaoStorageService,
+  applyPavilhoesToSchools,
+  StoredPavilhaoRecord
+} from './services/pavilhaoStorageService';
 
 import { Sparkles, Trophy, CheckCircle, AlertTriangle, Info, Dices, Lock, Calendar, ChevronRight } from 'lucide-react';
 
@@ -936,6 +942,10 @@ export default function App() {
     return NewsService.loadNews(currentYear, schools);
   });
 
+  // Ateliê de Pavilhões Bordados (Upload + Versão Artesanal por Escola)
+  const [isPavilhaoModalOpen, setIsPavilhaoModalOpen] = useState<boolean>(false);
+  const [pavilhaoModalSchoolId, setPavilhaoModalSchoolId] = useState<string | null>(null);
+
   // Notifications Toast
   const [toastMessage, setToastMessage] = useState<{
     text: string;
@@ -988,6 +998,75 @@ export default function App() {
   const generateScores = useCallback(() => {
     showToast('As notas serão geradas individualmente quando os desfiles forem concluídos.', 'info');
   }, [showToast]);
+
+  // Hidratar pavilhões bordados persistidos no IndexedDB ao inicializar
+  useEffect(() => {
+    let active = true;
+    pavilhaoStorageService.getAllPavilhoesMap().then((map) => {
+      if (!active || Object.keys(map).length === 0) return;
+      setSchools((prev) => applyPavilhoesToSchools(prev, map));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleOpenPavilhaoAtelie = useCallback((schoolId?: string | null) => {
+    setPavilhaoModalSchoolId(schoolId || userSchoolId || null);
+    setIsPavilhaoModalOpen(true);
+  }, [userSchoolId]);
+
+  const handleSaveSchoolPavilhao = useCallback(
+    async (record: StoredPavilhaoRecord) => {
+      await pavilhaoStorageService.savePavilhao(record);
+      setSchools((prev) =>
+        prev.map((s) =>
+          s.id === record.schoolId
+            ? {
+                ...s,
+                customPavilhaoOriginal: record.originalDataUrl,
+                customPavilhaoEmbroidered: record.embroideredDataUrl,
+                customPavilhaoStyle: record.style,
+                customPavilhaoActiveView: record.activeView,
+                customPavilhaoUpdatedAt: record.updatedAt
+              }
+            : s
+        )
+      );
+      const target = schools.find((s) => s.id === record.schoolId);
+      showToast(
+        `Pavilhão bordado de ${target ? cleanSchoolName(target) : 'escola'} salvo com sucesso!`,
+        'success'
+      );
+    },
+    [schools, showToast]
+  );
+
+  const handleRemoveSchoolPavilhao = useCallback(
+    async (schoolId: string) => {
+      await pavilhaoStorageService.removePavilhao(schoolId);
+      setSchools((prev) =>
+        prev.map((s) =>
+          s.id === schoolId
+            ? {
+                ...s,
+                customPavilhaoOriginal: undefined,
+                customPavilhaoEmbroidered: undefined,
+                customPavilhaoStyle: undefined,
+                customPavilhaoActiveView: undefined,
+                customPavilhaoUpdatedAt: undefined
+              }
+            : s
+        )
+      );
+      const target = schools.find((s) => s.id === schoolId);
+      showToast(
+        `Pavilhão personalizado de ${target ? cleanSchoolName(target) : 'escola'} removido.`,
+        'info'
+      );
+    },
+    [schools, showToast]
+  );
 
   // Save game state to localStorage
   // Serialização do estado global do jogo para persistência
@@ -1056,11 +1135,19 @@ export default function App() {
     };
   }, [schools, userSchoolId, isSpectatorMode, currentYear, currentSeasonMonth]);
 
-  // Persistência síncrona de fallback no localStorage
+  // Persistência síncrona de fallback no localStorage (pavilhões pesados ficam no IndexedDB dedicado)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentGameState));
+        const lightweightState = {
+          ...currentGameState,
+          schools: currentGameState.schools.map((s) => ({
+            ...s,
+            customPavilhaoOriginal: undefined,
+            customPavilhaoEmbroidered: undefined
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lightweightState));
       } catch (err) {
         console.warn('[LocalStorage warning]', err);
       }
@@ -1098,6 +1185,11 @@ export default function App() {
 
       if (Array.isArray(loadedState.schools) && loadedState.schools.length > 0) {
         setSchools(sanitizedLoadedSchools);
+        pavilhaoStorageService.getAllPavilhoesMap().then((map) => {
+          if (Object.keys(map).length > 0) {
+            setSchools((prev) => applyPavilhoesToSchools(prev, map));
+          }
+        });
       }
       if (typeof loadedState.currentYear === 'number') {
         setCurrentYear(loadedState.currentYear);
@@ -1640,6 +1732,11 @@ export default function App() {
     const novoJogo = criarNovoJogo(schoolId || '');
     const sanitizedFreshSchools = sanitizeSchoolsData(novoJogo.escolas as School[], schoolId, 2027);
     setSchools(sanitizedFreshSchools);
+    pavilhaoStorageService.getAllPavilhoesMap().then((map) => {
+      if (Object.keys(map).length > 0) {
+        setSchools((prev) => applyPavilhoesToSchools(prev, map));
+      }
+    });
     setCurrentYear(2027);
     setUserSchoolId(schoolId);
     setIsSpectatorMode(!schoolId);
@@ -2254,9 +2351,18 @@ export default function App() {
           onStartGame={handleStartGame}
           onCreateMirimFromStart={handleCreateMirimFromStart}
           onResetSave={() => handleRestartNewSave(null, managerName)}
+          onOpenPavilhaoAtelie={handleOpenPavilhaoAtelie}
           initialSchoolId={userSchoolId}
           initialSpectator={isSpectatorMode}
           initialMode={startScreenInitialMode}
+        />
+        <PavilhaoAtelieModal
+          isOpen={isPavilhaoModalOpen}
+          onClose={() => setIsPavilhaoModalOpen(false)}
+          schools={schools}
+          initialSchoolId={pavilhaoModalSchoolId}
+          onSaveSchoolPavilhao={handleSaveSchoolPavilhao}
+          onRemoveSchoolPavilhao={handleRemoveSchoolPavilhao}
         />
         {/* Floating Notification Toast */}
         {toastMessage && (
@@ -2312,6 +2418,7 @@ export default function App() {
         onOpenNewsPortal={() => setIsNewsModalOpen(true)}
         onOpenTransferHistory={() => setIsTransferHistoryModalOpen(true)}
         onOpenSaveModal={() => setIsSaveModalOpen(true)}
+        onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchoolId)}
       />
 
       {/* Main Workspace */}
@@ -2334,6 +2441,7 @@ export default function App() {
             onOpenSeasonCycleModal={() => setIsSeasonCycleModalOpen(true)}
             onAdvanceMonth={handleAdvanceSeasonMonth}
             onOpenNewsPortal={() => setIsNewsModalOpen(true)}
+            onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
           />
         )}
 
@@ -2426,6 +2534,7 @@ export default function App() {
             onShowMessage={showToast}
             onOpenNewsPortal={() => setIsNewsModalOpen(true)}
             onOpenTransferHistory={() => setIsTransferHistoryModalOpen(true)}
+            onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
             currentYear={currentYear}
             currentSeasonMonth={currentSeasonMonth}
           />
@@ -2637,6 +2746,7 @@ export default function App() {
             history={history}
             onReactivateSchool={handleReactivateSchool}
             onOpenLiesaRanking={() => setIsLiesaModalOpen(true)}
+            onOpenPavilhaoAtelie={handleOpenPavilhaoAtelie}
           />
         )}
       </main>
@@ -2732,6 +2842,16 @@ export default function App() {
         currentGameState={currentGameState}
         currentMetadata={currentSaveMetadata}
         onLoadGame={handleLoadGameFromSave}
+      />
+
+      {/* Ateliê de Pavilhões Bordados (Todas as Escolas) */}
+      <PavilhaoAtelieModal
+        isOpen={isPavilhaoModalOpen}
+        onClose={() => setIsPavilhaoModalOpen(false)}
+        schools={schools}
+        initialSchoolId={pavilhaoModalSchoolId}
+        onSaveSchoolPavilhao={handleSaveSchoolPavilhao}
+        onRemoveSchoolPavilhao={handleRemoveSchoolPavilhao}
       />
     </div>
   );

@@ -705,6 +705,10 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('arame de ricardo') || raw.includes('arame_de_ricardo')) return 'arame_de_ricardo';
   if (raw.includes('raça rubro') || raw.includes('raca rubro') || raw.includes('raca_rubro_negra')) return 'raca_rubro_negra';
   if (raw.includes('acadêmicos de jacarepaguá') || raw.includes('academicos de jacarepagua') || raw.includes('academicos_de_jacarepagua')) return 'academicos_de_jacarepagua';
+  if (raw.includes('guerreiros tricolores') || raw.includes('guerreiros_tricolores')) return 'guerreiros_tricolores';
+  if (raw.includes('turma da paz') || raw.includes('tpm_madureira')) return 'tpm_madureira';
+  if (raw.includes('unidos do cabral') || raw.includes('unidos_do_cabral')) return 'unidos_do_cabral';
+  if (raw.includes('império de petrópolis') || raw.includes('imperio de petropolis') || raw.includes('imperio_petropolis')) return 'imperio_petropolis';
   return (schoolId || '').toLowerCase().trim();
 }
 

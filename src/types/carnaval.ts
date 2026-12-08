@@ -314,6 +314,11 @@ export interface School {
   symbol: string;
   customSymbolPhoto?: string; // Foto real ou capturada pela câmera do símbolo oficial da agremiação
   customSymbolDate?: string; // Data em que o símbolo oficial personalizado foi registrado
+  customPavilhaoOriginal?: string; // Imagem original enviada do pavilhão/bandeira da escola
+  customPavilhaoEmbroidered?: string; // Versão gerada estilo bordado/artesanato do pavilhão
+  customPavilhaoStyle?: 'bordado_cetim' | 'ponto_cruz' | 'aplique_feltro' | 'bordado_paete';
+  customPavilhaoActiveView?: 'embroidered' | 'original'; // Qual versão exibir no jogo (padrão: bordado)
+  customPavilhaoUpdatedAt?: string; // Data/hora da última atualização do pavilhão
   flagPattern?: 'raios_16' | 'raios_8' | 'raios_24' | 'raios_ondulados' | 'faixa_diagonal' | 'faixa_diagonal_dupla' | 'cruz' | 'losango' | 'faixas_horizontais' | 'faixas_verticais' | 'quatro_quadrantes' | 'bicolor_meio' | 'circulos_concentricos' | 'estrelas_espalhadas';
   flagEmblemStyle?: 'circulo' | 'escudo' | 'losango' | 'coroa' | 'estrela' | 'nenhum';
   division: DivisionId;

@@ -31,10 +31,14 @@ import {
   ClipboardCheck,
   Navigation,
   Radio,
-  ExternalLink
+  ExternalLink,
+  Flag,
+  Scissors
 } from 'lucide-react';
 import { SeasonMonthId } from '../types/seasonCycle';
 import { SEASON_PERIODS, SeasonCycleService } from '../services/seasonCycleService';
+import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
+import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
 
 interface DashboardViewProps {
   school: School;
@@ -53,6 +57,7 @@ interface DashboardViewProps {
   onOpenSeasonCycleModal?: () => void;
   onAdvanceMonth?: (targetMonth?: SeasonMonthId) => void;
   onOpenNewsPortal?: () => void;
+  onOpenPavilhaoAtelie?: () => void;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -71,7 +76,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   currentMonth = 'marco',
   onOpenSeasonCycleModal,
   onAdvanceMonth,
-  onOpenNewsPortal
+  onOpenNewsPortal,
+  onOpenPavilhaoAtelie
 }) => {
   const stats = getSchoolConsolidatedStats(school);
   const currentPeriod = SeasonCycleService.getPeriod(currentMonth);
@@ -133,24 +139,52 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </button>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
-              <span>{cleanSchoolName(school)}</span>
-            </h1>
+            <div className="flex items-center gap-4 flex-wrap">
+              {getActiveSchoolPavilhaoImage(school) && (
+                <SchoolPavilhaoBadge
+                  school={school}
+                  size="lg"
+                  showEmbroideredTag
+                  onClick={onOpenPavilhaoAtelie}
+                  title="Clique para editar ou trocar o pavilhão bordado da escola"
+                />
+              )}
+              <div className="space-y-1">
+                <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
+                  <span>{cleanSchoolName(school)}</span>
+                </h1>
 
-            <p className="text-sm font-semibold text-amber-200/90 italic flex items-center gap-2 flex-wrap">
-              <span>"{school.nickname}"</span> • 
-              <span className="inline-flex items-center gap-1.5">
-                {school.customSymbolPhoto && (
-                  <img
-                    src={school.customSymbolPhoto}
-                    alt={school.symbol}
-                    className="w-5 h-5 rounded-full object-cover border border-amber-400/80 shadow-sm"
-                    title="Foto oficial registrada via câmera"
-                  />
+                <p className="text-sm font-semibold text-amber-200/90 italic flex items-center gap-2 flex-wrap">
+                  <span>"{school.nickname}"</span> •{' '}
+                  <span className="inline-flex items-center gap-1.5">
+                    {school.customSymbolPhoto && (
+                      <img
+                        src={school.customSymbolPhoto}
+                        alt={school.symbol}
+                        className="w-5 h-5 rounded-full object-cover border border-amber-400/80 shadow-sm"
+                        title="Foto oficial registrada via câmera"
+                      />
+                    )}
+                    <span>Símbolo: {school.symbol}</span>
+                  </span>
+                </p>
+
+                {onOpenPavilhaoAtelie && (
+                  <button
+                    type="button"
+                    onClick={onOpenPavilhaoAtelie}
+                    className="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/45 hover:bg-black/65 text-amber-300 border border-amber-400/40 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    <Scissors className="w-3.5 h-3.5 text-amber-400" />
+                    <span>
+                      {getActiveSchoolPavilhaoImage(school)
+                        ? 'Editar Pavilhão Bordado'
+                        : 'Enviar & Bordar Pavilhão da Escola'}
+                    </span>
+                  </button>
                 )}
-                <span>Símbolo: {school.symbol}</span>
-              </span>
-            </p>
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-200">
               <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">

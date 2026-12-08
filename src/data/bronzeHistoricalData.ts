@@ -409,6 +409,444 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '11ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
     }
+  ],
+  2024: [
+    // Campeã Geral (1ª da 2ª Noite) e Vice-Campeã Geral (1ª da 1ª Noite)
+    {
+      rank: 1,
+      nightRank: 1,
+      night: '2ª Noite',
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Boi, bonito e barato',
+      promoted: true,
+      statusDescription: 'Campeã Geral (1ª da 2ª Noite) • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      nightRank: 1,
+      night: '1ª Noite',
+      schoolId: 'imperio_nova_iguacu',
+      schoolName: 'Império de Nova Iguaçu',
+      enredo: 'O tigre da a sorte grande. Aposta!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã Geral (1ª da 1ª Noite) • Subiu para a Série Prata'
+    },
+    // Segundas colocadas promovidas de cada noite
+    {
+      rank: 0,
+      nightRank: 2,
+      night: '1ª Noite',
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'Para Sempre Jorge Lafond',
+      promoted: true,
+      statusDescription: '2ª da 1ª Noite • Subiu para a Série Prata'
+    },
+    {
+      rank: 0,
+      nightRank: 2,
+      night: '2ª Noite',
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Estava a toa na vida, minha Chatuba chamou! Para ver o circo passar cantando coisas de amor...',
+      promoted: true,
+      statusDescription: '2ª da 2ª Noite • Subiu para a Série Prata'
+    },
+    // Demais colocações por noite (3ª a 12ª)
+    {
+      rank: 0,
+      nightRank: 3,
+      night: '1ª Noite',
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'A revolução da bicharada',
+      statusDescription: '3ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 3,
+      night: '2ª Noite',
+      schoolId: 'curicica',
+      schoolName: 'União do Parque Curicica',
+      enredo: 'Lendas, mistérios e magias! Não creio, mas... sei lá né?',
+      statusDescription: '3ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 4,
+      night: '1ª Noite',
+      schoolId: 'bangay',
+      schoolName: 'Bangay',
+      enredo: 'A lendária ilha e o reino perdido',
+      statusDescription: '4ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 4,
+      night: '2ª Noite',
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Morena, menina danada, minha mulata apaixonada!',
+      statusDescription: '4ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 5,
+      night: '1ª Noite',
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'Oxi - Patativa do Assaré: um poema de amor ao Nordeste',
+      statusDescription: '5ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 5,
+      night: '2ª Noite',
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Será que sempre deu camelo na cabeça?',
+      statusDescription: '5ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 6,
+      night: '1ª Noite',
+      schoolId: 'raca_rubro_negra',
+      schoolName: 'Raça Rubro-Negra',
+      enredo: 'Kizomba, Festa da Raça',
+      statusDescription: '6ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 6,
+      night: '2ª Noite',
+      schoolId: 'imperadores_rubro_negros',
+      schoolName: 'Imperadores Rubro-Negros',
+      enredo: 'É lixo, é resto, é trapo, resíduo, mulambo, farrapo: reciclar é a magia de renascer!',
+      statusDescription: '6ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 7,
+      night: '1ª Noite',
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Mulheres do Brasil!',
+      statusDescription: '7ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 7,
+      night: '2ª Noite',
+      schoolId: 'academicos_do_peixe',
+      schoolName: 'Acadêmicos do Peixe',
+      enredo: 'Não me leva mal, hoje é carnaval!',
+      statusDescription: '7ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 8,
+      night: '1ª Noite',
+      schoolId: 'imperio_bras_de_pina',
+      schoolName: 'Império de Brás de Pina',
+      enredo: 'No olhar de um menino, o esplendor dos Rouxinóis',
+      statusDescription: '8ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 8,
+      night: '2ª Noite',
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Siri de Ramos',
+      enredo: 'Doce infância',
+      statusDescription: '8ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 9,
+      night: '1ª Noite',
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Abre-te, Sésamo!',
+      statusDescription: '9ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 9,
+      night: '2ª Noite',
+      schoolId: 'academicos_do_jardim_bangu',
+      schoolName: 'Acadêmicos do Jardim Bangu',
+      enredo: 'Flores, um culto aos deuses!',
+      statusDescription: '9ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 10,
+      night: '1ª Noite',
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Bahia! E povo na rua cantando... É feito uma reza, uma ritual',
+      relegated: true,
+      statusDescription: '10ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      nightRank: 10,
+      night: '2ª Noite',
+      schoolId: 'guerreiros_tricolores',
+      schoolName: 'Guerreiros Tricolores',
+      enredo: 'Guerreiros do destino. A história de um ideal além dos tempos',
+      relegated: true,
+      statusDescription: '10ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      nightRank: 11,
+      night: '1ª Noite',
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Sou Mocidade, sou romeiro. Meu padroeiro é santo casamenteiro!',
+      relegated: true,
+      statusDescription: '11ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      nightRank: 11,
+      night: '2ª Noite',
+      schoolId: 'tpm_madureira',
+      schoolName: 'Turma da Paz de Madureira',
+      enredo: 'Lugar de mulher é onde ela quiser!',
+      relegated: true,
+      statusDescription: '11ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      nightRank: 12,
+      night: '1ª Noite',
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'A grande estrela, o Sol',
+      relegated: true,
+      statusDescription: '12ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      night: '2ª Noite',
+      schoolId: 'sao_cristovao',
+      schoolName: 'Unidos de São Cristóvão',
+      isHorsConcours: true,
+      relegated: true,
+      statusDescription: 'Não desfilou (2ª Noite) • Rebaixada para o Grupo de Avaliação'
+    }
+  ],
+  2023: [
+    {
+      rank: 1,
+      nightRank: 1,
+      night: '2ª Noite',
+      schoolId: 'fla_manguaca',
+      schoolName: 'Fla Manguaça',
+      enredo: 'Os Orixás Te Recebem em Festa... Rogai Por Nós, São Judas Tadeu',
+      promoted: true,
+      statusDescription: 'Campeã Geral (1ª da 2ª Noite) • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      nightRank: 1,
+      night: '1ª Noite',
+      schoolId: 'tubarao_mesquita',
+      schoolName: 'Tubarão de Mesquita',
+      enredo: 'Levanta Baixada! Samba Sua Arte!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã Geral (1ª da 1ª Noite) • Subiu para a Série Prata'
+    },
+    {
+      rank: 0,
+      nightRank: 2,
+      night: '1ª Noite',
+      schoolId: 'unidos_da_barra_da_tijuca',
+      schoolName: 'Unidos da Barra da Tijuca',
+      enredo: 'Icamiabas',
+      promoted: true,
+      statusDescription: '2ª da 1ª Noite • Subiu para a Série Prata'
+    },
+    {
+      rank: 0,
+      nightRank: 2,
+      night: '2ª Noite',
+      schoolId: 'concentra_imperial',
+      schoolName: 'Concentra Imperial',
+      enredo: 'Çape-Tyba',
+      promoted: true,
+      statusDescription: '2ª da 2ª Noite • Subiu para a Série Prata'
+    },
+    {
+      rank: 0,
+      nightRank: 3,
+      night: '1ª Noite',
+      schoolId: 'feitico_carioca',
+      schoolName: 'Feitiço Carioca',
+      enredo: 'Xoroquê',
+      promoted: true,
+      statusDescription: '3ª da 1ª Noite (melhor 3ª) • Subiu para a Série Prata'
+    },
+    {
+      rank: 0,
+      nightRank: 3,
+      night: '2ª Noite',
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Ouro Negro',
+      statusDescription: '3ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 4,
+      night: '1ª Noite',
+      schoolId: 'imperadores_rubro_negros',
+      schoolName: 'Imperadores Rubro-Negros',
+      enredo: 'Nunes, o Rei das Grandes Decisões',
+      statusDescription: '4ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 4,
+      night: '2ª Noite',
+      schoolId: 'academicos_do_jardim_bangu',
+      schoolName: 'Acadêmicos do Jardim Bangu',
+      enredo: 'Dandara - O Preço da Liberdade',
+      statusDescription: '4ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 5,
+      night: '1ª Noite',
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Brasil - Meu País Tropical',
+      statusDescription: '5ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 5,
+      night: '2ª Noite',
+      schoolId: 'bangay',
+      schoolName: 'Bangay',
+      enredo: 'Yabás - Grandes Rainhas Afro-Brasileiras',
+      statusDescription: '5ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 6,
+      night: '1ª Noite',
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Das Lavouras da África Ancestral à Economia Informal do Brasil Imperial - "Trabáiaaa, Trabáiaaa, Negôôô..."',
+      statusDescription: '6ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 6,
+      night: '2ª Noite',
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'Kianga - O Eterno Pôr do Sol',
+      statusDescription: '6ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 7,
+      night: '1ª Noite',
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Noca da Portela e Todos os Sambas de Leopoldina à Sapucaí',
+      statusDescription: '7ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 7,
+      night: '2ª Noite',
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Eis o Malandro Dicró pela Lapa Outra Vez...',
+      statusDescription: '7ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 8,
+      night: '1ª Noite',
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Fé - Move a Maré do Meu Destino',
+      statusDescription: '8ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 8,
+      night: '2ª Noite',
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Escrava Anastácia',
+      statusDescription: '8ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 9,
+      night: '1ª Noite',
+      schoolId: 'guerreiros_tricolores',
+      schoolName: 'Guerreiros Tricolores',
+      enredo: 'Herdeiros de Chico Guanabara',
+      statusDescription: '9ª da 1ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 9,
+      night: '2ª Noite',
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Eu Tenho Um Segredo: O Olhar É a Chave do Meu Mundo',
+      statusDescription: '9ª da 2ª Noite'
+    },
+    {
+      rank: 0,
+      nightRank: 10,
+      night: '1ª Noite',
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Que Rei Sou Eu? Que Rei É você? Na Terra da Folia, Quem Manda É a Alegria',
+      relegated: true,
+      statusDescription: '10ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      nightRank: 10,
+      night: '2ª Noite',
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Doçura, Firmeza e Bravura... 70 Anos de Um Cabral Cheio de Histórias pra Contar!',
+      relegated: true,
+      statusDescription: '10ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      nightRank: 11,
+      night: '1ª Noite',
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Ìràwò Quilombo Manguinhos: Aqui Brilham Nossas Estrelas',
+      relegated: true,
+      statusDescription: '11ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+    },
+    {
+      rank: 0,
+      night: '2ª Noite',
+      schoolId: 'imperio_petropolis',
+      schoolName: 'Império de Petrópolis',
+      isHorsConcours: true,
+      relegated: true,
+      statusDescription: 'Não desfilou (2ª Noite) • Rebaixada para o Grupo de Avaliação'
+    }
   ]
 };
 
@@ -610,6 +1048,405 @@ export const OFFICIAL_BRONZE_HISTORICAL_SUBGROUPS: Record<
         statusDescription: '11ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
       }
     ]
+  },
+  2024: {
+    noite1: [
+      {
+        rank: 1,
+        night: '1ª Noite',
+        schoolId: 'imperio_nova_iguacu',
+        schoolName: 'Império de Nova Iguaçu',
+        enredo: 'O tigre da a sorte grande. Aposta!',
+        promoted: true,
+        statusDescription: 'Vice-Campeã Geral (1ª da 1ª Noite) • Subiu para a Série Prata'
+      },
+      {
+        rank: 2,
+        night: '1ª Noite',
+        schoolId: 'alegria_do_vilar',
+        schoolName: 'Alegria do Vilar',
+        enredo: 'Para Sempre Jorge Lafond',
+        promoted: true,
+        statusDescription: '2ª da 1ª Noite • Subiu para a Série Prata'
+      },
+      {
+        rank: 3,
+        night: '1ª Noite',
+        schoolId: 'unidos_de_cosmos',
+        schoolName: 'Unidos de Cosmos',
+        enredo: 'A revolução da bicharada',
+        statusDescription: '3ª da 1ª Noite'
+      },
+      {
+        rank: 4,
+        night: '1ª Noite',
+        schoolId: 'bangay',
+        schoolName: 'Bangay',
+        enredo: 'A lendária ilha e o reino perdido',
+        statusDescription: '4ª da 1ª Noite'
+      },
+      {
+        rank: 5,
+        night: '1ª Noite',
+        schoolId: 'imperio_ricardense',
+        schoolName: 'Império Ricardense',
+        enredo: 'Oxi - Patativa do Assaré: um poema de amor ao Nordeste',
+        statusDescription: '5ª da 1ª Noite'
+      },
+      {
+        rank: 6,
+        night: '1ª Noite',
+        schoolId: 'raca_rubro_negra',
+        schoolName: 'Raça Rubro-Negra',
+        enredo: 'Kizomba, Festa da Raça',
+        statusDescription: '6ª da 1ª Noite'
+      },
+      {
+        rank: 7,
+        night: '1ª Noite',
+        schoolId: 'villa_rica',
+        schoolName: 'Unidos da Villa Rica',
+        enredo: 'Mulheres do Brasil!',
+        statusDescription: '7ª da 1ª Noite'
+      },
+      {
+        rank: 8,
+        night: '1ª Noite',
+        schoolId: 'imperio_bras_de_pina',
+        schoolName: 'Império de Brás de Pina',
+        enredo: 'No olhar de um menino, o esplendor dos Rouxinóis',
+        statusDescription: '8ª da 1ª Noite'
+      },
+      {
+        rank: 9,
+        night: '1ª Noite',
+        schoolId: 'gato_de_bonsucesso',
+        schoolName: 'Gato de Bonsucesso',
+        enredo: 'Abre-te, Sésamo!',
+        statusDescription: '9ª da 1ª Noite'
+      },
+      {
+        rank: 10,
+        night: '1ª Noite',
+        schoolId: 'rosa_de_ouro',
+        schoolName: 'Rosa de Ouro',
+        enredo: 'Bahia! E povo na rua cantando... É feito uma reza, uma ritual',
+        relegated: true,
+        statusDescription: '10ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+      },
+      {
+        rank: 11,
+        night: '1ª Noite',
+        schoolId: 'mocidade_cidade_de_deus',
+        schoolName: 'Mocidade Unida da Cidade de Deus',
+        enredo: 'Sou Mocidade, sou romeiro. Meu padroeiro é santo casamenteiro!',
+        relegated: true,
+        statusDescription: '11ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+      },
+      {
+        rank: 12,
+        night: '1ª Noite',
+        schoolId: 'dificil_e_o_nome',
+        schoolName: 'Difícil é o Nome',
+        enredo: 'A grande estrela, o Sol',
+        relegated: true,
+        statusDescription: '12ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+      }
+    ],
+    noite2: [
+      {
+        rank: 1,
+        night: '2ª Noite',
+        schoolId: 'boi_da_ilha',
+        schoolName: 'Boi da Ilha do Governador',
+        enredo: 'Boi, bonito e barato',
+        promoted: true,
+        statusDescription: 'Campeã Geral (1ª da 2ª Noite) • Subiu para a Série Prata'
+      },
+      {
+        rank: 2,
+        night: '2ª Noite',
+        schoolId: 'chatuba',
+        schoolName: 'Chatuba de Mesquita',
+        enredo: 'Estava a toa na vida, minha Chatuba chamou! Para ver o circo passar cantando coisas de amor...',
+        promoted: true,
+        statusDescription: '2ª da 2ª Noite • Subiu para a Série Prata'
+      },
+      {
+        rank: 3,
+        night: '2ª Noite',
+        schoolId: 'curicica',
+        schoolName: 'União do Parque Curicica',
+        enredo: 'Lendas, mistérios e magias! Não creio, mas... sei lá né?',
+        statusDescription: '3ª da 2ª Noite'
+      },
+      {
+        rank: 4,
+        night: '2ª Noite',
+        schoolId: 'vicente_de_carvalho',
+        schoolName: 'Mocidade de Vicente de Carvalho',
+        enredo: 'Morena, menina danada, minha mulata apaixonada!',
+        statusDescription: '4ª da 2ª Noite'
+      },
+      {
+        rank: 5,
+        night: '2ª Noite',
+        schoolId: 'cabucu',
+        schoolName: 'Unidos do Cabuçu',
+        enredo: 'Será que sempre deu camelo na cabeça?',
+        statusDescription: '5ª da 2ª Noite'
+      },
+      {
+        rank: 6,
+        night: '2ª Noite',
+        schoolId: 'imperadores_rubro_negros',
+        schoolName: 'Imperadores Rubro-Negros',
+        enredo: 'É lixo, é resto, é trapo, resíduo, mulambo, farrapo: reciclar é a magia de renascer!',
+        statusDescription: '6ª da 2ª Noite'
+      },
+      {
+        rank: 7,
+        night: '2ª Noite',
+        schoolId: 'academicos_do_peixe',
+        schoolName: 'Acadêmicos do Peixe',
+        enredo: 'Não me leva mal, hoje é carnaval!',
+        statusDescription: '7ª da 2ª Noite'
+      },
+      {
+        rank: 8,
+        night: '2ª Noite',
+        schoolId: 'siri_de_ramos',
+        schoolName: 'Siri de Ramos',
+        enredo: 'Doce infância',
+        statusDescription: '8ª da 2ª Noite'
+      },
+      {
+        rank: 9,
+        night: '2ª Noite',
+        schoolId: 'academicos_do_jardim_bangu',
+        schoolName: 'Acadêmicos do Jardim Bangu',
+        enredo: 'Flores, um culto aos deuses!',
+        statusDescription: '9ª da 2ª Noite'
+      },
+      {
+        rank: 10,
+        night: '2ª Noite',
+        schoolId: 'guerreiros_tricolores',
+        schoolName: 'Guerreiros Tricolores',
+        enredo: 'Guerreiros do destino. A história de um ideal além dos tempos',
+        relegated: true,
+        statusDescription: '10ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
+      },
+      {
+        rank: 11,
+        night: '2ª Noite',
+        schoolId: 'tpm_madureira',
+        schoolName: 'Turma da Paz de Madureira',
+        enredo: 'Lugar de mulher é onde ela quiser!',
+        relegated: true,
+        statusDescription: '11ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
+      },
+      {
+        rank: 0,
+        night: '2ª Noite',
+        schoolId: 'sao_cristovao',
+        schoolName: 'Unidos de São Cristóvão',
+        isHorsConcours: true,
+        relegated: true,
+        statusDescription: 'Não desfilou (2ª Noite) • Rebaixada para o Grupo de Avaliação'
+      }
+    ]
+  },
+  2023: {
+    noite1: [
+      {
+        rank: 1,
+        night: '1ª Noite',
+        schoolId: 'tubarao_mesquita',
+        schoolName: 'Tubarão de Mesquita',
+        enredo: 'Levanta Baixada! Samba Sua Arte!',
+        promoted: true,
+        statusDescription: 'Vice-Campeã Geral (1ª da 1ª Noite) • Subiu para a Série Prata'
+      },
+      {
+        rank: 2,
+        night: '1ª Noite',
+        schoolId: 'unidos_da_barra_da_tijuca',
+        schoolName: 'Unidos da Barra da Tijuca',
+        enredo: 'Icamiabas',
+        promoted: true,
+        statusDescription: '2ª da 1ª Noite • Subiu para a Série Prata'
+      },
+      {
+        rank: 3,
+        night: '1ª Noite',
+        schoolId: 'feitico_carioca',
+        schoolName: 'Feitiço Carioca',
+        enredo: 'Xoroquê',
+        promoted: true,
+        statusDescription: '3ª da 1ª Noite (melhor 3ª) • Subiu para a Série Prata'
+      },
+      {
+        rank: 4,
+        night: '1ª Noite',
+        schoolId: 'imperadores_rubro_negros',
+        schoolName: 'Imperadores Rubro-Negros',
+        enredo: 'Nunes, o Rei das Grandes Decisões',
+        statusDescription: '4ª da 1ª Noite'
+      },
+      {
+        rank: 5,
+        night: '1ª Noite',
+        schoolId: 'vicente_de_carvalho',
+        schoolName: 'Mocidade de Vicente de Carvalho',
+        enredo: 'Brasil - Meu País Tropical',
+        statusDescription: '5ª da 1ª Noite'
+      },
+      {
+        rank: 6,
+        night: '1ª Noite',
+        schoolId: 'mocidade_cidade_de_deus',
+        schoolName: 'Mocidade Unida da Cidade de Deus',
+        enredo: 'Das Lavouras da África Ancestral à Economia Informal do Brasil Imperial - "Trabáiaaa, Trabáiaaa, Negôôô..."',
+        statusDescription: '6ª da 1ª Noite'
+      },
+      {
+        rank: 7,
+        night: '1ª Noite',
+        schoolId: 'cabucu',
+        schoolName: 'Unidos do Cabuçu',
+        enredo: 'Noca da Portela e Todos os Sambas de Leopoldina à Sapucaí',
+        statusDescription: '7ª da 1ª Noite'
+      },
+      {
+        rank: 8,
+        night: '1ª Noite',
+        schoolId: 'gato_de_bonsucesso',
+        schoolName: 'Gato de Bonsucesso',
+        enredo: 'Fé - Move a Maré do Meu Destino',
+        statusDescription: '8ª da 1ª Noite'
+      },
+      {
+        rank: 9,
+        night: '1ª Noite',
+        schoolId: 'guerreiros_tricolores',
+        schoolName: 'Guerreiros Tricolores',
+        enredo: 'Herdeiros de Chico Guanabara',
+        statusDescription: '9ª da 1ª Noite'
+      },
+      {
+        rank: 10,
+        night: '1ª Noite',
+        schoolId: 'unidos_da_vila_kennedy',
+        schoolName: 'Unidos da Vila Kennedy',
+        enredo: 'Que Rei Sou Eu? Que Rei É você? Na Terra da Folia, Quem Manda É a Alegria',
+        relegated: true,
+        statusDescription: '10ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+      },
+      {
+        rank: 11,
+        night: '1ª Noite',
+        schoolId: 'unidos_de_manguinhos',
+        schoolName: 'Unidos de Manguinhos',
+        enredo: 'Ìràwò Quilombo Manguinhos: Aqui Brilham Nossas Estrelas',
+        relegated: true,
+        statusDescription: '11ª da 1ª Noite • Rebaixada para o Grupo de Avaliação'
+      }
+    ],
+    noite2: [
+      {
+        rank: 1,
+        night: '2ª Noite',
+        schoolId: 'fla_manguaca',
+        schoolName: 'Fla Manguaça',
+        enredo: 'Os Orixás Te Recebem em Festa... Rogai Por Nós, São Judas Tadeu',
+        promoted: true,
+        statusDescription: 'Campeã Geral (1ª da 2ª Noite) • Subiu para a Série Prata'
+      },
+      {
+        rank: 2,
+        night: '2ª Noite',
+        schoolId: 'concentra_imperial',
+        schoolName: 'Concentra Imperial',
+        enredo: 'Çape-Tyba',
+        promoted: true,
+        statusDescription: '2ª da 2ª Noite • Subiu para a Série Prata'
+      },
+      {
+        rank: 3,
+        night: '2ª Noite',
+        schoolId: 'villa_rica',
+        schoolName: 'Unidos da Villa Rica',
+        enredo: 'Ouro Negro',
+        statusDescription: '3ª da 2ª Noite'
+      },
+      {
+        rank: 4,
+        night: '2ª Noite',
+        schoolId: 'academicos_do_jardim_bangu',
+        schoolName: 'Acadêmicos do Jardim Bangu',
+        enredo: 'Dandara - O Preço da Liberdade',
+        statusDescription: '4ª da 2ª Noite'
+      },
+      {
+        rank: 5,
+        night: '2ª Noite',
+        schoolId: 'bangay',
+        schoolName: 'Bangay',
+        enredo: 'Yabás - Grandes Rainhas Afro-Brasileiras',
+        statusDescription: '5ª da 2ª Noite'
+      },
+      {
+        rank: 6,
+        night: '2ª Noite',
+        schoolId: 'imperio_ricardense',
+        schoolName: 'Império Ricardense',
+        enredo: 'Kianga - O Eterno Pôr do Sol',
+        statusDescription: '6ª da 2ª Noite'
+      },
+      {
+        rank: 7,
+        night: '2ª Noite',
+        schoolId: 'chatuba',
+        schoolName: 'Chatuba de Mesquita',
+        enredo: 'Eis o Malandro Dicró pela Lapa Outra Vez...',
+        statusDescription: '7ª da 2ª Noite'
+      },
+      {
+        rank: 8,
+        night: '2ª Noite',
+        schoolId: 'dificil_e_o_nome',
+        schoolName: 'Difícil é o Nome',
+        enredo: 'Escrava Anastácia',
+        statusDescription: '8ª da 2ª Noite'
+      },
+      {
+        rank: 9,
+        night: '2ª Noite',
+        schoolId: 'boi_da_ilha',
+        schoolName: 'Boi da Ilha do Governador',
+        enredo: 'Eu Tenho Um Segredo: O Olhar É a Chave do Meu Mundo',
+        statusDescription: '9ª da 2ª Noite'
+      },
+      {
+        rank: 10,
+        night: '2ª Noite',
+        schoolId: 'unidos_do_cabral',
+        schoolName: 'Unidos do Cabral',
+        enredo: 'Doçura, Firmeza e Bravura... 70 Anos de Um Cabral Cheio de Histórias pra Contar!',
+        relegated: true,
+        statusDescription: '10ª da 2ª Noite • Rebaixada para o Grupo de Avaliação'
+      },
+      {
+        rank: 0,
+        night: '2ª Noite',
+        schoolId: 'imperio_petropolis',
+        schoolName: 'Império de Petrópolis',
+        isHorsConcours: true,
+        relegated: true,
+        statusDescription: 'Não desfilou (2ª Noite) • Rebaixada para o Grupo de Avaliação'
+      }
+    ]
   }
 };
 
@@ -618,7 +1455,9 @@ export const OFFICIAL_BRONZE_HISTORICAL_SUBGROUPS: Record<
  */
 export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2026: 'Carnaval de 2026: O desfile ocorreu em duas noites e as 3 últimas colocadas de cada noite foram rebaixadas para o Grupo de Avaliação (motivo pelo qual a 14ª colocada Flor da Mina do Andaraí foi rebaixada enquanto a 15ª colocada Unidos da Villa Rica permaneceu). As 5 primeiras colocadas subiram para a Série Prata.',
-  2025: 'Carnaval de 2025: O desfile ocorreu em duas noites, com União do Parque Curicica campeã geral e Lins Imperial vice-campeã geral. As 2 melhores colocadas de cada noite subiram para a Série Prata (União do Parque Curicica, Lins Imperial, Acadêmicos do Dendê e Siri de Ramos) e as 3 piores de cada noite foram rebaixadas para o Grupo de Avaliação.'
+  2025: 'Carnaval de 2025: O desfile ocorreu em duas noites, com União do Parque Curicica campeã geral e Lins Imperial vice-campeã geral. As 2 melhores colocadas de cada noite subiram para a Série Prata (União do Parque Curicica, Lins Imperial, Acadêmicos do Dendê e Siri de Ramos) e as 3 piores de cada noite foram rebaixadas para o Grupo de Avaliação.',
+  2024: 'Carnaval de 2024: As 2 primeiras colocadas de cada noite subiram para a Série Prata — Boi da Ilha do Governador (campeã geral), Império de Nova Iguaçu (vice-campeã geral), Alegria do Vilar e Chatuba de Mesquita. As 3 últimas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Unidos de São Cristóvão, que não desfilou).',
+  2023: 'Carnaval de 2023: O desfile ocorreu em duas noites, com Fla Manguaça campeã geral e Tubarão de Mesquita vice-campeã geral. As 2 primeiras colocadas de cada noite e a terceira melhor colocada subiram para a Série Prata (Fla Manguaça, Tubarão de Mesquita, Unidos da Barra da Tijuca, Concentra Imperial e Feitiço Carioca). As 2 últimas colocadas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Império de Petrópolis, que não desfilou).'
 };
 
 /**

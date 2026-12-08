@@ -37,12 +37,16 @@ import {
   X,
   Crown,
   Camera,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Flag,
+  Scissors
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { getUnifiedTransferHistory, HistoricalTransferItem } from '../data/historicalTransfersData';
 import { CameraSymbolModal } from './CameraSymbolModal';
+import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
+import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
 
 interface EquipeViewProps {
   school: School;
@@ -52,6 +56,7 @@ interface EquipeViewProps {
   onShowMessage: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
   onOpenNewsPortal?: () => void;
   onOpenTransferHistory?: () => void;
+  onOpenPavilhaoAtelie?: () => void;
   currentYear?: number;
   currentSeasonMonth?: SeasonMonthId;
 }
@@ -64,6 +69,7 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
   onShowMessage,
   onOpenNewsPortal,
   onOpenTransferHistory,
+  onOpenPavilhaoAtelie,
   currentYear = 2026,
   currentSeasonMonth = 'maio'
 }) => {
@@ -620,8 +626,32 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
           </div>
         </div>
 
-        {/* Botões de Ação para o Símbolo */}
+        {/* Botões de Ação para o Símbolo e Pavilhão Bordado */}
         <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto shrink-0">
+          {getActiveSchoolPavilhaoImage(school) && (
+            <SchoolPavilhaoBadge
+              school={school}
+              size="md"
+              showEmbroideredTag
+              onClick={onOpenPavilhaoAtelie}
+              title="Pavilhão Bordado da Escola — clique para abrir o Ateliê"
+            />
+          )}
+
+          {onOpenPavilhaoAtelie && (
+            <button
+              type="button"
+              onClick={onOpenPavilhaoAtelie}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-600/25 active:scale-95"
+              title="Enviar imagem do pavilhão e gerar versão bordado/artesanato"
+            >
+              <Scissors className="w-4 h-4" />
+              <span>
+                {getActiveSchoolPavilhaoImage(school) ? 'Editar Pavilhão Bordado' : 'Enviar Pavilhão Bordado'}
+              </span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setIsCameraModalOpen(true)}
