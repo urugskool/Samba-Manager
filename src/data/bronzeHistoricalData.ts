@@ -1814,6 +1814,114 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       schoolName: 'Lins Imperial',
       enredo: 'Somos parte da Terra... Assim como ela faz parte de nós'
     }
+  ],
+  2011: [
+    {
+      rank: 1,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Amazônia – Memórias da floresta de coração verde',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'favo_de_acari',
+      schoolName: 'Favo de Acari',
+      enredo: 'Alegria, alegria! Favo conta a história da folia, para tudo terminar na quarta-feira'
+    },
+    {
+      rank: 3,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Qual é o seu sonho?'
+    },
+    {
+      rank: 4,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'A chave do mistério'
+    },
+    {
+      rank: 5,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'É Carnaval... Abram alas para a folia'
+    },
+    {
+      rank: 6,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Encantados'
+    },
+    {
+      rank: 7,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'A Cabuçu mexe e remexe através dos tempos'
+    },
+    {
+      rank: 8,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Uaraná cé cé! Força da vida'
+    },
+    {
+      rank: 9,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Brasil sem fronteiras'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Itaguaí: a cidade do porto'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Orixás'
+    },
+    {
+      rank: 12,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Mãe Bahia, terra de encanto, crenças e magias...'
+    },
+    {
+      rank: 13,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'De Paulo da Portela à Nilo Figueiredo... Essa é a história da escola de samba mais brasileira, fazendo o voo com a Águia Altaneira!',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 14,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'A vida é um jogo. E no jogo da vida eu sou o Rei!',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 15,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Brasil coração de todos. Viva o povo brasileiro!',
+      relegated: true,
+      statusDescription: '15ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 16,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Vizinha Faladeira dá as cartas',
+      relegated: true,
+      statusDescription: '16ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -2559,7 +2667,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2015: 'Carnaval de 2015: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos das Vargens. Unidos de Manguinhos, Difícil é o Nome, Unidos da Villa Rica e Mocidade de Vicente de Carvalho foram rebaixadas.',
   2014: 'Carnaval de 2014: Mocidade Unida do Santa Marta foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arame de Ricardo e da 3ª colocada Rosa de Ouro. Mocidade Unida da Cidade de Deus, Acadêmicos do Dendê e Boi da Ilha do Governador foram rebaixadas.',
   2013: 'Carnaval de 2013: Unidos do Cabuçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Bangu e da 3ª colocada Acadêmicos do Engenho da Rainha. Acadêmicos de Vigário Geral, Arrastão de Cascadura, Lins Imperial, Gato de Bonsucesso e Corações Unidos do Amarelinho foram rebaixadas.',
-  2012: 'Carnaval de 2012: Devido à criação da Série A (Série Ouro) em 2013, a campeã Unidos do Jacarezinho subiu diretamente para a Série Ouro em 2013. As escolas classificadas entre o 2º e o 10º lugar (Unidos da Villa Rica, Unidos da Vila Kennedy, Em Cima da Hora, Império da Praça Seca, Acadêmicos do Sossego, Favo de Acari, Unidos da Ponte, Rosa de Ouro e Boi da Ilha do Governador) foram promovidas ao Grupo B (Série Prata). Não houve rebaixamento.'
+  2012: 'Carnaval de 2012: Devido à criação da Série A (Série Ouro) em 2013, a campeã Unidos do Jacarezinho subiu diretamente para a Série Ouro em 2013. As escolas classificadas entre o 2º e o 10º lugar (Unidos da Villa Rica, Unidos da Vila Kennedy, Em Cima da Hora, Império da Praça Seca, Acadêmicos do Sossego, Favo de Acari, Unidos da Ponte, Rosa de Ouro e Boi da Ilha do Governador) foram promovidas ao Grupo B (Série Prata). Não houve rebaixamento.',
+  2011: 'Carnaval de 2011: Unidos da Vila Santa Tereza foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Favo de Acari como vice-campeã. Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho, Flor da Mina do Andaraí e Vizinha Faladeira foram rebaixadas.'
 };
 
 /**
