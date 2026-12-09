@@ -1256,6 +1256,564 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '13ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2017: [
+    {
+      rank: 1,
+      schoolId: 'unidos_das_vargens',
+      schoolName: 'Unidos das Vargens',
+      enredo: 'Terra, fogo, água e ar - Uma explosão de vida!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'O Monarca do Samba',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Conto do Vigário: Nasce um trouxa a cada minuto',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Uma viagem ao coração do Rio!'
+    },
+    {
+      rank: 5,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Brincar carnaval é …'
+    },
+    {
+      rank: 6,
+      schoolId: 'arranco',
+      schoolName: 'Arranco',
+      enredo: 'Regina Celi e Salgueiro - Uma história de amor sem ponto final'
+    },
+    {
+      rank: 7,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Com muito calor humano, o Sereno é suburbano!'
+    },
+    {
+      rank: 8,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Abracadabra'
+    },
+    {
+      rank: 9,
+      schoolId: 'marica',
+      schoolName: 'União de Maricá',
+      enredo: 'Mistérios da meia-noite!'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A Vila Kennedy canta Ilú Ayé ao Brasil da liberdade'
+    },
+    {
+      rank: 11,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Os Retornantes',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'África: religiões de lá pra cá!',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: '#Guerreiros',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 14,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Mães do Brasil... histórias de luta, esperança e amor ...Na passarela do carnaval a vocês... uma Flor!',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2016: [
+    {
+      rank: 1,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Assim caminha a Humanidade!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'O Coroado canta e se encanta no faz de conta do Sítio do Picapau Amarelo!'
+    },
+    {
+      rank: 3,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'O Arrastão anuncia: todo dia é dia de Cacique de Ramos!'
+    },
+    {
+      rank: 4,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Do Reino das Yabás... As Candaces e as riqueza cultural do Brasil!'
+    },
+    {
+      rank: 5,
+      schoolId: 'marica',
+      schoolName: 'União de Maricá',
+      enredo: 'Evolução da vida através da visão de Darwin'
+    },
+    {
+      rank: 6,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'É fofoca, é fuxico: a Coruja abre o bico!'
+    },
+    {
+      rank: 7,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'Tudo isso é Brasil!'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A Vila Kennedy na feira dessa gente festeira, afinal são 70 anos de Tradições Nordestinas!'
+    },
+    {
+      rank: 9,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Podem aplaudir, a Vila vai passar... São 60 anos de história para contar!'
+    },
+    {
+      rank: 10,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'E o maior barato! 50 anos da nossa própria história!',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Wandyr Trindade, sua estrela vira um sonho na Avenida!',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'No encanto das águas, a Abolição lava a alma!',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Abaçaí - Prontos para a guerra!',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2015: [
+    {
+      rank: 1,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Da força de Zumbi à raça de Mandela!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_das_vargens',
+      schoolName: 'Unidos das Vargens',
+      enredo: 'Sertão carioca. O Rio para além do redentor!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'Do Brasil para o mundo, Nosso Axé: Erva Guiné!!!'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_rubro_negro',
+      schoolName: 'Império Rubro-Negro',
+      enredo: 'Sou Praça Seca, sou feliz!'
+    },
+    {
+      rank: 5,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Arrastando as alegrias, mostrando as máscaras na folia!'
+    },
+    {
+      rank: 6,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'A ginga da Rainha'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Cidade de Deus conta e canta a lenda da noite!'
+    },
+    {
+      rank: 8,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Da praia de Maria Angu ao Piscinão de Ramos!'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'A festa do negro soberano!',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Difícil é o Nome entrou na roda para brincar!',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Sou criança outra vez',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Karajás, o povo das águas claras!',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2014: [
+    {
+      rank: 1,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Na hora em que o sol se esconde',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: "Let's Go Arame! ... Uma viagem pelos anos 80",
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Gosto de não gostar: conflito em confrontos',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Brilhando com toda raça, Abolição aos povos abraça! A origem das raças - A lenda colombiana'
+    },
+    {
+      rank: 5,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'O orgulho negro de Luiza Mahin e seus tambores de crioula'
+    },
+    {
+      rank: 6,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Folia para pular brasileira'
+    },
+    {
+      rank: 7,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Raio de Luz para os negros – os tambores africanos clamam os orixás a liberdade'
+    },
+    {
+      rank: 8,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Quero ver quem não vai se embalar... Babi Cruz, a verdadeira majestade da passarela!'
+    },
+    {
+      rank: 9,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Tem futebol no país do Carnaval!'
+    },
+    {
+      rank: 10,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Façam suas apostas: esse jogo vai mudar seu destino!',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Nosso samba tem história, nossa escola é de samba!',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Um pierrot apaixonado, deixa essa paixão preencher seu coração',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2013: [
+    {
+      rank: 1,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'O mestre-sala dos mares',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Nas lembranças da infância, um carnaval de esperança',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Do rei do black music... A rainha da massa funkeira... Verônica Costa, sofrida mas guerreira',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Assombrações dos sete mares - O navio fantasma'
+    },
+    {
+      rank: 5,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Pode chegar freguesa! O Dendê mostra a cultura e alegria da feira!'
+    },
+    {
+      rank: 6,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Brasil, território Xingu'
+    },
+    {
+      rank: 7,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Sou negro, sou raça, sou vida... Sou Abolição'
+    },
+    {
+      rank: 8,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Vigário te convida a ser criança novamente. Vem brincar com a gente na Intendente!',
+      relegated: true,
+      statusDescription: '8ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 9,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'E com vocês: o palhaço a desfilar',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'Por um lugar ao sol',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Gato malandro sonha mas não engole mosca',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'Caramuru',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2012: [
+    {
+      rank: 1,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'O samba agoniza mas não morre. Nelson Sargento da Mangueira e também do Jacaré!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Ouro'
+    },
+    {
+      rank: 2,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Do reino do Sol ao bairro imperial - Feira de São Cristóvão: o Nordeste é aqui!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Vila Kennedy conta e canta os mistérios e lendas do arco–íris',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Simplesmente... Amor',
+      promoted: true,
+      statusDescription: '4ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'imperio_da_praca_seca',
+      schoolName: 'Império da Praça Seca',
+      enredo: 'Os grandes Impérios!',
+      promoted: true,
+      statusDescription: '5ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 6,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Tupã, o soberano Guarani e a encantadora floresta da magia',
+      promoted: true,
+      statusDescription: '6ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 7,
+      schoolId: 'favo_de_acari',
+      schoolName: 'Favo de Acari',
+      enredo: 'A criação do mundo, através dos deuses da mitologia grega',
+      promoted: true,
+      statusDescription: '7ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Vida que te Quero Viva',
+      promoted: true,
+      statusDescription: '8ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 9,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Itatiaia - Paraíso turístico e cultural',
+      promoted: true,
+      statusDescription: '9ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 10,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Fim - Recomeço divino. Até quando?',
+      promoted: true,
+      statusDescription: '10ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 11,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Patrícia Amorim: a majestade rubro-negra!'
+    },
+    {
+      rank: 12,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Cabuçu, dá a Elza na Avenida!'
+    },
+    {
+      rank: 13,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'De acompanhante à prato principal, a Abolição vem mostrar o arroz no Carnaval!'
+    },
+    {
+      rank: 14,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'Somos parte da Terra... Assim como ela faz parte de nós'
+    }
   ]
 };
 
@@ -1995,7 +2553,13 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2021: 'Carnaval de 2021: Não houve desfiles da Quarta Divisão na Estrada Intendente Magalhães em virtude da pandemia de COVID-19.',
   2020: 'Carnaval de 2020: Desfile oficial da quarta divisão (Grupo de Acesso da Intendente Magalhães / Série Bronze), vencido pela Caprichosos de Pilares. Seis escolas subiram para a terceira divisão (Caprichosos de Pilares, Leão de Nova Iguaçu, Acadêmicos da Diversidade, Acadêmicos da Abolição, Imperadores Rubro-Negros e Rosa de Ouro) e a Unidos de Cosmos foi rebaixada.',
   2019: 'Carnaval de 2019: Devido à reorganização dos grupos de acesso para o ano seguinte, as doze primeiras colocadas foram promovidas à terceira divisão (com Império da Uva campeã e União do Parque Acari vice). Apenas a Unidos do Cabuçu (13ª colocada) foi mantida no grupo para o ano seguinte.',
-  2018: 'Carnaval de 2018: União de Maricá foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Boca de Siri (Siri de Ramos) e da 3ª colocada Unidos de Lucas. Leão de Nova Iguaçu, Mocidade Unida do Santa Marta e Rosa de Ouro foram rebaixadas.'
+  2018: 'Carnaval de 2018: União de Maricá foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Boca de Siri (Siri de Ramos) e da 3ª colocada Unidos de Lucas. Leão de Nova Iguaçu, Mocidade Unida do Santa Marta e Rosa de Ouro foram rebaixadas.',
+  2017: 'Carnaval de 2017: Unidos das Vargens foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Lins Imperial e da 3ª colocada Acadêmicos de Vigário Geral. União de Jacarepaguá, Coroado de Jacarepaguá, Arrastão de Cascadura e Flor da Mina do Andaraí foram rebaixadas.',
+  2016: 'Carnaval de 2016: Vizinha Faladeira foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Coroado de Jacarepaguá como vice-campeã. Mocidade Unida da Cidade de Deus, Acadêmicos do Dendê, Acadêmicos da Abolição e Rosa de Ouro foram rebaixadas.',
+  2015: 'Carnaval de 2015: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos das Vargens. Unidos de Manguinhos, Difícil é o Nome, Unidos da Villa Rica e Mocidade de Vicente de Carvalho foram rebaixadas.',
+  2014: 'Carnaval de 2014: Mocidade Unida do Santa Marta foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arame de Ricardo e da 3ª colocada Rosa de Ouro. Mocidade Unida da Cidade de Deus, Acadêmicos do Dendê e Boi da Ilha do Governador foram rebaixadas.',
+  2013: 'Carnaval de 2013: Unidos do Cabuçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Bangu e da 3ª colocada Acadêmicos do Engenho da Rainha. Acadêmicos de Vigário Geral, Arrastão de Cascadura, Lins Imperial, Gato de Bonsucesso e Corações Unidos do Amarelinho foram rebaixadas.',
+  2012: 'Carnaval de 2012: Devido à criação da Série A (Série Ouro) em 2013, a campeã Unidos do Jacarezinho subiu diretamente para a Série Ouro em 2013. As escolas classificadas entre o 2º e o 10º lugar (Unidos da Villa Rica, Unidos da Vila Kennedy, Em Cima da Hora, Império da Praça Seca, Acadêmicos do Sossego, Favo de Acari, Unidos da Ponte, Rosa de Ouro e Boi da Ilha do Governador) foram promovidas ao Grupo B (Série Prata). Não houve rebaixamento.'
 };
 
 /**

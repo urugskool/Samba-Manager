@@ -648,6 +648,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   ) {
     return 'imperio_de_jacarepagua';
   }
+  if (raw.includes('amarelinho')) return 'amarelinho';
   if (raw.includes('coracoes unidos') || raw.includes('corações unidos')) return 'coracoes_unidos_jacarepagua';
   if (raw.includes('independente de jacarepagua') || raw.includes('independente de jacarepaguá')) return 'independente_de_jacarepagua';
   if (raw.includes('coroado')) return 'coroado_jacarepagua';

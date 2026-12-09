@@ -983,7 +983,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     caprichosos: 'Não Deu pra Mudar o Começo, mas Vamos Mudar o Final',
     favo_de_acari: 'O Samba não Tem Fronteiras, o Favo de Acari Conta a História dos Bambas da Mangueira',
     santa_marta: 'Bip Bip, Um Bar a Serviço da Alegria. Lá Onde o Samba Está em Casa!',
-    mocidade_unida_do_santa_marta: 'Bip Bip, Um Bar a Serviço da Alegria. Lá Onde o Samba Está em Casa!'
+    mocidade_unida_do_santa_marta: 'Bip Bip, Um Bar a Serviço da Alegria. Lá Onde o Samba Está em Casa!',
+
+    // Série Bronze 2017
+    unidos_das_vargens: 'Terra, fogo, água e ar - Uma explosão de vida!',
+    lins_imperial: 'O Monarca do Samba',
+    vigario_geral: 'Conto do Vigário: Nasce um trouxa a cada minuto',
+    academicos_de_vigario_geral: 'Conto do Vigário: Nasce um trouxa a cada minuto',
+    unidos_de_lucas: 'Uma viagem ao coração do Rio!',
+    siri_de_ramos: 'Brincar carnaval é …',
+    boca_de_siri: 'Brincar carnaval é …',
+    arranco: 'Regina Celi e Salgueiro - Uma história de amor sem ponto final',
+    arranco_do_engenho_de_dentro: 'Regina Celi e Salgueiro - Uma história de amor sem ponto final',
+    sereno_campo_grande: 'Com muito calor humano, o Sereno é suburbano!',
+    vila_santa_tereza: 'Abracadabra',
+    unidos_da_vila_santa_tereza: 'Abracadabra',
+    marica: 'Mistérios da meia-noite!',
+    uniao_de_marica: 'Mistérios da meia-noite!',
+    unidos_da_vila_kennedy: 'A Vila Kennedy canta Ilú Ayé ao Brasil da liberdade',
+    uniao_de_jacarepagua: 'Os Retornantes',
+    coroado_jacarepagua: 'África: religiões de lá pra cá!',
+    arrastao_cascadura: '#Guerreiros',
+    flor_da_mina: 'Mães do Brasil... histórias de luta, esperança e amor ...Na passarela do carnaval a vocês... uma Flor!'
   },
   2016: {
     // Grupo Especial 2016
@@ -1064,7 +1085,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_de_jacarepagua: 'De grão em grão a galinha enche o papo!',
     unidos_de_lucas: 'Unidos de Lucas, 50 anos de glórias... Parabéns aos bambas e a força do samba!',
     arranco: 'Pelo Engenho de Dentro, de amores eu me Arranco!',
-    unidos_das_vargens: 'A fala da favela para o mundo'
+    unidos_das_vargens: 'A fala da favela para o mundo',
+
+    // Série Bronze 2016
+    vizinha_faladeira: 'Assim caminha a Humanidade!',
+    coroado_jacarepagua: 'O Coroado canta e se encanta no faz de conta do Sítio do Picapau Amarelo!',
+    arrastao_cascadura: 'O Arrastão anuncia: todo dia é dia de Cacique de Ramos!',
+    siri_de_ramos: 'Do Reino das Yabás... As Candaces e as riqueza cultural do Brasil!',
+    boca_de_siri: 'Do Reino das Yabás... As Candaces e as riqueza cultural do Brasil!',
+    marica: 'Evolução da vida através da visão de Darwin',
+    uniao_de_marica: 'Evolução da vida através da visão de Darwin',
+    sereno_campo_grande: 'É fofoca, é fuxico: a Coruja abre o bico!',
+    lins_imperial: 'Tudo isso é Brasil!',
+    unidos_da_vila_kennedy: 'A Vila Kennedy na feira dessa gente festeira, afinal são 70 anos de Tradições Nordestinas!',
+    vila_santa_tereza: 'Podem aplaudir, a Vila vai passar... São 60 anos de história para contar!',
+    unidos_da_vila_santa_tereza: 'Podem aplaudir, a Vila vai passar... São 60 anos de história para contar!',
+    mocidade_cidade_de_deus: 'E o maior barato! 50 anos da nossa própria história!',
+    mocidade_unida_da_cidade_de_deus: 'E o maior barato! 50 anos da nossa própria história!',
+    academicos_do_dende: 'Wandyr Trindade, sua estrela vira um sonho na Avenida!',
+    abolicao: 'No encanto das águas, a Abolição lava a alma!',
+    academicos_da_abolicao: 'No encanto das águas, a Abolição lava a alma!',
+    rosa_de_ouro: 'Abaçaí - Prontos para a guerra!'
   },
   2015: {
     // Grupo Especial 2015
@@ -1148,7 +1189,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_santa_tereza: 'Aquarela negra de Debret',
     rosa_de_ouro: 'Maquiagem: A arte da transformação!',
     unidos_da_vila_kennedy: 'Saçaricando por aí a Vedete escolheu seu paraíso: Piraí',
-    abolicao: 'E assim se descobriu o Rio de Janeiro do Brasil!'
+    abolicao: 'E assim se descobriu o Rio de Janeiro do Brasil!',
+
+    // Série Bronze 2015
+    leao_de_nova_iguacu: 'Da força de Zumbi à raça de Mandela!',
+    unidos_das_vargens: 'Sertão carioca. O Rio para além do redentor!',
+    lins_imperial: 'Do Brasil para o mundo, Nosso Axé: Erva Guiné!!!',
+    imperio_rubro_negro: 'Sou Praça Seca, sou feliz!',
+    arrastao_cascadura: 'Arrastando as alegrias, mostrando as máscaras na folia!',
+    academicos_do_dende: 'A ginga da Rainha',
+    mocidade_cidade_de_deus: 'Cidade de Deus conta e canta a lenda da noite!',
+    mocidade_unida_da_cidade_de_deus: 'Cidade de Deus conta e canta a lenda da noite!',
+    siri_de_ramos: 'Da praia de Maria Angu ao Piscinão de Ramos!',
+    boca_de_siri: 'Da praia de Maria Angu ao Piscinão de Ramos!',
+    unidos_de_manguinhos: 'A festa do negro soberano!',
+    dificil_e_o_nome: 'Difícil é o Nome entrou na roda para brincar!',
+    villa_rica: 'Sou criança outra vez',
+    unidos_da_villa_rica: 'Sou criança outra vez',
+    vicente_de_carvalho: 'Karajás, o povo das águas claras!',
+    mocidade_de_vicente_de_carvalho: 'Karajás, o povo das águas claras!'
   },
   2014: {
     // Grupo Especial 2014
@@ -1229,7 +1288,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     ponte: 'Minha História É Você, Nossa Paixão É Por Ti: São João de Meriti',
     unidos_de_lucas: 'Missicofe, Missicofe, Dari, Dari...',
     unidos_da_vila_kennedy: 'Sob a Luz de Tupã, o Raiar da Criação',
-    imperio_rubro_negro: 'As Vozes da Nação'
+    imperio_rubro_negro: 'As Vozes da Nação',
+
+    // Série Bronze 2014
+    santa_marta: 'Na hora em que o sol se esconde',
+    mocidade_unida_do_santa_marta: 'Na hora em que o sol se esconde',
+    arame_de_ricardo: "Let's Go Arame! ... Uma viagem pelos anos 80",
+    rosa_de_ouro: 'Gosto de não gostar: conflito em confrontos',
+    abolicao: 'Brilhando com toda raça, Abolição aos povos abraça! A origem das raças - A lenda colombiana',
+    academicos_da_abolicao: 'Brilhando com toda raça, Abolição aos povos abraça! A origem das raças - A lenda colombiana',
+    vicente_de_carvalho: 'O orgulho negro de Luiza Mahin e seus tambores de crioula',
+    mocidade_de_vicente_de_carvalho: 'O orgulho negro de Luiza Mahin e seus tambores de crioula',
+    villa_rica: 'Folia para pular brasileira',
+    unidos_da_villa_rica: 'Folia para pular brasileira',
+    dificil_e_o_nome: 'Raio de Luz para os negros – os tambores africanos clamam os orixás a liberdade',
+    leao_de_nova_iguacu: 'Quero ver quem não vai se embalar... Babi Cruz, a verdadeira majestade da passarela!',
+    siri_de_ramos: 'Tem futebol no país do Carnaval!',
+    boca_de_siri: 'Tem futebol no país do Carnaval!',
+    mocidade_cidade_de_deus: 'Façam suas apostas: esse jogo vai mudar seu destino!',
+    mocidade_unida_da_cidade_de_deus: 'Façam suas apostas: esse jogo vai mudar seu destino!',
+    academicos_do_dende: 'Nosso samba tem história, nossa escola é de samba!',
+    boi_da_ilha: 'Um pierrot apaixonado, deixa essa paixão preencher seu coração'
   },
   2013: {
     // Grupo Especial 2013
@@ -1319,7 +1398,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     boi_da_ilha: 'África, o Esplendor das Máscaras. Magia, Encanto e Sedução na Festa da Folia!',
     boi_da_ilha_do_governador: 'África, o Esplendor das Máscaras. Magia, Encanto e Sedução na Festa da Folia!',
     vicente_de_carvalho: 'Cora, Coração, Coralina',
-    mocidade_de_vicente_de_carvalho: 'Cora, Coração, Coralina'
+    mocidade_de_vicente_de_carvalho: 'Cora, Coração, Coralina',
+    // Série Bronze 2013
+    cabucu: 'O mestre-sala dos mares',
+    unidos_do_cabucu: 'O mestre-sala dos mares',
+    unidos_de_bangu: 'Nas lembranças da infância, um carnaval de esperança',
+    bangu: 'Nas lembranças da infância, um carnaval de esperança',
+    engenho_da_rainha: 'Do rei do black music... A rainha da massa funkeira... Verônica Costa, sofrida mas guerreira',
+    academicos_do_engenho_da_rainha: 'Do rei do black music... A rainha da massa funkeira... Verônica Costa, sofrida mas guerreira',
+    mocidade_cidade_de_deus: 'Assombrações dos sete mares - O navio fantasma',
+    mocidade_unida_da_cidade_de_deus: 'Assombrações dos sete mares - O navio fantasma',
+    academicos_do_dende: 'Pode chegar freguesa! O Dendê mostra a cultura e alegria da feira!',
+    siri_de_ramos: 'Brasil, território Xingu',
+    boca_de_siri: 'Brasil, território Xingu',
+    abolicao: 'Sou negro, sou raça, sou vida... Sou Abolição',
+    academicos_da_abolicao: 'Sou negro, sou raça, sou vida... Sou Abolição',
+    vigario_geral: 'Vigário te convida a ser criança novamente. Vem brincar com a gente na Intendente!',
+    academicos_de_vigario_geral: 'Vigário te convida a ser criança novamente. Vem brincar com a gente na Intendente!',
+    arrastao_cascadura: 'E com vocês: o palhaço a desfilar',
+    arrastao_de_cascadura: 'E com vocês: o palhaço a desfilar',
+    lins_imperial: 'Por um lugar ao sol',
+    gato_de_bonsucesso: 'Gato malandro sonha mas não engole mosca',
+    amarelinho: 'Caramuru',
+    coracoes_unidos_do_amarelinho: 'Caramuru'
   },
   2012: {
     // Grupo Especial 2012
@@ -1390,7 +1491,34 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_de_vicente_de_carvalho: 'Caruarú, a Princesinha do Nordeste!',
     dificil_e_o_nome: 'Flor de Lis - Símbolo Universal! Hoje se Faz Presente no Nosso Carnaval!',
     arranco: 'Nasceu, Balançou, Dançou!',
-    arranco_do_engenho_de_dentro: 'Nasceu, Balançou, Dançou!'
+    arranco_do_engenho_de_dentro: 'Nasceu, Balançou, Dançou!',
+
+    // Série Bronze 2012
+    jacarezinho: 'O samba agoniza mas não morre. Nelson Sargento da Mangueira e também do Jacaré!',
+    unidos_do_jacarezinho: 'O samba agoniza mas não morre. Nelson Sargento da Mangueira e também do Jacaré!',
+    villa_rica: 'Do reino do Sol ao bairro imperial - Feira de São Cristóvão: o Nordeste é aqui!',
+    unidos_da_villa_rica: 'Do reino do Sol ao bairro imperial - Feira de São Cristóvão: o Nordeste é aqui!',
+    unidos_da_vila_kennedy: 'Vila Kennedy conta e canta os mistérios e lendas do arco–íris',
+    vila_kennedy: 'Vila Kennedy conta e canta os mistérios e lendas do arco–íris',
+    em_cima_da_hora: 'Simplesmente... Amor',
+    imperio_da_praca_seca: 'Os grandes Impérios!',
+    praca_seca: 'Os grandes Impérios!',
+    academicos_do_sossego: 'Tupã, o soberano Guarani e a encantadora floresta da magia',
+    sossego: 'Tupã, o soberano Guarani e a encantadora floresta da magia',
+    favo_de_acari: 'A criação do mundo, através dos deuses da mitologia grega',
+    coracoes_unidos_do_favo_de_acari: 'A criação do mundo, através dos deuses da mitologia grega',
+    unidos_da_ponte: 'Vida que te Quero Viva',
+    ponte: 'Vida que te Quero Viva',
+    rosa_de_ouro: 'Itatiaia - Paraíso turístico e cultural',
+    boi_da_ilha: 'Fim - Recomeço divino. Até quando?',
+    boi_da_ilha_do_governador: 'Fim - Recomeço divino. Até quando?',
+    arrastao_cascadura: 'Patrícia Amorim: a majestade rubro-negra!',
+    arrastao_de_cascadura: 'Patrícia Amorim: a majestade rubro-negra!',
+    cabucu: 'Cabuçu, dá a Elza na Avenida!',
+    unidos_do_cabucu: 'Cabuçu, dá a Elza na Avenida!',
+    abolicao: 'De acompanhante à prato principal, a Abolição vem mostrar o arroz no Carnaval!',
+    academicos_da_abolicao: 'De acompanhante à prato principal, a Abolição vem mostrar o arroz no Carnaval!',
+    lins_imperial: 'Somos parte da Terra... Assim como ela faz parte de nós'
   },
   2011: {
     // Grupo Especial 2011
@@ -6587,8 +6715,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'folioes_de_botafogo' || id.includes('folioes')) return 'folioes_de_botafogo';
     if (id === 'botafogo_samba_clube' || id.includes('botafogo_samba_clube')) return 'botafogo_samba_clube';
     if (id === 'imperio_de_jacarepagua' || id.includes('imperio_de_jacarepagua') || id.includes('imperio_da_jacarepagua')) return 'imperio_de_jacarepagua';
+    if (id === 'amarelinho' || id.includes('amarelinho')) return 'amarelinho';
     if (id === 'coracoes_unidos_jacarepagua' || id.includes('coracoes_unidos_jacarepagua')) return 'coracoes_unidos_jacarepagua';
     if (id === 'independente_de_jacarepagua' || id.includes('independente_de_jacarepagua')) return 'independente_de_jacarepagua';
+    if (id === 'coroado_jacarepagua' || id.includes('coroado')) return 'coroado_jacarepagua';
     if (id === 'uniao_de_jacarepagua' || id.includes('uniao_de_jacarepagua')) return 'uniao_de_jacarepagua';
     if (id === 'independentes_do_zumbi' || id.includes('zumbi')) return 'independentes_do_zumbi';
     if (id === 'unidos_da_vila_sao_luis' || id.includes('vila_sao_luis')) return 'unidos_da_vila_sao_luis';
@@ -6854,8 +6984,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('acadêmicos do recreio') || n.includes('academicos do recreio')) return 'academicos_do_recreio';
   if (n.includes('império de campo grande') || n.includes('imperio de campo grande')) return 'imperio_de_campo_grande';
   if (n.includes('império de jacarepaguá') || n.includes('imperio de jacarepagua') || n.includes('império da jacarepaguá') || n.includes('imperio da jacarepagua')) return 'imperio_de_jacarepagua';
+  if (n.includes('amarelinho')) return 'amarelinho';
   if (n.includes('corações unidos') || n.includes('coracoes unidos')) return 'coracoes_unidos_jacarepagua';
   if (n.includes('independente de jacarepaguá') || n.includes('independente de jacarepagua')) return 'independente_de_jacarepagua';
+  if (n.includes('coroado')) return 'coroado_jacarepagua';
   if (n.includes('união de jacarepaguá') || n.includes('uniao de jacarepagua')) return 'uniao_de_jacarepagua';
   if (n.includes('cavalcante')) return 'unidos_de_cavalcante';
   if (n.includes('cachambi')) return 'mocidade_de_cachambi';
