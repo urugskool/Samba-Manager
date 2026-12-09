@@ -698,7 +698,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_lucas: 'O Big Bang Tupiniquim Explode na Intendente!',
     siri_de_ramos: 'Ganga Zumba - A Dinastia de um Guerreiro',
     vizinha_faladeira: 'Aqui ou Acolá, Este É o Meu Lugar',
-    arame_de_ricardo: 'Sou Eu Quem Faz Você Sambar'
+    arame_de_ricardo: 'Sou Eu Quem Faz Você Sambar',
+
+    // Série Bronze 2020
+    caprichosos_de_pilares: 'Urucumirim - Paraíso Tupinambá',
+    leao_de_nova_iguacu: 'Madonas, negras do Brasil!',
+    academicos_da_diversidade: 'De porto em porto, de cais em cais, uma viagem pelo mundo em busca de descobertas, conquistas e felicidades, almejando um porto seguro',
+    praca_da_bandeira: 'Encantos da fé',
+    independente_da_praca_da_bandeira: 'Encantos da fé',
+    abolicao: 'Dos primeiros nordestinos, que deixaram seu torrão, Abolição exalta a Feira de São Cristóvão: o coração do Nordeste no Rio',
+    academicos_da_abolicao: 'Dos primeiros nordestinos, que deixaram seu torrão, Abolição exalta a Feira de São Cristóvão: o coração do Nordeste no Rio',
+    imperadores_rubro_negros: 'Bate na Madeira três vezes, me dê meu patuá pra fazer meu amuleto',
+    rosa_de_ouro: 'Nilce Fran, a filha de Iansã',
+    unidos_de_manguinhos: 'Axé - Expressão de uma raça!',
+    imperio_ricardense: 'De Carlota Joaquina a Bacurau, nosso cinema deu show e virou Carnaval!',
+    vicente_de_carvalho: 'Eu quero é botar meus blocos na rua e ginga para dar e vender',
+    mocidade_de_vicente_de_carvalho: 'Eu quero é botar meus blocos na rua e ginga para dar e vender',
+    cabucu: 'A Cabuçu canta pra subir no Centenário de Bangbalá',
+    unidos_do_cabucu: 'A Cabuçu canta pra subir no Centenário de Bangbalá',
+    unidos_de_cosmos: 'Um canto de fé contra a intolerância!'
   },
   2019: {
     // Grupo Especial 2019
@@ -771,7 +789,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_lucas: 'Do Galo de Barcelos ao Galo de Ouro, Lucas Conta Uma História de Fé e Justiça',
     siri_de_ramos: 'A Soberana Ordem dos Barões. Os Caminhos Te Conduzem à Leopoldina',
     arame_de_ricardo: 'O Primeiro Bailarino do Carnaval',
-    vizinha_faladeira: 'De Catulo à Lampião, Bem-Vindos à Terra do Cão!'
+    vizinha_faladeira: 'De Catulo à Lampião, Bem-Vindos à Terra do Cão!',
+
+    // Série Bronze 2019
+    imperio_da_uva: 'Rainha Nzinga, símbolo de resistência africana',
+    parque_acari: 'Linear histórico na africanidade meritiense',
+    uniao_do_parque_acari: 'Linear histórico na africanidade meritiense',
+    academicos_do_jardim_bangu: 'De sol a sol vou levando meu Sertão',
+    vila_santa_tereza: 'Sob um olhar negro: Valongo, a história de um cais',
+    unidos_da_vila_santa_tereza: 'Sob um olhar negro: Valongo, a história de um cais',
+    villa_rica: 'África Brasil: sangue, suor e lágrimas. A herança que nos uniu',
+    unidos_da_villa_rica: 'África Brasil: sangue, suor e lágrimas. A herança que nos uniu',
+    passa_regua: 'O Passa Régua Traz o Poder e a Justiça de Xangô',
+    dificil_e_o_nome: 'Theatron, a Difícil entra em cena e faz da Intendente Magalhães o seu palco iluminado',
+    arranco: 'Arlindo Cruz, o partideiro imperiano',
+    arranco_do_engenho_de_dentro: 'Arlindo Cruz, o partideiro imperiano',
+    jacarezinho: 'Nzungu, quilombo negro de resistência. Vamos fazer barulho de preto na Avenida',
+    unidos_do_jacarezinho: 'Nzungu, quilombo negro de resistência. Vamos fazer barulho de preto na Avenida',
+    sereno_campo_grande: 'Ser ou não ser, não é a questão! Sereno é loucura, amor e paixão!',
+    flor_da_mina: 'Floresta da Tijuca - Onde se viu nascer a minha Flor',
+    unidos_da_vila_kennedy: 'A evolução não para! Vamos comunicar!',
+    cabucu: 'Tra-la-lá nas ondas do rádio',
+    unidos_do_cabucu: 'Tra-la-lá nas ondas do rádio'
   },
   2018: {
     // Grupo Especial 2018
@@ -846,7 +885,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_cabucu: 'Um Reinado Preto Brasileiro',
     unidos_das_vargens: 'Na Semente de Oxum e Odè… O Equilíbrio, a Paz e a Beleza do Amor',
     jacarezinho: 'O Cântico do Poeta pelo Amor de Euzébia',
-    unidos_do_jacarezinho: 'O Cântico do Poeta pelo Amor de Euzébia'
+    unidos_do_jacarezinho: 'O Cântico do Poeta pelo Amor de Euzébia',
+
+    // Série Bronze 2018
+    marica: '100sasional! Um maxixético e rebolativo baile!',
+    uniao_de_marica: '100sasional! Um maxixético e rebolativo baile!',
+    siri_de_ramos: 'Vamos falar de índios',
+    boca_de_siri: 'Vamos falar de índios',
+    unidos_de_lucas: 'O Galo arretado canta o Nordeste, o Xodó do Brasil!',
+    imperio_da_uva: 'Dos trilhos da História, Queimados na estação do futuro!',
+    arranco: 'Por uma ponte ao som mar, Cidade Sorriso vamos navegar',
+    arranco_do_engenho_de_dentro: 'Por uma ponte ao som mar, Cidade Sorriso vamos navegar',
+    sereno_campo_grande: 'Vale a pena verde novo, salvem a natureza!',
+    unidos_da_vila_kennedy: 'Eita Boi Danado!',
+    dificil_e_o_nome: 'Ojuobá - O senhor da Justiça e da Igualdade',
+    vila_santa_tereza: 'Baobá, a árvore da vida!',
+    unidos_da_vila_santa_tereza: 'Baobá, a árvore da vida!',
+    favo_de_acari: 'A história de vida de Pedro Fernandes. O Favo de Acari exalta o filho nordestino que deixou saudades.',
+    leao_de_nova_iguacu: 'Com vaidade à flor da pele, o Leão exalta a divina beleza humana!',
+    santa_marta: 'A alegria de ser carioca',
+    mocidade_unida_do_santa_marta: 'A alegria de ser carioca',
+    rosa_de_ouro: 'Tributo à vaidade'
   },
   2017: {
     // Grupo Especial 2017
@@ -6625,7 +6684,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('alegria_do_vilar')) return 'alegria_do_vilar';
     if (id.includes('santa_marta')) return 'santa_marta';
     if (id.includes('imperio_nova_iguacu')) return 'imperio_nova_iguacu';
-    if (id.includes('siri_de_ramos')) return 'siri_de_ramos';
+    if (id.includes('siri_de_ramos') || id.includes('boca_de_siri')) return 'siri_de_ramos';
     if (id.includes('praca_da_bandeira') || id.includes('independente_de_sao_joao_de_meriti')) return 'praca_da_bandeira';
     if (id.includes('chatuba')) return 'chatuba';
     if (id.includes('leao_de_nova_iguacu')) return 'leao_de_nova_iguacu';
@@ -6907,7 +6966,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('engenho da rainha')) return 'engenho_da_rainha';
   if (n.includes('renascer')) return 'renascer_jacarepagua';
   if (n.includes('império de nova iguaçu') || n.includes('imperio de nova iguacu')) return 'imperio_nova_iguacu';
-  if (n.includes('siri de ramos')) return 'siri_de_ramos';
+  if (n.includes('siri de ramos') || n.includes('boca de siri')) return 'siri_de_ramos';
   if (n.includes('praça da bandeira') || n.includes('praca da bandeira') || n.includes('independente de são joão de meriti') || n.includes('independente de sao joao de meriti')) return 'praca_da_bandeira';
   if (n.includes('chatuba')) return 'chatuba';
   if (n.includes('leão de nova iguaçu') || n.includes('leao de nova iguacu')) return 'leao_de_nova_iguacu';

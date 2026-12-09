@@ -970,6 +970,292 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       enredo: 'Da Magia de Um Olhar Surge o Circo no Vilar',
       statusDescription: '3ª colocada do Grupo C (LIVRES)'
     }
+  ],
+  2021: [],
+  2020: [
+    {
+      rank: 1,
+      schoolId: 'caprichosos_de_pilares',
+      schoolName: 'Caprichosos de Pilares',
+      enredo: 'Urucumirim - Paraíso Tupinambá',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Madonas, negras do Brasil!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'academicos_da_diversidade',
+      schoolName: 'Acadêmicos da Diversidade',
+      enredo: 'De porto em porto, de cais em cais, uma viagem pelo mundo em busca de descobertas, conquistas e felicidades, almejando um porto seguro',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'praca_da_bandeira',
+      schoolName: 'Independente da Praça da Bandeira',
+      enredo: 'Encantos da fé'
+    },
+    {
+      rank: 5,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Dos primeiros nordestinos, que deixaram seu torrão, Abolição exalta a Feira de São Cristóvão: o coração do Nordeste no Rio',
+      promoted: true,
+      statusDescription: '5ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperadores_rubro_negros',
+      schoolName: 'Imperadores Rubro-Negros',
+      enredo: 'Bate na Madeira três vezes, me dê meu patuá pra fazer meu amuleto',
+      promoted: true,
+      statusDescription: '6ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 7,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Nilce Fran, a filha de Iansã',
+      promoted: true,
+      statusDescription: '7ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Axé - Expressão de uma raça!'
+    },
+    {
+      rank: 9,
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'De Carlota Joaquina a Bacurau, nosso cinema deu show e virou Carnaval!'
+    },
+    {
+      rank: 10,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Eu quero é botar meus blocos na rua e ginga para dar e vender'
+    },
+    {
+      rank: 11,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'A Cabuçu canta pra subir no Centenário de Bangbalá'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Um canto de fé contra a intolerância!',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para o Grupo de Avaliação'
+    }
+  ],
+  2019: [
+    {
+      rank: 1,
+      schoolId: 'imperio_da_uva',
+      schoolName: 'Império da Uva',
+      enredo: 'Rainha Nzinga, símbolo de resistência africana',
+      promoted: true,
+      statusDescription: 'Campeã • Promovida à terceira divisão'
+    },
+    {
+      rank: 2,
+      schoolId: 'parque_acari',
+      schoolName: 'União do Parque Acari',
+      enredo: 'Linear histórico na africanidade meritiense',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Promovida à terceira divisão'
+    },
+    {
+      rank: 3,
+      schoolId: 'academicos_do_jardim_bangu',
+      schoolName: 'Acadêmicos do Jardim Bangu',
+      enredo: 'De sol a sol vou levando meu Sertão',
+      promoted: true,
+      statusDescription: '3ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 4,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Sob um olhar negro: Valongo, a história de um cais',
+      promoted: true,
+      statusDescription: '4ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 5,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'África Brasil: sangue, suor e lágrimas. A herança que nos uniu',
+      promoted: true,
+      statusDescription: '5ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 6,
+      schoolId: 'passa_regua',
+      schoolName: 'Passa Régua',
+      enredo: 'O Passa Régua Traz o Poder e a Justiça de Xangô',
+      promoted: true,
+      statusDescription: '6ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 7,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Theatron, a Difícil entra em cena e faz da Intendente Magalhães o seu palco iluminado',
+      promoted: true,
+      statusDescription: '7ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 8,
+      schoolId: 'arranco',
+      schoolName: 'Arranco',
+      enredo: 'Arlindo Cruz, o partideiro imperiano',
+      promoted: true,
+      statusDescription: '8ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 9,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Nzungu, quilombo negro de resistência. Vamos fazer barulho de preto na Avenida',
+      promoted: true,
+      statusDescription: '9ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Ser ou não ser, não é a questão! Sereno é loucura, amor e paixão!',
+      promoted: true,
+      statusDescription: '10ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Floresta da Tijuca - Onde se viu nascer a minha Flor',
+      promoted: true,
+      statusDescription: '11ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A evolução não para! Vamos comunicar!',
+      promoted: true,
+      statusDescription: '12ª • Promovida à terceira divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Tra-la-lá nas ondas do rádio',
+      statusDescription: '13ª • Mantida na quarta divisão'
+    }
+  ],
+  2018: [
+    {
+      rank: 1,
+      schoolId: 'marica',
+      schoolName: 'União de Maricá',
+      enredo: '100sasional! Um maxixético e rebolativo baile!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Vamos falar de índios',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'O Galo arretado canta o Nordeste, o Xodó do Brasil!',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_da_uva',
+      schoolName: 'Império da Uva',
+      enredo: 'Dos trilhos da História, Queimados na estação do futuro!'
+    },
+    {
+      rank: 5,
+      schoolId: 'arranco',
+      schoolName: 'Arranco',
+      enredo: 'Por uma ponte ao som mar, Cidade Sorriso vamos navegar'
+    },
+    {
+      rank: 6,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Vale a pena verde novo, salvem a natureza!'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Eita Boi Danado!'
+    },
+    {
+      rank: 8,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Ojuobá - O senhor da Justiça e da Igualdade'
+    },
+    {
+      rank: 9,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Baobá, a árvore da vida!'
+    },
+    {
+      rank: 10,
+      schoolId: 'favo_de_acari',
+      schoolName: 'Favo de Acari',
+      enredo: 'A história de vida de Pedro Fernandes. O Favo de Acari exalta o filho nordestino que deixou saudades.'
+    },
+    {
+      rank: 11,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Com vaidade à flor da pele, o Leão exalta a divina beleza humana!',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'A alegria de ser carioca',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Tributo à vaidade',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -1705,7 +1991,11 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2025: 'Carnaval de 2025: O desfile ocorreu em duas noites, com União do Parque Curicica campeã geral e Lins Imperial vice-campeã geral. As 2 melhores colocadas de cada noite subiram para a Série Prata (União do Parque Curicica, Lins Imperial, Acadêmicos do Dendê e Siri de Ramos) e as 3 piores de cada noite foram rebaixadas para o Grupo de Avaliação.',
   2024: 'Carnaval de 2024: As 2 primeiras colocadas de cada noite subiram para a Série Prata — Boi da Ilha do Governador (campeã geral), Império de Nova Iguaçu (vice-campeã geral), Alegria do Vilar e Chatuba de Mesquita. As 3 últimas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Unidos de São Cristóvão, que não desfilou).',
   2023: 'Carnaval de 2023: O desfile ocorreu em duas noites, com Fla Manguaça campeã geral e Tubarão de Mesquita vice-campeã geral. As 2 primeiras colocadas de cada noite e a terceira melhor colocada subiram para a Série Prata (Fla Manguaça, Tubarão de Mesquita, Unidos da Barra da Tijuca, Concentra Imperial e Feitiço Carioca). As 2 últimas colocadas de cada noite foram rebaixadas para o Grupo de Avaliação (incluindo Império de Petrópolis, que não desfilou).',
-  2022: 'Carnaval de 2022: Houve dois desfiles na Quarta Divisão — o primeiro organizado pela Superliga (Série Bronze), onde as 6 primeiras colocadas subiram para a Série Prata (Arrastão de Cascadura, União Cruzmaltina, Acadêmicos do Peixe, Mocidade Unida do Santa Marta, Acadêmicos do Dendê e Acadêmicos de Jacarepaguá), e o segundo chamado de Grupo C, organizado pela LIVRES, com 3 escolas participantes (vencido pelo Boi da Ilha do Governador). Não houve rebaixamento nesse ano.'
+  2022: 'Carnaval de 2022: Houve dois desfiles na Quarta Divisão — o primeiro organizado pela Superliga (Série Bronze), onde as 6 primeiras colocadas subiram para a Série Prata (Arrastão de Cascadura, União Cruzmaltina, Acadêmicos do Peixe, Mocidade Unida do Santa Marta, Acadêmicos do Dendê e Acadêmicos de Jacarepaguá), e o segundo chamado de Grupo C, organizado pela LIVRES, com 3 escolas participantes (vencido pelo Boi da Ilha do Governador). Não houve rebaixamento nesse ano.',
+  2021: 'Carnaval de 2021: Não houve desfiles da Quarta Divisão na Estrada Intendente Magalhães em virtude da pandemia de COVID-19.',
+  2020: 'Carnaval de 2020: Desfile oficial da quarta divisão (Grupo de Acesso da Intendente Magalhães / Série Bronze), vencido pela Caprichosos de Pilares. Seis escolas subiram para a terceira divisão (Caprichosos de Pilares, Leão de Nova Iguaçu, Acadêmicos da Diversidade, Acadêmicos da Abolição, Imperadores Rubro-Negros e Rosa de Ouro) e a Unidos de Cosmos foi rebaixada.',
+  2019: 'Carnaval de 2019: Devido à reorganização dos grupos de acesso para o ano seguinte, as doze primeiras colocadas foram promovidas à terceira divisão (com Império da Uva campeã e União do Parque Acari vice). Apenas a Unidos do Cabuçu (13ª colocada) foi mantida no grupo para o ano seguinte.',
+  2018: 'Carnaval de 2018: União de Maricá foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Boca de Siri (Siri de Ramos) e da 3ª colocada Unidos de Lucas. Leão de Nova Iguaçu, Mocidade Unida do Santa Marta e Rosa de Ouro foram rebaixadas.'
 };
 
 /**
