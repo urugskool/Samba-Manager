@@ -2296,7 +2296,32 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     cabucu: 'Therezinha Monte - A Guerreira do Samba e Seus 20 Anos de Folia na Cabuçu',
     unidos_do_cabucu: 'Therezinha Monte - A Guerreira do Samba e Seus 20 Anos de Folia na Cabuçu',
     villa_rica: 'Odoiá, a Poderosa Força das Águas, o Símbolo Gerador da Vida',
-    unidos_da_villa_rica: 'Odoiá, a Poderosa Força das Águas, o Símbolo Gerador da Vida'
+    unidos_da_villa_rica: 'Odoiá, a Poderosa Força das Águas, o Símbolo Gerador da Vida',
+
+    // Série Bronze 2004
+    praca_da_bandeira: 'Oswaldo Cruz, o médico do Brasil no Palácio da Saúde',
+    independente_da_praca_da_bandeira: 'Oswaldo Cruz, o médico do Brasil no Palácio da Saúde',
+    vicente_de_carvalho: 'Brasil, flor amorosa de três raças',
+    mocidade_de_vicente_de_carvalho: 'Brasil, flor amorosa de três raças',
+    engenho_da_rainha: 'São amados os Jorges brasileiros',
+    academicos_do_engenho_da_rainha: 'São amados os Jorges brasileiros',
+    abolicao: 'Brasil, Rico por Natureza e Grande pela Pobreza',
+    academicos_da_abolicao: 'Brasil, Rico por Natureza e Grande pela Pobreza',
+    canarios_laranjeiras: 'Bahia com H',
+    canarios: 'Bahia com H',
+    canarios_das_laranjeiras: 'Bahia com H',
+    dificil_e_o_nome: 'Vinte anos de glória da Liesa',
+    arrastao_cascadura: 'Quem tem padrinho desfila com emoção nos 30 anos do Arrastão',
+    arrastao_de_cascadura: 'Quem tem padrinho desfila com emoção nos 30 anos do Arrastão',
+    unidos_anil: 'Glória Perez, a mensageira da paz!',
+    unidos_do_anil: 'Glória Perez, a mensageira da paz!',
+    santa_marta: 'Do sonho à realidade, o que será de nossas crianças',
+    mocidade_unida_do_santa_marta: 'Do sonho à realidade, o que será de nossas crianças',
+    unidos_da_vila_kennedy: 'Que rei sou eu?',
+    vila_kennedy: 'Que rei sou eu?',
+    academicos_do_sossego: 'Hoje é Dia de Feijão',
+    sossego: 'Hoje é Dia de Feijão',
+    em_cima_da_hora: 'Uai, nós somos brasileiros'
   },
   2003: {
     beija_flor: 'O Povo conta a sua história: saco vazio não para em pé, a mão que faz a guerra, faz a paz',
@@ -2368,7 +2393,33 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_da_villa_rica: 'Do Trigo da Terra... Arte do Pão',
     em_cima_da_hora: 'XVª Região - Nossa vida, nosso progresso, nossa paixão...',
     academicos_do_sossego: 'Sossego atravessa a baía na Barca da Folia',
-    sossego: 'Sossego atravessa a baía na Barca da Folia'
+    sossego: 'Sossego atravessa a baía na Barca da Folia',
+
+    // Série Bronze 2003
+    unidos_de_lucas: 'Bernard do vôlei, uma Jornada de Sucesso',
+    lucas: 'Bernard do vôlei, uma Jornada de Sucesso',
+    cabucu: 'Cores, brilhos e fantasias, abram alas para a folia',
+    unidos_do_cabucu: 'Cores, brilhos e fantasias, abram alas para a folia',
+    dificil_e_o_nome: 'O Notável Stepan Nercessian - de Cristalina para o sucesso',
+    engenho_da_rainha: 'Das trevas para a luz, a eterna luta do bem contra o mal',
+    academicos_do_engenho_da_rainha: 'Das trevas para a luz, a eterna luta do bem contra o mal',
+    abolicao: 'Guaiá, Guapi, Guarim, Guapimirim - A Nascente do Amor',
+    academicos_da_abolicao: 'Guaiá, Guapi, Guarim, Guapimirim - A Nascente do Amor',
+    vicente_de_carvalho: 'Santos Dumont, o Pai da Aviação',
+    mocidade_de_vicente_de_carvalho: 'Santos Dumont, o Pai da Aviação',
+    canarios_laranjeiras: 'A Criação da Luz nas Noites Carajás',
+    canarios: 'A Criação da Luz nas Noites Carajás',
+    canarios_das_laranjeiras: 'A Criação da Luz nas Noites Carajás',
+    unidos_anil: 'A necessidade é a mãe da criatividade, e quem não tem cão caça com gato',
+    unidos_do_anil: 'A necessidade é a mãe da criatividade, e quem não tem cão caça com gato',
+    unidos_da_vila_kennedy: 'Num mundo de informática, a Vila Kennedy processa os dados da folia',
+    vila_kennedy: 'Num mundo de informática, a Vila Kennedy processa os dados da folia',
+    santa_marta: 'Santa Marta samba e canta com Carlinho de Jesus',
+    mocidade_unida_do_santa_marta: 'Santa Marta samba e canta com Carlinho de Jesus',
+    folioes_de_botafogo: 'Elza Soares - Zumbi do morro e do samba',
+    folioes: 'Elza Soares - Zumbi do morro e do samba',
+    mocidade_de_inhauma: 'Ilê Saim à nação malê',
+    mocidade_independente_de_inhauma: 'Ilê Saim à nação malê'
   },
   2002: {
     mangueira: 'Brazil com Z é pra cabra da peste, Brasil com S é nação do Nordeste',
@@ -2440,7 +2491,31 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     em_cima_da_hora: 'A poesia anda de bonde e a Em Cima da Hora conta essa linda história',
     cabucu: 'Se reciclar não vai faltar',
     unidos_do_cabucu: 'Se reciclar não vai faltar',
-    folioes_de_botafogo: 'Deus ajuda a quem cedo madruga?'
+    folioes_de_botafogo: 'Deus ajuda a quem cedo madruga?',
+
+    // Série Bronze 2002
+    academicos_da_barra_da_tijuca: 'Tijuca - Da magia imperial ao atual cenário republicano, pode me chamar de tijucano!',
+    curicica: 'Sou índio, sou branco, sou negro, sou Brasil, sou brasileiro, Eu nasci para bailar',
+    parque_curicica: 'Sou índio, sou branco, sou negro, sou Brasil, sou brasileiro, Eu nasci para bailar',
+    uniao_do_parque_curicica: 'Sou índio, sou branco, sou negro, sou Brasil, sou brasileiro, Eu nasci para bailar',
+    unidos_de_lucas: 'Centenário de Paulo da Portela',
+    lucas: 'Centenário de Paulo da Portela',
+    engenho_da_rainha: 'Sonho de criança, um mundo colorido do faz-de-conta',
+    academicos_do_engenho_da_rainha: 'Sonho de criança, um mundo colorido do faz-de-conta',
+    dificil_e_o_nome: 'Central do Brasil, Orgulho de uma Nação',
+    unidos_anil: 'Hoje tem Alegria: Holimech, Piolim e Anélia... Tá certo ou não Tá?',
+    unidos_do_anil: 'Hoje tem Alegria: Holimech, Piolim e Anélia... Tá certo ou não Tá?',
+    santa_marta: 'Eu sou o Rio. Eu sou Boêmio. Eu sou a Lapa.',
+    mocidade_unida_do_santa_marta: 'Eu sou o Rio. Eu sou Boêmio. Eu sou a Lapa.',
+    canarios_laranjeiras: 'O rei da alegria',
+    canarios: 'O rei da alegria',
+    canarios_das_laranjeiras: 'O rei da alegria',
+    unidos_da_vila_kennedy: 'Sou Negra, sou Raça, sou Brasil, sou Zezé Mota',
+    vila_kennedy: 'Sou Negra, sou Raça, sou Brasil, sou Zezé Mota',
+    mocidade_de_inhauma: 'E por que não Falar em Flores?',
+    mocidade_independente_de_inhauma: 'E por que não Falar em Flores?',
+    boemios_de_inhauma: 'Quem sou eu? Sou índio, sou branco, sou negro, sou miscigenação!',
+    imperial_de_nova_iguacu: 'Sonhar, criar e conquistar'
   },
   2001: {
     imperatriz: 'Cana-caiana, cana roxa, cana fita, cana preta, amarela, pernambuco... Quero vê descê o cuco, na pancada do ganzá',
@@ -6915,6 +6990,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('uniao_parada_de_lucas')) return 'uniao_parada_de_lucas';
     if (id === 'manguariba' || id.includes('manguariba')) return 'manguariba';
     if (id === 'mocidade_de_vasconcelos' || id.includes('vasconcelos')) return 'mocidade_de_vasconcelos';
+    if (id === 'boemios_de_inhauma' || id.includes('boemios_de_inhauma')) return 'boemios_de_inhauma';
+    if (id === 'recreio_de_inhauma' || id.includes('recreio_de_inhauma')) return 'recreio_de_inhauma';
     if (id === 'mocidade_de_inhauma' || id.includes('inhauma')) return 'mocidade_de_inhauma';
     if (id === 'grbc_mocidade_unida_da_mineira' || id.includes('mocidade_unida_da_mineira')) return 'grbc_mocidade_unida_da_mineira';
     if (id === 'mocidade_louca_sao_cristovao' || id.includes('mocidade_louca')) return 'mocidade_louca_sao_cristovao';
@@ -6999,6 +7076,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('tubarao')) return 'tubarao_mesquita';
     if (id.includes('alegria_do_vilar')) return 'alegria_do_vilar';
     if (id.includes('santa_marta')) return 'santa_marta';
+    if (id === 'imperial_de_nova_iguacu' || id.includes('imperial_de_nova_iguacu')) return 'imperial_de_nova_iguacu';
     if (id.includes('imperio_nova_iguacu')) return 'imperio_nova_iguacu';
     if (id.includes('siri_de_ramos') || id.includes('boca_de_siri')) return 'siri_de_ramos';
     if (id.includes('praca_da_bandeira') || id.includes('independente_de_sao_joao_de_meriti')) return 'praca_da_bandeira';
@@ -7102,6 +7180,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('portela')) return 'portela';
   if (n.includes('manguariba')) return 'manguariba';
   if (n.includes('vasconcelos')) return 'mocidade_de_vasconcelos';
+  if (n.includes('boêmios de inhaúma') || n.includes('boemios de inhauma')) return 'boemios_de_inhauma';
+  if (n.includes('recreio de inhaúma') || n.includes('recreio de inhauma')) return 'recreio_de_inhauma';
   if (n.includes('inhaúma') || n.includes('inhauma')) return 'mocidade_de_inhauma';
   if (n.includes('santa marta')) return 'santa_marta';
   if (n.includes('cidade de deus')) return 'mocidade_cidade_de_deus';
@@ -7286,6 +7366,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('curicica')) return 'curicica';
   if (n.includes('engenho da rainha')) return 'engenho_da_rainha';
   if (n.includes('renascer')) return 'renascer_jacarepagua';
+  if (n.includes('imperial de nova iguaçu') || n.includes('imperial de nova iguacu')) return 'imperial_de_nova_iguacu';
   if (n.includes('império de nova iguaçu') || n.includes('imperio de nova iguacu')) return 'imperio_nova_iguacu';
   if (n.includes('siri de ramos') || n.includes('boca de siri')) return 'siri_de_ramos';
   if (n.includes('praça da bandeira') || n.includes('praca da bandeira') || n.includes('independente de são joão de meriti') || n.includes('independente de sao joao de meriti')) return 'praca_da_bandeira';

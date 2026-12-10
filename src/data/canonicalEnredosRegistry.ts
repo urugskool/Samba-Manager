@@ -527,6 +527,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('portela')) return 'portela';
   if (raw.includes('manguariba')) return 'manguariba';
   if (raw.includes('vasconcelos')) return 'mocidade_de_vasconcelos';
+  if (raw.includes('boêmios de inhaúma') || raw.includes('boemios de inhauma') || raw.includes('boemios_de_inhauma')) return 'boemios_de_inhauma';
+  if (raw.includes('recreio de inhaúma') || raw.includes('recreio de inhauma') || raw.includes('recreio_de_inhauma')) return 'recreio_de_inhauma';
   if (raw.includes('inhaúma') || raw.includes('inhauma')) return 'mocidade_de_inhauma';
   if (raw.includes('santa marta') || raw.includes('santa_marta')) return 'santa_marta';
   if (raw.includes('cidade de deus') || raw.includes('cidade_de_deus')) return 'mocidade_cidade_de_deus';
@@ -676,6 +678,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('tubarão') || raw.includes('tubarao')) return 'tubarao_mesquita';
   if (raw.includes('alegria do vilar') || raw.includes('alegria_do_vilar')) return 'alegria_do_vilar';
   if (raw.includes('santa marta') || raw.includes('santa_marta')) return 'santa_marta';
+  if (raw.includes('imperial de nova iguaçu') || raw.includes('imperial de nova iguacu') || raw.includes('imperial_de_nova_iguacu')) return 'imperial_de_nova_iguacu';
   if (raw.includes('império de nova iguaçu') || raw.includes('imperio de nova iguacu') || raw.includes('imperio_nova_iguacu')) return 'imperio_nova_iguacu';
   if (raw.includes('siri de ramos') || raw.includes('siri_de_ramos') || raw.includes('boca de siri') || raw.includes('boca_de_siri')) return 'siri_de_ramos';
   if (raw.includes('dendê') || raw.includes('dende')) return 'academicos_do_dende';

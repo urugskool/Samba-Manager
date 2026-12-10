@@ -2498,6 +2498,256 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '14ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2004: [
+    {
+      rank: 1,
+      schoolId: 'praca_da_bandeira',
+      schoolName: 'Independente da Praça da Bandeira',
+      enredo: 'Oswaldo Cruz, o médico do Brasil no Palácio da Saúde',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Brasil, flor amorosa de três raças',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'São amados os Jorges brasileiros'
+    },
+    {
+      rank: 4,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Brasil, Rico por Natureza e Grande pela Pobreza'
+    },
+    {
+      rank: 5,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Bahia com H'
+    },
+    {
+      rank: 6,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Vinte anos de glória da Liesa'
+    },
+    {
+      rank: 7,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Quem tem padrinho desfila com emoção nos 30 anos do Arrastão'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Glória Perez, a mensageira da paz!'
+    },
+    {
+      rank: 9,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Do sonho à realidade, o que será de nossas crianças',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Que rei sou eu?',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Hoje é Dia de Feijão',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Uai, nós somos brasileiros',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2003: [
+    {
+      rank: 1,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Bernard do vôlei, uma Jornada de Sucesso',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Cores, brilhos e fantasias, abram alas para a folia',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'O Notável Stepan Nercessian - de Cristalina para o sucesso'
+    },
+    {
+      rank: 4,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Das trevas para a luz, a eterna luta do bem contra o mal'
+    },
+    {
+      rank: 5,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Guaiá, Guapi, Guarim, Guapimirim - A Nascente do Amor'
+    },
+    {
+      rank: 6,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Santos Dumont, o Pai da Aviação'
+    },
+    {
+      rank: 7,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'A Criação da Luz nas Noites Carajás'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'A necessidade é a mãe da criatividade, e quem não tem cão caça com gato'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Num mundo de informática, a Vila Kennedy processa os dados da folia'
+    },
+    {
+      rank: 10,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Santa Marta samba e canta com Carlinho de Jesus'
+    },
+    {
+      rank: 11,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Elza Soares - Zumbi do morro e do samba',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Ilê Saim à nação malê',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  2002: [
+    {
+      rank: 1,
+      schoolId: 'academicos_da_barra_da_tijuca',
+      schoolName: 'Acadêmicos da Barra da Tijuca',
+      enredo: 'Tijuca - Da magia imperial ao atual cenário republicano, pode me chamar de tijucano!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'curicica',
+      schoolName: 'União do Parque Curicica',
+      enredo: 'Sou índio, sou branco, sou negro, sou Brasil, sou brasileiro, Eu nasci para bailar',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Centenário de Paulo da Portela'
+    },
+    {
+      rank: 4,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Sonho de criança, um mundo colorido do faz-de-conta'
+    },
+    {
+      rank: 5,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Central do Brasil, Orgulho de uma Nação'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Hoje tem Alegria: Holimech, Piolim e Anélia... Tá certo ou não Tá?'
+    },
+    {
+      rank: 7,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Eu sou o Rio. Eu sou Boêmio. Eu sou a Lapa.'
+    },
+    {
+      rank: 8,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'O rei da alegria'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Sou Negra, sou Raça, sou Brasil, sou Zezé Mota'
+    },
+    {
+      rank: 10,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'E por que não Falar em Flores?'
+    },
+    {
+      rank: 11,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Quem sou eu? Sou índio, sou branco, sou negro, sou miscigenação!',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Sonhar, criar e conquistar',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -3250,7 +3500,10 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2008: 'Carnaval de 2008: Unidos do Jacarezinho foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arrastão de Cascadura e da 3ª colocada Corações Unidos do Amarelinho. Em Cima da Hora, Leão de Nova Iguaçu e Unidos do Anil foram rebaixadas.',
   2007: 'Carnaval de 2007: Mocidade de Vicente de Carvalho foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Acadêmicos do Dendê como vice-campeã. Acadêmicos do Engenho da Rainha, Unidos da Villa Rica e Gato de Bonsucesso foram rebaixadas.',
   2006: 'Carnaval de 2006: Unidos de Padre Miguel foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Canários das Laranjeiras foi rebaixada.',
-  2005: 'Carnaval de 2005: União do Parque Curicica foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Difícil é o Nome. Unidos do Anil, Acadêmicos da Barra da Tijuca e Unidos do Sacramento foram rebaixadas.'
+  2005: 'Carnaval de 2005: União do Parque Curicica foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Difícil é o Nome. Unidos do Anil, Acadêmicos da Barra da Tijuca e Unidos do Sacramento foram rebaixadas.',
+  2004: 'Carnaval de 2004: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade de Vicente de Carvalho. Mocidade Unida do Santa Marta, Unidos da Vila Kennedy, Acadêmicos do Sossego e Em Cima da Hora foram rebaixadas.',
+  2003: 'Carnaval de 2003: Unidos de Lucas foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Cabuçu. Foliões de Botafogo e Mocidade Independente de Inhaúma foram rebaixadas.',
+  2002: 'Carnaval de 2002: Acadêmicos da Barra da Tijuca foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice União do Parque Curicica. Boêmios de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas.'
 };
 
 /**
