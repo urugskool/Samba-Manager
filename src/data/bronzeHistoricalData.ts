@@ -2400,6 +2400,104 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '14ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2005: [
+    {
+      rank: 1,
+      schoolId: 'curicica',
+      schoolName: 'União do Parque Curicica',
+      enredo: 'Bahia de São Salvador, o Porto Seguro do Brasil',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Andira-Y - Uma celebridade adocicada com 440 anos de história',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Retiro dos Artistas, proteção e gratidão a todos os artistas do Brasil',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Rosa vermelha, rosa amarela, rosa branca, rosa chá... Até Rosa barroca o carnaval dá'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Amir Haddad, da Lapa ao Cabral... Carnavalizando o teatro, teatralizando o carnaval'
+    },
+    {
+      rank: 6,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Rio, a mais maravilhosa das cidades'
+    },
+    {
+      rank: 7,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'O Rio em ação é Pan no carnaval do Arrastão'
+    },
+    {
+      rank: 8,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Em sua viagem ambiental, Villa Rica recicla o carnaval'
+    },
+    {
+      rank: 9,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'O Brasil põem na mesa o banquete do povo para acabar com a fome'
+    },
+    {
+      rank: 10,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Neste carnaval, a Acadêmicos da Abolição é surreal'
+    },
+    {
+      rank: 11,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Pindorama, paraíso de belezas naturais, hoje terra de todos, depois só Brasil'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Vila Isabel, berço do samba',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'academicos_da_barra_da_tijuca',
+      schoolName: 'Acadêmicos da Barra da Tijuca',
+      enredo: 'A revolta de Netuno contra a poluição das águas',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_do_sacramento',
+      schoolName: 'Unidos do Sacramento',
+      enredo: 'Do barro ao jarro, uma história feita à mão',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -3151,7 +3249,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2009: 'Carnaval de 2009: Acadêmicos do Sossego foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Mocidade de Vicente de Carvalho. Unidos de Lucas, Unidos do Cabral e Acadêmicos de Vigário Geral foram rebaixadas.',
   2008: 'Carnaval de 2008: Unidos do Jacarezinho foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arrastão de Cascadura e da 3ª colocada Corações Unidos do Amarelinho. Em Cima da Hora, Leão de Nova Iguaçu e Unidos do Anil foram rebaixadas.',
   2007: 'Carnaval de 2007: Mocidade de Vicente de Carvalho foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Acadêmicos do Dendê como vice-campeã. Acadêmicos do Engenho da Rainha, Unidos da Villa Rica e Gato de Bonsucesso foram rebaixadas.',
-  2006: 'Carnaval de 2006: Unidos de Padre Miguel foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Canários das Laranjeiras foi rebaixada.'
+  2006: 'Carnaval de 2006: Unidos de Padre Miguel foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Canários das Laranjeiras foi rebaixada.',
+  2005: 'Carnaval de 2005: União do Parque Curicica foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Difícil é o Nome. Unidos do Anil, Acadêmicos da Barra da Tijuca e Unidos do Sacramento foram rebaixadas.'
 };
 
 /**

@@ -2198,7 +2198,34 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_jacarezinho: 'Monarco, Voz e Memória do Samba, um Passado de Glória',
     leao_de_nova_iguacu: 'Na Magia do Palco da Vida. Emilinha Borba, a Rainha do Brasil!',
     vicente_de_carvalho: 'Da Lenda à História de Itaguaí',
-    mocidade_de_vicente_de_carvalho: 'Da Lenda à História de Itaguaí'
+    mocidade_de_vicente_de_carvalho: 'Da Lenda à História de Itaguaí',
+
+    // Série Bronze 2005
+    curicica: 'Bahia de São Salvador, o Porto Seguro do Brasil',
+    parque_curicica: 'Bahia de São Salvador, o Porto Seguro do Brasil',
+    uniao_do_parque_curicica: 'Bahia de São Salvador, o Porto Seguro do Brasil',
+    flor_da_mina: 'Andira-Y - Uma celebridade adocicada com 440 anos de história',
+    flor_da_mina_do_andarai: 'Andira-Y - Uma celebridade adocicada com 440 anos de história',
+    dificil_e_o_nome: 'Retiro dos Artistas, proteção e gratidão a todos os artistas do Brasil',
+    engenho_da_rainha: 'Rosa vermelha, rosa amarela, rosa branca, rosa chá... Até Rosa barroca o carnaval dá',
+    academicos_do_engenho_da_rainha: 'Rosa vermelha, rosa amarela, rosa branca, rosa chá... Até Rosa barroca o carnaval dá',
+    unidos_do_cabral: 'Amir Haddad, da Lapa ao Cabral... Carnavalizando o teatro, teatralizando o carnaval',
+    gato_de_bonsucesso: 'Rio, a mais maravilhosa das cidades',
+    arrastao_cascadura: 'O Rio em ação é Pan no carnaval do Arrastão',
+    arrastao_de_cascadura: 'O Rio em ação é Pan no carnaval do Arrastão',
+    villa_rica: 'Em sua viagem ambiental, Villa Rica recicla o carnaval',
+    unidos_da_villa_rica: 'Em sua viagem ambiental, Villa Rica recicla o carnaval',
+    canarios_laranjeiras: 'O Brasil põem na mesa o banquete do povo para acabar com a fome',
+    canarios: 'O Brasil põem na mesa o banquete do povo para acabar com a fome',
+    canarios_das_laranjeiras: 'O Brasil põem na mesa o banquete do povo para acabar com a fome',
+    abolicao: 'Neste carnaval, a Acadêmicos da Abolição é surreal',
+    academicos_da_abolicao: 'Neste carnaval, a Acadêmicos da Abolição é surreal',
+    cabucu: 'Pindorama, paraíso de belezas naturais, hoje terra de todos, depois só Brasil',
+    unidos_do_cabucu: 'Pindorama, paraíso de belezas naturais, hoje terra de todos, depois só Brasil',
+    unidos_anil: 'Vila Isabel, berço do samba',
+    unidos_do_anil: 'Vila Isabel, berço do samba',
+    academicos_da_barra_da_tijuca: 'A revolta de Netuno contra a poluição das águas',
+    unidos_do_sacramento: 'Do barro ao jarro, uma história feita à mão'
   },
   2004: {
     beija_flor: 'Manõa, Manaus, Amazônia, Terra Santa: Alimenta o Corpo, Equilibra a Alma e Transmite a Paz',
@@ -7036,6 +7063,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
     if (id === 'unidos_anil' || id.includes('unidos_anil') || id.includes('unidos_do_anil')) return 'unidos_anil';
     if (id === 'canarios_laranjeiras' || id.includes('canarios') || id.includes('laranjeiras')) return 'canarios_laranjeiras';
+    if (id === 'unidos_do_sacramento' || id.includes('sacramento')) return 'unidos_do_sacramento';
     return id;
   }
   if (!rawName) return '';
@@ -7316,6 +7344,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('vilar carioca')) return 'uniao_do_vilar_carioca';
   if (n.includes('unidos do anil')) return 'unidos_anil';
   if (n.includes('canários') || n.includes('canarios') || n.includes('laranjeiras')) return 'canarios_laranjeiras';
+  if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }
 

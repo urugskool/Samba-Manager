@@ -624,6 +624,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('flor da mina') || raw.includes('flor_da_mina')) return 'flor_da_mina';
   if (raw.includes('villa rica') || raw.includes('vila rica') || raw.includes('villa_rica')) return 'villa_rica';
   if (raw.includes('vila kennedy') || raw.includes('vila_kennedy')) return 'unidos_da_vila_kennedy';
+  if (raw.includes('acadêmicos da barra da tijuca') || raw.includes('academicos da barra da tijuca') || raw.includes('academicos_da_barra_da_tijuca')) return 'academicos_da_barra_da_tijuca';
   if (raw.includes('unidos da barra da tijuca') || raw.includes('unidos_da_barra_da_tijuca')) return 'unidos_da_barra_da_tijuca';
   if (raw.includes('concentra imperial') || raw.includes('concentra_imperial')) return 'concentra_imperial';
   if (raw.includes('acadêmicos do peixe') || raw.includes('academicos do peixe') || raw.includes('academicos_do_peixe')) return 'academicos_do_peixe';
@@ -714,6 +715,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('vilar carioca') || raw.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
   if (raw.includes('unidos do anil') || raw.includes('unidos_anil') || raw.includes('unidos_do_anil')) return 'unidos_anil';
   if (raw.includes('canários') || raw.includes('canarios') || raw.includes('laranjeiras')) return 'canarios_laranjeiras';
+  if (raw.includes('sacramento')) return 'unidos_do_sacramento';
   return (schoolId || '').toLowerCase().trim();
 }
 
