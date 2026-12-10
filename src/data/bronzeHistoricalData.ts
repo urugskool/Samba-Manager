@@ -2018,6 +2018,104 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '14ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2009: [
+    {
+      rank: 1,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Sorria, você está numa cidade com muito sorriso, suor e Sossego',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Eu era feliz e não sabia...',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Pelas ruas da cidade, abram alas para a Mocidade',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Rio São Francisco, um tanto pai, um tanto mestre, um tanto santo'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Circo, alegria do povão'
+    },
+    {
+      rank: 6,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'A luz da vida jamais se extinguirá'
+    },
+    {
+      rank: 7,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Experiência mística'
+    },
+    {
+      rank: 8,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: '100 anos de glórias do Theatro Municipal'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Tem prefeito no samba, é o Dr. Pedro Ernesto nos braços do povo'
+    },
+    {
+      rank: 10,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Pode preparar o seu confete que esse ano na avenida tem Manchete'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'O poeta de todos os lugares... Arlindo Cruz: e o samba se fez poesia!'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Men sana in corpore sano - Reciclando a consciência para um mundo melhor',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'É o fim da picada, uma questão nacional',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 14,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Água, fonte de vida. Um grito de alerta ao patrimônio da Terra',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -2765,7 +2863,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2013: 'Carnaval de 2013: Unidos do Cabuçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Bangu e da 3ª colocada Acadêmicos do Engenho da Rainha. Acadêmicos de Vigário Geral, Arrastão de Cascadura, Lins Imperial, Gato de Bonsucesso e Corações Unidos do Amarelinho foram rebaixadas.',
   2012: 'Carnaval de 2012: Devido à criação da Série A (Série Ouro) em 2013, a campeã Unidos do Jacarezinho subiu diretamente para a Série Ouro em 2013. As escolas classificadas entre o 2º e o 10º lugar (Unidos da Villa Rica, Unidos da Vila Kennedy, Em Cima da Hora, Império da Praça Seca, Acadêmicos do Sossego, Favo de Acari, Unidos da Ponte, Rosa de Ouro e Boi da Ilha do Governador) foram promovidas ao Grupo B (Série Prata). Não houve rebaixamento.',
   2011: 'Carnaval de 2011: Unidos da Vila Santa Tereza foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Favo de Acari como vice-campeã. Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho, Flor da Mina do Andaraí e Vizinha Faladeira foram rebaixadas.',
-  2010: 'Carnaval de 2010: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Difícil é o Nome. Unidos de Cosmos, Acadêmicos do Dendê e Unidos de Manguinhos foram rebaixadas.'
+  2010: 'Carnaval de 2010: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Difícil é o Nome. Unidos de Cosmos, Acadêmicos do Dendê e Unidos de Manguinhos foram rebaixadas.',
+  2009: 'Carnaval de 2009: Acadêmicos do Sossego foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Mocidade de Vicente de Carvalho. Unidos de Lucas, Unidos do Cabral e Acadêmicos de Vigário Geral foram rebaixadas.'
 };
 
 /**

@@ -1804,7 +1804,30 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arrastao_cascadura: 'E Foram Felizes para Sempre... A Química Perfeita das Duplas',
     arrastao_de_cascadura: 'E Foram Felizes para Sempre... A Química Perfeita das Duplas',
     amarelinho: 'O Grito de Amor e Rebeldia de Uma Pátria Livre',
-    coracoes_unidos_do_amarelinho: 'O Grito de Amor e Rebeldia de Uma Pátria Livre'
+    coracoes_unidos_do_amarelinho: 'O Grito de Amor e Rebeldia de Uma Pátria Livre',
+
+    // Série Bronze 2009
+    academicos_do_sossego: 'Sorria, você está numa cidade com muito sorriso, suor e Sossego',
+    sossego: 'Sorria, você está numa cidade com muito sorriso, suor e Sossego',
+    flor_da_mina: 'Eu era feliz e não sabia...',
+    flor_da_mina_do_andarai: 'Eu era feliz e não sabia...',
+    vicente_de_carvalho: 'Pelas ruas da cidade, abram alas para a Mocidade',
+    mocidade_de_vicente_de_carvalho: 'Pelas ruas da cidade, abram alas para a Mocidade',
+    abolicao: 'Rio São Francisco, um tanto pai, um tanto mestre, um tanto santo',
+    academicos_da_abolicao: 'Rio São Francisco, um tanto pai, um tanto mestre, um tanto santo',
+    unidos_da_ponte: 'Circo, alegria do povão',
+    ponte: 'Circo, alegria do povão',
+    vizinha_faladeira: 'A luz da vida jamais se extinguirá',
+    cabucu: 'Experiência mística',
+    unidos_do_cabucu: 'Experiência mística',
+    dificil_e_o_nome: '100 anos de glórias do Theatro Municipal',
+    unidos_de_cosmos: 'Tem prefeito no samba, é o Dr. Pedro Ernesto nos braços do povo',
+    academicos_do_dende: 'Pode preparar o seu confete que esse ano na avenida tem Manchete',
+    unidos_de_manguinhos: 'O poeta de todos os lugares... Arlindo Cruz: e o samba se fez poesia!',
+    unidos_de_lucas: 'Men sana in corpore sano - Reciclando a consciência para um mundo melhor',
+    unidos_do_cabral: 'É o fim da picada, uma questão nacional',
+    vigario_geral: 'Água, fonte de vida. Um grito de alerta ao patrimônio da Terra',
+    academicos_de_vigario_geral: 'Água, fonte de vida. Um grito de alerta ao patrimônio da Terra'
   },
   2008: {
     // Grupo Especial 2008
