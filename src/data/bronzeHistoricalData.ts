@@ -2116,6 +2116,104 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '14ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2008: [
+    {
+      rank: 1,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'A visita do Jacarezinho ao reino encantado de Maria Clara Machado',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Paço de São Cristovão: Palácio Real ao Museu Nacional, 200 anos de história',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'Olumarê: das profundezas da terra ao sopro da vida',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'O sonho não vai sucumbir, sou Costa do Sol, herança de Zumbi!'
+    },
+    {
+      rank: 5,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Os cantos e encantos da Terra - Mãe de todas as coisas!'
+    },
+    {
+      rank: 6,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Lendas à brasileira, com sabor de manga e cheiro de jasmim'
+    },
+    {
+      rank: 7,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Do papiro ao e-mail, a Abolição mostra o seu papel na Avenida!'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'República de Angola, seu povo, seus costumes e suas tradições'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'Sou narcisista, eu sou! Quem não é?'
+    },
+    {
+      rank: 10,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Lendas e costumes, o tesouro folclórico de suas regiões'
+    },
+    {
+      rank: 11,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Itam - A saga dos guerreiros da terra'
+    },
+    {
+      rank: 12,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Entre pulgas e piolhos... Assim levaram nossos tesouros',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'O que é que a Ciata tem',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: '200 anos - A chegada da Família Real Portuguesa no Rio virou Carnaval',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -2864,7 +2962,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2012: 'Carnaval de 2012: Devido à criação da Série A (Série Ouro) em 2013, a campeã Unidos do Jacarezinho subiu diretamente para a Série Ouro em 2013. As escolas classificadas entre o 2º e o 10º lugar (Unidos da Villa Rica, Unidos da Vila Kennedy, Em Cima da Hora, Império da Praça Seca, Acadêmicos do Sossego, Favo de Acari, Unidos da Ponte, Rosa de Ouro e Boi da Ilha do Governador) foram promovidas ao Grupo B (Série Prata). Não houve rebaixamento.',
   2011: 'Carnaval de 2011: Unidos da Vila Santa Tereza foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Favo de Acari como vice-campeã. Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho, Flor da Mina do Andaraí e Vizinha Faladeira foram rebaixadas.',
   2010: 'Carnaval de 2010: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Difícil é o Nome. Unidos de Cosmos, Acadêmicos do Dendê e Unidos de Manguinhos foram rebaixadas.',
-  2009: 'Carnaval de 2009: Acadêmicos do Sossego foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Mocidade de Vicente de Carvalho. Unidos de Lucas, Unidos do Cabral e Acadêmicos de Vigário Geral foram rebaixadas.'
+  2009: 'Carnaval de 2009: Acadêmicos do Sossego foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Mocidade de Vicente de Carvalho. Unidos de Lucas, Unidos do Cabral e Acadêmicos de Vigário Geral foram rebaixadas.',
+  2008: 'Carnaval de 2008: Unidos do Jacarezinho foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arrastão de Cascadura e da 3ª colocada Corações Unidos do Amarelinho. Em Cima da Hora, Leão de Nova Iguaçu e Unidos do Anil foram rebaixadas.'
 };
 
 /**

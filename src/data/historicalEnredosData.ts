@@ -1903,7 +1903,32 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_de_vicente_de_carvalho: 'Brasil, País Mulato',
     vizinha_faladeira: 'Vizinha Faladeira no Brasil das Maravilhas',
     unidos_de_lucas: 'Piauí, Filho do Sol do Equador - Teresina, Terra do Sonho e do Amor',
-    lucas: 'Piauí, Filho do Sol do Equador - Teresina, Terra do Sonho e do Amor'
+    lucas: 'Piauí, Filho do Sol do Equador - Teresina, Terra do Sonho e do Amor',
+
+    // Série Bronze 2008
+    jacarezinho: 'A visita do Jacarezinho ao reino encantado de Maria Clara Machado',
+    unidos_do_jacarezinho: 'A visita do Jacarezinho ao reino encantado de Maria Clara Machado',
+    arrastao_cascadura: 'Paço de São Cristovão: Palácio Real ao Museu Nacional, 200 anos de história',
+    arrastao_de_cascadura: 'Paço de São Cristovão: Palácio Real ao Museu Nacional, 200 anos de história',
+    amarelinho: 'Olumarê: das profundezas da terra ao sopro da vida',
+    coracoes_unidos_do_amarelinho: 'Olumarê: das profundezas da terra ao sopro da vida',
+    flor_da_mina: 'O sonho não vai sucumbir, sou Costa do Sol, herança de Zumbi!',
+    flor_da_mina_do_andarai: 'O sonho não vai sucumbir, sou Costa do Sol, herança de Zumbi!',
+    dificil_e_o_nome: 'Os cantos e encantos da Terra - Mãe de todas as coisas!',
+    academicos_do_dende: 'Lendas à brasileira, com sabor de manga e cheiro de jasmim',
+    abolicao: 'Do papiro ao e-mail, a Abolição mostra o seu papel na Avenida!',
+    academicos_da_abolicao: 'Do papiro ao e-mail, a Abolição mostra o seu papel na Avenida!',
+    unidos_do_cabral: 'República de Angola, seu povo, seus costumes e suas tradições',
+    unidos_da_ponte: 'Sou narcisista, eu sou! Quem não é?',
+    ponte: 'Sou narcisista, eu sou! Quem não é?',
+    cabucu: 'Lendas e costumes, o tesouro folclórico de suas regiões',
+    unidos_do_cabucu: 'Lendas e costumes, o tesouro folclórico de suas regiões',
+    vigario_geral: 'Itam - A saga dos guerreiros da terra',
+    academicos_de_vigario_geral: 'Itam - A saga dos guerreiros da terra',
+    em_cima_da_hora: 'Entre pulgas e piolhos... Assim levaram nossos tesouros',
+    leao_de_nova_iguacu: 'O que é que a Ciata tem',
+    unidos_anil: '200 anos - A chegada da Família Real Portuguesa no Rio virou Carnaval',
+    unidos_do_anil: '200 anos - A chegada da Família Real Portuguesa no Rio virou Carnaval'
   },
   2007: {
     // Grupo Especial 2007
@@ -6955,6 +6980,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('imperio_petropolis') || id.includes('imperio_de_petropolis')) return 'imperio_petropolis';
     if (id.includes('mocidade_do_porto')) return 'mocidade_do_porto';
     if (id.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
+    if (id === 'unidos_anil' || id.includes('unidos_anil') || id.includes('unidos_do_anil')) return 'unidos_anil';
     return id;
   }
   if (!rawName) return '';
@@ -7233,6 +7259,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('unidos do cabral')) return 'unidos_do_cabral';
   if (n.includes('império de petrópolis') || n.includes('imperio de petropolis')) return 'imperio_petropolis';
   if (n.includes('vilar carioca')) return 'uniao_do_vilar_carioca';
+  if (n.includes('unidos do anil')) return 'unidos_anil';
   return '';
 }
 
