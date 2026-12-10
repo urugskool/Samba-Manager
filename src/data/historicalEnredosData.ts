@@ -1701,7 +1701,33 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     boi_da_ilha: 'Do sagrado ao profano... E o Boi, quem diria, foi parar na Freguesia',
     boi_da_ilha_do_governador: 'Do sagrado ao profano... E o Boi, quem diria, foi parar na Freguesia',
     flor_da_mina: 'Vela',
-    flor_da_mina_do_andarai: 'Vela'
+    flor_da_mina_do_andarai: 'Vela',
+
+    // Série Bronze 2010
+    praca_da_bandeira: 'Da chibata à gravata, São João canta a africanidade',
+    independente_da_praca_da_bandeira: 'Da chibata à gravata, São João canta a africanidade',
+    independente_de_sao_joao_de_meriti: 'Da chibata à gravata, São João canta a africanidade',
+    dificil_e_o_nome: 'No domingo de folia, o parque de diversões é a nossa fantasia',
+    unidos_da_vila_kennedy: 'Dos ciclos da borracha, às rodas da vida, a Vila Kennedy te convida',
+    vila_kennedy: 'Dos ciclos da borracha, às rodas da vida, a Vila Kennedy te convida',
+    cabucu: 'Estácio é o Rio, Estácio é o Berço do Samba',
+    unidos_do_cabucu: 'Estácio é o Rio, Estácio é o Berço do Samba',
+    vizinha_faladeira: 'Uma fantástica viagem no mundo do pirlimpimpim',
+    abolicao: 'Naveguei, naveguei, um paraíso encontrei!',
+    academicos_da_abolicao: 'Naveguei, naveguei, um paraíso encontrei!',
+    arrastao_cascadura: 'O Rei de Irê',
+    arrastao_de_cascadura: 'O Rei de Irê',
+    vila_santa_tereza: 'Que rei sou eu? Do castelo real à corte do carnaval',
+    unidos_da_vila_santa_tereza: 'Que rei sou eu? Do castelo real à corte do carnaval',
+    unidos_da_ponte: 'Através das lentes de Augusto Malta, vejo a modernidade: Retratos do Rio',
+    ponte: 'Através das lentes de Augusto Malta, vejo a modernidade: Retratos do Rio',
+    amarelinho: 'Fernando Ribeiro, grande brasileiro irreverente e brincalhão, que faz o povo sorrir. Vocês viram o Cabeção por aí?',
+    coracoes_unidos_do_amarelinho: 'Fernando Ribeiro, grande brasileiro irreverente e brincalhão, que faz o povo sorrir. Vocês viram o Cabeção por aí?',
+    engenho_da_rainha: 'Na calada da noite',
+    academicos_do_engenho_da_rainha: 'Na calada da noite',
+    unidos_de_cosmos: 'De pé no chão também se aprende a ler, Cosmo conta essa história popular',
+    academicos_do_dende: 'O nascimento de uma estrela. De Niterói para a história, de Deixa Falar a Estácio de Sá, Ismael Silva, sua vida o Dendê contará!',
+    unidos_de_manguinhos: 'Manguinhos, sagrado e profano Unidos no folclore brasileiro'
   },
   2009: {
     // Grupo Especial 2009
