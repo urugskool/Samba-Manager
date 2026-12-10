@@ -2004,7 +2004,32 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     independente_da_praca_da_bandeira: 'Ecoa um grito de liberdade nos Quilombos da Baixada',
     dificil_e_o_nome: 'Rio das Ostras, a pérola brasileira',
     flor_da_mina: 'O grande estadista do Brasil - João Maria José Francisco Xavier de Paula Luis Antônio Domingos Rafael de Bragança',
-    flor_da_mina_do_andarai: 'O grande estadista do Brasil - João Maria José Francisco Xavier de Paula Luis Antônio Domingos Rafael de Bragança'
+    flor_da_mina_do_andarai: 'O grande estadista do Brasil - João Maria José Francisco Xavier de Paula Luis Antônio Domingos Rafael de Bragança',
+
+    // Série Bronze 2007
+    vicente_de_carvalho: 'Sorria, o Circo Chegou!',
+    mocidade_de_vicente_de_carvalho: 'Sorria, o Circo Chegou!',
+    academicos_do_dende: 'Licença vamos pedir, pra nossa folia brincar, quem quiser entre na dança, se assim lhe agradar!',
+    arrastao_cascadura: 'De Estácio de Sá ao Pão de Açúcar, o Rio nasceu na Urca',
+    arrastao_de_cascadura: 'De Estácio de Sá ao Pão de Açúcar, o Rio nasceu na Urca',
+    unidos_da_ponte: 'No arraial da folia o meu balão é só alegria... Viva São João!',
+    ponte: 'No arraial da folia o meu balão é só alegria... Viva São João!',
+    em_cima_da_hora: 'Os Tambores do Brasil',
+    abolicao: 'Sou Abolição, sou forte e hoje estou com a sorte',
+    academicos_da_abolicao: 'Sou Abolição, sou forte e hoje estou com a sorte',
+    unidos_do_cabral: 'Tereza Santos, Quizomba, consciência e liberdade',
+    cabucu: 'Da existência dos Pretos Forros, ao desenvolvimento do Méier',
+    unidos_do_cabucu: 'Da existência dos Pretos Forros, ao desenvolvimento do Méier',
+    jacarezinho: 'Taí... Jacarezinho de turbante traz a herança da Pequena Notável fascinante',
+    unidos_do_jacarezinho: 'Taí... Jacarezinho de turbante traz a herança da Pequena Notável fascinante',
+    leao_de_nova_iguacu: 'Bairro Escola, a luz da esperança para uma Nova Iguaçu',
+    vigario_geral: 'Signos, sonhos do imaginário? Ou conto do Vigário?',
+    academicos_de_vigario_geral: 'Signos, sonhos do imaginário? Ou conto do Vigário?',
+    engenho_da_rainha: 'Ganga-Zumba, Raiz da Liberdade',
+    academicos_do_engenho_da_rainha: 'Ganga-Zumba, Raiz da Liberdade',
+    villa_rica: 'Carukango',
+    unidos_da_villa_rica: 'Carukango',
+    gato_de_bonsucesso: 'No milagre do povo brasileiro, a esperança é a última que morre'
   },
   2006: {
     vila_isabel: 'Soy loco por ti América: a Vila canta a latinidade',

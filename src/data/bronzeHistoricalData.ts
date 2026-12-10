@@ -2214,6 +2214,100 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '14ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2007: [
+    {
+      rank: 1,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Sorria, o Circo Chegou!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Licença vamos pedir, pra nossa folia brincar, quem quiser entre na dança, se assim lhe agradar!'
+    },
+    {
+      rank: 3,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'De Estácio de Sá ao Pão de Açúcar, o Rio nasceu na Urca'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_da_ponte',
+      schoolName: 'Unidos da Ponte',
+      enredo: 'No arraial da folia o meu balão é só alegria... Viva São João!'
+    },
+    {
+      rank: 5,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Os Tambores do Brasil'
+    },
+    {
+      rank: 6,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Sou Abolição, sou forte e hoje estou com a sorte'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Tereza Santos, Quizomba, consciência e liberdade'
+    },
+    {
+      rank: 8,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'Da existência dos Pretos Forros, ao desenvolvimento do Méier'
+    },
+    {
+      rank: 9,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Taí... Jacarezinho de turbante traz a herança da Pequena Notável fascinante'
+    },
+    {
+      rank: 10,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Bairro Escola, a luz da esperança para uma Nova Iguaçu'
+    },
+    {
+      rank: 11,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Signos, sonhos do imaginário? Ou conto do Vigário?'
+    },
+    {
+      rank: 12,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Ganga-Zumba, Raiz da Liberdade',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 13,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Carukango',
+      relegated: true,
+      statusDescription: '13ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 14,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'No milagre do povo brasileiro, a esperança é a última que morre',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -2963,7 +3057,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2011: 'Carnaval de 2011: Unidos da Vila Santa Tereza foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Favo de Acari como vice-campeã. Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho, Flor da Mina do Andaraí e Vizinha Faladeira foram rebaixadas.',
   2010: 'Carnaval de 2010: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Difícil é o Nome. Unidos de Cosmos, Acadêmicos do Dendê e Unidos de Manguinhos foram rebaixadas.',
   2009: 'Carnaval de 2009: Acadêmicos do Sossego foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Mocidade de Vicente de Carvalho. Unidos de Lucas, Unidos do Cabral e Acadêmicos de Vigário Geral foram rebaixadas.',
-  2008: 'Carnaval de 2008: Unidos do Jacarezinho foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arrastão de Cascadura e da 3ª colocada Corações Unidos do Amarelinho. Em Cima da Hora, Leão de Nova Iguaçu e Unidos do Anil foram rebaixadas.'
+  2008: 'Carnaval de 2008: Unidos do Jacarezinho foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arrastão de Cascadura e da 3ª colocada Corações Unidos do Amarelinho. Em Cima da Hora, Leão de Nova Iguaçu e Unidos do Anil foram rebaixadas.',
+  2007: 'Carnaval de 2007: Mocidade de Vicente de Carvalho foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Acadêmicos do Dendê como vice-campeã. Acadêmicos do Engenho da Rainha, Unidos da Villa Rica e Gato de Bonsucesso foram rebaixadas.'
 };
 
 /**
