@@ -2308,6 +2308,98 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '14ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2006: [
+    {
+      rank: 1,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Das Lágrimas do Tupã, Nasce o Fruto Divino: O Guaraná',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Do Oiapoque ao Chuí, o Sereno é Todo Brasil',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Jacarezinho Guerreiro, Mostra Que a África é Aqui'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Do Berço Humilde aos Braços do Povo - Benedita da Silva, a História de uma Vida'
+    },
+    {
+      rank: 5,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Água, Terra, Fogo e Ar; Os Espíritos da Natureza Clamam Pela Vida'
+    },
+    {
+      rank: 6,
+      schoolId: 'cabucu',
+      schoolName: 'Unidos do Cabuçu',
+      enredo: 'A Mão Que Varre Este Chão, Segura Com Firmeza Essa Nação'
+    },
+    {
+      rank: 7,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Cantos e Encantos, Um Acalanto Para Uiara'
+    },
+    {
+      rank: 8,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Malandragem, Adeus: Com Exceção do Zé o Resto é Mané'
+    },
+    {
+      rank: 9,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Quem Acredita Sempre Alcança'
+    },
+    {
+      rank: 10,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'A Sucata no Engenho é Luxo na Terra do Samba'
+    },
+    {
+      rank: 11,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'África, Alma Gêmea Brasileira'
+    },
+    {
+      rank: 12,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'No Esplendor de uma Noite fez-se a Magia de um ser Milenar: Gato, do Egito ao Imaginário Popular'
+    },
+    {
+      rank: 13,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Dudu Alabukun do Arrastão Visita a Terra dos Yorubás'
+    },
+    {
+      rank: 14,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Bahia de Caribé',
+      relegated: true,
+      statusDescription: '14ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -3058,7 +3150,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2010: 'Carnaval de 2010: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Difícil é o Nome. Unidos de Cosmos, Acadêmicos do Dendê e Unidos de Manguinhos foram rebaixadas.',
   2009: 'Carnaval de 2009: Acadêmicos do Sossego foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Mocidade de Vicente de Carvalho. Unidos de Lucas, Unidos do Cabral e Acadêmicos de Vigário Geral foram rebaixadas.',
   2008: 'Carnaval de 2008: Unidos do Jacarezinho foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Arrastão de Cascadura e da 3ª colocada Corações Unidos do Amarelinho. Em Cima da Hora, Leão de Nova Iguaçu e Unidos do Anil foram rebaixadas.',
-  2007: 'Carnaval de 2007: Mocidade de Vicente de Carvalho foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Acadêmicos do Dendê como vice-campeã. Acadêmicos do Engenho da Rainha, Unidos da Villa Rica e Gato de Bonsucesso foram rebaixadas.'
+  2007: 'Carnaval de 2007: Mocidade de Vicente de Carvalho foi a campeã da quarta divisão e garantiu a única vaga de acesso à terceira divisão, com Acadêmicos do Dendê como vice-campeã. Acadêmicos do Engenho da Rainha, Unidos da Villa Rica e Gato de Bonsucesso foram rebaixadas.',
+  2006: 'Carnaval de 2006: Unidos de Padre Miguel foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Canários das Laranjeiras foi rebaixada.'
 };
 
 /**

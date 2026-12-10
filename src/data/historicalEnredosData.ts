@@ -2099,7 +2099,36 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_de_jacarepagua: 'Alô, Alô, Intendente! Aquele Abraço!',
     jacarepagua: 'Alô, Alô, Intendente! Aquele Abraço!',
     unidos_da_ponte: 'Da Cor do Pecado',
-    ponte: 'Da Cor do Pecado'
+    ponte: 'Da Cor do Pecado',
+
+    // Série Bronze 2006
+    unidos_padre_miguel: 'Das Lágrimas do Tupã, Nasce o Fruto Divino: O Guaraná',
+    padre_miguel: 'Das Lágrimas do Tupã, Nasce o Fruto Divino: O Guaraná',
+    sereno_campo_grande: 'Do Oiapoque ao Chuí, o Sereno é Todo Brasil',
+    sereno_de_campo_grande: 'Do Oiapoque ao Chuí, o Sereno é Todo Brasil',
+    sereno: 'Do Oiapoque ao Chuí, o Sereno é Todo Brasil',
+    jacarezinho: 'Jacarezinho Guerreiro, Mostra Que a África é Aqui',
+    unidos_do_jacarezinho: 'Jacarezinho Guerreiro, Mostra Que a África é Aqui',
+    unidos_do_cabral: 'Do Berço Humilde aos Braços do Povo - Benedita da Silva, a História de uma Vida',
+    abolicao: 'Água, Terra, Fogo e Ar; Os Espíritos da Natureza Clamam Pela Vida',
+    academicos_da_abolicao: 'Água, Terra, Fogo e Ar; Os Espíritos da Natureza Clamam Pela Vida',
+    cabucu: 'A Mão Que Varre Este Chão, Segura Com Firmeza Essa Nação',
+    unidos_do_cabucu: 'A Mão Que Varre Este Chão, Segura Com Firmeza Essa Nação',
+    vigario_geral: 'Cantos e Encantos, Um Acalanto Para Uiara',
+    academicos_de_vigario_geral: 'Cantos e Encantos, Um Acalanto Para Uiara',
+    villa_rica: 'Malandragem, Adeus: Com Exceção do Zé o Resto é Mané',
+    unidos_da_villa_rica: 'Malandragem, Adeus: Com Exceção do Zé o Resto é Mané',
+    leao_de_nova_iguacu: 'Quem Acredita Sempre Alcança',
+    engenho_da_rainha: 'A Sucata no Engenho é Luxo na Terra do Samba',
+    academicos_do_engenho_da_rainha: 'A Sucata no Engenho é Luxo na Terra do Samba',
+    vicente_de_carvalho: 'África, Alma Gêmea Brasileira',
+    mocidade_de_vicente_de_carvalho: 'África, Alma Gêmea Brasileira',
+    gato_de_bonsucesso: 'No Esplendor de uma Noite fez-se a Magia de um ser Milenar: Gato, do Egito ao Imaginário Popular',
+    arrastao_cascadura: 'Dudu Alabukun do Arrastão Visita a Terra dos Yorubás',
+    arrastao_de_cascadura: 'Dudu Alabukun do Arrastão Visita a Terra dos Yorubás',
+    canarios_laranjeiras: 'Bahia de Caribé',
+    canarios: 'Bahia de Caribé',
+    canarios_das_laranjeiras: 'Bahia de Caribé'
   },
   2005: {
     beija_flor: 'O Vento Corta as Terras dos Pampas. Em Nome do Pai, do Filho e do Espírito Guarani, Sete Povos na Fé e na Dor... Sete Missões de Amor',
@@ -7006,6 +7035,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('mocidade_do_porto')) return 'mocidade_do_porto';
     if (id.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
     if (id === 'unidos_anil' || id.includes('unidos_anil') || id.includes('unidos_do_anil')) return 'unidos_anil';
+    if (id === 'canarios_laranjeiras' || id.includes('canarios') || id.includes('laranjeiras')) return 'canarios_laranjeiras';
     return id;
   }
   if (!rawName) return '';
@@ -7285,6 +7315,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('império de petrópolis') || n.includes('imperio de petropolis')) return 'imperio_petropolis';
   if (n.includes('vilar carioca')) return 'uniao_do_vilar_carioca';
   if (n.includes('unidos do anil')) return 'unidos_anil';
+  if (n.includes('canários') || n.includes('canarios') || n.includes('laranjeiras')) return 'canarios_laranjeiras';
   return '';
 }
 

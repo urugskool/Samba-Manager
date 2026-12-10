@@ -713,6 +713,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('império de petrópolis') || raw.includes('imperio de petropolis') || raw.includes('imperio_petropolis')) return 'imperio_petropolis';
   if (raw.includes('vilar carioca') || raw.includes('vilar_carioca')) return 'uniao_do_vilar_carioca';
   if (raw.includes('unidos do anil') || raw.includes('unidos_anil') || raw.includes('unidos_do_anil')) return 'unidos_anil';
+  if (raw.includes('canários') || raw.includes('canarios') || raw.includes('laranjeiras')) return 'canarios_laranjeiras';
   return (schoolId || '').toLowerCase().trim();
 }
 
