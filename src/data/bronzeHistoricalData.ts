@@ -3093,6 +3093,220 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '12ª • Rebaixada para a quinta divisão'
     }
+  ],
+  1997: [
+    {
+      rank: 1,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Um príncipe negro nas ruas do Rio',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Acorda Brasil... É o ano 2000',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Cabral Descobriu o Brasil ... Alguém Viu ?'
+    },
+    {
+      rank: 4,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Vindo de além-mar, a tradição de um povo'
+    },
+    {
+      rank: 5,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'O som nosso de cada dia'
+    },
+    {
+      rank: 6,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Pizza nossa de cada dia'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Rio moleque'
+    },
+    {
+      rank: 8,
+      schoolId: 'inocentes',
+      schoolName: 'Inocentes de Belford Roxo',
+      enredo: 'Dandara, o sol da liberdade'
+    },
+    {
+      rank: 9,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Imperial Cine Show apresenta: os filmes inesquecíveis',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'independentes_cordovil',
+      schoolName: 'Independentes de Cordovil',
+      enredo: 'Pega na mentira',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 0,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      isHorsConcours: true,
+      relegated: true,
+      statusDescription: 'Não desfilou • Rebaixada para a quinta divisão'
+    }
+  ],
+  1996: [
+    {
+      rank: 1,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Rio de Janeiro, Paraíba Sim Senhor',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'As Duas Faces do Carnaval',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'A Raça em Movimento'
+    },
+    {
+      rank: 4,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Uma Fantástica Viagem ao Fundo do Mar'
+    },
+    {
+      rank: 5,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Viagem ao Mundo das Cores'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Jorginho do Império, um Condor Guerreiro'
+    },
+    {
+      rank: 7,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'De Baco para os Homens, o Vinho Nosso de Cada Dia'
+    },
+    {
+      rank: 8,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Brasil, Mostre Suas Artes Marciais'
+    },
+    {
+      rank: 9,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Axé',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Bornay, a Lenda Viva do Carnaval',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Uma Festa Caipira no Mês de Fevereiro',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Caboclo bronze de nossa raiz',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  1995: [
+    {
+      rank: 1,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Verde e Rosa, por que não?',
+      statusDescription: 'Campeã • Mantida na quarta divisão'
+    },
+    {
+      rank: 2,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'O Poder das Mãos',
+      statusDescription: 'Vice-Campeã • Mantida na quarta divisão'
+    },
+    {
+      rank: 3,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Eu Era Feliz e não Sabia'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'De Volta ao Passado'
+    },
+    {
+      rank: 5,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Sou Brasileiro, Privilégio de Poucos Boêmios, Anseio de Muitos'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Rosa, Uma Flor Mulher',
+      relegated: true,
+      statusDescription: '6ª • Rebaixada para o Grupo E (sexta divisão)'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_de_vasconcelos',
+      schoolName: 'Mocidade de Vasconcelos',
+      enredo: 'Primeiro de Abril',
+      relegated: true,
+      statusDescription: '7ª • Rebaixada para a quinta divisão (Grupo D / Avaliação)'
+    }
   ]
 };
 
@@ -3852,7 +4066,10 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2001: 'Carnaval de 2001: Alegria da Zona Sul foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Sossego. Arrastão de Cascadura e Unidos de Padre Miguel foram rebaixadas.',
   2000: 'Carnaval de 2000: Unidos da Vila Kennedy foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Renascer de Jacarepaguá (vice), Difícil é o Nome (3ª) e Vizinha Faladeira (4ª). Mocidade Unida da Cidade de Deus, Boêmios de Inhaúma, Arrastão de São João e Acadêmicos de Vigário Geral foram rebaixadas.',
   1999: 'Carnaval de 1999: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de União de Jacarepaguá (vice), Unidos de Lucas (3ª) e Foliões de Botafogo (4ª). Unidos do Anil, Alegria da Zona Sul e Acadêmicos do Dendê (que não se apresentou para o desfile) foram rebaixadas.',
-  1998: 'Carnaval de 1998: Inocentes de Belford Roxo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Boi da Ilha do Governador (vice) e Acadêmicos do Sossego (3ª). Mocidade de Vicente de Carvalho e Acadêmicos da Abolição foram rebaixadas.'
+  1998: 'Carnaval de 1998: Inocentes de Belford Roxo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Boi da Ilha do Governador (vice) e Acadêmicos do Sossego (3ª). Mocidade de Vicente de Carvalho e Acadêmicos da Abolição foram rebaixadas.',
+  1997: 'Carnaval de 1997: Paraíso do Tuiuti foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade Unida do Santa Marta. Imperial de Nova Iguaçu, Independentes de Cordovil e Flor da Mina do Andaraí (que não desfilou) foram rebaixadas.',
+  1996: 'Carnaval de 1996: Boi da Ilha do Governador foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade de Vicente de Carvalho. Boêmios de Inhaúma, Tupy de Brás de Pina, Unidos de Padre Miguel e União de Vaz Lobo foram rebaixadas.',
+  1995: 'Carnaval de 1995: Flor da Mina do Andaraí foi a campeã da quarta divisão, com Mocidade de Vicente de Carvalho como vice-campeã. Não houve acesso devido à reorganização dos grupos de acesso para o carnaval de 1996, mantendo as cinco mais bem classificadas no mesmo grupo. Penúltima colocada, a Unidos de Bangu foi rebaixada para o Grupo E (sexta divisão), criado em 1996; última colocada, a Mocidade de Vasconcelos foi rebaixada para o Grupo 2, renomeado para Grupo D em 1996 (quinta divisão).'
 };
 
 /**

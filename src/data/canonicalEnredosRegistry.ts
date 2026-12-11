@@ -671,6 +671,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('paraíso de santa teresa') || raw.includes('paraiso de santa teresa') || raw.includes('paraiso_de_santa_teresa')) return 'paraiso_de_santa_teresa';
   if (raw.includes('santa tereza') || raw.includes('santa theresa') || raw.includes('santa_tereza')) return 'vila_santa_tereza';
   if (raw.includes('império da uva') || raw.includes('imperio da uva') || raw.includes('imperio_da_uva')) return 'imperio_da_uva';
+  if (raw.includes('renascer de vaz lobo') || raw.includes('renascer_de_vaz_lobo')) return 'gres_renascer_de_vaz_lobo';
+  if (raw.includes('vaz lobo') || raw.includes('vaz_lobo')) return 'uniao_vaz_lobo';
   if (raw.includes('renascer de nova iguaçu') || raw.includes('renascer de nova iguacu') || raw.includes('renascer_de_nova_iguacu')) return 'renascer_de_nova_iguacu';
   if (raw.includes('renascer')) return 'renascer_jacarepagua';
   if (raw.includes('flamanguaça') || raw.includes('flamanguaca') || raw.includes('fla manguaça') || raw.includes('fla manguaca') || raw.includes('fla_manguaca')) return 'fla_manguaca';

@@ -2978,7 +2978,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     dificil_e_o_nome: 'O samba que virou suco',
     vicente_de_carvalho: 'Da caminhada de glórias ao jubileu de ouro',
     mocidade_de_vicente_de_carvalho: 'Da caminhada de glórias ao jubileu de ouro',
-    unidos_de_lucas: 'Capela e Aprendizes, o Galo conta a sua história'
+    unidos_de_lucas: 'Capela e Aprendizes, o Galo conta a sua história',
+    // Série Bronze (Grupo C) 1997
+    tuiuti: 'Um príncipe negro nas ruas do Rio',
+    paraiso_do_tuiuti: 'Um príncipe negro nas ruas do Rio',
+    santa_marta: 'Acorda Brasil... É o ano 2000',
+    mocidade_unida_do_santa_marta: 'Acorda Brasil... É o ano 2000',
+    unidos_da_vila_kennedy: 'Cabral Descobriu o Brasil ... Alguém Viu ?',
+    vila_kennedy: 'Cabral Descobriu o Brasil ... Alguém Viu ?',
+    abolicao: 'Vindo de além-mar, a tradição de um povo',
+    academicos_da_abolicao: 'Vindo de além-mar, a tradição de um povo',
+    leao_de_nova_iguacu: 'O som nosso de cada dia',
+    folioes_de_botafogo: 'Pizza nossa de cada dia',
+    mocidade_cidade_de_deus: 'Rio moleque',
+    mocidade_unida_da_cidade_de_deus: 'Rio moleque',
+    inocentes: 'Dandara, o sol da liberdade',
+    inocentes_de_belford_roxo: 'Dandara, o sol da liberdade',
+    imperial_de_nova_iguacu: 'Imperial Cine Show apresenta: os filmes inesquecíveis',
+    independentes_cordovil: 'Pega na mentira',
+    independentes_de_cordovil: 'Pega na mentira'
   },
   1996: {
     // Grupo Especial 1996
@@ -3058,7 +3076,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     independentes_cordovil: 'Que Rei Sou Eu?',
     independentes_de_cordovil: 'Que Rei Sou Eu?',
     mocidade_cidade_de_deus: 'Quilombo dos Palmares, Um Paraíso Negro',
-    mocidade_unida_da_cidade_de_deus: 'Quilombo dos Palmares, Um Paraíso Negro'
+    mocidade_unida_da_cidade_de_deus: 'Quilombo dos Palmares, Um Paraíso Negro',
+    // Série Bronze (Grupo C) 1996
+    boi_da_ilha: 'Rio de Janeiro, Paraíba Sim Senhor',
+    boi_da_ilha_do_governador: 'Rio de Janeiro, Paraíba Sim Senhor',
+    vicente_de_carvalho: 'As Duas Faces do Carnaval',
+    mocidade_de_vicente_de_carvalho: 'As Duas Faces do Carnaval',
+    tuiuti: 'A Raça em Movimento',
+    paraiso_do_tuiuti: 'A Raça em Movimento',
+    santa_marta: 'Uma Fantástica Viagem ao Fundo do Mar',
+    mocidade_unida_do_santa_marta: 'Uma Fantástica Viagem ao Fundo do Mar',
+    imperial_de_nova_iguacu: 'Viagem ao Mundo das Cores',
+    unidos_da_vila_kennedy: 'Jorginho do Império, um Condor Guerreiro',
+    vila_kennedy: 'Jorginho do Império, um Condor Guerreiro',
+    flor_da_mina: 'De Baco para os Homens, o Vinho Nosso de Cada Dia',
+    flor_da_mina_do_andarai: 'De Baco para os Homens, o Vinho Nosso de Cada Dia',
+    folioes_de_botafogo: 'Brasil, Mostre Suas Artes Marciais',
+    boemios_de_inhauma: 'Axé',
+    tupy_bras_de_pina: 'Bornay, a Lenda Viva do Carnaval',
+    tupy_de_bras_de_pina: 'Bornay, a Lenda Viva do Carnaval',
+    unidos_padre_miguel: 'Uma Festa Caipira no Mês de Fevereiro',
+    unidos_de_padre_miguel: 'Uma Festa Caipira no Mês de Fevereiro',
+    uniao_vaz_lobo: 'Caboclo bronze de nossa raiz',
+    uniao_de_vaz_lobo: 'Caboclo bronze de nossa raiz'
   },
   1995: {
     // Grupo Especial 1995
@@ -3161,7 +3201,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_de_rocha_miranda: 'O Grito da Flor',
     unidos_de_manguinhos: 'Manguinhos, Ouro, Saúde e Folia',
     inocentes: 'Grande Otelo, uma vida que se acaba na ribalta',
-    inocentes_de_belford_roxo: 'Grande Otelo, uma vida que se acaba na ribalta'
+    inocentes_de_belford_roxo: 'Grande Otelo, uma vida que se acaba na ribalta',
+    // Série Bronze (4ª divisão) 1995
+    flor_da_mina: 'Verde e Rosa, por que não?',
+    flor_da_mina_do_andarai: 'Verde e Rosa, por que não?',
+    vicente_de_carvalho: 'O Poder das Mãos',
+    mocidade_de_vicente_de_carvalho: 'O Poder das Mãos',
+    tupy_bras_de_pina: 'Eu Era Feliz e não Sabia',
+    tupy_de_bras_de_pina: 'Eu Era Feliz e não Sabia',
+    imperial_de_nova_iguacu: 'De Volta ao Passado',
+    boemios_de_inhauma: 'Sou Brasileiro, Privilégio de Poucos Boêmios, Anseio de Muitos',
+    unidos_de_bangu: 'Rosa, Uma Flor Mulher',
+    mocidade_de_vasconcelos: 'Primeiro de Abril'
   },
   1994: {
     // Grupo Especial 1994
@@ -7244,6 +7295,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'unidos_anil' || id.includes('unidos_anil') || id.includes('unidos_do_anil')) return 'unidos_anil';
     if (id === 'canarios_laranjeiras' || id.includes('canarios') || id.includes('laranjeiras')) return 'canarios_laranjeiras';
     if (id === 'unidos_do_sacramento' || id.includes('sacramento')) return 'unidos_do_sacramento';
+    if (id.includes('renascer_de_vaz_lobo')) return 'gres_renascer_de_vaz_lobo';
+    if (id.includes('vaz_lobo')) return 'uniao_vaz_lobo';
     return id;
   }
   if (!rawName) return '';
@@ -7415,6 +7468,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('aprendizes da gávea') || n.includes('aprendizes da gavea') || n.includes('aprendizes de copacabana')) return 'aprendizes_da_gavea';
   if (n.includes('capricho do centenário') || n.includes('capricho do centenario')) return 'capricho_do_centenario';
   if (n.includes('centenário') || n.includes('centenario')) return 'uniao_do_centenario';
+  if (n.includes('renascer de vaz lobo')) return 'gres_renascer_de_vaz_lobo';
   if (n.includes('vaz lobo')) return 'uniao_vaz_lobo';
   if (n.includes('cordovil') || n.includes('leblon')) return 'independentes_cordovil';
   if (n.includes('cartolinhas')) return 'cartolinhas_de_caxias';
