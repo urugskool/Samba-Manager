@@ -3009,6 +3009,90 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: 'Não desfilou • Rebaixada para a quinta divisão'
     }
+  ],
+  1998: [
+    {
+      rank: 1,
+      schoolId: 'inocentes',
+      schoolName: 'Inocentes de Belford Roxo',
+      enredo: 'Candonga, Um Adeus às Baterias',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Círio de Nazaré',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Em Busca do Destino',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Manhas, Modas e Manias Cariocas'
+    },
+    {
+      rank: 5,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'São Amados Jorges Guerreiros'
+    },
+    {
+      rank: 6,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Alegria, Alegria, o Circo Chegou'
+    },
+    {
+      rank: 7,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Mulher Negra é Cultura Mundial'
+    },
+    {
+      rank: 8,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'A Força da Fé'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Ontem, Hoje e Sempre Um Bravo Brasileiro, Darcy Ribeiro'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A Vila Kennedy é Fogo'
+    },
+    {
+      rank: 11,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Tambores de Guerra, Malês e Mandelas',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Dê ao Rio o que É do Rio, porquê Eu Tô Maluco',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -3767,7 +3851,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2002: 'Carnaval de 2002: Acadêmicos da Barra da Tijuca foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice União do Parque Curicica. Boêmios de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas.',
   2001: 'Carnaval de 2001: Alegria da Zona Sul foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Sossego. Arrastão de Cascadura e Unidos de Padre Miguel foram rebaixadas.',
   2000: 'Carnaval de 2000: Unidos da Vila Kennedy foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Renascer de Jacarepaguá (vice), Difícil é o Nome (3ª) e Vizinha Faladeira (4ª). Mocidade Unida da Cidade de Deus, Boêmios de Inhaúma, Arrastão de São João e Acadêmicos de Vigário Geral foram rebaixadas.',
-  1999: 'Carnaval de 1999: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de União de Jacarepaguá (vice), Unidos de Lucas (3ª) e Foliões de Botafogo (4ª). Unidos do Anil, Alegria da Zona Sul e Acadêmicos do Dendê (que não se apresentou para o desfile) foram rebaixadas.'
+  1999: 'Carnaval de 1999: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de União de Jacarepaguá (vice), Unidos de Lucas (3ª) e Foliões de Botafogo (4ª). Unidos do Anil, Alegria da Zona Sul e Acadêmicos do Dendê (que não se apresentou para o desfile) foram rebaixadas.',
+  1998: 'Carnaval de 1998: Inocentes de Belford Roxo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Boi da Ilha do Governador (vice) e Acadêmicos do Sossego (3ª). Mocidade de Vicente de Carvalho e Acadêmicos da Abolição foram rebaixadas.'
 };
 
 /**
