@@ -639,6 +639,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('centenário') || raw.includes('centenario')) return 'uniao_do_centenario';
   if (raw.includes('unidos de lucas') || raw.includes('lucas')) return 'unidos_de_lucas';
   if (raw.includes('olaria')) return 'independentes_olaria';
+  if (raw.includes('arrastão de são joão') || raw.includes('arrastao de sao joao') || raw.includes('arrastao_de_sao_joao')) return 'arrastao_de_sao_joao';
   if (raw.includes('arrastão') || raw.includes('arrastao')) return 'arrastao_cascadura';
   if (raw.includes('alegria da zona sul') || raw.includes('alegria_da_zona_sul')) return 'alegria_da_zona_sul';
   if (

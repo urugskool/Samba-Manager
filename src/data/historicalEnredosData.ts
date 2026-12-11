@@ -2686,7 +2686,31 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     engenho_da_rainha: 'Nos 500 anos, o Engenho engrossa o caldo e mostra a cana',
     academicos_do_engenho_da_rainha: 'Nos 500 anos, o Engenho engrossa o caldo e mostra a cana',
     arrastao_cascadura: 'Caxambu, da hidrópolis teal a corte no carnaval',
-    arrastao_de_cascadura: 'Caxambu, da hidrópolis teal a corte no carnaval'
+    arrastao_de_cascadura: 'Caxambu, da hidrópolis teal a corte no carnaval',
+
+    // Série Bronze 2000
+    unidos_da_vila_kennedy: 'Criança Brasil: Um Sonho, Uma Esperança...',
+    vila_kennedy: 'Criança Brasil: Um Sonho, Uma Esperança...',
+    renascer_jacarepagua: 'O Início da História com Certidões e Vitórias',
+    renascer_de_jacarepagua: 'O Início da História com Certidões e Vitórias',
+    renascer: 'O Início da História com Certidões e Vitórias',
+    dificil_e_o_nome: 'Nos 500 Anos de Brasil, o Meu Rio Continua Lindo!!!',
+    vizinha_faladeira: 'Mata Atlântica, SOS nos 500 Anos do Brasil',
+    unidos_padre_miguel: 'Bahia de Todos os Negros',
+    padre_miguel: 'Bahia de Todos os Negros',
+    canarios_laranjeiras: 'Canários em Louvação',
+    canarios: 'Canários em Louvação',
+    canarios_das_laranjeiras: 'Canários em Louvação',
+    santa_marta: 'Jamaica, Bahia, Rio e Afro Pop',
+    mocidade_unida_do_santa_marta: 'Jamaica, Bahia, Rio e Afro Pop',
+    mocidade_de_inhauma: 'Canta Brasil, Dança Mocidade, 500 Anos de Felicidade',
+    mocidade_independente_de_inhauma: 'Canta Brasil, Dança Mocidade, 500 Anos de Felicidade',
+    mocidade_cidade_de_deus: 'Abram-alas à Comissão de Frente e a Porta-bandeira da Imperatriz',
+    mocidade_unida_da_cidade_de_deus: 'Abram-alas à Comissão de Frente e a Porta-bandeira da Imperatriz',
+    boemios_de_inhauma: 'A Borboleta da Imaginação Pousa em Sua Flor Maior...',
+    arrastao_de_sao_joao: 'Brasileiros, Quem Somos Nós???',
+    vigario_geral: 'Nessa Terra Brasil',
+    academicos_de_vigario_geral: 'Nessa Terra Brasil'
   },
   1999: {
     imperatriz: 'Brasil mostra a sua cara em... Theatrum Rerum Naturalium Brasiliae',
@@ -2759,7 +2783,31 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_de_vigario_geral: 'Vigário, Um Sonho de Liberdade',
     canarios_laranjeiras: 'Bar Luiz, 112 Anos de Boemia Feliz',
     canarios: 'Bar Luiz, 112 Anos de Boemia Feliz',
-    canarios_das_laranjeiras: 'Bar Luiz, 112 Anos de Boemia Feliz'
+    canarios_das_laranjeiras: 'Bar Luiz, 112 Anos de Boemia Feliz',
+
+    // Série Bronze 1999
+    leao_de_nova_iguacu: 'O Leão ruge forte em Nova Iguaçu',
+    leao_nova_iguacu: 'O Leão ruge forte em Nova Iguaçu',
+    uniao_de_jacarepagua: 'A vida é uma festa',
+    uniao_jacarepagua: 'A vida é uma festa',
+    unidos_de_lucas: 'Valeu Valença, Valeu Osmar',
+    lucas: 'Valeu Valença, Valeu Osmar',
+    folioes_de_botafogo: 'Zezé Macedo, a Estrela Filha de Silva Jardim',
+    folioes: 'Zezé Macedo, a Estrela Filha de Silva Jardim',
+    santa_marta: 'Jacques Cousteau, o Bandeirante do Mar',
+    mocidade_unida_do_santa_marta: 'Jacques Cousteau, o Bandeirante do Mar',
+    dificil_e_o_nome: 'Viagem Encantada nas Águas da Fantasia',
+    mocidade_de_inhauma: 'A Rainha Ximba e o Amuleto de Quiximbi',
+    mocidade_independente_de_inhauma: 'A Rainha Ximba e o Amuleto de Quiximbi',
+    mocidade_cidade_de_deus: 'Etnia do Samba, Patrimônio de Ouro, uma História de Amor',
+    mocidade_unida_da_cidade_de_deus: 'Etnia do Samba, Patrimônio de Ouro, uma História de Amor',
+    unidos_da_vila_kennedy: 'Mangueira, Epopéia do Samba',
+    vila_kennedy: 'Mangueira, Epopéia do Samba',
+    unidos_anil: 'Rio, História de Folias',
+    unidos_do_anil: 'Rio, História de Folias',
+    alegria_da_zona_sul: 'Alegria de seu Signo no Zodíaco',
+    alegria: 'Alegria de seu Signo no Zodíaco',
+    academicos_do_dende: 'Escola não se apresentou para o Desfile'
   },
   1998: {
     beija_flor: 'O mundo místico dos Caruanas nas águas do Patu-Anu',
@@ -7041,6 +7089,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('mocidade_unidos_do_riachuelo')) return 'mocidade_unidos_do_riachuelo';
     if (id.includes('recreio_de_ramos')) return 'recreio_de_ramos';
     if (id.includes('vizinha_faladeira')) return 'vizinha_faladeira';
+    if (id === 'arrastao_de_sao_joao' || id.includes('arrastao_de_sao_joao') || id.includes('arrastao_sao_joao')) return 'arrastao_de_sao_joao';
     if (id.includes('depois_te_explico')) return 'depois_te_explico';
     if (id.includes('uniao_do_uruguai')) return 'uniao_do_uruguai';
     if (id.includes('de_mim_ninguem_se_lembra')) return 'de_mim_ninguem_se_lembra';
@@ -7257,6 +7306,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('dendê') || n.includes('dende')) return 'academicos_do_dende';
   if (n.includes('academia niterói') || n.includes('academia niteroi')) return 'academia_niteroi_de_samba';
   if (n.includes('niterói') || n.includes('niteroi')) return 'niteroi';
+  if (n.includes('arrastão de são joão') || n.includes('arrastao de sao joao')) return 'arrastao_de_sao_joao';
   if (n.includes('arrastão') || n.includes('arrastao')) return 'arrastao_cascadura';
   if (n.includes('arranco')) return 'arranco';
   if (n.includes('aprendizes de lucas')) return 'aprendizes_de_lucas';

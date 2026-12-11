@@ -2830,6 +2830,185 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '12ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2000: [
+    {
+      rank: 1,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Criança Brasil: Um Sonho, Uma Esperança...',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'O Início da História com Certidões e Vitórias',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Nos 500 Anos de Brasil, o Meu Rio Continua Lindo!!!',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Mata Atlântica, SOS nos 500 Anos do Brasil',
+      promoted: true,
+      statusDescription: '4ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Bahia de Todos os Negros'
+    },
+    {
+      rank: 6,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Canários em Louvação'
+    },
+    {
+      rank: 7,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Jamaica, Bahia, Rio e Afro Pop'
+    },
+    {
+      rank: 8,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Canta Brasil, Dança Mocidade, 500 Anos de Felicidade'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Abram-alas à Comissão de Frente e a Porta-bandeira da Imperatriz',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'A Borboleta da Imaginação Pousa em Sua Flor Maior...',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'arrastao_de_sao_joao',
+      schoolName: 'Arrastão de São João',
+      enredo: 'Brasileiros, Quem Somos Nós???',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Nessa Terra Brasil',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  1999: [
+    {
+      rank: 1,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'O Leão ruge forte em Nova Iguaçu',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'A vida é uma festa',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Valeu Valença, Valeu Osmar',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Zezé Macedo, a Estrela Filha de Silva Jardim',
+      promoted: true,
+      statusDescription: '4ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Jacques Cousteau, o Bandeirante do Mar'
+    },
+    {
+      rank: 6,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Viagem Encantada nas Águas da Fantasia'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'A Rainha Ximba e o Amuleto de Quiximbi'
+    },
+    {
+      rank: 8,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Etnia do Samba, Patrimônio de Ouro, uma História de Amor'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Mangueira, Epopéia do Samba'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Rio, História de Folias',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Alegria de seu Signo no Zodíaco',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 0,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Escola não se apresentou para o Desfile',
+      isHorsConcours: true,
+      relegated: true,
+      statusDescription: 'Não desfilou • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -3586,7 +3765,9 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2004: 'Carnaval de 2004: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade de Vicente de Carvalho. Mocidade Unida do Santa Marta, Unidos da Vila Kennedy, Acadêmicos do Sossego e Em Cima da Hora foram rebaixadas.',
   2003: 'Carnaval de 2003: Unidos de Lucas foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Cabuçu. Foliões de Botafogo e Mocidade Independente de Inhaúma foram rebaixadas.',
   2002: 'Carnaval de 2002: Acadêmicos da Barra da Tijuca foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice União do Parque Curicica. Boêmios de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas.',
-  2001: 'Carnaval de 2001: Alegria da Zona Sul foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Sossego. Arrastão de Cascadura e Unidos de Padre Miguel foram rebaixadas.'
+  2001: 'Carnaval de 2001: Alegria da Zona Sul foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Sossego. Arrastão de Cascadura e Unidos de Padre Miguel foram rebaixadas.',
+  2000: 'Carnaval de 2000: Unidos da Vila Kennedy foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Renascer de Jacarepaguá (vice), Difícil é o Nome (3ª) e Vizinha Faladeira (4ª). Mocidade Unida da Cidade de Deus, Boêmios de Inhaúma, Arrastão de São João e Acadêmicos de Vigário Geral foram rebaixadas.',
+  1999: 'Carnaval de 1999: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de União de Jacarepaguá (vice), Unidos de Lucas (3ª) e Foliões de Botafogo (4ª). Unidos do Anil, Alegria da Zona Sul e Acadêmicos do Dendê (que não se apresentou para o desfile) foram rebaixadas.'
 };
 
 /**
