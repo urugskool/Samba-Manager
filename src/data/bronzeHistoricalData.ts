@@ -2748,6 +2748,88 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '12ª • Rebaixada para a quinta divisão'
     }
+  ],
+  2001: [
+    {
+      rank: 1,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Um País de Todas as Raças',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Nação Guaykuru, um Império no Rio Paraguai',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Agnaldo Timóteo, o Filho de Dona Catarina'
+    },
+    {
+      rank: 4,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'O Rei da Alegria'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Anil da Cor do Mar, um Ato de Amor'
+    },
+    {
+      rank: 6,
+      schoolId: 'curicica',
+      schoolName: 'União do Parque Curicica',
+      enredo: 'Rio 2001, uma Virada Carioca'
+    },
+    {
+      rank: 7,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Engenho da Rainha, 51 anos: uma boa idéia'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'A saga de Ologum-Etê, o príncipe encantado das águas e das matas'
+    },
+    {
+      rank: 9,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Brasil, Lugar de Toda Pobreza, Educação é a Solução'
+    },
+    {
+      rank: 10,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Radialismo esportivo: de Luiz Mendes à José Carlos Araújo, 60 anos de glórias'
+    },
+    {
+      rank: 11,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Brasil, mostra a sua cara',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Trinca de Ouro - Mocidade e seus tesouros',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -3503,7 +3585,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   2005: 'Carnaval de 2005: União do Parque Curicica foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Flor da Mina do Andaraí e da 3ª colocada Difícil é o Nome. Unidos do Anil, Acadêmicos da Barra da Tijuca e Unidos do Sacramento foram rebaixadas.',
   2004: 'Carnaval de 2004: Independente da Praça da Bandeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade de Vicente de Carvalho. Mocidade Unida do Santa Marta, Unidos da Vila Kennedy, Acadêmicos do Sossego e Em Cima da Hora foram rebaixadas.',
   2003: 'Carnaval de 2003: Unidos de Lucas foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Cabuçu. Foliões de Botafogo e Mocidade Independente de Inhaúma foram rebaixadas.',
-  2002: 'Carnaval de 2002: Acadêmicos da Barra da Tijuca foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice União do Parque Curicica. Boêmios de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas.'
+  2002: 'Carnaval de 2002: Acadêmicos da Barra da Tijuca foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice União do Parque Curicica. Boêmios de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas.',
+  2001: 'Carnaval de 2001: Alegria da Zona Sul foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Sossego. Arrastão de Cascadura e Unidos de Padre Miguel foram rebaixadas.'
 };
 
 /**
