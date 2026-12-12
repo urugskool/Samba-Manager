@@ -3735,6 +3735,132 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '7ª • Rebaixada para a quinta divisão'
     }
+  ],
+  1988: [
+    {
+      rank: 1,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'A Coroação de Ganga Zumba',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'viradouro',
+      schoolName: 'Unidos do Viradouro',
+      enredo: 'A Contribuição do Negro ao Folclore Brasileiro',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Um Século e daí ou A Sombra da Ilusão de Uma Raça'
+    },
+    {
+      rank: 4,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Brasileiríssimo Villa-Lobos'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Na Alegria e na Sorte Sorria'
+    },
+    {
+      rank: 6,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'O Mundo Maravilhoso da Criança'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Raiz de Uma Raça'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: '50 Anos da Vida Artística de Nelson Gonçalves'
+    },
+    {
+      rank: 9,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'No Limiar da Glória, aí Vem Chico Rei'
+    }
+  ],
+  1987: [
+    {
+      rank: 1,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Cartola, Uma Estrela no Céu',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'cubango',
+      schoolName: 'Acadêmicos do Cubango',
+      enredo: 'O Encantamento de Soboadan',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Oba, oba, Ziriguidum Skindô'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Natal, Vulto de Notável Mérito'
+    },
+    {
+      rank: 5,
+      schoolId: 'viradouro',
+      schoolName: 'Unidos do Viradouro',
+      enredo: 'Na Boca e na Ponta da Língua... É Carnaval'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Apesar de Você'
+    },
+    {
+      rank: 7,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Este Rio que Eu Amo'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Samba, Sinfonia de Uma Raça'
+    },
+    {
+      rank: 9,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Bahia, Terra Mágica dos Batuques e Orixás'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Kid Morengueira, o Moreira da Silva'
+    }
   ]
 };
 
@@ -4503,7 +4629,9 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1992: 'Carnaval de 1992: Vizinha Faladeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Villa Rica e da 3ª colocada Difícil é o Nome. Unidos do Uraiti e União de Rocha Miranda foram rebaixadas.',
   1991: 'Carnaval de 1991: Canários das Laranjeiras foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Kennedy. Boêmios de Inhaúma foi rebaixada.',
   1990: 'Carnaval de 1990: Acadêmicos da Rocinha foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Campinho. Não houve rebaixamento nesse ano.',
-  1989: 'Carnaval de 1989: União de Rocha Miranda foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Santa Tereza e da 4ª colocada Unidos de Manguinhos. Unidos de Cosmos e Acadêmicos do Cachambi foram rebaixadas.'
+  1989: 'Carnaval de 1989: União de Rocha Miranda foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Santa Tereza e da 4ª colocada Unidos de Manguinhos. Unidos de Cosmos e Acadêmicos do Cachambi foram rebaixadas.',
+  1988: 'Carnaval de 1988: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Viradouro. Não houve rebaixamento, pois a quinta divisão só seria criada no ano seguinte.',
+  1987: 'Carnaval de 1987: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Cubango. Não houve rebaixamento.'
 };
 
 /**

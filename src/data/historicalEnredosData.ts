@@ -3903,7 +3903,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     gres_grande_rio: 'O amigo da Madrugada Contra as Feras Multinacionais',
     unidos_de_nilopolis: 'Cartas Marcadas',
     unidos_padre_miguel: 'Valongo',
-    unidos_de_padre_miguel: 'Valongo'
+    unidos_de_padre_miguel: 'Valongo',
+    // Série Bronze (4ª divisão) 1988
+    leao_de_nova_iguacu: 'A Coroação de Ganga Zumba',
+    leao_nova_iguacu: 'A Coroação de Ganga Zumba',
+    viradouro: 'A Contribuição do Negro ao Folclore Brasileiro',
+    unidos_do_viradouro: 'A Contribuição do Negro ao Folclore Brasileiro',
+    uniao_de_rocha_miranda: 'Um Século e daí ou A Sombra da Ilusão de Uma Raça',
+    uniao_rocha_miranda: 'Um Século e daí ou A Sombra da Ilusão de Uma Raça',
+    vila_santa_tereza: 'Brasileiríssimo Villa-Lobos',
+    unidos_da_vila_santa_tereza: 'Brasileiríssimo Villa-Lobos',
+    unidos_do_uraiti: 'Na Alegria e na Sorte Sorria',
+    uraiti: 'Na Alegria e na Sorte Sorria',
+    folioes_de_botafogo: 'O Mundo Maravilhoso da Criança',
+    unidos_de_manguinhos: 'Raiz de Uma Raça',
+    unidos_de_cosmos: '50 Anos da Vida Artística de Nelson Gonçalves',
+    academicos_do_cachambi: 'No Limiar da Glória, aí Vem Chico Rei'
   },
   1987: {
     // Grupo Especial 1987
@@ -3982,7 +3997,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_santa_tereza: 'Reminiscências Carnavalescas',
     unidos_da_vila_santa_tereza: 'Reminiscências Carnavalescas',
     unidos_de_cosmos: 'Isso que é Viver',
-    cosmos: 'Isso que é Viver'
+    cosmos: 'Isso que é Viver',
+    // Série Bronze (4ª divisão) 1987
+    mocidade_cidade_de_deus: 'Cartola, Uma Estrela no Céu',
+    mocidade_unida_da_cidade_de_deus: 'Cartola, Uma Estrela no Céu',
+    cidade_de_deus: 'Cartola, Uma Estrela no Céu',
+    cubango: 'O Encantamento de Soboadan',
+    academicos_do_cubango: 'O Encantamento de Soboadan',
+    leao_de_nova_iguacu: 'Oba, oba, Ziriguidum Skindô',
+    leao_nova_iguacu: 'Oba, oba, Ziriguidum Skindô',
+    uniao_de_rocha_miranda: 'Natal, Vulto de Notável Mérito',
+    uniao_rocha_miranda: 'Natal, Vulto de Notável Mérito',
+    viradouro: 'Na Boca e na Ponta da Língua... É Carnaval',
+    unidos_do_viradouro: 'Na Boca e na Ponta da Língua... É Carnaval',
+    unidos_de_manguinhos: 'Apesar de Você',
+    academicos_do_cachambi: 'Este Rio que Eu Amo',
+    unidos_do_uraiti: 'Samba, Sinfonia de Uma Raça',
+    uraiti: 'Samba, Sinfonia de Uma Raça',
+    folioes_de_botafogo: 'Bahia, Terra Mágica dos Batuques e Orixás',
+    unidos_da_zona_sul: 'Kid Morengueira, o Moreira da Silva'
   },
   1986: {
     // Grupo Especial 1986
