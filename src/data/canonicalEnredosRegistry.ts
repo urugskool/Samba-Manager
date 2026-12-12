@@ -634,6 +634,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('curicica')) return 'curicica';
   if (raw.includes('engenho da rainha')) return 'engenho_da_rainha';
   if (raw.includes('aprendizes de lucas') || raw.includes('aprendizes_de_lucas')) return 'aprendizes_de_lucas';
+  if (raw.includes('balanço de lucas') || raw.includes('balanco de lucas') || raw.includes('balanco_de_lucas')) return 'balanco_de_lucas';
   if (raw.includes('capela')) return 'unidos_da_capela';
   if (raw.includes('capricho do centenário') || raw.includes('capricho do centenario') || raw.includes('capricho_do_centenario')) return 'capricho_do_centenario';
   if (raw.includes('centenário') || raw.includes('centenario')) return 'uniao_do_centenario';

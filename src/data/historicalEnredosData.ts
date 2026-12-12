@@ -3302,7 +3302,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     paraiso_do_tuiuti: 'Nas Asas do Tuiuti',
     unidos_de_manguinhos: 'Quatzacoat, Uma Chocante Tentação',
     vigario_geral: 'Ah! Que Saudades que Eu Tenho',
-    academicos_de_vigario_geral: 'Ah! Que Saudades que Eu Tenho'
+    academicos_de_vigario_geral: 'Ah! Que Saudades que Eu Tenho',
+    // Série Bronze (Grupo C) 1994
+    academicos_do_dende: 'Ser Chic na Avenida Chic',
+    dende: 'Ser Chic na Avenida Chic',
+    santa_marta: 'Um Passeio pelos Pampas',
+    mocidade_unida_do_santa_marta: 'Um Passeio pelos Pampas',
+    balanco_de_lucas: 'Vida, Arte e Glória de Mário Lago',
+    abolicao: 'Sete Dias e Sete Noites no Palácio de Palha na Festa do Tijuco',
+    academicos_da_abolicao: 'Sete Dias e Sete Noites no Palácio de Palha na Festa do Tijuco',
+    vicente_de_carvalho: 'Bobeou, Brasil, Dançou',
+    mocidade_de_vicente_de_carvalho: 'Bobeou, Brasil, Dançou',
+    flor_da_mina: 'Parabéns pra Você',
+    flor_da_mina_do_andarai: 'Parabéns pra Você',
+    unidos_de_bangu: 'Correio Nacional Através dos Tempos',
+    folioes_de_botafogo: 'Paraná que Gente É Essa, Paraná que Gente Má',
+    mocidade_de_vasconcelos: 'Do Fogo e Trovão de Alafim de Oyó',
+    unidos_da_vila_kennedy: 'No Reino Encantado da Folia Caipira',
+    vila_kennedy: 'No Reino Encantado da Folia Caipira',
+    imperio_do_maranga: 'Águas de Meninos',
+    vila_santa_tereza: 'O Coração do Mundo do Samba',
+    unidos_da_vila_santa_tereza: 'O Coração do Mundo do Samba'
   },
   1993: {
     // Grupo Especial 1993
@@ -7297,6 +7317,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'unidos_do_sacramento' || id.includes('sacramento')) return 'unidos_do_sacramento';
     if (id.includes('renascer_de_vaz_lobo')) return 'gres_renascer_de_vaz_lobo';
     if (id.includes('vaz_lobo')) return 'uniao_vaz_lobo';
+    if (id.includes('balanco_de_lucas') || id === 'balanco') return 'balanco_de_lucas';
     return id;
   }
   if (!rawName) return '';
@@ -7389,6 +7410,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('arrastão') || n.includes('arrastao')) return 'arrastao_cascadura';
   if (n.includes('arranco')) return 'arranco';
   if (n.includes('aprendizes de lucas')) return 'aprendizes_de_lucas';
+  if (n.includes('balanço de lucas') || n.includes('balanco de lucas')) return 'balanco_de_lucas';
   if (n.includes('capela')) return 'unidos_da_capela';
   if (n.includes('lucas')) return 'unidos_de_lucas';
   if (n.includes('lins')) return 'lins_imperial';

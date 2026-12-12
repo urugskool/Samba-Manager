@@ -3307,6 +3307,94 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '7ª • Rebaixada para a quinta divisão (Grupo D / Avaliação)'
     }
+  ],
+  1994: [
+    {
+      rank: 1,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Ser Chic na Avenida Chic',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Um Passeio pelos Pampas',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'balanco_de_lucas',
+      schoolName: 'Balanço de Lucas',
+      enredo: 'Vida, Arte e Glória de Mário Lago'
+    },
+    {
+      rank: 4,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Sete Dias e Sete Noites no Palácio de Palha na Festa do Tijuco',
+      promoted: true,
+      statusDescription: '4ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Bobeou, Brasil, Dançou'
+    },
+    {
+      rank: 6,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Parabéns pra Você'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Correio Nacional Através dos Tempos'
+    },
+    {
+      rank: 8,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Paraná que Gente É Essa, Paraná que Gente Má',
+      promoted: true,
+      statusDescription: '8ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_de_vasconcelos',
+      schoolName: 'Mocidade de Vasconcelos',
+      enredo: 'Do Fogo e Trovão de Alafim de Oyó'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'No Reino Encantado da Folia Caipira',
+      promoted: true,
+      statusDescription: '10ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 11,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Águas de Meninos',
+      promoted: true,
+      statusDescription: '11ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 12,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'O Coração do Mundo do Samba',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -4069,7 +4157,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1998: 'Carnaval de 1998: Inocentes de Belford Roxo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado de Boi da Ilha do Governador (vice) e Acadêmicos do Sossego (3ª). Mocidade de Vicente de Carvalho e Acadêmicos da Abolição foram rebaixadas.',
   1997: 'Carnaval de 1997: Paraíso do Tuiuti foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade Unida do Santa Marta. Imperial de Nova Iguaçu, Independentes de Cordovil e Flor da Mina do Andaraí (que não desfilou) foram rebaixadas.',
   1996: 'Carnaval de 1996: Boi da Ilha do Governador foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade de Vicente de Carvalho. Boêmios de Inhaúma, Tupy de Brás de Pina, Unidos de Padre Miguel e União de Vaz Lobo foram rebaixadas.',
-  1995: 'Carnaval de 1995: Flor da Mina do Andaraí foi a campeã da quarta divisão, com Mocidade de Vicente de Carvalho como vice-campeã. Não houve acesso devido à reorganização dos grupos de acesso para o carnaval de 1996, mantendo as cinco mais bem classificadas no mesmo grupo. Penúltima colocada, a Unidos de Bangu foi rebaixada para o Grupo E (sexta divisão), criado em 1996; última colocada, a Mocidade de Vasconcelos foi rebaixada para o Grupo 2, renomeado para Grupo D em 1996 (quinta divisão).'
+  1995: 'Carnaval de 1995: Flor da Mina do Andaraí foi a campeã da quarta divisão, com Mocidade de Vicente de Carvalho como vice-campeã. Não houve acesso devido à reorganização dos grupos de acesso para o carnaval de 1996, mantendo as cinco mais bem classificadas no mesmo grupo. Penúltima colocada, a Unidos de Bangu foi rebaixada para o Grupo E (sexta divisão), criado em 1996; última colocada, a Mocidade de Vasconcelos foi rebaixada para o Grupo 2, renomeado para Grupo D em 1996 (quinta divisão).',
+  1994: 'Carnaval de 1994: Acadêmicos do Dendê foi a campeã da quarta divisão, com Mocidade Unida do Santa Marta como vice-campeã. Para o Carnaval de 1995, a LIESGA — nova liga criada para administrar os grupos A e B em 1995 — promoveu uma reorganização nas divisões de acesso; com isso, além da campeã Acadêmicos do Dendê, outras cinco escolas que se filiaram à LIESGA (Mocidade Unida do Santa Marta, Acadêmicos da Abolição, Foliões de Botafogo, Unidos da Vila Kennedy e Império do Marangá) foram promovidas à terceira divisão. Unidos da Vila Santa Tereza foi rebaixada.'
 };
 
 /**
