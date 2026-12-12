@@ -493,6 +493,7 @@ export const CANONICAL_2026_ENREDOS: Record<string, CanonicalEnredoInfo> = {
 export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: string): string {
   const raw = `${schoolId || ''} ${schoolName || ''}`.toLowerCase().trim();
   if (raw.includes('viradouro')) return 'viradouro';
+  if (raw.includes('unidos de nilópolis') || raw.includes('unidos de nilopolis') || raw.includes('unidos_de_nilopolis')) return 'unidos_de_nilopolis';
   if (raw.includes('beija-flor') || raw.includes('beija flor') || raw.includes('nilopolis')) return 'beija_flor';
   if (raw.includes('vila isabel')) return 'vila_isabel';
   // Distinção fundamental: Azul e Branco do Salgueiro e Unidos do Salgueiro vs Acadêmicos do Salgueiro
@@ -723,6 +724,13 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('unidos do anil') || raw.includes('unidos_anil') || raw.includes('unidos_do_anil')) return 'unidos_anil';
   if (raw.includes('canários') || raw.includes('canarios') || raw.includes('laranjeiras')) return 'canarios_laranjeiras';
   if (raw.includes('sacramento')) return 'unidos_do_sacramento';
+  if (raw.includes('unidos da matriz') || raw.includes('unidos_da_matriz')) return 'unidos_da_matriz';
+  if (raw.includes('difícil') || raw.includes('dificil')) return 'dificil_e_o_nome';
+  if (raw.includes('uraiti')) return 'unidos_do_uraiti';
+  if (raw.includes('união de rocha miranda') || raw.includes('uniao de rocha miranda') || raw.includes('uniao_de_rocha_miranda') || raw.includes('uniao_rocha_miranda')) return 'uniao_de_rocha_miranda';
+  if (raw.includes('uniao_de_campo_grande_2015') || ((raw.includes('união de campo grande') || raw.includes('uniao de campo grande') || raw.includes('uniao_de_campo_grande')) && raw.includes('2015'))) return 'uniao_de_campo_grande_2015';
+  if (raw.includes('união de campo grande') || raw.includes('uniao de campo grande') || raw.includes('uniao_de_campo_grande')) return 'uniao_de_campo_grande';
+  if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }
 

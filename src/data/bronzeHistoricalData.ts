@@ -3395,6 +3395,292 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       relegated: true,
       statusDescription: '12ª • Rebaixada para a quinta divisão'
     }
+  ],
+  1993: [
+    {
+      rank: 1,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'O Boi mostra e faz as suas festas',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Respeitável público, o circo chegou',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'A loura que embriaga',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Nem melhor, nem pior, apenas diferente - Salgueiro'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Alerta, vamos sambar, aí vem a Emilinha'
+    },
+    {
+      rank: 6,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Brasil canta e dança'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_de_vasconcelos',
+      schoolName: 'Mocidade de Vasconcelos',
+      enredo: 'Flor, alegria dos homens e das mulheres'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Festa na cidade, o circo chegou'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Feitiço da Vila, rumo à terra prometida'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Axé Palmares',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 11,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Jogar não é melhor nem pior; a sorte é que decide',
+      relegated: true,
+      statusDescription: '11ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_da_matriz',
+      schoolName: 'Unidos da Matriz',
+      enredo: 'Duelo de amor',
+      relegated: true,
+      statusDescription: '12ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  1992: [
+    {
+      rank: 1,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Quem é do Mar não Enjoa',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Do Negro ao Branco à Raiz da Cultura',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Quem Arrisca não Petisca',
+      promoted: true,
+      statusDescription: '3ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Troque a Pilha e Aumente o Volume'
+    },
+    {
+      rank: 5,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Sua Majestade, o Rei Nagô'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Cinderela Brasileira'
+    },
+    {
+      rank: 7,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'O que é que Tem Este Brasil Lindo e Trigueiro'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_matriz',
+      schoolName: 'Unidos da Matriz',
+      enredo: 'Coração de Ganga Zumba'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'O Reino Que Ossanha Encantou',
+      relegated: true,
+      statusDescription: '9ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Negro Brasil, das Raízes Africanas ao Delírio Barroco',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  1991: [
+    {
+      rank: 1,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Lugar de Mulher é na História',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A Corte de Maurício de Nassau',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'A Divina Elizeth'
+    },
+    {
+      rank: 4,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Eu Sou o Samba'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Ginga, Palmares e Liberdade'
+    },
+    {
+      rank: 6,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'África, Palmares em Festa'
+    },
+    {
+      rank: 7,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Do Congo à Coroação de Rei'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Aconteceu, Virou Manchete'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Rubem Gerardi, Um Homem Chamado Samba'
+    },
+    {
+      rank: 10,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Desperta Brasil',
+      relegated: true,
+      statusDescription: '10ª • Rebaixada para a quinta divisão'
+    }
+  ],
+  1990: [
+    {
+      rank: 1,
+      schoolId: 'rocinha',
+      schoolName: 'Acadêmicos da Rocinha',
+      enredo: 'Um coração chamado Brasil',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_do_campinho',
+      schoolName: 'Unidos do Campinho',
+      enredo: 'Histórias do arco da velha',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Tua glória é lutar, Flamengo, Flamengo'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Clementina, uma rainha negra'
+    },
+    {
+      rank: 5,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Beth Carvalho, a alma do Brasil'
+    },
+    {
+      rank: 6,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'A volta por cima'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'O encanto da vida é recordar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Com que roupa eu vou'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Coisas do Rio'
+    }
   ]
 };
 
@@ -4158,7 +4444,11 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1997: 'Carnaval de 1997: Paraíso do Tuiuti foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade Unida do Santa Marta. Imperial de Nova Iguaçu, Independentes de Cordovil e Flor da Mina do Andaraí (que não desfilou) foram rebaixadas.',
   1996: 'Carnaval de 1996: Boi da Ilha do Governador foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Mocidade de Vicente de Carvalho. Boêmios de Inhaúma, Tupy de Brás de Pina, Unidos de Padre Miguel e União de Vaz Lobo foram rebaixadas.',
   1995: 'Carnaval de 1995: Flor da Mina do Andaraí foi a campeã da quarta divisão, com Mocidade de Vicente de Carvalho como vice-campeã. Não houve acesso devido à reorganização dos grupos de acesso para o carnaval de 1996, mantendo as cinco mais bem classificadas no mesmo grupo. Penúltima colocada, a Unidos de Bangu foi rebaixada para o Grupo E (sexta divisão), criado em 1996; última colocada, a Mocidade de Vasconcelos foi rebaixada para o Grupo 2, renomeado para Grupo D em 1996 (quinta divisão).',
-  1994: 'Carnaval de 1994: Acadêmicos do Dendê foi a campeã da quarta divisão, com Mocidade Unida do Santa Marta como vice-campeã. Para o Carnaval de 1995, a LIESGA — nova liga criada para administrar os grupos A e B em 1995 — promoveu uma reorganização nas divisões de acesso; com isso, além da campeã Acadêmicos do Dendê, outras cinco escolas que se filiaram à LIESGA (Mocidade Unida do Santa Marta, Acadêmicos da Abolição, Foliões de Botafogo, Unidos da Vila Kennedy e Império do Marangá) foram promovidas à terceira divisão. Unidos da Vila Santa Tereza foi rebaixada.'
+  1994: 'Carnaval de 1994: Acadêmicos do Dendê foi a campeã da quarta divisão, com Mocidade Unida do Santa Marta como vice-campeã. Para o Carnaval de 1995, a LIESGA — nova liga criada para administrar os grupos A e B em 1995 — promoveu uma reorganização nas divisões de acesso; com isso, além da campeã Acadêmicos do Dendê, outras cinco escolas que se filiaram à LIESGA (Mocidade Unida do Santa Marta, Acadêmicos da Abolição, Foliões de Botafogo, Unidos da Vila Kennedy e Império do Marangá) foram promovidas à terceira divisão. Unidos da Vila Santa Tereza foi rebaixada.',
+  1993: 'Carnaval de 1993: Boi da Ilha do Governador foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos de Vigário Geral e da 3ª colocada Boêmios de Inhaúma. União de Vaz Lobo, Imperial de Nova Iguaçu e Unidos da Matriz (que seria sucedida pela Inocentes de Belford Roxo) foram rebaixadas.',
+  1992: 'Carnaval de 1992: Vizinha Faladeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Villa Rica e da 3ª colocada Difícil é o Nome. Unidos do Uraiti e União de Rocha Miranda foram rebaixadas.',
+  1991: 'Carnaval de 1991: Canários das Laranjeiras foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Kennedy. Boêmios de Inhaúma foi rebaixada.',
+  1990: 'Carnaval de 1990: Acadêmicos da Rocinha foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Campinho. Não houve rebaixamento nesse ano.'
 };
 
 /**

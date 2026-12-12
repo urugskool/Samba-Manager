@@ -3410,7 +3410,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     tuiuti: 'Os anjos',
     paraiso_do_tuiuti: 'Os anjos',
     vila_santa_tereza: 'O que é que o negro tem?',
-    unidos_da_vila_santa_tereza: 'O que é que o negro tem?'
+    unidos_da_vila_santa_tereza: 'O que é que o negro tem?',
+    // Série Bronze (Grupo C) 1993
+    boi_da_ilha: 'O Boi mostra e faz as suas festas',
+    boi_da_ilha_do_governador: 'O Boi mostra e faz as suas festas',
+    vigario_geral: 'Respeitável público, o circo chegou',
+    academicos_de_vigario_geral: 'Respeitável público, o circo chegou',
+    boemios_de_inhauma: 'A loura que embriaga',
+    folioes_de_botafogo: 'Nem melhor, nem pior, apenas diferente - Salgueiro',
+    unidos_de_bangu: 'Alerta, vamos sambar, aí vem a Emilinha',
+    vicente_de_carvalho: 'Brasil canta e dança',
+    mocidade_de_vicente_de_carvalho: 'Brasil canta e dança',
+    mocidade_de_vasconcelos: 'Flor, alegria dos homens e das mulheres',
+    imperio_do_maranga: 'Festa na cidade, o circo chegou',
+    unidos_da_vila_kennedy: 'Feitiço da Vila, rumo à terra prometida',
+    vila_kennedy: 'Feitiço da Vila, rumo à terra prometida',
+    uniao_vaz_lobo: 'Axé Palmares',
+    uniao_de_vaz_lobo: 'Axé Palmares',
+    imperial_de_nova_iguacu: 'Jogar não é melhor nem pior; a sorte é que decide',
+    unidos_da_matriz: 'Duelo de amor'
   },
   1992: {
     // Grupo Especial 1992
@@ -3499,7 +3517,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_kennedy: 'Divindade dos Deuses',
     uniao_vaz_lobo: 'É uma casa brasileira com certeza',
     uniao_de_vaz_lobo: 'É uma casa brasileira com certeza',
-    vaz_lobo: 'É uma casa brasileira com certeza'
+    vaz_lobo: 'É uma casa brasileira com certeza',
+    // Série Bronze (Grupo C) 1992
+    vizinha_faladeira: 'Quem é do Mar não Enjoa',
+    vizinha: 'Quem é do Mar não Enjoa',
+    villa_rica: 'Do Negro ao Branco à Raiz da Cultura',
+    unidos_da_villa_rica: 'Do Negro ao Branco à Raiz da Cultura',
+    dificil_e_o_nome: 'Quem Arrisca não Petisca',
+    dificil: 'Quem Arrisca não Petisca',
+    unidos_de_bangu: 'Troque a Pilha e Aumente o Volume',
+    boi_da_ilha: 'Sua Majestade, o Rei Nagô',
+    boi_da_ilha_do_governador: 'Sua Majestade, o Rei Nagô',
+    imperio_do_maranga: 'Cinderela Brasileira',
+    folioes_de_botafogo: 'O que é que Tem Este Brasil Lindo e Trigueiro',
+    unidos_da_matriz: 'Coração de Ganga Zumba',
+    unidos_do_uraiti: 'O Reino Que Ossanha Encantou',
+    uraiti: 'O Reino Que Ossanha Encantou',
+    uniao_de_rocha_miranda: 'Negro Brasil, das Raízes Africanas ao Delírio Barroco',
+    uniao_rocha_miranda: 'Negro Brasil, das Raízes Africanas ao Delírio Barroco'
   },
   1991: {
     // Grupo Especial 1991
@@ -3584,7 +3619,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_jacarepagua: 'Aperta meu pescoço, mas não paro de gritar: sou mais Brasil',
     vila_santa_tereza: 'Palmas para mim que eu mereço',
     unidos_da_vila_santa_tereza: 'Palmas para mim que eu mereço',
-    uniao_de_rocha_miranda: 'A coroação de Tia Ciata, mãe da batucada brasileira'
+    uniao_de_rocha_miranda: 'A coroação de Tia Ciata, mãe da batucada brasileira',
+    // Série Bronze (Grupo C) 1991
+    canarios_laranjeiras: 'Lugar de Mulher é na História',
+    canarios: 'Lugar de Mulher é na História',
+    canarios_das_laranjeiras: 'Lugar de Mulher é na História',
+    unidos_da_vila_kennedy: 'A Corte de Maurício de Nassau',
+    vila_kennedy: 'A Corte de Maurício de Nassau',
+    dificil_e_o_nome: 'A Divina Elizeth',
+    dificil: 'A Divina Elizeth',
+    vizinha_faladeira: 'Eu Sou o Samba',
+    vizinha: 'Eu Sou o Samba',
+    unidos_de_bangu: 'Ginga, Palmares e Liberdade',
+    folioes_de_botafogo: 'África, Palmares em Festa',
+    imperio_do_maranga: 'Do Congo à Coroação de Rei',
+    unidos_de_nilopolis: 'Aconteceu, Virou Manchete',
+    unidos_do_uraiti: 'Rubem Gerardi, Um Homem Chamado Samba',
+    uraiti: 'Rubem Gerardi, Um Homem Chamado Samba',
+    boemios_de_inhauma: 'Desperta Brasil'
   },
   1990: {
     // Grupo Especial 1990
@@ -3664,7 +3716,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vaz_lobo: 'Guaraná, Guarani',
     unidos_de_manguinhos: 'Minha Terra Tem Palmeiras Onde Cantava o Sabiá',
     uniao_de_jacarepagua: 'Dai a Chico o que É de Chico',
-    uniao_jacarepagua: 'Dai a Chico o que É de Chico'
+    uniao_jacarepagua: 'Dai a Chico o que É de Chico',
+    // Série Bronze (Grupo C) 1990
+    rocinha: 'Um coração chamado Brasil',
+    academicos_da_rocinha: 'Um coração chamado Brasil',
+    unidos_do_campinho: 'Histórias do arco da velha',
+    unidos_de_campinho: 'Histórias do arco da velha',
+    campinho: 'Histórias do arco da velha',
+    dificil_e_o_nome: 'Tua glória é lutar, Flamengo, Flamengo',
+    dificil: 'Tua glória é lutar, Flamengo, Flamengo',
+    imperio_do_maranga: 'Clementina, uma rainha negra',
+    boemios_de_inhauma: 'Beth Carvalho, a alma do Brasil',
+    folioes_de_botafogo: 'A volta por cima',
+    unidos_de_bangu: 'O encanto da vida é recordar',
+    unidos_de_nilopolis: 'Com que roupa eu vou',
+    unidos_do_uraiti: 'Coisas do Rio',
+    uraiti: 'Coisas do Rio'
   },
   1989: {
     // Grupo Especial 1989
@@ -7318,6 +7385,11 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('renascer_de_vaz_lobo')) return 'gres_renascer_de_vaz_lobo';
     if (id.includes('vaz_lobo')) return 'uniao_vaz_lobo';
     if (id.includes('balanco_de_lucas') || id === 'balanco') return 'balanco_de_lucas';
+    if (id === 'unidos_da_matriz' || id.includes('unidos_da_matriz')) return 'unidos_da_matriz';
+    if (id === 'uniao_de_campo_grande_2015' || (id.includes('uniao_de_campo_grande') && id.includes('2015'))) return 'uniao_de_campo_grande_2015';
+    if (id === 'uniao_de_campo_grande' || id.includes('uniao_de_campo_grande')) return 'uniao_de_campo_grande';
+    if (id === 'unidos_de_nilopolis' || id.includes('unidos_de_nilopolis')) return 'unidos_de_nilopolis';
+    if (id.includes('campinho')) return 'unidos_do_campinho';
     return id;
   }
   if (!rawName) return '';
@@ -7562,6 +7634,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('parque acari')) return 'parque_acari';
   if (n.includes('acadêmicos do peixe') || n.includes('academicos do peixe')) return 'academicos_do_peixe';
   if (n.includes('rosa de ouro')) return 'rosa_de_ouro';
+  if (n.includes('unidos da matriz')) return 'unidos_da_matriz';
+  if ((n.includes('união de campo grande') || n.includes('uniao de campo grande')) && n.includes('2015')) return 'uniao_de_campo_grande_2015';
+  if (n.includes('união de campo grande') || n.includes('uniao de campo grande')) return 'uniao_de_campo_grande';
+  if (n.includes('campinho')) return 'unidos_do_campinho';
   if (n.includes('raça rubro') || n.includes('raca rubro')) return 'raca_rubro_negra';
   if (n.includes('diversidade')) return 'academicos_da_diversidade';
   if (n.includes('unidos de são cristóvão') || n.includes('unidos de sao cristovao')) return 'sao_cristovao';
