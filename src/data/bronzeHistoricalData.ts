@@ -3681,6 +3681,60 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       schoolName: 'Unidos do Uraiti',
       enredo: 'Coisas do Rio'
     }
+  ],
+  1989: [
+    {
+      rank: 1,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Arlindo Rodrigues, Arlequim do Carnaval',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'De Um País Tropical, a Vila Vem de Jorge Ben',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Da Lua Cheia ao Canto da Sereia'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Canta Brasil',
+      promoted: true,
+      statusDescription: '4ª • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Deu a Louca na Mitologia'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Arigatô 80 Anos, Brasil',
+      relegated: true,
+      statusDescription: '6ª • Rebaixada para a quinta divisão'
+    },
+    {
+      rank: 7,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Carnaval é Isto',
+      relegated: true,
+      statusDescription: '7ª • Rebaixada para a quinta divisão'
+    }
   ]
 };
 
@@ -4448,7 +4502,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1993: 'Carnaval de 1993: Boi da Ilha do Governador foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos de Vigário Geral e da 3ª colocada Boêmios de Inhaúma. União de Vaz Lobo, Imperial de Nova Iguaçu e Unidos da Matriz (que seria sucedida pela Inocentes de Belford Roxo) foram rebaixadas.',
   1992: 'Carnaval de 1992: Vizinha Faladeira foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Villa Rica e da 3ª colocada Difícil é o Nome. Unidos do Uraiti e União de Rocha Miranda foram rebaixadas.',
   1991: 'Carnaval de 1991: Canários das Laranjeiras foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Kennedy. Boêmios de Inhaúma foi rebaixada.',
-  1990: 'Carnaval de 1990: Acadêmicos da Rocinha foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Campinho. Não houve rebaixamento nesse ano.'
+  1990: 'Carnaval de 1990: Acadêmicos da Rocinha foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Campinho. Não houve rebaixamento nesse ano.',
+  1989: 'Carnaval de 1989: União de Rocha Miranda foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Santa Tereza e da 4ª colocada Unidos de Manguinhos. Unidos de Cosmos e Acadêmicos do Cachambi foram rebaixadas.'
 };
 
 /**

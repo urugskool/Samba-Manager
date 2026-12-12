@@ -3813,7 +3813,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     bangu: 'As Águas Vão Rolar',
     unidos_padre_miguel: 'O Grito e o Eco',
     unidos_de_padre_miguel: 'O Grito e o Eco',
-    unidos_de_nilopolis: 'Acima da Coroa de Um Rei, Só Deus'
+    unidos_de_nilopolis: 'Acima da Coroa de Um Rei, Só Deus',
+    // Série Bronze (4ª divisão) 1989
+    uniao_de_rocha_miranda: 'Arlindo Rodrigues, Arlequim do Carnaval',
+    uniao_rocha_miranda: 'Arlindo Rodrigues, Arlequim do Carnaval',
+    vila_santa_tereza: 'De Um País Tropical, a Vila Vem de Jorge Ben',
+    unidos_da_vila_santa_tereza: 'De Um País Tropical, a Vila Vem de Jorge Ben',
+    unidos_do_uraiti: 'Da Lua Cheia ao Canto da Sereia',
+    uraiti: 'Da Lua Cheia ao Canto da Sereia',
+    unidos_de_manguinhos: 'Canta Brasil',
+    folioes_de_botafogo: 'Deu a Louca na Mitologia',
+    unidos_de_cosmos: 'Arigatô 80 Anos, Brasil',
+    academicos_do_cachambi: 'Carnaval é Isto'
   },
   1988: {
     // Grupo Especial 1988

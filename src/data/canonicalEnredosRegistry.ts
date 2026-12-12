@@ -539,6 +539,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('prazer da mocidade') || raw.includes('prazer_da_mocidade')) return 'prazer_da_mocidade';
   if (raw.includes('paraiso da mocidade') || raw.includes('paraíso da mocidade') || raw.includes('paraiso_da_mocidade')) return 'paraiso_da_mocidade';
   if (raw.includes('mocidade de um paraíso') || raw.includes('mocidade de um paraiso') || raw.includes('mocidade_de_um_paraiso')) return 'mocidade_de_um_paraiso';
+  if (raw.includes('acadêmicos do cachambi') || raw.includes('academicos do cachambi') || raw.includes('academicos_do_cachambi')) return 'academicos_do_cachambi';
   if (raw.includes('mocidade de cachambi') || raw.includes('mocidade_de_cachambi')) return 'mocidade_de_cachambi';
   if (raw.includes('mocidade unidos do riachuelo') || raw.includes('mocidade_unidos_do_riachuelo') || raw.includes('modelo unidos do riachuelo')) return 'mocidade_unidos_do_riachuelo';
   if (raw.includes('mocidade unida da mineira') || raw.includes('mocidade_unida_da_mineira')) return 'grbc_mocidade_unida_da_mineira';
