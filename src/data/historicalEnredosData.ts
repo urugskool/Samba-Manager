@@ -1013,7 +1013,23 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     leao_de_nova_iguacu: 'Com vaidade à flor da pele, o Leão exalta a divina beleza humana!',
     santa_marta: 'A alegria de ser carioca',
     mocidade_unida_do_santa_marta: 'A alegria de ser carioca',
-    rosa_de_ouro: 'Tributo à vaidade'
+    rosa_de_ouro: 'Tributo à vaidade',
+    // Grupo de Avaliação (5ª divisão) 2018
+    villa_rica: 'Rio de Janeiro - Pedaço do meu Brasil, terra de encantos mil!',
+    unidos_da_villa_rica: 'Rio de Janeiro - Pedaço do meu Brasil, terra de encantos mil!',
+    academicos_de_madureira: 'Berço do Samba, do Jongo a Capoeira… Chegou Madureira!',
+    academicos_do_jardim_bangu: 'Etnia Terena, a tribo que o Corações Unidos se encantou e hoje vem contar sua trajetória e seus progressos!',
+    uniao_de_jacarepagua: 'Caruaru: Capital do forró e do São João mais arretado do Brasil!',
+    abolicao: 'É preciso preservar!',
+    academicos_da_abolicao: 'É preciso preservar!',
+    chatuba: 'Beija Flor, a Deusa da Passarela - 70 anos de glória',
+    tupy_bras_de_pina: 'Império da Tijuca - Na côrte do samba, és o primeiro',
+    imperio_ricardense: 'Awrè Bambá Lázaro: O mensageiro do Oriki de Olodun',
+    unidos_de_cosmos: 'Meu Brasil Guerreiro: salve o povo devoto e festeiro',
+    arrastao_cascadura: 'Chico Frota... Na frequência desse som',
+    flor_da_mina: 'Hoje tem doce! Tem Cosme! Hoje tem alegria! Tem Damião! É dia de festa e fé no Andaraí!',
+    mocidade_de_inhauma: 'Velho Tronco - Baobá, olhar sobre à África!',
+    alegria_do_vilar: 'Uma sublime visão nas lendas, contos e assombrações do Rio São Francisco - Opará'
   },
   2017: {
     // Grupo Especial 2017
@@ -7817,6 +7833,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('império de campo grande') || n.includes('imperio de campo grande')) return 'imperio_de_campo_grande';
   if (n.includes('império de jacarepaguá') || n.includes('imperio de jacarepagua') || n.includes('império da jacarepaguá') || n.includes('imperio da jacarepagua')) return 'imperio_de_jacarepagua';
   if (n.includes('amarelinho')) return 'amarelinho';
+  if (n.includes('jardim bangu')) return 'academicos_do_jardim_bangu';
   if (n.includes('corações unidos') || n.includes('coracoes unidos')) return 'coracoes_unidos_jacarepagua';
   if (n.includes('independente de jacarepaguá') || n.includes('independente de jacarepagua')) return 'independente_de_jacarepagua';
   if (n.includes('coroado')) return 'coroado_jacarepagua';

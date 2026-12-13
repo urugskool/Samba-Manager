@@ -787,6 +787,106 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Dona Marta é superstar no país onde a carne mais barata do mercado é a carne negra',
       statusDescription: '12º Lugar'
     }
+  ],
+  2018: [
+    {
+      rank: 1,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Rio de Janeiro - Pedaço do meu Brasil, terra de encantos mil!',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_de_madureira',
+      schoolName: 'Acadêmicos de Madureira',
+      enredo: 'Berço do Samba, do Jongo a Capoeira… Chegou Madureira!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'academicos_do_jardim_bangu',
+      schoolName: 'Corações Unidos do Jardim Bangu (Acadêmicos do Jardim Bangu)',
+      enredo: 'Etnia Terena, a tribo que o Corações Unidos se encantou e hoje vem contar sua trajetória e seus progressos!',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Caruaru: Capital do forró e do São João mais arretado do Brasil!',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'É preciso preservar!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Beija Flor, a Deusa da Passarela - 70 anos de glória',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Império da Tijuca - Na côrte do samba, és o primeiro',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'Awrè Bambá Lázaro: O mensageiro do Oriki de Olodun',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Meu Brasil Guerreiro: salve o povo devoto e festeiro',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Chico Frota... Na frequência desse som',
+      relegated: true,
+      statusDescription: '10º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 11,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Hoje tem doce! Tem Cosme! Hoje tem alegria! Tem Damião! É dia de festa e fé no Andaraí!',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Velho Tronco - Baobá, olhar sobre à África!',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'Uma sublime visão nas lendas, contos e assombrações do Rio São Francisco - Opará',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -809,7 +909,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2022: 'Grupo de Avaliação 2022 (Superliga Carnavalesca / Quinta Divisão): 17 escolas desfilaram na Intendente Magalhães. Fla Manguaça (campeã), Tubarão de Mesquita (vice), Concentra Imperial (3ª), Mocidade Unida da Cidade de Deus (4ª), Bangay (5ª), Unidos da Barra da Tijuca (6ª), Gato de Bonsucesso (7ª) e Unidos do Cabral (8ª) conquistaram o acesso à Série Bronze de 2023.',
   2021: 'Carnaval de 2021: Não houve desfiles do Grupo de Avaliação devido à pandemia de COVID-19.',
   2020: 'Grupo de Avaliação 2020 (LIESB / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Arrastão de Cascadura (campeã), Mocidade Unida do Santa Marta (vice), Novo Império (3ª), Acadêmicos do Dendê (4ª), Guerreiros Tricolores (5ª), Império de Petrópolis (6ª), União Cruzmaltina (7ª) e Acadêmicos de Jacarepaguá (8ª) conquistaram o acesso à Série Bronze.',
-  2019: 'Grupo de Avaliação 2019 (Quinta Divisão): Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — União de Jacarepaguá (campeã), Botafogo Samba Clube (vice) e Independentes de Olaria (3ª) — foram promovidas à terceira divisão (Série Prata), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quarta divisão (Série Bronze). Chatuba de Mesquita (11ª) e Mocidade Unida do Santa Marta (12ª) permaneceram na quinta divisão.'
+  2019: 'Grupo de Avaliação 2019 (Quinta Divisão): Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — União de Jacarepaguá (campeã), Botafogo Samba Clube (vice) e Independentes de Olaria (3ª) — foram promovidas à terceira divisão (Série Prata), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quarta divisão (Série Bronze). Chatuba de Mesquita (11ª) e Mocidade Unida do Santa Marta (12ª) permaneceram na quinta divisão.',
+  2018: 'Grupo de Avaliação 2018 (Quinta Divisão): 13 escolas desfilaram na Intendente Magalhães. Unidos da Villa Rica (campeã), Acadêmicos de Madureira (vice) e Corações Unidos do Jardim Bangu (3ª) conquistaram o acesso à quarta divisão. Foi o último ano em que houve rebaixamento para o Grupo E (extinto em 2019), com Arrastão de Cascadura, Flor da Mina do Andaraí, Mocidade Independente de Inhaúma e Alegria do Vilar rebaixadas.'
 };
 
 /**
