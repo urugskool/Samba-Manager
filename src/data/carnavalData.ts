@@ -11042,7 +11042,21 @@ export const INITIAL_HISTORY: YearHistory[] = [
       unidos_da_barra_da_tijuca: 'Enquanto Houver Sonho Há Esperança',
       concentra_imperial: 'Nem Toda Rosa é Vermelha, das Espécies Surge a Magalhães',
       imperio_bras_de_pina: 'Nas Asas do Gavião, o Violão – Alma Musical do Brasil',
-      academicos_do_peixe: 'O que que o meu samba tem…'
+      academicos_do_peixe: 'O que que o meu samba tem…',
+      casa_de_malandro: 'Quem Bebe Marafo, Não Pega Feitiço',
+      dificil_e_o_nome: 'Lendária Criação Karajás',
+      academicos_de_madureira: 'Aquarela Brasileira',
+      arame_de_ricardo: 'O Rugido da Liberdade: O Arame Risca o Chão da História',
+      coroado_jacarepagua: 'Um Folclore Aquarelado e um Jacarepaguá Coroado',
+      gato_de_bonsucesso: 'Bois do Meu Brasil: Um Encontro de Encantarias',
+      academicos_da_pedra_branca: 'CAPS, de Médico ao Louco Todo Mundo Tem um Pouco no Carnaval das Loucuras',
+      imperio_ricardense: 'No Enigmático 7, o Império Ricardense Desvenda as Sete Chaves da Mística do Universo',
+      mocidade_cidade_de_deus: 'Eu Só Quero É Ser Feliz',
+      imperio_da_resistencia: 'Machado de Guerra, Meu Thor é Negão',
+      raca_rubro_negra: 'Xirê da Superação – O Chamado dos Orixás para Seguir em Frente',
+      mocidade_de_inhauma: 'A Terra do Pau-Brasil, Cabral Disse Que Descobriu… Alguém Viu??',
+      unidos_de_manguinhos: 'Do Berço à Maior Idade: Crescer com Proteção e Amor... ECA 35 Anos de Dignidade',
+      renascer_de_nova_iguacu: 'A Renascer é Fogo'
     },
     especialStandings: [
       { rank: 1, schoolId: 'viradouro', schoolName: 'Unidos do Viradouro', totalScore: 270.0 },
@@ -11129,22 +11143,20 @@ export const INITIAL_HISTORY: YearHistory[] = [
       { rank: 20, schoolId: 'academicos_do_peixe', schoolName: 'Acadêmicos do Peixe', totalScore: 266.3, enredo: 'O que que o meu samba tem…' }
     ],
     avaliacaoStandings: [
-      { rank: 1, schoolId: 'casa_de_malandro', schoolName: 'Casa de Malandro', totalScore: 269.0 },
-      { rank: 2, schoolId: 'dificil_e_o_nome', schoolName: 'Difícil é o Nome', totalScore: 268.8 },
-      { rank: 3, schoolId: 'academicos_de_madureira', schoolName: 'Acadêmicos de Madureira', totalScore: 268.6 },
-      { rank: 4, schoolId: 'arame_de_ricardo', schoolName: 'Arame de Ricardo', totalScore: 268.4 },
-      { rank: 5, schoolId: 'coroado_jacarepagua', schoolName: 'Coroado de Jacarepaguá', totalScore: 268.2 },
-      { rank: 6, schoolId: 'unidos_de_manguinhos', schoolName: 'Unidos de Manguinhos', totalScore: 268.0 },
-      { rank: 7, schoolId: 'raca_rubro_negra', schoolName: 'Raça Rubro-Negra', totalScore: 267.9 },
-      { rank: 8, schoolId: 'mocidade_cidade_de_deus', schoolName: 'Mocidade Unida da Cidade de Deus', totalScore: 267.7 },
-      { rank: 9, schoolId: 'guardioes_da_capadocia', schoolName: 'Guardiões da Capadócia', totalScore: 267.5 },
-      { rank: 10, schoolId: 'imperio_ricardense', schoolName: 'Império Ricardense', totalScore: 267.4 },
-      { rank: 11, schoolId: 'renascer_de_nova_iguacu', schoolName: 'Renascer de Nova Iguaçu', totalScore: 267.2 },
-      { rank: 12, schoolId: 'imperio_da_resistencia', schoolName: 'Império da Resistência', totalScore: 267.0 },
-      { rank: 13, schoolId: 'independente_de_jacarepagua', schoolName: 'Independente de Jacarepaguá', totalScore: 266.8 },
-      { rank: 14, schoolId: 'mocidade_de_inhauma', schoolName: 'Mocidade Independente de Inhaúma', totalScore: 266.6 },
-      { rank: 15, schoolId: 'imperio_da_penha', schoolName: 'Império da Penha', totalScore: 266.3 },
-      { rank: 16, schoolId: 'gato_de_bonsucesso', schoolName: 'Gato de Bonsucesso', totalScore: 266.0 }
+      { rank: 1, schoolId: 'casa_de_malandro', schoolName: 'Casa de Malandro', totalScore: 269.0, enredo: 'Quem Bebe Marafo, Não Pega Feitiço' },
+      { rank: 2, schoolId: 'dificil_e_o_nome', schoolName: 'Difícil É o Nome', totalScore: 268.8, enredo: 'Lendária Criação Karajás' },
+      { rank: 3, schoolId: 'academicos_de_madureira', schoolName: 'Acadêmicos de Madureira', totalScore: 268.6, enredo: 'Aquarela Brasileira' },
+      { rank: 4, schoolId: 'arame_de_ricardo', schoolName: 'Arame de Ricardo', totalScore: 268.4, enredo: 'O Rugido da Liberdade: O Arame Risca o Chão da História' },
+      { rank: 5, schoolId: 'coroado_jacarepagua', schoolName: 'Coroado de Jacarepaguá', totalScore: 268.2, enredo: 'Um Folclore Aquarelado e um Jacarepaguá Coroado' },
+      { rank: 6, schoolId: 'gato_de_bonsucesso', schoolName: 'Gato de Bonsucesso', totalScore: 268.0, enredo: 'Bois do Meu Brasil: Um Encontro de Encantarias' },
+      { rank: 7, schoolId: 'academicos_da_pedra_branca', schoolName: 'Acadêmicos da Pedra Branca', totalScore: 267.8, enredo: 'CAPS, de Médico ao Louco Todo Mundo Tem um Pouco no Carnaval das Loucuras' },
+      { rank: 8, schoolId: 'imperio_ricardense', schoolName: 'Império Ricardense', totalScore: 267.6, enredo: 'No Enigmático 7, o Império Ricardense Desvenda as Sete Chaves da Mística do Universo' },
+      { rank: 9, schoolId: 'mocidade_cidade_de_deus', schoolName: 'Mocidade Unida da Cidade de Deus', totalScore: 267.4, enredo: 'Eu Só Quero É Ser Feliz' },
+      { rank: 10, schoolId: 'imperio_da_resistencia', schoolName: 'Império da Resistência', totalScore: 267.2, enredo: 'Machado de Guerra, Meu Thor é Negão' },
+      { rank: 11, schoolId: 'raca_rubro_negra', schoolName: 'Raça Rubro-Negra', totalScore: 267.0, enredo: 'Xirê da Superação – O Chamado dos Orixás para Seguir em Frente' },
+      { rank: 12, schoolId: 'mocidade_de_inhauma', schoolName: 'Mocidade Independente de Inhaúma', totalScore: 266.8, enredo: 'A Terra do Pau-Brasil, Cabral Disse Que Descobriu… Alguém Viu??' },
+      { rank: 13, schoolId: 'unidos_de_manguinhos', schoolName: 'Unidos de Manguinhos', totalScore: 266.6, enredo: 'Do Berço à Maior Idade: Crescer com Proteção e Amor... ECA 35 Anos de Dignidade' },
+      { rank: 14, schoolId: 'renascer_de_nova_iguacu', schoolName: 'Renascer de Nova Iguaçu', totalScore: 266.4, enredo: 'A Renascer é Fogo' }
     ]
   }
 ];

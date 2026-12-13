@@ -127,7 +127,21 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     concentra_imperial: 'Nem Toda Rosa é Vermelha, das Espécies Surge a Magalhães',
     imperio_bras_de_pina: 'Nas Asas do Gavião, o Violão – Alma Musical do Brasil',
     academicos_do_peixe: 'O que que o meu samba tem…',
-    casa_de_malandro: 'No Compasso da Boêmia'
+    // Grupo de Avaliação (5ª divisão) 2026
+    casa_de_malandro: 'Quem Bebe Marafo, Não Pega Feitiço',
+    dificil_e_o_nome: 'Lendária Criação Karajás',
+    academicos_de_madureira: 'Aquarela Brasileira',
+    arame_de_ricardo: 'O Rugido da Liberdade: O Arame Risca o Chão da História',
+    coroado_jacarepagua: 'Um Folclore Aquarelado e um Jacarepaguá Coroado',
+    gato_de_bonsucesso: 'Bois do Meu Brasil: Um Encontro de Encantarias',
+    academicos_da_pedra_branca: 'CAPS, de Médico ao Louco Todo Mundo Tem um Pouco no Carnaval das Loucuras',
+    imperio_ricardense: 'No Enigmático 7, o Império Ricardense Desvenda as Sete Chaves da Mística do Universo',
+    mocidade_cidade_de_deus: 'Eu Só Quero É Ser Feliz',
+    imperio_da_resistencia: 'Machado de Guerra, Meu Thor é Negão',
+    raca_rubro_negra: 'Xirê da Superação – O Chamado dos Orixás para Seguir em Frente',
+    mocidade_de_inhauma: 'A Terra do Pau-Brasil, Cabral Disse Que Descobriu… Alguém Viu??',
+    unidos_de_manguinhos: 'Do Berço à Maior Idade: Crescer com Proteção e Amor... ECA 35 Anos de Dignidade',
+    renascer_de_nova_iguacu: 'A Renascer é Fogo'
   },
   2025: {
     beija_flor: 'Laíla de todos os Santos, Laíla de todos os Sambas',
@@ -7577,6 +7591,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'unidos_de_nilopolis' || id.includes('unidos_de_nilopolis')) return 'unidos_de_nilopolis';
     if (id.includes('campinho')) return 'unidos_do_campinho';
     if (id === 'imperio_de_campo_grande' || id.includes('imperio_de_campo_grande')) return 'imperio_de_campo_grande';
+    if (id === 'academicos_de_madureira' || id.includes('academicos_de_madureira')) return 'academicos_de_madureira';
+    if (id === 'imperio_da_resistencia' || id.includes('imperio_da_resistencia')) return 'imperio_da_resistencia';
+    if (id === 'renascer_de_nova_iguacu' || id.includes('renascer_de_nova_iguacu')) return 'renascer_de_nova_iguacu';
+    if (id === 'casa_de_malandro' || id.includes('casa_de_malandro')) return 'casa_de_malandro';
     return id;
   }
   if (!rawName) return '';
@@ -7656,6 +7674,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('clemente')) return 'sao_clemente';
   if (n.includes('boi da ilha')) return 'boi_da_ilha';
   if (n.includes('ilha')) return 'uniao_da_ilha';
+  if (n.includes('pedra branca')) return 'academicos_da_pedra_branca';
   if (n.includes('pedra')) return 'porto_da_pedra';
   if (n.includes('caprichosos')) return 'caprichosos_de_pilares';
   if (n.includes('tradição') || n.includes('tradicao')) return 'tradicao';
@@ -7803,6 +7822,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('cubango')) return 'cubango';
   if (n.includes('curicica')) return 'curicica';
   if (n.includes('engenho da rainha')) return 'engenho_da_rainha';
+  if (n.includes('renascer de nova iguaçu') || n.includes('renascer de nova iguacu')) return 'renascer_de_nova_iguacu';
   if (n.includes('renascer')) return 'renascer_jacarepagua';
   if (n.includes('imperial de nova iguaçu') || n.includes('imperial de nova iguacu')) return 'imperial_de_nova_iguacu';
   if (n.includes('império de nova iguaçu') || n.includes('imperio de nova iguacu')) return 'imperio_nova_iguacu';
@@ -7867,6 +7887,9 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('vilar carioca')) return 'uniao_do_vilar_carioca';
   if (n.includes('unidos do anil')) return 'unidos_anil';
   if (n.includes('canários') || n.includes('canarios') || n.includes('laranjeiras')) return 'canarios_laranjeiras';
+  if (n.includes('acadêmicos de madureira') || n.includes('academicos de madureira')) return 'academicos_de_madureira';
+  if (n.includes('império da resistência') || n.includes('imperio da resistencia')) return 'imperio_da_resistencia';
+  if (n.includes('casa de malandro')) return 'casa_de_malandro';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

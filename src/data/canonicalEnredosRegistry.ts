@@ -478,12 +478,90 @@ export const CANONICAL_2026_ENREDOS: Record<string, CanonicalEnredoInfo> = {
     synopsis: 'O balanço, o tempero e a identidade irresistível do samba raiz celebrados pelo Acadêmicos do Peixe.'
   },
 
-  // DEMAIS AGREMIAÇÕES TRADICIONAIS
+  // GRUPO DE AVALIAÇÃO (5ª DIVISÃO) — CARNAVAL 2026
   casa_de_malandro: {
     schoolId: 'casa_de_malandro',
-    title: 'No Compasso da Boêmia',
-    themeType: 'Tradicional',
-    synopsis: 'A Lapa dos malandros de chapéu de palha, ternos de linho e navalha no bolso.'
+    title: 'Quem Bebe Marafo, Não Pega Feitiço',
+    themeType: 'Afro-Religioso & Malandragem',
+    synopsis: 'A proteção espiritual, a ginga e o axé do marafo na salvaguarda do malandro contra todo feitiço.'
+  },
+  dificil_e_o_nome: {
+    schoolId: 'dificil_e_o_nome',
+    title: 'Lendária Criação Karajás',
+    themeType: 'Indígena & Mitológico',
+    synopsis: 'Os mitos de origem, os saberes e a cosmologia ancestral do povo indígena Karajá.'
+  },
+  academicos_de_madureira: {
+    schoolId: 'academicos_de_madureira',
+    title: 'Aquarela Brasileira',
+    themeType: 'Cultural & Musical',
+    synopsis: 'Uma viagem pelas cores, ritmos e paisagens culturais que compõem a aquarela do Brasil.'
+  },
+  arame_de_ricardo: {
+    schoolId: 'arame_de_ricardo',
+    title: 'O Rugido da Liberdade: O Arame Risca o Chão da História',
+    themeType: 'Histórico & Social',
+    synopsis: 'A força da resistência e o grito de liberdade ecoados pelo Arame de Ricardo na história do samba.'
+  },
+  coroado_jacarepagua: {
+    schoolId: 'coroado_jacarepagua',
+    title: 'Um Folclore Aquarelado e um Jacarepaguá Coroado',
+    themeType: 'Folclórico & Cultural',
+    synopsis: 'As lendas, festas e personagens do folclore brasileiro pintados em cores vivas em Jacarepaguá.'
+  },
+  gato_de_bonsucesso: {
+    schoolId: 'gato_de_bonsucesso',
+    title: 'Bois do Meu Brasil: Um Encontro de Encantarias',
+    themeType: 'Folclórico & Regional',
+    synopsis: 'O cortejo encantado dos bois folclóricos de Norte a Sul do país nas encantarias brasileiras.'
+  },
+  academicos_da_pedra_branca: {
+    schoolId: 'academicos_da_pedra_branca',
+    title: 'CAPS, de Médico ao Louco Todo Mundo Tem um Pouco no Carnaval das Loucuras',
+    themeType: 'Social & Irreverente',
+    synopsis: 'O acolhimento na saúde mental, o respeito às diferenças e a liberdade lúdica do Carnaval.'
+  },
+  imperio_ricardense: {
+    schoolId: 'imperio_ricardense',
+    title: 'No Enigmático 7, o Império Ricardense Desvenda as Sete Chaves da Mística do Universo',
+    themeType: 'Místico & Simbólico',
+    synopsis: 'Os mistérios, simbolismos e chaves sagradas ligadas ao número sete na mística universal.'
+  },
+  mocidade_cidade_de_deus: {
+    schoolId: 'mocidade_cidade_de_deus',
+    title: 'Eu Só Quero É Ser Feliz',
+    themeType: 'Social & Comunitário',
+    synopsis: 'Um canto de esperança, alegria e direito à felicidade ecoando da Cidade de Deus para a avenida.'
+  },
+  imperio_da_resistencia: {
+    schoolId: 'imperio_da_resistencia',
+    title: 'Machado de Guerra, Meu Thor é Negão',
+    themeType: 'Afro-Brasileiro & Cultural',
+    synopsis: 'A força do machado de Xangô e a potência ancestral negra celebradas como símbolo de resistência.'
+  },
+  raca_rubro_negra: {
+    schoolId: 'raca_rubro_negra',
+    title: 'Xirê da Superação – O Chamado dos Orixás para Seguir em Frente',
+    themeType: 'Afro-Religioso',
+    synopsis: 'A roda sagrada dos orixás renovando a fé, a garra e a superação para seguir adiante.'
+  },
+  mocidade_de_inhauma: {
+    schoolId: 'mocidade_de_inhauma',
+    title: 'A Terra do Pau-Brasil, Cabral Disse Que Descobriu… Alguém Viu??',
+    themeType: 'Histórico & Crítico',
+    synopsis: 'Uma releitura bem-humorada e crítica sobre a chegada dos portugueses e os verdadeiros donos da terra.'
+  },
+  unidos_de_manguinhos: {
+    schoolId: 'unidos_de_manguinhos',
+    title: 'Do Berço à Maior Idade: Crescer com Proteção e Amor... ECA 35 Anos de Dignidade',
+    themeType: 'Social & Cidadania',
+    synopsis: 'Os 35 anos do Estatuto da Criança e do Adolescente celebrando proteção, infância e dignidade.'
+  },
+  renascer_de_nova_iguacu: {
+    schoolId: 'renascer_de_nova_iguacu',
+    title: 'A Renascer é Fogo',
+    themeType: 'Simbólico & Cultural',
+    synopsis: 'A chama transformadora, a paixão e o poder do fogo que move a Renascer de Nova Iguaçu.'
   }
 };
 
@@ -570,6 +648,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('imperio serrano') || raw.includes('império serrano') || raw.includes('serrano')) return 'imperio_serrano';
   if (raw.includes('padre miguel') && !raw.includes('mocidade')) return 'unidos_padre_miguel';
   if (raw === 'upm' || raw.includes('padre_miguel')) return 'unidos_padre_miguel';
+  if (raw.includes('pedra branca') || raw.includes('pedra_branca')) return 'academicos_da_pedra_branca';
   if (raw.includes('porto da pedra') || raw.includes('pedra')) return 'porto_da_pedra';
   if (raw.includes('boi da ilha') || raw.includes('boi_da_ilha')) return 'boi_da_ilha';
   if (raw.includes('ilha do governador') || raw.includes('uniao da ilha') || raw.includes('união da ilha')) return 'uniao_da_ilha';
@@ -732,6 +811,9 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('uniao_de_campo_grande_2015') || ((raw.includes('união de campo grande') || raw.includes('uniao de campo grande') || raw.includes('uniao_de_campo_grande')) && raw.includes('2015'))) return 'uniao_de_campo_grande_2015';
   if (raw.includes('união de campo grande') || raw.includes('uniao de campo grande') || raw.includes('uniao_de_campo_grande')) return 'uniao_de_campo_grande';
   if (raw.includes('império de campo grande') || raw.includes('imperio de campo grande') || raw.includes('imperio_de_campo_grande')) return 'imperio_de_campo_grande';
+  if (raw.includes('acadêmicos de madureira') || raw.includes('academicos de madureira') || raw.includes('academicos_de_madureira')) return 'academicos_de_madureira';
+  if (raw.includes('império da resistência') || raw.includes('imperio da resistencia') || raw.includes('imperio_da_resistencia')) return 'imperio_da_resistencia';
+  if (raw.includes('casa_de_malandro')) return 'casa_de_malandro';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

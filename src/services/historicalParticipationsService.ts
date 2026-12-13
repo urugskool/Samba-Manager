@@ -17,6 +17,7 @@ import { OFFICIAL_LIESA_HISTORICAL_STANDINGS } from './liesaRankingService';
 import { OFFICIAL_OURO_HISTORICAL_STANDINGS } from '../data/ouroHistoricalData';
 import { OFFICIAL_PRATA_HISTORICAL_STANDINGS } from '../data/prataHistoricalData';
 import { OFFICIAL_BRONZE_HISTORICAL_STANDINGS } from '../data/bronzeHistoricalData';
+import { OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS } from '../data/avaliacaoHistoricalData';
 import { OFFICIAL_AVALIACAO_YEARLY_RESULTS, OFFICIAL_AVALIACAO_RECORDS_BY_SCHOOL } from '../data/avaliacaoChampionsData';
 
 export interface GroupParticipationRecord {
@@ -465,13 +466,26 @@ export function computeDivisionParticipationsList(
       rec.runnerUpYears?.forEach((y) => item.years.add(y));
     });
 
+    // Resultados oficiais catalogados do Grupo de Avaliação (ex: 2026 e anteriores)
+    Object.entries(OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS).forEach(([yrStr, standings]) => {
+      const yr = Number(yrStr);
+      standings.forEach((st) => {
+        const item = getOrCreate(st.schoolId, st.schoolName);
+        const alreadyHadYear = item.years.has(yr);
+        item.years.add(yr);
+        if (st.rank === 1 && !alreadyHadYear && !st.isHorsConcours) item.titlesCount++;
+        else if (st.rank === 2 && !alreadyHadYear && !st.isHorsConcours) item.vicesCount++;
+      });
+    });
+
     inGameHistory.forEach((h) => {
       if (h.avaliacaoStandings && h.avaliacaoStandings.length > 0) {
         h.avaliacaoStandings.forEach((st) => {
           const item = getOrCreate(st.schoolId, st.schoolName);
+          const alreadyHadYear = item.years.has(h.year);
           item.years.add(h.year);
-          if (st.rank === 1) item.titlesCount++;
-          else if (st.rank === 2) item.vicesCount++;
+          if (st.rank === 1 && !alreadyHadYear) item.titlesCount++;
+          else if (st.rank === 2 && !alreadyHadYear) item.vicesCount++;
         });
       }
     });
