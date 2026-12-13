@@ -4183,7 +4183,20 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_nilopolis: 'Samba, Paixão de um Português',
     imperio_do_maranga: 'Paraíso da filha do sol',
     sereno_campo_grande: 'Haja coração',
-    sereno_de_campo_grande: 'Haja coração'
+    sereno_de_campo_grande: 'Haja coração',
+    // Série Bronze (4ª divisão) 1985
+    tradicao: 'Pássaro guerreiro, Xingu',
+    uniao_de_rocha_miranda: 'Taí, Carmem Miranda',
+    uniao_rocha_miranda: 'Taí, Carmem Miranda',
+    grande_rio_duque_de_caxias: 'Brasil, onde o verde é mais verde e o azul é mais azul',
+    grande_rio_antiga: 'Brasil, onde o verde é mais verde e o azul é mais azul',
+    gres_grande_rio: 'Brasil, onde o verde é mais verde e o azul é mais azul',
+    unidos_da_zona_sul: 'Jô-runa - Oh! Roupa suja não se lava em casa',
+    academicos_do_cachambi: 'Um domingo de sol na Quinta da Boa Vista',
+    unidos_de_cosmos: 'Chegou o General da Banda',
+    cosmos: 'Chegou o General da Banda',
+    unidos_do_uraiti: 'Os africanos no Brasil',
+    uraiti: 'Os africanos no Brasil'
   },
   1984: {
     // Grupo Especial 1984
