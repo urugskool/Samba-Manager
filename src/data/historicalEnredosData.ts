@@ -4630,7 +4630,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_rocha_miranda: 'O Segredo da Noite',
     unidos_de_nilopolis: 'Baile do Ouvidor',
     jacarezinho: 'E o Morro Desce',
-    unidos_do_jacarezinho: 'E o Morro Desce'
+    unidos_do_jacarezinho: 'E o Morro Desce',
+
+    // Série Bronze (4ª divisão) 1980
+    mocidade_cidade_de_deus: 'Engenhos do Rio Antigo',
+    mocidade_unida_da_cidade_de_deus: 'Engenhos do Rio Antigo',
+    tuiuti: 'É a Sorte',
+    paraiso_do_tuiuti: 'É a Sorte',
+    unidos_de_manguinhos: 'Festanças da Pindorama',
+    academicos_do_cachambi: 'Rio, Samba e Flores',
+    vila_santa_tereza: 'Congregação dos Sambistas',
+    unidos_da_vila_santa_tereza: 'Congregação dos Sambistas',
+    unidos_padre_miguel: 'As Riquezas de Minas Gerais',
+    unidos_de_padre_miguel: 'As Riquezas de Minas Gerais',
+    upm: 'As Riquezas de Minas Gerais',
+    unidos_de_cosmos: 'O Brasil Também É Criança',
+    cosmos: 'O Brasil Também É Criança',
+    unidos_da_zona_sul: 'Rio, Seis Anos de Fusão',
+    imperio_de_campo_grande: 'Uma Preta Velha Me Contou',
+    uniao_vaz_lobo: 'Cana Caiana, Baiana Bacana',
+    uniao_de_vaz_lobo: 'Cana Caiana, Baiana Bacana'
   },
   1979: {
     // Grupo Especial 1979
@@ -4695,7 +4714,33 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     engenho_da_rainha: 'O Carioca',
     academicos_do_engenho_da_rainha: 'O Carioca',
     tupy_bras_de_pina: 'Folia, Folia!',
-    tupy_de_bras_de_pina: 'Folia, Folia!'
+    tupy_de_bras_de_pina: 'Folia, Folia!',
+
+    // Série Bronze (4ª divisão) 1979
+    folioes_de_botafogo: 'Ceia aos Orixás',
+    unidos_de_nilopolis: 'Debret e os Vendedores Ambulantes',
+    grande_rio_duque_de_caxias: 'Imagens do Nordeste Místico',
+    grande_rio_antiga: 'Imagens do Nordeste Místico',
+    gres_grande_rio: 'Imagens do Nordeste Místico',
+    uniao_de_rocha_miranda: 'Desfile das Flores',
+    uniao_rocha_miranda: 'Desfile das Flores',
+    mocidade_cidade_de_deus: 'Rio, Cartão-postal do Brasil',
+    mocidade_unida_da_cidade_de_deus: 'Rio, Cartão-postal do Brasil',
+    tuiuti: 'Orlando Silva',
+    paraiso_do_tuiuti: 'Orlando Silva',
+    unidos_de_cosmos: 'Bahia, Terra de Caymmi',
+    cosmos: 'Bahia, Terra de Caymmi',
+    unidos_de_manguinhos: 'Reino do Ceará',
+    unidos_padre_miguel: 'Orlando Silva',
+    unidos_de_padre_miguel: 'Orlando Silva',
+    upm: 'Orlando Silva',
+    unidos_da_zona_sul: 'Além da Imaginação',
+    vila_santa_tereza: 'Os Índios e Seus Deuses',
+    unidos_da_vila_santa_tereza: 'Os Índios e Seus Deuses',
+    imperio_de_campo_grande: 'Passarela de Estrelas Coloridas',
+    academicos_do_cachambi: 'Campos, Cidade Luz',
+    uniao_vaz_lobo: 'Vinha Brasileira',
+    uniao_de_vaz_lobo: 'Vinha Brasileira'
   },
   1978: {
     // Grupo Especial 1978

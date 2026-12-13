@@ -4185,6 +4185,168 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       schoolName: 'Império de Campo Grande',
       enredo: 'O Maravilhoso Mundo de Mestre Vitalino'
     }
+  ],
+  1980: [
+    {
+      rank: 1,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Engenhos do Rio Antigo',
+      promoted: true,
+      statusDescription: 'Campeã (empatada) • Subiu para a Série Prata'
+    },
+    {
+      rank: 1,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'É a Sorte',
+      promoted: true,
+      statusDescription: 'Campeã (empatada) • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Festanças da Pindorama',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Rio, Samba e Flores'
+    },
+    {
+      rank: 4,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Congregação dos Sambistas'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'As Riquezas de Minas Gerais'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'O Brasil Também É Criança'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Rio, Seis Anos de Fusão'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Uma Preta Velha Me Contou'
+    },
+    {
+      rank: 9,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Cana Caiana, Baiana Bacana'
+    }
+  ],
+  1979: [
+    {
+      rank: 1,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Ceia aos Orixás',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Debret e os Vendedores Ambulantes',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'GRES Grande Rio',
+      enredo: 'Imagens do Nordeste Místico',
+      promoted: true,
+      statusDescription: '3ª Colocada • Subiu para a Série Prata'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Desfile das Flores',
+      promoted: true,
+      statusDescription: '4ª Colocada • Subiu para a Série Prata'
+    },
+    {
+      rank: 5,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Rio, Cartão-postal do Brasil'
+    },
+    {
+      rank: 6,
+      schoolId: 'tuiuti',
+      schoolName: 'Paraíso do Tuiuti',
+      enredo: 'Orlando Silva'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Bahia, Terra de Caymmi'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Reino do Ceará'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Orlando Silva'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Além da Imaginação'
+    },
+    {
+      rank: 11,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Os Índios e Seus Deuses'
+    },
+    {
+      rank: 12,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Passarela de Estrelas Coloridas'
+    },
+    {
+      rank: 13,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Campos, Cidade Luz'
+    },
+    {
+      rank: 14,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Vinha Brasileira'
+    }
   ]
 };
 
@@ -4961,7 +5123,56 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1984: 'Carnaval de 1984: União de Vaz Lobo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Não houve rebaixamento.',
   1983: 'Carnaval de 1983: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Padre Miguel. Não houve rebaixamento.',
   1982: 'Carnaval de 1982: Unidos da Vila Santa Tereza foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Cachambi. Não houve rebaixamento.',
-  1981: 'Carnaval de 1981: Unidos de Nilópolis foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Jacarezinho. Não houve rebaixamento.'
+  1981: 'Carnaval de 1981: Unidos de Nilópolis foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Jacarezinho. Não houve rebaixamento.',
+  1980: 'Carnaval de 1980: Mocidade Unida da Cidade de Deus e Paraíso do Tuiuti empataram em 1º lugar e dividiram o título da quarta divisão, garantindo o acesso à terceira divisão ao lado da 2ª colocada Unidos de Manguinhos. Não houve rebaixamento.',
+  1979: 'Carnaval de 1979: Primeira realização da quarta divisão (atual Série Bronze) na história do Carnaval Carioca. Foliões de Botafogo foi a campeã inaugural, garantindo o acesso à terceira divisão ao lado de Unidos de Nilópolis (vice), GRES Grande Rio (3ª) e União de Rocha Miranda (4ª). Não houve rebaixamento.',
+  1978: 'Carnaval de 1978: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1977: 'Carnaval de 1977: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1976: 'Carnaval de 1976: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1975: 'Carnaval de 1975: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1974: 'Carnaval de 1974: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1973: 'Carnaval de 1973: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1972: 'Carnaval de 1972: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1971: 'Carnaval de 1971: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1970: 'Carnaval de 1970: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1969: 'Carnaval de 1969: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1968: 'Carnaval de 1968: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1967: 'Carnaval de 1967: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1966: 'Carnaval de 1966: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1965: 'Carnaval de 1965: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1964: 'Carnaval de 1964: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1963: 'Carnaval de 1963: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1962: 'Carnaval de 1962: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1961: 'Carnaval de 1961: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1960: 'Carnaval de 1960: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1959: 'Carnaval de 1959: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1958: 'Carnaval de 1958: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1957: 'Carnaval de 1957: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1956: 'Carnaval de 1956: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1955: 'Carnaval de 1955: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1954: 'Carnaval de 1954: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1953: 'Carnaval de 1953: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1952: 'Carnaval de 1952: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1951: 'Carnaval de 1951: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1950: 'Carnaval de 1950: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1949: 'Carnaval de 1949: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1948: 'Carnaval de 1948: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1947: 'Carnaval de 1947: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1946: 'Carnaval de 1946: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1945: 'Carnaval de 1945: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1944: 'Carnaval de 1944: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1943: 'Carnaval de 1943: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1942: 'Carnaval de 1942: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1941: 'Carnaval de 1941: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1940: 'Carnaval de 1940: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1939: 'Carnaval de 1939: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1938: 'Carnaval de 1938: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1937: 'Carnaval de 1937: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1936: 'Carnaval de 1936: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1935: 'Carnaval de 1935: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1934: 'Carnaval de 1934: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1933: 'Carnaval de 1933: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.',
+  1932: 'Carnaval de 1932: A Série Bronze (quarta divisão) ainda não havia sido criada. Seu primeiro desfile oficial ocorreu apenas em 1979.'
 };
 
 /**

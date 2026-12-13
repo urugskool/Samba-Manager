@@ -736,6 +736,23 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                 >
                   <Medal className="w-3.5 h-3.5" />
                   <span>Série Bronze</span>
+                  {selectedPastYear < 1979 ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'bronze'
+                        ? 'bg-slate-950/30 text-amber-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      a partir de 1979
+                    </span>
+                  ) : !currentPastBronzeCarnaval ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'bronze'
+                        ? 'bg-slate-950/30 text-amber-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      em catalogação
+                    </span>
+                  ) : null}
                 </button>
                 <button
                   onClick={() => {
@@ -2502,6 +2519,62 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                       </div>
                     </>
                   )
+                ) : selectedPastYear < 1979 ? (
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-amber-700/40 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-amber-950/60 border border-amber-700/50 flex items-center justify-center text-amber-400 mx-auto">
+                      <History className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-black text-white">
+                      A Série Bronze ainda não havia sido criada em {selectedPastYear}
+                    </h3>
+                    <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                      {OFFICIAL_BRONZE_NOTES_BY_YEAR[selectedPastYear] ||
+                        `A quarta divisão do Carnaval Carioca (atual Série Bronze) ainda não havia sido criada em ${selectedPastYear}. Seu primeiro desfile oficial foi realizado apenas em 1979.`}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(1979);
+                          setSelectedDecade('1970s');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver 1º Ano da Série Bronze (1979)
+                      </button>
+                      {selectedPastYear >= 1960 && (
+                        <button
+                          onClick={() => {
+                            setPastDivision('prata');
+                            setExpandedSchoolId(null);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-slate-200/15 hover:bg-slate-200/25 text-slate-200 text-xs font-bold border border-slate-500/40 transition cursor-pointer"
+                        >
+                          Ver Série Prata ({selectedPastYear})
+                        </button>
+                      )}
+                      {selectedPastYear >= 1952 && (
+                        <button
+                          onClick={() => {
+                            setPastDivision('ouro');
+                            setExpandedSchoolId(null);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-200 text-xs font-bold border border-yellow-500/40 transition cursor-pointer"
+                        >
+                          Ver Série Ouro ({selectedPastYear})
+                        </button>
+                      )}
+                      <button
+                        onClick={() => {
+                          setPastDivision('especial');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                      >
+                        Ver Grupo Especial ({selectedPastYear})
+                      </button>
+                    </div>
+                  </div>
                 ) : (
                   <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-amber-700/40 text-center space-y-3">
                     <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-amber-400 mx-auto">
@@ -2510,7 +2583,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <h3 className="text-lg font-black text-white">Série Bronze em Catalogação ({selectedPastYear})</h3>
                     <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                       {OFFICIAL_BRONZE_NOTES_BY_YEAR[selectedPastYear] ||
-                        `Os resultados e enredos da Série Bronze (Quarta Divisão) para o Carnaval de ${selectedPastYear} ainda estão sendo catalogados.`}
+                        `Os resultados e enredos da Série Bronze (Quarta Divisão) para o Carnaval de ${selectedPastYear} ainda estão sendo catalogados. Os registros oficiais estão disponíveis a partir de 1979.`}
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                       <button
