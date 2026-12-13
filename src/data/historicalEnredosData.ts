@@ -4088,7 +4088,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_de_rocha_miranda: 'As Festas',
     uniao_rocha_miranda: 'As Festas',
     unidos_de_manguinhos: 'Uma Viagem Maravilhosa no Balão Mágico ao Mundo Encantado da Criança',
-    folioes_de_botafogo: 'Brasil, Um Sonho Maior'
+    folioes_de_botafogo: 'Brasil, Um Sonho Maior',
+    // Série Bronze (4ª divisão) 1986
+    imperio_do_maranga: 'Bom Cabrito não Berra',
+    grande_rio_duque_de_caxias: 'Ui, que medo. Crenças e crendices brasileiras através dos tempos',
+    grande_rio_antiga: 'Ui, que medo. Crenças e crendices brasileiras através dos tempos',
+    gres_grande_rio: 'Ui, que medo. Crenças e crendices brasileiras através dos tempos',
+    unidos_de_nilopolis: 'No Salão 86, Lira do Amor',
+    unidos_de_cosmos: 'Guerreiro verde',
+    cosmos: 'Guerreiro verde',
+    unidos_do_uraiti: 'O mundo mágico das cores',
+    uraiti: 'O mundo mágico das cores',
+    mocidade_cidade_de_deus: 'Negras raízes',
+    mocidade_unida_da_cidade_de_deus: 'Negras raízes',
+    cidade_de_deus: 'Negras raízes',
+    academicos_do_cachambi: 'A Lavagem do Bonfim',
+    sereno_campo_grande: 'Uma festa para seis',
+    sereno_de_campo_grande: 'Uma festa para seis',
+    unidos_da_zona_sul: 'Reviver é acordar, de Cabral à nova república'
   },
   1985: {
     // Grupo Especial 1985

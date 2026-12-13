@@ -3861,6 +3861,66 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       schoolName: 'Unidos da Zona Sul',
       enredo: 'Kid Morengueira, o Moreira da Silva'
     }
+  ],
+  1986: [
+    {
+      rank: 1,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Bom Cabrito não Berra',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'GRES Grande Rio',
+      enredo: 'Ui, que medo. Crenças e crendices brasileiras através dos tempos',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'No Salão 86, Lira do Amor'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Guerreiro verde'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'O mundo mágico das cores'
+    },
+    {
+      rank: 6,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Negras raízes'
+    },
+    {
+      rank: 7,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'A Lavagem do Bonfim'
+    },
+    {
+      rank: 8,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Uma festa para seis'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Reviver é acordar, de Cabral à nova república'
+    }
   ]
 };
 
@@ -4631,7 +4691,8 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1990: 'Carnaval de 1990: Acadêmicos da Rocinha foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Campinho. Não houve rebaixamento nesse ano.',
   1989: 'Carnaval de 1989: União de Rocha Miranda foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos da Vila Santa Tereza e da 4ª colocada Unidos de Manguinhos. Unidos de Cosmos e Acadêmicos do Cachambi foram rebaixadas.',
   1988: 'Carnaval de 1988: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Viradouro. Não houve rebaixamento, pois a quinta divisão só seria criada no ano seguinte.',
-  1987: 'Carnaval de 1987: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Cubango. Não houve rebaixamento.'
+  1987: 'Carnaval de 1987: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Cubango. Não houve rebaixamento.',
+  1986: 'Carnaval de 1986: Império do Marangá foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice GRES Grande Rio (antiga agremiação de Duque de Caxias). Não houve rebaixamento.'
 };
 
 /**
