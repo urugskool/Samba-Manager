@@ -151,6 +151,73 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'A Renascer é Fogo',
       statusDescription: '14º Lugar'
     }
+  ],
+  2025: [
+    {
+      rank: 1,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Anastácia',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 2,
+      schoolId: 'novo_imperio',
+      schoolName: 'Novo Império',
+      enredo: 'Sincretismo e Magia: As Bênçãos de Xangô e Nossa Senhora no Carnaval da Novo Império',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 3,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'Chico Mendes Coroado',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Sob o Céu Iluminado, Cidade de Deus Anuncia: Chegou o Circo – Salve o Povo Cigano, Andarilhos da Alegria',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'imperio_da_resistencia',
+      schoolName: 'Império da Resistência',
+      enredo: 'Malandros e Malandras Cariocas',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_do_valqueire',
+      schoolName: 'Unidos do Valqueire',
+      enredo: 'Festas Suburbanas',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Bem Aventuradas São as Mulheres Negras do Brasil',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil É o Nome',
+      enredo: 'China – Legado Milenar',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Na Raiz da Paixão, Renasce uma Escola',
+      statusDescription: '9º Lugar'
+    }
   ]
 };
 
@@ -166,7 +233,8 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_SUBGROUPS: Record<
  * Notas históricas oficiais do Grupo de Avaliação (5ª divisão)
  */
 export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
-  2026: 'Grupo de Avaliação 2026 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Casa de Malandro (campeã), Difícil É o Nome (vice), Acadêmicos de Madureira (3ª), Arame de Ricardo (4ª) e Coroado de Jacarepaguá (5ª) conquistaram o acesso à Série Bronze de 2027.'
+  2026: 'Grupo de Avaliação 2026 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Casa de Malandro (campeã), Difícil É o Nome (vice), Acadêmicos de Madureira (3ª), Arame de Ricardo (4ª) e Coroado de Jacarepaguá (5ª) conquistaram o acesso à Série Bronze de 2027.',
+  2025: 'Grupo de Avaliação 2025 (Superliga Carnavalesca / Quinta Divisão): 9 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Novo Império (vice-campeã) conquistaram o acesso à Série Bronze de 2026.'
 };
 
 /**

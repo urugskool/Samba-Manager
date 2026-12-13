@@ -248,7 +248,17 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     forca_jovem: 'De Um Mundo Sem Cor, a Força Jovem Faz de uma Folha em Branco, Nascer uma Nova História',
     imperio_ricardense: 'Era Uma Vez… Lendas e Folclore de uma Terra Chamada Brasil',
     gato_de_bonsucesso: 'Histórias de Gatos – Lendas e Curiosidades de um Felino Amado',
-    academicos_de_jacarepagua: 'Caminhos Abertos Para a Boa Sorte'
+    academicos_de_jacarepagua: 'Caminhos Abertos Para a Boa Sorte',
+    // Grupo de Avaliação (5ª divisão) 2025
+    rosa_de_ouro: 'Anastácia',
+    novo_imperio: 'Sincretismo e Magia: As Bênçãos de Xangô e Nossa Senhora no Carnaval da Novo Império',
+    coroado_jacarepagua: 'Chico Mendes Coroado',
+    mocidade_cidade_de_deus: 'Sob o Céu Iluminado, Cidade de Deus Anuncia: Chegou o Circo – Salve o Povo Cigano, Andarilhos da Alegria',
+    imperio_da_resistencia: 'Malandros e Malandras Cariocas',
+    unidos_do_valqueire: 'Festas Suburbanas',
+    unidos_de_manguinhos: 'Bem Aventuradas São as Mulheres Negras do Brasil',
+    dificil_e_o_nome: 'China – Legado Milenar',
+    mocidade_de_inhauma: 'Na Raiz da Paixão, Renasce uma Escola'
   },
   2024: {
     viradouro: 'Arroboboi, Dangbé',
@@ -7595,6 +7605,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'imperio_da_resistencia' || id.includes('imperio_da_resistencia')) return 'imperio_da_resistencia';
     if (id === 'renascer_de_nova_iguacu' || id.includes('renascer_de_nova_iguacu')) return 'renascer_de_nova_iguacu';
     if (id === 'casa_de_malandro' || id.includes('casa_de_malandro')) return 'casa_de_malandro';
+    if (id === 'unidos_do_valqueire' || id.includes('valqueire')) return 'unidos_do_valqueire';
     return id;
   }
   if (!rawName) return '';
@@ -7890,6 +7901,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('acadêmicos de madureira') || n.includes('academicos de madureira')) return 'academicos_de_madureira';
   if (n.includes('império da resistência') || n.includes('imperio da resistencia')) return 'imperio_da_resistencia';
   if (n.includes('casa de malandro')) return 'casa_de_malandro';
+  if (n.includes('valqueire')) return 'unidos_do_valqueire';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

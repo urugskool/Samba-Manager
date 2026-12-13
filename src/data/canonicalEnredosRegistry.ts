@@ -814,6 +814,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('acadêmicos de madureira') || raw.includes('academicos de madureira') || raw.includes('academicos_de_madureira')) return 'academicos_de_madureira';
   if (raw.includes('império da resistência') || raw.includes('imperio da resistencia') || raw.includes('imperio_da_resistencia')) return 'imperio_da_resistencia';
   if (raw.includes('casa_de_malandro')) return 'casa_de_malandro';
+  if (raw.includes('valqueire')) return 'unidos_do_valqueire';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }
