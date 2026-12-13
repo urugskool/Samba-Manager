@@ -745,6 +745,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('tupy') || raw.includes('bras de pina') || raw.includes('brás de pina')) return 'tupy_bras_de_pina';
   if (raw.includes('aprendizes da gávea') || raw.includes('aprendizes da gavea') || raw.includes('gavea') || raw.includes('gávea')) return 'aprendizes_da_gavea';
   if (raw.includes('manguinhos')) return 'unidos_de_manguinhos';
+  if (raw.includes('jardim primavera') || raw.includes('jardim_primavera')) return 'flor_do_jardim_primavera';
   if (raw.includes('jardim')) return 'unidos_do_jardim';
   if (raw.includes('marangá') || raw.includes('maranga')) return 'imperio_do_maranga';
   if (raw.includes('união do cruzeiro') || raw.includes('uniao do cruzeiro') || raw.includes('uniao_do_cruzeiro')) return 'uniao_do_cruzeiro';
@@ -819,6 +820,10 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('delírio da zona oeste') || raw.includes('delirio da zona oeste') || raw.includes('delirio_da_zona_oeste')) return 'delirio_da_zona_oeste';
   if (raw.includes('américa samba e paixão') || raw.includes('america samba e paixao') || raw.includes('america_samba_e_paixao')) return 'america_samba_e_paixao';
   if (raw.includes('acadêmicos do anil') || raw.includes('academicos do anil') || raw.includes('academicos_do_anil')) return 'academicos_do_anil';
+  if (raw.includes('balanço do irajá') || raw.includes('balanco do iraja') || raw.includes('balanco_do_iraja')) return 'balanco_do_iraja';
+  if (raw.includes('colibri')) return 'colibri_de_mesquita';
+  if (raw.includes('império da rainha') || raw.includes('imperio da rainha') || raw.includes('imperio_da_rainha')) return 'imperio_da_rainha';
+  if (raw.includes('capadócia') || raw.includes('capadocia')) return 'guardioes_da_capadocia';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

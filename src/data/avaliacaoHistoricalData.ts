@@ -320,6 +320,125 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Vila Mimosa, Uma História de Luta, Resistência e Dor',
       statusDescription: '14º Lugar'
     }
+  ],
+  2023: [
+    {
+      rank: 1,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'A história de um griô, que pela suntuosa África se encantou',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 2,
+      schoolId: 'imperio_bras_de_pina',
+      schoolName: 'Império de Brás de Pina',
+      enredo: 'Cine Bras de Pina apresente: Carlota Joaquina, uma chanchada real no país do carnaval',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 3,
+      schoolId: 'tpm_madureira',
+      schoolName: 'Turma da Paz de Madureira',
+      enredo: 'Oyá senhora dos ventos e o mistério das águas',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_nova_iguacu',
+      schoolName: 'Império de Nova Iguaçu',
+      enredo: 'Ewe Oró, a proteção mística da Jurema',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Aku Odun Tuntun, a beira-mar',
+      promoted: true,
+      statusDescription: '5º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 6,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'Na mira da flecha',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'balanco_do_iraja',
+      schoolName: 'Balanço do Irajá',
+      enredo: 'Irajá! Terra de sonhos e encantos. Lugar que brota mel',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_campo_grande_2015',
+      schoolName: 'União de Campo Grande (2015)',
+      enredo: 'Unidos pelo samba – Geisa Ketti e Onésio Meirelles – Um amor que transcende de um mangueirense e uma portelense',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'renascer_de_nova_iguacu',
+      schoolName: 'Renascer de Nova Iguaçu',
+      enredo: 'Amazônia – Do eldorado se faz carnaval',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_do_vilar_carioca',
+      schoolName: 'União do Vilar Carioca',
+      enredo: 'Sou Auá desse Brasil, de cara pintada e pele embrasada',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'mocidade_do_porto',
+      schoolName: 'Mocidade do Porto',
+      enredo: 'África – Ventre do mundo',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'colibri_de_mesquita',
+      schoolName: 'Colibri de Mesquita',
+      enredo: 'As tias do samba nas asas do Colibri',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'academicos_do_anil',
+      schoolName: 'Acadêmicos do Anil',
+      enredo: 'Alexandre Louzada, o pequeno príncipe do carnaval',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'imperio_da_rainha',
+      schoolName: 'Império da Rainha',
+      enredo: 'Nzinga - A divina mulher',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'flor_do_jardim_primavera',
+      schoolName: 'Flor do Jardim Primavera',
+      enredo: 'Viagem ao meio mundo – Povos e lugares que ocupam a linha do Equador',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'guardioes_da_capadocia',
+      schoolName: 'Guardiões da Capadócia',
+      enredo: 'Em briga de marido e mulher, a Guardiões da Capadócia mete a colher',
+      statusDescription: '16º Lugar'
+    }
   ]
 };
 
@@ -337,7 +456,8 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_SUBGROUPS: Record<
 export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2026: 'Grupo de Avaliação 2026 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Casa de Malandro (campeã), Difícil É o Nome (vice), Acadêmicos de Madureira (3ª), Arame de Ricardo (4ª) e Coroado de Jacarepaguá (5ª) conquistaram o acesso à Série Bronze de 2027.',
   2025: 'Grupo de Avaliação 2025 (Superliga Carnavalesca / Quinta Divisão): 9 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Novo Império (vice-campeã) conquistaram o acesso à Série Bronze de 2026.',
-  2024: 'Grupo de Avaliação 2024 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Unidos da Vila Kennedy (campeã) e Acadêmicos do Recreio (vice-campeã) conquistaram o acesso à Série Bronze de 2025.'
+  2024: 'Grupo de Avaliação 2024 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Unidos da Vila Kennedy (campeã) e Acadêmicos do Recreio (vice-campeã) conquistaram o acesso à Série Bronze de 2025.',
+  2023: 'Grupo de Avaliação 2023 (Superliga Carnavalesca / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Alegria do Vilar (campeã), Império de Brás de Pina (vice), Turma da Paz de Madureira (3ª), Império de Nova Iguaçu (4ª) e Unidos de Cosmos (5ª) conquistaram o acesso à Série Bronze de 2024.'
 };
 
 /**

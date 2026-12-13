@@ -523,7 +523,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     chatuba_de_mesquita: 'Eis o Malandro Dicró pela Lapa Outra Vez...',
     dificil_e_o_nome: 'Escrava Anastácia',
     boi_da_ilha: 'Eu Tenho Um Segredo: O Olhar É a Chave do Meu Mundo',
-    unidos_do_cabral: 'Doçura, Firmeza e Bravura... 70 Anos de Um Cabral Cheio de Histórias pra Contar!'
+    unidos_do_cabral: 'Doçura, Firmeza e Bravura... 70 Anos de Um Cabral Cheio de Histórias pra Contar!',
+    // Grupo de Avaliação (5ª divisão) 2023
+    alegria_do_vilar: 'A história de um griô, que pela suntuosa África se encantou',
+    imperio_bras_de_pina: 'Cine Bras de Pina apresente: Carlota Joaquina, uma chanchada real no país do carnaval',
+    tpm_madureira: 'Oyá senhora dos ventos e o mistério das águas',
+    imperio_nova_iguacu: 'Ewe Oró, a proteção mística da Jurema',
+    unidos_de_cosmos: 'Aku Odun Tuntun, a beira-mar',
+    coroado_jacarepagua: 'Na mira da flecha',
+    balanco_do_iraja: 'Irajá! Terra de sonhos e encantos. Lugar que brota mel',
+    uniao_de_campo_grande_2015: 'Unidos pelo samba – Geisa Ketti e Onésio Meirelles – Um amor que transcende de um mangueirense e uma portelense',
+    renascer_de_nova_iguacu: 'Amazônia – Do eldorado se faz carnaval',
+    uniao_do_vilar_carioca: 'Sou Auá desse Brasil, de cara pintada e pele embrasada',
+    mocidade_do_porto: 'África – Ventre do mundo',
+    colibri_de_mesquita: 'As tias do samba nas asas do Colibri',
+    academicos_do_anil: 'Alexandre Louzada, o pequeno príncipe do carnaval',
+    imperio_da_rainha: 'Nzinga - A divina mulher',
+    flor_do_jardim_primavera: 'Viagem ao meio mundo – Povos e lugares que ocupam a linha do Equador',
+    guardioes_da_capadocia: 'Em briga de marido e mulher, a Guardiões da Capadócia mete a colher'
   },
   2022: {
     // Grupo Especial 2022
@@ -7508,6 +7525,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('manguinhos')) return 'unidos_de_manguinhos';
     if (id.includes('jardim_bangu')) return 'academicos_do_jardim_bangu';
     if (id.includes('passa_regua')) return 'passa_regua';
+    if (id.includes('jardim_primavera') || id === 'flor_do_jardim_primavera') return 'flor_do_jardim_primavera';
     if (id.includes('jardim')) return 'unidos_do_jardim';
     if (id.includes('aprendizes_de_lucas')) return 'aprendizes_de_lucas';
     if (id.includes('capela')) return 'unidos_da_capela';
@@ -7625,6 +7643,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'delirio_da_zona_oeste' || id.includes('delirio')) return 'delirio_da_zona_oeste';
     if (id === 'america_samba_e_paixao' || id.includes('america_samba')) return 'america_samba_e_paixao';
     if (id === 'academicos_do_anil' || id.includes('academicos_do_anil')) return 'academicos_do_anil';
+    if (id === 'balanco_do_iraja' || id.includes('balanco_do_iraja')) return 'balanco_do_iraja';
+    if (id === 'colibri_de_mesquita' || id.includes('colibri')) return 'colibri_de_mesquita';
+    if (id === 'imperio_da_rainha' || id.includes('imperio_da_rainha')) return 'imperio_da_rainha';
+    if (id === 'guardioes_da_capadocia' || id.includes('capadocia')) return 'guardioes_da_capadocia';
     return id;
   }
   if (!rawName) return '';
@@ -7805,6 +7827,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('manguinhos')) return 'unidos_de_manguinhos';
   if (n.includes('unidos de nilópolis') || n.includes('unidos de nilopolis')) return 'unidos_de_nilopolis';
   if (n.includes('jardim bangu')) return 'academicos_do_jardim_bangu';
+  if (n.includes('jardim primavera') || n.includes('flor do jardim primavera')) return 'flor_do_jardim_primavera';
   if (n.includes('unidos de bangu') || n === 'bangu') return 'unidos_de_bangu';
   if (n.includes('passa régua') || n.includes('passa regua')) return 'passa_regua';
   if (n.includes('jardim')) return 'unidos_do_jardim';
@@ -7831,6 +7854,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('boêmios do andaraí') || n.includes('boemios do andarai')) return 'boemios_do_andarai';
   if (n.includes('império do andaraí') || n.includes('imperio do andarai')) return 'imperio_do_andarai';
   if (n.includes('tomás coelho') || n.includes('tomas coelho')) return 'unidos_de_tomas_coelho';
+  if (n.includes('balanço do irajá') || n.includes('balanco do iraja')) return 'balanco_do_iraja';
   if (n.includes('irajá') || n.includes('iraja')) return 'unidos_do_iraja';
   if (n.includes('coração das morenas') || n.includes('coracao das morenas')) return 'coracao_das_morenas';
   if (n.includes('baianinhas')) return 'baianinhas_brasileiras';
@@ -7925,6 +7949,9 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('delírio da zona oeste') || n.includes('delirio da zona oeste')) return 'delirio_da_zona_oeste';
   if (n.includes('américa samba e paixão') || n.includes('america samba e paixao')) return 'america_samba_e_paixao';
   if (n.includes('acadêmicos do anil') || n.includes('academicos do anil')) return 'academicos_do_anil';
+  if (n.includes('colibri')) return 'colibri_de_mesquita';
+  if (n.includes('império da rainha') || n.includes('imperio da rainha')) return 'imperio_da_rainha';
+  if (n.includes('capadócia') || n.includes('capadocia')) return 'guardioes_da_capadocia';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }
