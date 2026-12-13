@@ -4065,6 +4065,126 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       schoolName: 'Unidos da Zona Sul',
       enredo: 'Meia-noite'
     }
+  ],
+  1982: [
+    {
+      rank: 1,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Ataulfo Alves, não acadêmico, mas imortal',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Da magia à alegria. Quatro tempos de dança no Brasil',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: "N'Gola D'Janga Palmares"
+    },
+    {
+      rank: 4,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'Mestres da música popular brasileira ou de Lalá a Candeia'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Numa noite, um dia no Rio'
+    },
+    {
+      rank: 6,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'A festa do Bonfim'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Ari Barroso, o gênio imortal'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Só presta assim. O mundo da ilusão'
+    }
+  ],
+  1981: [
+    {
+      rank: 1,
+      schoolId: 'unidos_de_nilopolis',
+      schoolName: 'Unidos de Nilópolis',
+      enredo: 'Devaneios de Um Pierrô',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'jacarezinho',
+      schoolName: 'Unidos do Jacarezinho',
+      enredo: 'Paulo da Portela, Majestade do Samba',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Aí Vem Dezembro'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Enfim a Felicidade'
+    },
+    {
+      rank: 5,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Vinícius de Moraes, o Poeta do Povo'
+    },
+    {
+      rank: 6,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Renascendo das Cinzas'
+    },
+    {
+      rank: 7,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'O Samba Tem Alma, Poesia e Amor'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Vamos Brincar de Ser Criança'
+    },
+    {
+      rank: 9,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Papai, Mamãe e Vovó'
+    },
+    {
+      rank: 10,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'O Maravilhoso Mundo de Mestre Vitalino'
+    }
   ]
 };
 
@@ -4839,7 +4959,9 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1986: 'Carnaval de 1986: Império do Marangá foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice GRES Grande Rio (antiga agremiação de Duque de Caxias). Não houve rebaixamento.',
   1985: 'Carnaval de 1985: Tradição foi a campeã da quarta divisão em seu ano de estreia, garantindo o acesso à terceira divisão ao lado da vice União de Rocha Miranda. Não houve rebaixamento.',
   1984: 'Carnaval de 1984: União de Vaz Lobo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Não houve rebaixamento.',
-  1983: 'Carnaval de 1983: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Padre Miguel. Não houve rebaixamento.'
+  1983: 'Carnaval de 1983: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Padre Miguel. Não houve rebaixamento.',
+  1982: 'Carnaval de 1982: Unidos da Vila Santa Tereza foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Cachambi. Não houve rebaixamento.',
+  1981: 'Carnaval de 1981: Unidos de Nilópolis foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Jacarezinho. Não houve rebaixamento.'
 };
 
 /**

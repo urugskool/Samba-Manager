@@ -4452,7 +4452,23 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_unida_da_cidade_de_deus: 'A voz do povo é a voz de Deus',
     academicos_da_cidade_de_deus: 'A voz do povo é a voz de Deus',
     grande_rio_duque_de_caxias: 'Apoteose com flores',
-    gres_grande_rio: 'Apoteose com flores'
+    gres_grande_rio: 'Apoteose com flores',
+
+    // Série Bronze (4ª divisão) 1982
+    vila_santa_tereza: 'Ataulfo Alves, não acadêmico, mas imortal',
+    unidos_da_vila_santa_tereza: 'Ataulfo Alves, não acadêmico, mas imortal',
+    academicos_do_cachambi: 'Da magia à alegria. Quatro tempos de dança no Brasil',
+    uniao_vaz_lobo: "N'Gola D'Janga Palmares",
+    uniao_de_vaz_lobo: "N'Gola D'Janga Palmares",
+    imperio_de_campo_grande: 'Mestres da música popular brasileira ou de Lalá a Candeia',
+    unidos_de_cosmos: 'Numa noite, um dia no Rio',
+    cosmos: 'Numa noite, um dia no Rio',
+    uniao_de_rocha_miranda: 'A festa do Bonfim',
+    uniao_rocha_miranda: 'A festa do Bonfim',
+    unidos_padre_miguel: 'Ari Barroso, o gênio imortal',
+    unidos_de_padre_miguel: 'Ari Barroso, o gênio imortal',
+    upm: 'Ari Barroso, o gênio imortal',
+    unidos_da_zona_sul: 'Só presta assim. O mundo da ilusão'
   },
   1981: {
     // Grupo Especial 1981
@@ -4524,7 +4540,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_manguinhos: 'O rouxinol da serra da Boa Esperança',
     mocidade_cidade_de_deus: 'Os homens luminosos',
     mocidade_unida_da_cidade_de_deus: 'Os homens luminosos',
-    academicos_da_cidade_de_deus: 'Os homens luminosos'
+    academicos_da_cidade_de_deus: 'Os homens luminosos',
+
+    // Série Bronze (4ª divisão) 1981
+    unidos_de_nilopolis: 'Devaneios de Um Pierrô',
+    jacarezinho: 'Paulo da Portela, Majestade do Samba',
+    unidos_do_jacarezinho: 'Paulo da Portela, Majestade do Samba',
+    unidos_padre_miguel: 'Aí Vem Dezembro',
+    unidos_de_padre_miguel: 'Aí Vem Dezembro',
+    upm: 'Aí Vem Dezembro',
+    unidos_de_cosmos: 'Enfim a Felicidade',
+    cosmos: 'Enfim a Felicidade',
+    academicos_do_cachambi: 'Vinícius de Moraes, o Poeta do Povo',
+    uniao_vaz_lobo: 'Renascendo das Cinzas',
+    uniao_de_vaz_lobo: 'Renascendo das Cinzas',
+    vila_santa_tereza: 'O Samba Tem Alma, Poesia e Amor',
+    unidos_da_vila_santa_tereza: 'O Samba Tem Alma, Poesia e Amor',
+    unidos_da_zona_sul: 'Vamos Brincar de Ser Criança',
+    uniao_de_rocha_miranda: 'Papai, Mamãe e Vovó',
+    uniao_rocha_miranda: 'Papai, Mamãe e Vovó',
+    imperio_de_campo_grande: 'O Maravilhoso Mundo de Mestre Vitalino'
   },
   1980: {
     // Grupo Especial 1980
