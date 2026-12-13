@@ -3969,6 +3969,102 @@ export const OFFICIAL_BRONZE_HISTORICAL_STANDINGS: Record<number, BronzeStanding
       schoolName: 'Unidos do Uraiti',
       enredo: 'Os africanos no Brasil'
     }
+  ],
+  1984: [
+    {
+      rank: 1,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Adoiá',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Axé dos Orixás',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'De D. João VI a Joãozinho Trinta'
+    },
+    {
+      rank: 4,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'GRES Grande Rio',
+      enredo: 'De Roma Pagã ao Esplendor da Cidade Maravilhosa'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Carnaval do Passado'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Décimo Aniversário, Parabéns Zona Sul'
+    }
+  ],
+  1983: [
+    {
+      rank: 1,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Profecia de Ifá, uma história de amor',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: "Festa da mãe-d'água",
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Prata'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Metamorfose'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Festa das bandeiras'
+    },
+    {
+      rank: 5,
+      schoolId: 'imperio_de_campo_grande',
+      schoolName: 'Império de Campo Grande',
+      enredo: 'O palhaço que é'
+    },
+    {
+      rank: 6,
+      schoolId: 'grande_rio_duque_de_caxias',
+      schoolName: 'GRES Grande Rio',
+      enredo: 'Alegria, tristeza, alegria, lágrimas'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Como era bom, homenagem a Ataulfo Alves'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_zona_sul',
+      schoolName: 'Unidos da Zona Sul',
+      enredo: 'Meia-noite'
+    }
   ]
 };
 
@@ -4741,7 +4837,9 @@ export const OFFICIAL_BRONZE_NOTES_BY_YEAR: Record<number, string> = {
   1988: 'Carnaval de 1988: Leão de Nova Iguaçu foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos do Viradouro. Não houve rebaixamento, pois a quinta divisão só seria criada no ano seguinte.',
   1987: 'Carnaval de 1987: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Acadêmicos do Cubango. Não houve rebaixamento.',
   1986: 'Carnaval de 1986: Império do Marangá foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice GRES Grande Rio (antiga agremiação de Duque de Caxias). Não houve rebaixamento.',
-  1985: 'Carnaval de 1985: Tradição foi a campeã da quarta divisão em seu ano de estreia, garantindo o acesso à terceira divisão ao lado da vice União de Rocha Miranda. Não houve rebaixamento.'
+  1985: 'Carnaval de 1985: Tradição foi a campeã da quarta divisão em seu ano de estreia, garantindo o acesso à terceira divisão ao lado da vice União de Rocha Miranda. Não houve rebaixamento.',
+  1984: 'Carnaval de 1984: União de Vaz Lobo foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Sereno de Campo Grande. Não houve rebaixamento.',
+  1983: 'Carnaval de 1983: Mocidade Unida da Cidade de Deus foi a campeã da quarta divisão, garantindo o acesso à terceira divisão ao lado da vice Unidos de Padre Miguel. Não houve rebaixamento.'
 };
 
 /**

@@ -731,6 +731,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('união de rocha miranda') || raw.includes('uniao de rocha miranda') || raw.includes('uniao_de_rocha_miranda') || raw.includes('uniao_rocha_miranda')) return 'uniao_de_rocha_miranda';
   if (raw.includes('uniao_de_campo_grande_2015') || ((raw.includes('união de campo grande') || raw.includes('uniao de campo grande') || raw.includes('uniao_de_campo_grande')) && raw.includes('2015'))) return 'uniao_de_campo_grande_2015';
   if (raw.includes('união de campo grande') || raw.includes('uniao de campo grande') || raw.includes('uniao_de_campo_grande')) return 'uniao_de_campo_grande';
+  if (raw.includes('império de campo grande') || raw.includes('imperio de campo grande') || raw.includes('imperio_de_campo_grande')) return 'imperio_de_campo_grande';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

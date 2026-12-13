@@ -4272,7 +4272,21 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_manguinhos: 'Mentira Carioca',
     folioes_de_botafogo: 'Traços de Raça',
     unidos_do_uraiti: 'O Calendário',
-    academicos_do_cachambi: 'Rio, Tu Foste, e o Que Serás?'
+    academicos_do_cachambi: 'Rio, Tu Foste, e o Que Serás?',
+    // Série Bronze (4ª divisão) 1984
+    uniao_vaz_lobo: 'Adoiá',
+    uniao_de_vaz_lobo: 'Adoiá',
+    vaz_lobo: 'Adoiá',
+    sereno_campo_grande: 'Axé dos Orixás',
+    sereno_de_campo_grande: 'Axé dos Orixás',
+    uniao_de_rocha_miranda: 'De D. João VI a Joãozinho Trinta',
+    uniao_rocha_miranda: 'De D. João VI a Joãozinho Trinta',
+    grande_rio_duque_de_caxias: 'De Roma Pagã ao Esplendor da Cidade Maravilhosa',
+    grande_rio_antiga: 'De Roma Pagã ao Esplendor da Cidade Maravilhosa',
+    gres_grande_rio: 'De Roma Pagã ao Esplendor da Cidade Maravilhosa',
+    unidos_de_cosmos: 'Carnaval do Passado',
+    cosmos: 'Carnaval do Passado',
+    unidos_da_zona_sul: 'Décimo Aniversário, Parabéns Zona Sul'
   },
   1983: {
     // Grupo Especial 1983
@@ -4345,7 +4359,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_santa_tereza: 'Um Talento na História, Jackson do Pandeiro',
     unidos_da_vila_santa_tereza: 'Um Talento na História, Jackson do Pandeiro',
     unidos_do_uraiti: 'Divindade de Um Orixá',
-    academicos_do_cachambi: 'Sonho de Uma Criança'
+    academicos_do_cachambi: 'Sonho de Uma Criança',
+
+    // Série Bronze (4ª divisão) 1983
+    mocidade_cidade_de_deus: 'Profecia de Ifá, uma história de amor',
+    mocidade_unida_da_cidade_de_deus: 'Profecia de Ifá, uma história de amor',
+    unidos_padre_miguel: "Festa da mãe-d'água",
+    unidos_de_padre_miguel: "Festa da mãe-d'água",
+    upm: "Festa da mãe-d'água",
+    uniao_vaz_lobo: 'Metamorfose',
+    uniao_de_vaz_lobo: 'Metamorfose',
+    uniao_de_rocha_miranda: 'Festa das bandeiras',
+    uniao_rocha_miranda: 'Festa das bandeiras',
+    imperio_de_campo_grande: 'O palhaço que é',
+    grande_rio_duque_de_caxias: 'Alegria, tristeza, alegria, lágrimas',
+    grande_rio_antiga: 'Alegria, tristeza, alegria, lágrimas',
+    gres_grande_rio: 'Alegria, tristeza, alegria, lágrimas',
+    unidos_de_cosmos: 'Como era bom, homenagem a Ataulfo Alves',
+    cosmos: 'Como era bom, homenagem a Ataulfo Alves',
+    unidos_da_zona_sul: 'Meia-noite'
   },
   1982: {
     // Grupo Especial 1982
@@ -7464,6 +7496,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'uniao_de_campo_grande' || id.includes('uniao_de_campo_grande')) return 'uniao_de_campo_grande';
     if (id === 'unidos_de_nilopolis' || id.includes('unidos_de_nilopolis')) return 'unidos_de_nilopolis';
     if (id.includes('campinho')) return 'unidos_do_campinho';
+    if (id === 'imperio_de_campo_grande' || id.includes('imperio_de_campo_grande')) return 'imperio_de_campo_grande';
     return id;
   }
   if (!rawName) return '';
