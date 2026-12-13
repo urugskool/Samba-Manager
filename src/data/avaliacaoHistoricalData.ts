@@ -691,6 +691,102 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Na Batucada de Bamba, sou Cacique, sou Raiz',
       statusDescription: '16º Lugar'
     }
+  ],
+  2019: [
+    {
+      rank: 1,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Africanidade',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Prata)'
+    },
+    {
+      rank: 2,
+      schoolId: 'botafogo_samba_clube',
+      schoolName: 'Botafogo Samba Clube',
+      enredo: 'Túlio, o Glorioso',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Prata)'
+    },
+    {
+      rank: 3,
+      schoolId: 'independentes_olaria',
+      schoolName: 'Independentes de Olaria',
+      enredo: 'De canto em canto, te conto um conto',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Prata)'
+    },
+    {
+      rank: 4,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Conceição Evaristo - a "escrevivência" abolicionista em versos, poemas e contos',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Alma Cabloca, magia, fascínio e preservação no coração da Amazônia!',
+      promoted: true,
+      statusDescription: '5º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 6,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Jamandu e Jaci, o sopro da criação',
+      promoted: true,
+      statusDescription: '6º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 7,
+      schoolId: 'praca_da_bandeira',
+      schoolName: 'Independente da Praça da Bandeira',
+      enredo: 'Linear histórico na africanidade meritiense',
+      promoted: true,
+      statusDescription: '7º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 8,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'A Vicente de Carvalho traz a cura e a fé de uma nação',
+      promoted: true,
+      statusDescription: '8º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 9,
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'Ama, o brado das Amazonas',
+      promoted: true,
+      statusDescription: '9º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'O Nordeste que ninguém viu! Do gelo emergiu o tesouro do Brasil!',
+      promoted: true,
+      statusDescription: '10º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 11,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'A mística magia dos contos infantis',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Dona Marta é superstar no país onde a carne mais barata do mercado é a carne negra',
+      statusDescription: '12º Lugar'
+    }
   ]
 };
 
@@ -712,7 +808,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2023: 'Grupo de Avaliação 2023 (Superliga Carnavalesca / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Alegria do Vilar (campeã), Império de Brás de Pina (vice), Turma da Paz de Madureira (3ª), Império de Nova Iguaçu (4ª) e Unidos de Cosmos (5ª) conquistaram o acesso à Série Bronze de 2024.',
   2022: 'Grupo de Avaliação 2022 (Superliga Carnavalesca / Quinta Divisão): 17 escolas desfilaram na Intendente Magalhães. Fla Manguaça (campeã), Tubarão de Mesquita (vice), Concentra Imperial (3ª), Mocidade Unida da Cidade de Deus (4ª), Bangay (5ª), Unidos da Barra da Tijuca (6ª), Gato de Bonsucesso (7ª) e Unidos do Cabral (8ª) conquistaram o acesso à Série Bronze de 2023.',
   2021: 'Carnaval de 2021: Não houve desfiles do Grupo de Avaliação devido à pandemia de COVID-19.',
-  2020: 'Grupo de Avaliação 2020 (LIESB / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Arrastão de Cascadura (campeã), Mocidade Unida do Santa Marta (vice), Novo Império (3ª), Acadêmicos do Dendê (4ª), Guerreiros Tricolores (5ª), Império de Petrópolis (6ª), União Cruzmaltina (7ª) e Acadêmicos de Jacarepaguá (8ª) conquistaram o acesso à Série Bronze.'
+  2020: 'Grupo de Avaliação 2020 (LIESB / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Arrastão de Cascadura (campeã), Mocidade Unida do Santa Marta (vice), Novo Império (3ª), Acadêmicos do Dendê (4ª), Guerreiros Tricolores (5ª), Império de Petrópolis (6ª), União Cruzmaltina (7ª) e Acadêmicos de Jacarepaguá (8ª) conquistaram o acesso à Série Bronze.',
+  2019: 'Grupo de Avaliação 2019 (Quinta Divisão): Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — União de Jacarepaguá (campeã), Botafogo Samba Clube (vice) e Independentes de Olaria (3ª) — foram promovidas à terceira divisão (Série Prata), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quarta divisão (Série Bronze). Chatuba de Mesquita (11ª) e Mocidade Unida do Santa Marta (12ª) permaneceram na quinta divisão.'
 };
 
 /**

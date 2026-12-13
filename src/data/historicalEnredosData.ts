@@ -903,7 +903,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     flor_da_mina: 'Floresta da Tijuca - Onde se viu nascer a minha Flor',
     unidos_da_vila_kennedy: 'A evolução não para! Vamos comunicar!',
     cabucu: 'Tra-la-lá nas ondas do rádio',
-    unidos_do_cabucu: 'Tra-la-lá nas ondas do rádio'
+    unidos_do_cabucu: 'Tra-la-lá nas ondas do rádio',
+    // Grupo de Avaliação (5ª divisão) 2019
+    uniao_de_jacarepagua: 'Africanidade',
+    botafogo_samba_clube: 'Túlio, o Glorioso',
+    independentes_olaria: 'De canto em canto, te conto um conto',
+    abolicao: 'Conceição Evaristo - a "escrevivência" abolicionista em versos, poemas e contos',
+    academicos_da_abolicao: 'Conceição Evaristo - a "escrevivência" abolicionista em versos, poemas e contos',
+    leao_de_nova_iguacu: 'Alma Cabloca, magia, fascínio e preservação no coração da Amazônia!',
+    rosa_de_ouro: 'Jamandu e Jaci, o sopro da criação',
+    praca_da_bandeira: 'Linear histórico na africanidade meritiense',
+    vicente_de_carvalho: 'A Vicente de Carvalho traz a cura e a fé de uma nação',
+    mocidade_de_vicente_de_carvalho: 'A Vicente de Carvalho traz a cura e a fé de uma nação',
+    imperio_ricardense: 'Ama, o brado das Amazonas',
+    unidos_de_cosmos: 'O Nordeste que ninguém viu! Do gelo emergiu o tesouro do Brasil!',
+    chatuba: 'A mística magia dos contos infantis',
+    santa_marta: 'Dona Marta é superstar no país onde a carne mais barata do mercado é a carne negra'
   },
   2018: {
     // Grupo Especial 2018
