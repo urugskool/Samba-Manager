@@ -435,6 +435,8 @@ export interface YearHistory {
   prataRelegated?: string[];
   bronzeChampion?: string;
   bronzePromoted?: string[];
+  bronzeChampionCarnavalesco?: string;
+  bronzeChampionCarnavalescoNames?: string[];
   bronzeRelegated?: string[];
   avaliacaoChampion?: string;
   avaliacaoRunnerUp?: string;

@@ -38,7 +38,9 @@ import {
   getOuroDivisionDisplayLabel,
   getOuroChampionCarnavalescosByYear,
   getPrataDivisionDisplayLabel,
-  getPrataChampionCarnavalescosByYear
+  getPrataChampionCarnavalescosByYear,
+  getBronzeDivisionDisplayLabel,
+  getBronzeChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 interface GloriasViewProps {
@@ -974,14 +976,31 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
                   <span>▲ Série Bronze ({selectedStats.totalBronzeTitles}):</span>
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {selectedStats.allBronzeYears.map((entry, idx) => (
-                    <span
-                      key={`${entry.year}-${idx}`}
-                      className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-700/20 text-amber-300 border border-amber-600/30"
-                    >
-                      {entry.year}
-                    </span>
-                  ))}
+                  {selectedStats.allBronzeYears.map((entry, idx) => {
+                    const divLabel = getBronzeDivisionDisplayLabel(entry.year);
+                    const yearChamps = getBronzeChampionCarnavalescosByYear(
+                      entry.year,
+                      history || [],
+                      schools
+                    );
+                    const matchCarn = yearChamps.find(
+                      (c) =>
+                        c.schoolId === selectedSchool.id ||
+                        c.schoolName.toLowerCase() === cleanSchoolName(selectedSchool).toLowerCase()
+                    );
+                    const tooltipText = matchCarn
+                      ? `${divLabel} • Carnavalesco(s): ${matchCarn.displayLabel}`
+                      : divLabel;
+                    return (
+                      <span
+                        key={`${entry.year}-${idx}`}
+                        title={tooltipText}
+                        className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-700/20 text-amber-300 border border-amber-600/30"
+                      >
+                        {entry.year}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             )}

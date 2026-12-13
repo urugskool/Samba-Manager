@@ -61,7 +61,10 @@ import {
   HISTORICAL_OURO_DIVISION_TIMELINE,
   getPrataDivisionMetadata,
   getPrataChampionCarnavalescosByYear,
-  HISTORICAL_PRATA_DIVISION_TIMELINE
+  HISTORICAL_PRATA_DIVISION_TIMELINE,
+  getBronzeDivisionMetadata,
+  getBronzeChampionCarnavalescosByYear,
+  HISTORICAL_BRONZE_DIVISION_TIMELINE
 } from '../services/carnavalescosRankingService';
 
 interface CarnavaisPassadosModalProps {
@@ -95,7 +98,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'carnavais_passados' | 'participacoes' | 'nomenclatura'>(initialTab);
   const [pastDivision, setPastDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao'>('especial');
-  const [nomenclatureDivision, setNomenclatureDivision] = useState<'especial' | 'ouro' | 'prata'>('especial');
+  const [nomenclatureDivision, setNomenclatureDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze'>('especial');
   const [participationsGroup, setParticipationsGroup] = useState<DivisionId>('especial');
   const [selectedPastYear, setSelectedPastYear] = useState<number>(2026);
   const [selectedDecade, setSelectedDecade] = useState<string>('recentes');
@@ -411,6 +414,17 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
     if (!currentPastPrataCarnaval) return [];
     return getPrataChampionCarnavalescosByYear(currentPastPrataCarnaval.year, inGameHistory, schools);
   }, [currentPastPrataCarnaval, inGameHistory, schools]);
+
+  const currentBronzeDivisionMeta = useMemo(() => {
+    return currentPastBronzeCarnaval
+      ? getBronzeDivisionMetadata(currentPastBronzeCarnaval.year)
+      : getBronzeDivisionMetadata(2026);
+  }, [currentPastBronzeCarnaval]);
+
+  const currentBronzeYearCarnavalescos = useMemo(() => {
+    if (!currentPastBronzeCarnaval) return [];
+    return getBronzeChampionCarnavalescosByYear(currentPastBronzeCarnaval.year, inGameHistory, schools);
+  }, [currentPastBronzeCarnaval, inGameHistory, schools]);
 
   if (!isOpen) return null;
 
@@ -2123,14 +2137,17 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                       <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/35 border border-amber-700/40 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
                         <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-700/25 text-amber-300 border border-amber-600/40">
-                              SÉRIE BRONZE • 4ª DIVISÃO
+                            <span
+                              className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-700/25 text-amber-300 border border-amber-600/40"
+                              title={currentBronzeDivisionMeta.organizerFull}
+                            >
+                              {currentBronzeDivisionMeta.badgeText}
                             </span>
                             <span className="text-xs text-slate-300 font-mono font-bold tabular-nums">
                               Carnaval {currentPastBronzeCarnaval.year}
                             </span>
                             <span className="text-[10px] text-slate-400">
-                              ({currentPastBronzeCarnaval.totalSchools} agremiações)
+                              ({currentPastBronzeCarnaval.totalSchools} agremiações • {currentBronzeDivisionMeta.divisionName})
                             </span>
                           </div>
 
@@ -2140,6 +2157,19 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                               <span className="text-slate-400">Campeã:</span>
                               <span className="text-white font-black">{currentPastBronzeCarnaval.championNames.join(' & ')}</span>
                             </div>
+                            {currentBronzeYearCarnavalescos.length > 0 && (
+                              <div className="flex items-center gap-1.5">
+                                <Palette className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                                <span className="text-slate-400">Carnavalesco(s):</span>
+                                <span className="text-purple-200 font-semibold">
+                                  {currentBronzeYearCarnavalescos.length === 1
+                                    ? currentBronzeYearCarnavalescos[0].displayLabel
+                                    : currentBronzeYearCarnavalescos
+                                        .map((c) => `${c.schoolName}: ${c.displayLabel}`)
+                                        .join(' | ')}
+                                </span>
+                              </div>
+                            )}
                             {currentPastBronzeCarnaval.viceChampionNames.length > 0 && (
                               <div className="flex items-center gap-1.5">
                                 <Medal className="w-3.5 h-3.5 text-slate-300" />
@@ -2894,6 +2924,18 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <Layers className="w-3.5 h-3.5" />
                     <span>3ª Divisão (Série Prata • 1960–Presente)</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setNomenclatureDivision('bronze')}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer ${
+                      nomenclatureDivision === 'bronze'
+                        ? 'bg-amber-700 text-white font-black shadow-md shadow-amber-700/25'
+                        : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                    }`}
+                  >
+                    <Medal className="w-3.5 h-3.5" />
+                    <span>4ª Divisão (Série Bronze • 1979–Presente)</span>
+                  </button>
                 </div>
               </div>
 
@@ -2906,9 +2948,13 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                   <>
                     Instituída em <strong className="text-yellow-300">1952</strong> como <em>Desfile Intermediário / Campeonato</em>, a 2ª divisão mudou de nome e entidade organizadora diversas vezes — passando por <strong className="text-yellow-300">AESB, AESEG, AESCRJ, LIESGA, LESGA e LIERJ</strong> — até a adoção da marca <strong className="text-yellow-300">Série Ouro</strong> sob comando da <strong className="text-yellow-300">LIGA RJ</strong>.
                   </>
-                ) : (
+                ) : nomenclatureDivision === 'prata' ? (
                   <>
                     Criada em <strong className="text-slate-200">1960</strong> como <em>Campeonato Dep. de Turismo e Certames</em> pela <strong className="text-slate-200">AESB</strong>, a 3ª divisão atravessou diversas reformulações — incluindo <strong className="text-slate-200">Grupo 3, Grupo 2A, Grupo B, Grupo Rio de Janeiro 1, Série B</strong> e <strong className="text-slate-200">Grupo Especial da Intendente Magalhães</strong>, sob organização de <strong className="text-slate-200">AESEG, AESCRJ, LIESGA, LESGA, LIERJ, LIESB e LIVRES</strong> — até se consolidar como <strong className="text-slate-200">Série Prata</strong> sob comando da <strong className="text-slate-200">Superliga</strong>.
+                  </>
+                ) : (
+                  <>
+                    Criada em <strong className="text-amber-400">1979</strong> como <em>Grupo 2-B</em> pela <strong className="text-amber-400">AESCRJ</strong>, a 4ª divisão recebeu diversas nomenclaturas ao longo das décadas — incluindo <strong className="text-amber-400">Grupo 4, Grupo C, Grupo 1 (1995), Grupo Rio de Janeiro 2, Série C</strong> e <strong className="text-amber-400">Grupo de Acesso da Intendente Magalhães</strong>, sob organização de <strong className="text-amber-400">AESCRJ, LIERJ, ACSN, LIESB e LIVRES</strong> — até se consolidar como <strong className="text-amber-400">Série Bronze</strong> sob comando da <strong className="text-amber-400">Superliga</strong>.
                   </>
                 )}
               </div>
@@ -2929,7 +2975,9 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                         ? HISTORICAL_DIVISION_TIMELINE
                         : nomenclatureDivision === 'ouro'
                         ? HISTORICAL_OURO_DIVISION_TIMELINE
-                        : HISTORICAL_PRATA_DIVISION_TIMELINE
+                        : nomenclatureDivision === 'prata'
+                        ? HISTORICAL_PRATA_DIVISION_TIMELINE
+                        : HISTORICAL_BRONZE_DIVISION_TIMELINE
                       )
                         .filter((period) => {
                           const q = searchQuery.toLowerCase().trim();
@@ -2943,14 +2991,16 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                           );
                         })
                         .map((period) => (
-                          <tr key={`${nomenclatureDivision}-${period.periodLabel}`} className="hover:bg-slate-900/60 transition">
+                          <tr key={`${nomenclatureDivision}-${period.periodLabel}-${period.organizer}`} className="hover:bg-slate-900/60 transition">
                             <td
                               className={`py-3.5 px-4 font-mono tabular-nums font-black whitespace-nowrap ${
                                 nomenclatureDivision === 'especial'
                                   ? 'text-amber-300'
                                   : nomenclatureDivision === 'ouro'
                                   ? 'text-yellow-300'
-                                  : 'text-slate-200'
+                                  : nomenclatureDivision === 'prata'
+                                  ? 'text-slate-200'
+                                  : 'text-amber-400'
                               }`}
                             >
                               {period.periodLabel}

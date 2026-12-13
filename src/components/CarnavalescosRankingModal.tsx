@@ -194,7 +194,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                   ? `Palmarés da 2ª Divisão (Série Ouro) • 1952–${latestCompletedYear}`
                   : divisionScope === 'prata'
                   ? `Palmarés da 3ª Divisão (Série Prata) • 1960–${latestCompletedYear}`
-                  : `Palmarés Unificado (1ª, 2ª e 3ª Divisões) • 1932–${latestCompletedYear}`}
+                  : divisionScope === 'bronze'
+                  ? `Palmarés da 4ª Divisão (Série Bronze) • 1979–${latestCompletedYear}`
+                  : `Palmarés Unificado (1ª, 2ª, 3ª e 4ª Divisões) • 1932–${latestCompletedYear}`}
               </span>
             </div>
             <h2 className="text-lg sm:text-xl font-black text-white mt-0.5 truncate">
@@ -248,6 +250,17 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                 }`}
               >
                 3ª Divisão (Série Prata)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScopeChange('bronze')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  divisionScope === 'bronze'
+                    ? 'bg-amber-700 text-white font-black'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                4ª Divisão (Série Bronze)
               </button>
               <button
                 type="button"
@@ -325,7 +338,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                     ? 'Série Ouro'
                     : divisionScope === 'prata'
                     ? 'Série Prata'
-                    : 'Especial, Ouro & Prata'}
+                    : divisionScope === 'bronze'
+                    ? 'Série Bronze'
+                    : 'Especial, Ouro, Prata & Bronze'}
                 </span>
                 <span className="text-[11px] font-mono text-slate-400 shrink-0">
                   {divisionScope === 'especial'
@@ -333,6 +348,8 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                     : divisionScope === 'ouro'
                     ? `LIGA RJ (2022–${latestCompletedYear})`
                     : divisionScope === 'prata'
+                    ? `Superliga (2022–${latestCompletedYear})`
+                    : divisionScope === 'bronze'
                     ? `Superliga (2022–${latestCompletedYear})`
                     : 'LIESA, LIGA RJ & Superliga'}
                 </span>
@@ -622,14 +639,18 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                                                         ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
                                                         : title.divisionTier === 'ouro'
                                                         ? 'bg-blue-500/15 text-blue-300 border-blue-500/40'
-                                                        : 'bg-slate-400/15 text-slate-200 border-slate-400/40'
+                                                        : title.divisionTier === 'prata'
+                                                        ? 'bg-slate-400/15 text-slate-200 border-slate-400/40'
+                                                        : 'bg-amber-700/20 text-amber-400 border-amber-600/40'
                                                     }`}
                                                   >
                                                     {title.divisionTier === 'especial'
                                                       ? '1ª Div.'
                                                       : title.divisionTier === 'ouro'
                                                       ? '2ª Div.'
-                                                      : '3ª Div.'}
+                                                      : title.divisionTier === 'prata'
+                                                      ? '3ª Div.'
+                                                      : '4ª Div.'}
                                                   </span>
                                                 )}
                                                 {title.isInGame && (
@@ -690,7 +711,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                   • Em títulos conquistados em dupla ou comissão de carnaval, cada carnavalesco integrante recebe 1 título na soma total, com discriminação clara entre conquistas <strong>Solo</strong> e <strong>Dupla / Comissão</strong>.
                 </p>
                 <p>
-                  • Edições sem julgamento oficial (<strong>1938</strong> e <strong>1952</strong> na 1ª divisão) e sem desfile (<strong>2021</strong> pela pandemia de COVID-19) não geram títulos. Na 1ª divisão em <strong>1984</strong>, a dobradinha da Mangueira conta como 1 conquista da edição para Max Lopes. Na 3ª divisão, as conquistas de <strong>1998</strong> e <strong>1999</strong> registradas como <em>Comissão de Carnaval</em> aparecem em <strong>Direções / Entidades</strong>, e títulos sem autoria documentada nos arquivos (<strong>1934 A Hora</strong> e <strong>1950 UGESB</strong> na 1ª divisão; registros marcados com <strong>*</strong> entre <strong>1952 e 1963</strong> na 2ª divisão e entre <strong>1962 e 1982</strong> na 3ª divisão) não são atribuídos artificialmente.
+                  • Edições sem julgamento oficial (<strong>1938</strong> e <strong>1952</strong> na 1ª divisão) e sem desfile (<strong>2021</strong> pela pandemia de COVID-19) não geram títulos. Na 1ª divisão em <strong>1984</strong>, a dobradinha da Mangueira conta como 1 conquista da edição para Max Lopes. As conquistas registradas como <em>Comissão de Carnaval</em> (<strong>1998</strong> e <strong>1999</strong> na 3ª divisão; <strong>1995</strong> e <strong>1998</strong> na 4ª divisão) aparecem em <strong>Direções / Entidades</strong>, e títulos sem autoria documentada nos arquivos (<strong>1934 A Hora</strong> e <strong>1950 UGESB</strong> na 1ª divisão; registros marcados com <strong>*</strong> entre <strong>1952 e 1963</strong> na 2ª divisão, entre <strong>1962 e 1982</strong> na 3ª divisão e entre <strong>1980 e 1996</strong> na 4ª divisão) não são atribuídos artificialmente.
                 </p>
               </div>
           </>

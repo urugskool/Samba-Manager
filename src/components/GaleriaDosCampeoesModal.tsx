@@ -28,7 +28,9 @@ import {
   getOuroDivisionDisplayLabel,
   getOuroChampionCarnavalescosByYear,
   getPrataDivisionDisplayLabel,
-  getPrataChampionCarnavalescosByYear
+  getPrataChampionCarnavalescosByYear,
+  getBronzeDivisionDisplayLabel,
+  getBronzeChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 export type GaleriaDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupoE';
@@ -650,6 +652,8 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
               ? getOuroDivisionDisplayLabel(t.year)
               : divKey === 'prata'
               ? getPrataDivisionDisplayLabel(t.year)
+              : divKey === 'bronze'
+              ? getBronzeDivisionDisplayLabel(t.year)
               : divLabel;
           if (!yearMap.has(t.year)) {
             yearMap.set(t.year, {
@@ -677,6 +681,8 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
               ? getOuroDivisionDisplayLabel(v.year)
               : divKey === 'prata'
               ? getPrataDivisionDisplayLabel(v.year)
+              : divKey === 'bronze'
+              ? getBronzeDivisionDisplayLabel(v.year)
               : divLabel;
           if (!yearMap.has(v.year)) {
             yearMap.set(v.year, {
@@ -732,7 +738,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
         } else if (selectedDivision === 'bronze') {
           champStanding = h.bronzeStandings?.find((s) => s.rank === 1);
           viceStanding = h.bronzeStandings?.find((s) => s.rank === 2);
-          divLabel = 'Série Bronze';
+          divLabel = getBronzeDivisionDisplayLabel(h.year);
         }
 
         if (champStanding || viceStanding) {
@@ -1360,13 +1366,15 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
                                 </span>
                               )}
                             </div>
-                            {(selectedDivision === 'especial' || selectedDivision === 'ouro' || selectedDivision === 'prata') && (() => {
+                            {(selectedDivision === 'especial' || selectedDivision === 'ouro' || selectedDivision === 'prata' || selectedDivision === 'bronze') && (() => {
                               const yearCarnavalescos =
                                 selectedDivision === 'especial'
                                   ? getChampionCarnavalescosByYear(item.year, history, schools)
                                   : selectedDivision === 'ouro'
                                   ? getOuroChampionCarnavalescosByYear(item.year, history, schools)
-                                  : getPrataChampionCarnavalescosByYear(item.year, history, schools);
+                                  : selectedDivision === 'prata'
+                                  ? getPrataChampionCarnavalescosByYear(item.year, history, schools)
+                                  : getBronzeChampionCarnavalescosByYear(item.year, history, schools);
                               if (yearCarnavalescos.length === 0) return null;
                               const summary =
                                 yearCarnavalescos.length === 1
