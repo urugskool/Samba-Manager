@@ -439,6 +439,258 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Em briga de marido e mulher, a Guardiões da Capadócia mete a colher',
       statusDescription: '16º Lugar'
     }
+  ],
+  2022: [
+    {
+      rank: 1,
+      schoolId: 'fla_manguaca',
+      schoolName: 'Fla Manguaça',
+      enredo: 'Sou Resistência! Sou da Pele Preta! Sou Voz da Favela que não se Cala! Muito prazer, sou Fla Manguaça!',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 2,
+      schoolId: 'tubarao_mesquita',
+      schoolName: 'Tubarão de Mesquita',
+      enredo: 'Mesquita Futebol Clube – De Barão à Tubarão',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 3,
+      schoolId: 'concentra_imperial',
+      schoolName: 'Concentra Imperial',
+      enredo: 'Pimenta nos Olhos dos Outros é... Concentra',
+      promoted: true,
+      statusDescription: '3º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 4,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Mitos, Lendas, Devoção, Adoração - Mocidade Unida canta o Sol, a Divina Criação',
+      promoted: true,
+      statusDescription: '4º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 5,
+      schoolId: 'bangay',
+      schoolName: 'Bangay',
+      enredo: 'Os Segredos e os Mistérios do 7',
+      promoted: true,
+      statusDescription: '5º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_da_barra_da_tijuca',
+      schoolName: 'Unidos da Barra da Tijuca',
+      enredo: 'A Arte de Sorrir cada vez que o Mundo diz não!',
+      promoted: true,
+      statusDescription: '6º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 7,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Respeito é Bom e eu Gosto!',
+      promoted: true,
+      statusDescription: '7º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Movimento',
+      promoted: true,
+      statusDescription: '8º Lugar • Subiu para a Série Bronze'
+    },
+    {
+      rank: 9,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'A esperança... De que dias melhores virão',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'imperio_da_zona_norte',
+      schoolName: 'Império da Zona Norte',
+      enredo: 'Negritude - Heranças do Solo Africano',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Pedro Paulo "nos Braços do Povo"',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'No Cortejo da Folia, sou Coroado na Avenida',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'imperio_nova_iguacu',
+      schoolName: 'Império de Nova Iguaçu',
+      enredo: 'De Neguinho da Vala a Neguinho da Beija-Flor, nasce o Império, raiz da voz que não cala!',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'imperio_da_rainha',
+      schoolName: 'Coroa Imperial (Império da Rainha)',
+      enredo: 'Umbanda - Raízes Fortes da Espiritualidade Brasileira',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'imperio_bras_de_pina',
+      schoolName: 'Império de Brás de Pina',
+      enredo: 'Entre Fadas e Bruxas, uma Visão Infantil, entre o Sonho e a Realidade',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'camisa_10',
+      schoolName: 'Camisa 10',
+      enredo: 'Michael Sullivan, My Life. Uma História de Sucesso em Retratos e Canções',
+      statusDescription: '16º Lugar'
+    },
+    {
+      rank: 17,
+      schoolId: 'flor_do_jardim_primavera',
+      schoolName: 'Flor do Jardim Primavera',
+      enredo: 'Prazer',
+      statusDescription: '17º Lugar'
+    }
+  ],
+  2021: [],
+  2020: [
+    {
+      rank: 1,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Orumilá - Os Encantos da Terra ao Destino da Vida',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Festa dos Santos Reis',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'novo_imperio',
+      schoolName: 'Novo Império',
+      enredo: 'Quilombo Força e Resistência',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Reciclando Carnavais',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'guerreiros_tricolores',
+      schoolName: 'Guerreiros Tricolores',
+      enredo: 'Nós Somos a História',
+      promoted: true,
+      statusDescription: '5º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperio_petropolis',
+      schoolName: 'Império de Petrópolis',
+      enredo: 'Cerveja - De Pão Líquido à Paixão Nacional',
+      promoted: true,
+      statusDescription: '6º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_cruzmaltina',
+      schoolName: 'União Cruzmaltina',
+      enredo: 'Camisas Negras – Uma História de Respeito, Igualdade e Justiça',
+      promoted: true,
+      statusDescription: '7º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 8,
+      schoolId: 'academicos_de_jacarepagua',
+      schoolName: 'Acadêmicos de Jacarepaguá',
+      enredo: 'Rainha Divina, a Deusa Encantada',
+      promoted: true,
+      statusDescription: '8º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 9,
+      schoolId: 'academicos_do_peixe',
+      schoolName: 'Acadêmicos do Peixe',
+      enredo: 'Mesmo que todos os Sonhos não possam se Realizar, Você não Perde nada em Acreditar',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'feitico_carioca',
+      schoolName: 'Feitiço Carioca',
+      enredo: 'E Agora? Quem poderá nos defender?',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'flor_do_jardim_primavera',
+      schoolName: 'Flor do Jardim Primavera',
+      enredo: 'Iracema',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Amazônia - Jacutingas a Inspiração, da minha Aldeia ecoa o Grito pela Preservação',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'uniao_rio_minas',
+      schoolName: 'União Rio Minas',
+      enredo: '300 anos do Estado de Minas Gerais',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_da_barra_da_tijuca',
+      schoolName: 'Unidos da Barra da Tijuca',
+      enredo: 'Obrigado, meu Deus! Aluísio Machado, a Vida e a Arte de um Baluarte',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'O Caviar do Samba no Quintal do Pagodinho... O Cabral Homenageia Barbeirinho do Jacarezinho',
+      statusDescription: '15º Lugar'
+    },
+    {
+      rank: 16,
+      schoolId: 'imperio_da_rainha',
+      schoolName: 'Coroa Imperial (Império da Rainha)',
+      enredo: 'Na Batucada de Bamba, sou Cacique, sou Raiz',
+      statusDescription: '16º Lugar'
+    }
   ]
 };
 
@@ -457,7 +709,10 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2026: 'Grupo de Avaliação 2026 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Casa de Malandro (campeã), Difícil É o Nome (vice), Acadêmicos de Madureira (3ª), Arame de Ricardo (4ª) e Coroado de Jacarepaguá (5ª) conquistaram o acesso à Série Bronze de 2027.',
   2025: 'Grupo de Avaliação 2025 (Superliga Carnavalesca / Quinta Divisão): 9 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Novo Império (vice-campeã) conquistaram o acesso à Série Bronze de 2026.',
   2024: 'Grupo de Avaliação 2024 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Unidos da Vila Kennedy (campeã) e Acadêmicos do Recreio (vice-campeã) conquistaram o acesso à Série Bronze de 2025.',
-  2023: 'Grupo de Avaliação 2023 (Superliga Carnavalesca / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Alegria do Vilar (campeã), Império de Brás de Pina (vice), Turma da Paz de Madureira (3ª), Império de Nova Iguaçu (4ª) e Unidos de Cosmos (5ª) conquistaram o acesso à Série Bronze de 2024.'
+  2023: 'Grupo de Avaliação 2023 (Superliga Carnavalesca / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Alegria do Vilar (campeã), Império de Brás de Pina (vice), Turma da Paz de Madureira (3ª), Império de Nova Iguaçu (4ª) e Unidos de Cosmos (5ª) conquistaram o acesso à Série Bronze de 2024.',
+  2022: 'Grupo de Avaliação 2022 (Superliga Carnavalesca / Quinta Divisão): 17 escolas desfilaram na Intendente Magalhães. Fla Manguaça (campeã), Tubarão de Mesquita (vice), Concentra Imperial (3ª), Mocidade Unida da Cidade de Deus (4ª), Bangay (5ª), Unidos da Barra da Tijuca (6ª), Gato de Bonsucesso (7ª) e Unidos do Cabral (8ª) conquistaram o acesso à Série Bronze de 2023.',
+  2021: 'Carnaval de 2021: Não houve desfiles do Grupo de Avaliação devido à pandemia de COVID-19.',
+  2020: 'Grupo de Avaliação 2020 (LIESB / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Arrastão de Cascadura (campeã), Mocidade Unida do Santa Marta (vice), Novo Império (3ª), Acadêmicos do Dendê (4ª), Guerreiros Tricolores (5ª), Império de Petrópolis (6ª), União Cruzmaltina (7ª) e Acadêmicos de Jacarepaguá (8ª) conquistaram o acesso à Série Bronze.'
 };
 
 /**

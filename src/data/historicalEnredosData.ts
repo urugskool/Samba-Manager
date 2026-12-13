@@ -662,7 +662,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     // Grupo C 2022 (LIVRES)
     boi_da_ilha: 'Ito... nas Asas do Amor, Faz da Vida Melodia',
     mocidade_do_porto: 'Quiva e Laiá, Itaguaí! Memórias de Uma Cidade Indígena',
-    uniao_do_vilar_carioca: 'Da Magia de Um Olhar Surge o Circo no Vilar'
+    uniao_do_vilar_carioca: 'Da Magia de Um Olhar Surge o Circo no Vilar',
+
+    // Grupo de Avaliação (5ª divisão) 2022
+    fla_manguaca: 'Sou Resistência! Sou da Pele Preta! Sou Voz da Favela que não se Cala! Muito prazer, sou Fla Manguaça!',
+    flamanguaca: 'Sou Resistência! Sou da Pele Preta! Sou Voz da Favela que não se Cala! Muito prazer, sou Fla Manguaça!',
+    tubarao_mesquita: 'Mesquita Futebol Clube – De Barão à Tubarão',
+    concentra_imperial: 'Pimenta nos Olhos dos Outros é... Concentra',
+    mocidade_cidade_de_deus: 'Mitos, Lendas, Devoção, Adoração - Mocidade Unida canta o Sol, a Divina Criação',
+    bangay: 'Os Segredos e os Mistérios do 7',
+    unidos_da_barra_da_tijuca: 'A Arte de Sorrir cada vez que o Mundo diz não!',
+    gato_de_bonsucesso: 'Respeito é Bom e eu Gosto!',
+    unidos_do_cabral: 'Movimento',
+    alegria_do_vilar: 'A esperança... De que dias melhores virão',
+    imperio_da_zona_norte: 'Negritude - Heranças do Solo Africano',
+    unidos_de_cosmos: 'Pedro Paulo "nos Braços do Povo"',
+    coroado_jacarepagua: 'No Cortejo da Folia, sou Coroado na Avenida',
+    imperio_nova_iguacu: 'De Neguinho da Vala a Neguinho da Beija-Flor, nasce o Império, raiz da voz que não cala!',
+    imperio_da_rainha: 'Umbanda - Raízes Fortes da Espiritualidade Brasileira',
+    imperio_bras_de_pina: 'Entre Fadas e Bruxas, uma Visão Infantil, entre o Sonho e a Realidade',
+    camisa_10: 'Michael Sullivan, My Life. Uma História de Sucesso em Retratos e Canções',
+    flor_do_jardim_primavera: 'Prazer'
   },
   2020: {
     // Grupo Especial 2020
@@ -772,7 +792,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_de_vicente_de_carvalho: 'Eu quero é botar meus blocos na rua e ginga para dar e vender',
     cabucu: 'A Cabuçu canta pra subir no Centenário de Bangbalá',
     unidos_do_cabucu: 'A Cabuçu canta pra subir no Centenário de Bangbalá',
-    unidos_de_cosmos: 'Um canto de fé contra a intolerância!'
+    unidos_de_cosmos: 'Um canto de fé contra a intolerância!',
+    // Grupo de Avaliação (5ª divisão) 2020
+    arrastao_cascadura: 'Orumilá - Os Encantos da Terra ao Destino da Vida',
+    santa_marta: 'Festa dos Santos Reis',
+    novo_imperio: 'Quilombo Força e Resistência',
+    academicos_do_dende: 'Reciclando Carnavais',
+    guerreiros_tricolores: 'Nós Somos a História',
+    imperio_petropolis: 'Cerveja - De Pão Líquido à Paixão Nacional',
+    uniao_cruzmaltina: 'Camisas Negras – Uma História de Respeito, Igualdade e Justiça',
+    academicos_de_jacarepagua: 'Rainha Divina, a Deusa Encantada',
+    academicos_do_peixe: 'Mesmo que todos os Sonhos não possam se Realizar, Você não Perde nada em Acreditar',
+    feitico_carioca: 'E Agora? Quem poderá nos defender?',
+    flor_do_jardim_primavera: 'Iracema',
+    chatuba: 'Amazônia - Jacutingas a Inspiração, da minha Aldeia ecoa o Grito pela Preservação',
+    uniao_rio_minas: '300 anos do Estado de Minas Gerais',
+    unidos_da_barra_da_tijuca: 'Obrigado, meu Deus! Aluísio Machado, a Vida e a Arte de um Baluarte',
+    unidos_do_cabral: 'O Caviar do Samba no Quintal do Pagodinho... O Cabral Homenageia Barbeirinho do Jacarezinho',
+    imperio_da_rainha: 'Na Batucada de Bamba, sou Cacique, sou Raiz'
   },
   2019: {
     // Grupo Especial 2019
@@ -7645,8 +7682,11 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'academicos_do_anil' || id.includes('academicos_do_anil')) return 'academicos_do_anil';
     if (id === 'balanco_do_iraja' || id.includes('balanco_do_iraja')) return 'balanco_do_iraja';
     if (id === 'colibri_de_mesquita' || id.includes('colibri')) return 'colibri_de_mesquita';
-    if (id === 'imperio_da_rainha' || id.includes('imperio_da_rainha')) return 'imperio_da_rainha';
+    if (id === 'imperio_da_rainha' || id.includes('imperio_da_rainha') || id.includes('coroa_imperial')) return 'imperio_da_rainha';
     if (id === 'guardioes_da_capadocia' || id.includes('capadocia')) return 'guardioes_da_capadocia';
+    if (id === 'imperio_da_zona_norte' || id.includes('imperio_da_zona_norte')) return 'imperio_da_zona_norte';
+    if (id === 'camisa_10' || id.includes('camisa_10')) return 'camisa_10';
+    if (id === 'uniao_rio_minas' || id.includes('rio_minas')) return 'uniao_rio_minas';
     return id;
   }
   if (!rawName) return '';
@@ -7950,8 +7990,11 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('américa samba e paixão') || n.includes('america samba e paixao')) return 'america_samba_e_paixao';
   if (n.includes('acadêmicos do anil') || n.includes('academicos do anil')) return 'academicos_do_anil';
   if (n.includes('colibri')) return 'colibri_de_mesquita';
-  if (n.includes('império da rainha') || n.includes('imperio da rainha')) return 'imperio_da_rainha';
+  if (n.includes('império da rainha') || n.includes('imperio da rainha') || n.includes('coroa imperial')) return 'imperio_da_rainha';
   if (n.includes('capadócia') || n.includes('capadocia')) return 'guardioes_da_capadocia';
+  if (n.includes('império da zona norte') || n.includes('imperio da zona norte')) return 'imperio_da_zona_norte';
+  if (n.includes('camisa 10')) return 'camisa_10';
+  if (n.includes('rio minas')) return 'uniao_rio_minas';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

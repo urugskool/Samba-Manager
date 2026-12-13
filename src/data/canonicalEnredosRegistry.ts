@@ -822,8 +822,11 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('acadêmicos do anil') || raw.includes('academicos do anil') || raw.includes('academicos_do_anil')) return 'academicos_do_anil';
   if (raw.includes('balanço do irajá') || raw.includes('balanco do iraja') || raw.includes('balanco_do_iraja')) return 'balanco_do_iraja';
   if (raw.includes('colibri')) return 'colibri_de_mesquita';
-  if (raw.includes('império da rainha') || raw.includes('imperio da rainha') || raw.includes('imperio_da_rainha')) return 'imperio_da_rainha';
+  if (raw.includes('império da rainha') || raw.includes('imperio da rainha') || raw.includes('imperio_da_rainha') || raw.includes('coroa imperial') || raw.includes('coroa_imperial')) return 'imperio_da_rainha';
   if (raw.includes('capadócia') || raw.includes('capadocia')) return 'guardioes_da_capadocia';
+  if (raw.includes('império da zona norte') || raw.includes('imperio da zona norte') || raw.includes('imperio_da_zona_norte')) return 'imperio_da_zona_norte';
+  if (raw.includes('camisa 10') || raw.includes('camisa_10')) return 'camisa_10';
+  if (raw.includes('rio minas') || raw.includes('rio_minas')) return 'uniao_rio_minas';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }
