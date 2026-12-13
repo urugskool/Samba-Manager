@@ -815,6 +815,10 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('império da resistência') || raw.includes('imperio da resistencia') || raw.includes('imperio_da_resistencia')) return 'imperio_da_resistencia';
   if (raw.includes('casa_de_malandro')) return 'casa_de_malandro';
   if (raw.includes('valqueire')) return 'unidos_do_valqueire';
+  if (raw.includes('império do vale') || raw.includes('imperio do vale') || raw.includes('imperio_do_vale')) return 'imperio_do_vale';
+  if (raw.includes('delírio da zona oeste') || raw.includes('delirio da zona oeste') || raw.includes('delirio_da_zona_oeste')) return 'delirio_da_zona_oeste';
+  if (raw.includes('américa samba e paixão') || raw.includes('america samba e paixao') || raw.includes('america_samba_e_paixao')) return 'america_samba_e_paixao';
+  if (raw.includes('acadêmicos do anil') || raw.includes('academicos do anil') || raw.includes('academicos_do_anil')) return 'academicos_do_anil';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

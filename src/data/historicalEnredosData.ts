@@ -378,7 +378,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_do_jardim_bangu: 'Flores, um culto aos deuses!',
     guerreiros_tricolores: 'Guerreiros do destino. A história de um ideal além dos tempos',
     tpm_madureira: 'Lugar de mulher é onde ela quiser!',
-    turma_da_paz_de_madureira: 'Lugar de mulher é onde ela quiser!'
+    turma_da_paz_de_madureira: 'Lugar de mulher é onde ela quiser!',
+    // Grupo de Avaliação (5ª divisão) 2024
+    unidos_da_vila_kennedy: 'Criança Brasil: Um Sonho, Uma Esperança...',
+    academicos_do_recreio: 'Do Plano ao Vertical, o Mar, o Verde e a Terra… Esse É Meu Lugar – Recreio, Vim Pra Ficar',
+    unidos_de_manguinhos: 'Vestido de Alegria ou Embalado na Fé, Sou Brasileiro e Vou Festejar o Ano Inteiro',
+    novo_imperio: 'Se Avexe Não!!! Tem Xote, Xaxado e Baião no Arraiá da Novo Império',
+    imperio_da_resistencia: 'Dê Licença, Somos Resistência, ou, Pedrinhas Miudinhas de Luanda aê!',
+    coroado_jacarepagua: 'Regido pela Sorte da Magia Cigana',
+    renascer_de_nova_iguacu: 'Na Corda Bamba, ou no Picadeiro, Somos Artistas Brasileiros',
+    imperio_do_vale: 'Quelé, a Rainha do Vale',
+    delirio_da_zona_oeste: 'Sou Brasileiro, Privilégio de Poucos, Anseio de Muitos',
+    america_samba_e_paixao: 'Rubem Confete: o Griô do América, do Samba e da Paixão',
+    unidos_do_cabral: 'Amir Haddad, da Lapa ao Cabral… Carnavalizando o Teatro, Teatralizando o Carnaval',
+    uniao_do_vilar_carioca: 'A Dona dos Ventos, Senhora das Tempestades, a Força Bárbara de Toda Mulher Brasileira',
+    academicos_da_pedra_branca: 'Coleções, Um Paraíso de Preciosas Raridades!',
+    academicos_do_anil: 'Vila Mimosa, Uma História de Luta, Resistência e Dor'
   },
   2023: {
     // Grupo Especial 2023
@@ -7606,6 +7621,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'renascer_de_nova_iguacu' || id.includes('renascer_de_nova_iguacu')) return 'renascer_de_nova_iguacu';
     if (id === 'casa_de_malandro' || id.includes('casa_de_malandro')) return 'casa_de_malandro';
     if (id === 'unidos_do_valqueire' || id.includes('valqueire')) return 'unidos_do_valqueire';
+    if (id === 'imperio_do_vale' || id.includes('imperio_do_vale')) return 'imperio_do_vale';
+    if (id === 'delirio_da_zona_oeste' || id.includes('delirio')) return 'delirio_da_zona_oeste';
+    if (id === 'america_samba_e_paixao' || id.includes('america_samba')) return 'america_samba_e_paixao';
+    if (id === 'academicos_do_anil' || id.includes('academicos_do_anil')) return 'academicos_do_anil';
     return id;
   }
   if (!rawName) return '';
@@ -7902,6 +7921,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('império da resistência') || n.includes('imperio da resistencia')) return 'imperio_da_resistencia';
   if (n.includes('casa de malandro')) return 'casa_de_malandro';
   if (n.includes('valqueire')) return 'unidos_do_valqueire';
+  if (n.includes('império do vale') || n.includes('imperio do vale')) return 'imperio_do_vale';
+  if (n.includes('delírio da zona oeste') || n.includes('delirio da zona oeste')) return 'delirio_da_zona_oeste';
+  if (n.includes('américa samba e paixão') || n.includes('america samba e paixao')) return 'america_samba_e_paixao';
+  if (n.includes('acadêmicos do anil') || n.includes('academicos do anil')) return 'academicos_do_anil';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

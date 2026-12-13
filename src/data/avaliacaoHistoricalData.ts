@@ -218,6 +218,108 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Na Raiz da Paixão, Renasce uma Escola',
       statusDescription: '9º Lugar'
     }
+  ],
+  2024: [
+    {
+      rank: 1,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Criança Brasil: Um Sonho, Uma Esperança...',
+      promoted: true,
+      statusDescription: 'Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_recreio',
+      schoolName: 'Acadêmicos do Recreio',
+      enredo: 'Do Plano ao Vertical, o Mar, o Verde e a Terra… Esse É Meu Lugar – Recreio, Vim Pra Ficar',
+      promoted: true,
+      statusDescription: 'Vice-Campeã • Subiu para a Série Bronze'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Vestido de Alegria ou Embalado na Fé, Sou Brasileiro e Vou Festejar o Ano Inteiro',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'novo_imperio',
+      schoolName: 'Novo Império',
+      enredo: 'Se Avexe Não!!! Tem Xote, Xaxado e Baião no Arraiá da Novo Império',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'imperio_da_resistencia',
+      schoolName: 'Império da Resistência',
+      enredo: 'Dê Licença, Somos Resistência, ou, Pedrinhas Miudinhas de Luanda aê!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'Regido pela Sorte da Magia Cigana',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'renascer_de_nova_iguacu',
+      schoolName: 'Renascer de Nova Iguaçu',
+      enredo: 'Na Corda Bamba, ou no Picadeiro, Somos Artistas Brasileiros',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperio_do_vale',
+      schoolName: 'Império do Vale',
+      enredo: 'Quelé, a Rainha do Vale',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Sou Brasileiro, Privilégio de Poucos, Anseio de Muitos',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'america_samba_e_paixao',
+      schoolName: 'América Samba e Paixão',
+      enredo: 'Rubem Confete: o Griô do América, do Samba e da Paixão',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Amir Haddad, da Lapa ao Cabral… Carnavalizando o Teatro, Teatralizando o Carnaval',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'uniao_do_vilar_carioca',
+      schoolName: 'União do Vilar Carioca',
+      enredo: 'A Dona dos Ventos, Senhora das Tempestades, a Força Bárbara de Toda Mulher Brasileira',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'academicos_da_pedra_branca',
+      schoolName: 'Acadêmicos da Pedra Branca',
+      enredo: 'Coleções, Um Paraíso de Preciosas Raridades!',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'academicos_do_anil',
+      schoolName: 'Acadêmicos do Anil',
+      enredo: 'Vila Mimosa, Uma História de Luta, Resistência e Dor',
+      statusDescription: '14º Lugar'
+    }
   ]
 };
 
@@ -234,7 +336,8 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_SUBGROUPS: Record<
  */
 export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2026: 'Grupo de Avaliação 2026 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Casa de Malandro (campeã), Difícil É o Nome (vice), Acadêmicos de Madureira (3ª), Arame de Ricardo (4ª) e Coroado de Jacarepaguá (5ª) conquistaram o acesso à Série Bronze de 2027.',
-  2025: 'Grupo de Avaliação 2025 (Superliga Carnavalesca / Quinta Divisão): 9 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Novo Império (vice-campeã) conquistaram o acesso à Série Bronze de 2026.'
+  2025: 'Grupo de Avaliação 2025 (Superliga Carnavalesca / Quinta Divisão): 9 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Novo Império (vice-campeã) conquistaram o acesso à Série Bronze de 2026.',
+  2024: 'Grupo de Avaliação 2024 (Superliga Carnavalesca / Quinta Divisão): 14 escolas desfilaram na Intendente Magalhães. Unidos da Vila Kennedy (campeã) e Acadêmicos do Recreio (vice-campeã) conquistaram o acesso à Série Bronze de 2025.'
 };
 
 /**
