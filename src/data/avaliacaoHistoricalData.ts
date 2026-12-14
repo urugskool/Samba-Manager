@@ -887,6 +887,113 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  2017: [
+    {
+      rank: 1,
+      schoolId: 'imperio_da_uva',
+      schoolName: 'Império da Uva',
+      enredo: 'Brasil Africano: O Canto dos Silenciados',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Uma Grande Viagem ao Reino Encantado da Imaginação',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Difícil é não Amar! Quadrilha do Sampaio - 60 Anos de História na Cultura Popular',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'O Bobo na Corte do Carnaval',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Conto de Fadas',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'Sinfonia Poética Daqueles que não Se Deixaram Escravizar (Confederação dos Tamoios)',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Ao Mestre com Carinho',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'O Dom de Wilson das Neves',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Amazônia, o Coração do Brasil',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Oxóssi, o Caçador',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'GRES Unidos de Manguinhos Apresenta… No Só Para Quem Pode, Boêmios e Periquitos da Mangueira',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Viagem Fantástica na Arca do Poetinha',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'nacao_insulana',
+      schoolName: 'Nação Insulana',
+      enredo: 'Nas Asas da Águia, o Orgulho de uma Nação',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Da Avenida Central à Rio Branco do Carnaval',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -910,7 +1017,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2021: 'Carnaval de 2021: Não houve desfiles do Grupo de Avaliação devido à pandemia de COVID-19.',
   2020: 'Grupo de Avaliação 2020 (LIESB / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Arrastão de Cascadura (campeã), Mocidade Unida do Santa Marta (vice), Novo Império (3ª), Acadêmicos do Dendê (4ª), Guerreiros Tricolores (5ª), Império de Petrópolis (6ª), União Cruzmaltina (7ª) e Acadêmicos de Jacarepaguá (8ª) conquistaram o acesso à Série Bronze.',
   2019: 'Grupo de Avaliação 2019 (Quinta Divisão): Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — União de Jacarepaguá (campeã), Botafogo Samba Clube (vice) e Independentes de Olaria (3ª) — foram promovidas à terceira divisão (Série Prata), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quarta divisão (Série Bronze). Chatuba de Mesquita (11ª) e Mocidade Unida do Santa Marta (12ª) permaneceram na quinta divisão.',
-  2018: 'Grupo de Avaliação 2018 (Quinta Divisão): 13 escolas desfilaram na Intendente Magalhães. Unidos da Villa Rica (campeã), Acadêmicos de Madureira (vice) e Corações Unidos do Jardim Bangu (3ª) conquistaram o acesso à quarta divisão. Foi o último ano em que houve rebaixamento para o Grupo E (extinto em 2019), com Arrastão de Cascadura, Flor da Mina do Andaraí, Mocidade Independente de Inhaúma e Alegria do Vilar rebaixadas.'
+  2018: 'Grupo de Avaliação 2018 (Quinta Divisão): 13 escolas desfilaram na Intendente Magalhães. Unidos da Villa Rica (campeã), Acadêmicos de Madureira (vice) e Corações Unidos do Jardim Bangu (3ª) conquistaram o acesso à quarta divisão. Foi o último ano em que houve rebaixamento para o Grupo E (extinto em 2019), com Arrastão de Cascadura, Flor da Mina do Andaraí, Mocidade Independente de Inhaúma e Alegria do Vilar rebaixadas.',
+  2017: 'Grupo de Avaliação 2017 (Quinta Divisão / Série D): 14 escolas desfilaram na Intendente Magalhães. Império da Uva (campeã), Rosa de Ouro (vice) e Difícil é o Nome (3ª) conquistaram o acesso à quarta divisão. Unidos de Manguinhos, Acadêmicos do Dendê, Nação Insulana e Mocidade Unida da Cidade de Deus foram rebaixadas ao Grupo E.'
 };
 
 /**

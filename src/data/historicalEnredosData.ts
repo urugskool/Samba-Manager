@@ -1128,7 +1128,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_de_jacarepagua: 'Os Retornantes',
     coroado_jacarepagua: 'África: religiões de lá pra cá!',
     arrastao_cascadura: '#Guerreiros',
-    flor_da_mina: 'Mães do Brasil... histórias de luta, esperança e amor ...Na passarela do carnaval a vocês... uma Flor!'
+    flor_da_mina: 'Mães do Brasil... histórias de luta, esperança e amor ...Na passarela do carnaval a vocês... uma Flor!',
+    // Grupo de Avaliação (5ª divisão) 2017
+    imperio_da_uva: 'Brasil Africano: O Canto dos Silenciados',
+    rosa_de_ouro: 'Uma Grande Viagem ao Reino Encantado da Imaginação',
+    dificil_e_o_nome: 'Difícil é não Amar! Quadrilha do Sampaio - 60 Anos de História na Cultura Popular',
+    chatuba: 'O Bobo na Corte do Carnaval',
+    mocidade_de_inhauma: 'Conto de Fadas',
+    alegria_do_vilar: 'Sinfonia Poética Daqueles que não Se Deixaram Escravizar (Confederação dos Tamoios)',
+    unidos_de_cosmos: 'Ao Mestre com Carinho',
+    tupy_bras_de_pina: 'O Dom de Wilson das Neves',
+    villa_rica: 'Amazônia, o Coração do Brasil',
+    unidos_da_villa_rica: 'Amazônia, o Coração do Brasil',
+    abolicao: 'Oxóssi, o Caçador',
+    academicos_da_abolicao: 'Oxóssi, o Caçador',
+    unidos_de_manguinhos: 'GRES Unidos de Manguinhos Apresenta… No Só Para Quem Pode, Boêmios e Periquitos da Mangueira',
+    academicos_do_dende: 'Viagem Fantástica na Arca do Poetinha',
+    nacao_insulana: 'Nas Asas da Águia, o Orgulho de uma Nação',
+    mocidade_cidade_de_deus: 'Da Avenida Central à Rio Branco do Carnaval'
   },
   2016: {
     // Grupo Especial 2016
@@ -7718,6 +7735,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'imperio_da_zona_norte' || id.includes('imperio_da_zona_norte')) return 'imperio_da_zona_norte';
     if (id === 'camisa_10' || id.includes('camisa_10')) return 'camisa_10';
     if (id === 'uniao_rio_minas' || id.includes('rio_minas')) return 'uniao_rio_minas';
+    if (id === 'nacao_insulana' || id.includes('insulana')) return 'nacao_insulana';
     return id;
   }
   if (!rawName) return '';
@@ -8027,6 +8045,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('império da zona norte') || n.includes('imperio da zona norte')) return 'imperio_da_zona_norte';
   if (n.includes('camisa 10')) return 'camisa_10';
   if (n.includes('rio minas')) return 'uniao_rio_minas';
+  if (n.includes('insulana')) return 'nacao_insulana';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

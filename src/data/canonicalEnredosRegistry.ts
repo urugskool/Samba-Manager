@@ -827,6 +827,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('império da zona norte') || raw.includes('imperio da zona norte') || raw.includes('imperio_da_zona_norte')) return 'imperio_da_zona_norte';
   if (raw.includes('camisa 10') || raw.includes('camisa_10')) return 'camisa_10';
   if (raw.includes('rio minas') || raw.includes('rio_minas')) return 'uniao_rio_minas';
+  if (raw.includes('insulana')) return 'nacao_insulana';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }
