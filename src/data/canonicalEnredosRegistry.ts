@@ -781,6 +781,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('unidos do éden') || raw.includes('unidos do eden') || raw.includes('unidos_do_eden')) return 'unidos_do_eden';
   if (raw.includes('sai quem pode') || raw.includes('sai_quem_pode')) return 'sai_quem_pode';
   if (raw.includes('unidos do jacaré') || raw.includes('unidos do jacare') || raw.includes('unidos_do_jacare')) return 'unidos_do_jacare';
+  if (raw.includes('infantes da piedade') || raw.includes('infantes_da_piedade')) return 'infantes_da_piedade';
   if (raw.includes('unidos da piedade') || raw.includes('unidos_da_piedade')) return 'unidos_da_piedade';
   if (raw.includes('união da piedade') || raw.includes('uniao da piedade') || raw.includes('uniao_da_piedade')) return 'uniao_da_piedade';
   if (raw.includes('acadêmicos do engenho de dentro') || raw.includes('academicos do engenho de dentro') || raw.includes('academicos_do_engenho_de_dentro')) return 'academicos_do_engenho_de_dentro';

@@ -2397,6 +2397,96 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  2002: [
+    {
+      rank: 1,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Índio, o Nativo Brasileiro',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Nada Se Perde, Tudo Se Recicla',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'A Metamorfose da Vida',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Nas Asas da Ilusão, Deixei Viajar Meu Coração',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'O Gato em Alto Astral Mostra a Beleza Zodiacal',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Palácio Tiradentes, 75 Anos de História do Parlamento Brasileiro',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'De Azul e Branco o Dendê Canta a Bossa Nova, Chega de Saudades...',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Bola Preta - 84 Anos de Resistência e Glória. Quem não Chora, não Mama, a Infantes Vem Contar a Sua História',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Ab. Initio, Ab. Eterno, Fiat Lux... E Deus Criou o Homem',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'De Confete e Serpentina Vou Brincar o Carnaval',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Brincadeiras, Sonhos e Travessuras',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Brasil de Ouro, Cinco Séculos de Tesouro',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -2435,7 +2525,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2006: 'Grupo de Avaliação 2006 (Quinta Divisão / Grupo D): 14 escolas desfilaram na Intendente Magalhães. Em Cima da Hora (campeã) e Acadêmicos do Dendê (vice) conquistaram o acesso à quarta divisão. Acadêmicos da Barra da Tijuca foi rebaixada ao Grupo E.',
   2005: 'Grupo de Avaliação 2005 (Quinta Divisão / Grupo D): 14 escolas desfilaram na Intendente Magalhães. Unidos de Padre Miguel (campeã), Sereno de Campo Grande (vice) e Acadêmicos de Vigário Geral (3ª) conquistaram o acesso à quarta divisão. Boêmios de Inhaúma, Delírio da Zona Oeste e Mocidade Unida da Cidade de Deus foram rebaixadas ao Grupo E.',
   2004: 'Grupo de Avaliação 2004 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã), Unidos do Cabral (vice), Gato de Bonsucesso (3ª) e Foliões de Botafogo (4ª) conquistaram o acesso à quarta divisão. Acadêmicos do Dendê, Acadêmicos de Vigário Geral, Mocidade Independente de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas ao Grupo E.',
-  2003: 'Grupo de Avaliação 2003 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Independente da Praça da Bandeira (campeã) e Arrastão de Cascadura (vice-campeã) conquistaram o acesso à quarta divisão. Unidos da Vila Santa Tereza e Delírio da Zona Oeste foram rebaixadas ao Grupo E.'
+  2003: 'Grupo de Avaliação 2003 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Independente da Praça da Bandeira (campeã) e Arrastão de Cascadura (vice-campeã) conquistaram o acesso à quarta divisão. Unidos da Vila Santa Tereza e Delírio da Zona Oeste foram rebaixadas ao Grupo E.',
+  2002: 'Grupo de Avaliação 2002 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Mocidade de Vicente de Carvalho (campeã) e Acadêmicos da Abolição (vice-campeã) conquistaram o acesso à quarta divisão. Mocidade Unida da Cidade de Deus e Unidos de Padre Miguel foram rebaixadas ao Grupo E.'
 };
 
 /**

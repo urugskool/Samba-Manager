@@ -2913,7 +2913,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_de_inhauma: 'E por que não Falar em Flores?',
     mocidade_independente_de_inhauma: 'E por que não Falar em Flores?',
     boemios_de_inhauma: 'Quem sou eu? Sou índio, sou branco, sou negro, sou miscigenação!',
-    imperial_de_nova_iguacu: 'Sonhar, criar e conquistar'
+    imperial_de_nova_iguacu: 'Sonhar, criar e conquistar',
+    // Grupo de Avaliação (5ª divisão) 2002
+    vicente_de_carvalho: 'Índio, o Nativo Brasileiro',
+    mocidade_de_vicente_de_carvalho: 'Índio, o Nativo Brasileiro',
+    abolicao: 'Nada Se Perde, Tudo Se Recicla',
+    academicos_da_abolicao: 'Nada Se Perde, Tudo Se Recicla',
+    vigario_geral: 'A Metamorfose da Vida',
+    academicos_de_vigario_geral: 'A Metamorfose da Vida',
+    vila_santa_tereza: 'Nas Asas da Ilusão, Deixei Viajar Meu Coração',
+    unidos_da_vila_santa_tereza: 'Nas Asas da Ilusão, Deixei Viajar Meu Coração',
+    gato_de_bonsucesso: 'O Gato em Alto Astral Mostra a Beleza Zodiacal',
+    unidos_do_cabral: 'Palácio Tiradentes, 75 Anos de História do Parlamento Brasileiro',
+    academicos_do_dende: 'De Azul e Branco o Dendê Canta a Bossa Nova, Chega de Saudades...',
+    infantes_da_piedade: 'Bola Preta - 84 Anos de Resistência e Glória. Quem não Chora, não Mama, a Infantes Vem Contar a Sua História',
+    unidos_de_manguinhos: 'Ab. Initio, Ab. Eterno, Fiat Lux... E Deus Criou o Homem',
+    arrastao_cascadura: 'De Confete e Serpentina Vou Brincar o Carnaval',
+    arrastao_de_cascadura: 'De Confete e Serpentina Vou Brincar o Carnaval',
+    mocidade_cidade_de_deus: 'Brincadeiras, Sonhos e Travessuras',
+    mocidade_unida_da_cidade_de_deus: 'Brincadeiras, Sonhos e Travessuras',
+    unidos_padre_miguel: 'Brasil de Ouro, Cinco Séculos de Tesouro',
+    unidos_de_padre_miguel: 'Brasil de Ouro, Cinco Séculos de Tesouro'
   },
   2001: {
     imperatriz: 'Cana-caiana, cana roxa, cana fita, cana preta, amarela, pernambuco... Quero vê descê o cuco, na pancada do ganzá',
@@ -7944,6 +7964,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('unidos_do_eden')) return 'unidos_do_eden';
     if (id.includes('sai_quem_pode')) return 'sai_quem_pode';
     if (id.includes('unidos_do_jacare') && !id.includes('jacarezinho') && !id.includes('jacarepagua')) return 'unidos_do_jacare';
+    if (id.includes('infantes_da_piedade')) return 'infantes_da_piedade';
     if (id.includes('unidos_da_piedade')) return 'unidos_da_piedade';
     if (id.includes('uniao_da_piedade')) return 'uniao_da_piedade';
     if (id.includes('academicos_do_engenho_de_dentro') || id.includes('engenho_de_dentro')) return 'academicos_do_engenho_de_dentro';
@@ -8273,6 +8294,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('unidos do éden') || n.includes('unidos do eden')) return 'unidos_do_eden';
   if (n.includes('sai quem pode')) return 'sai_quem_pode';
   if (n.includes('unidos do jacaré') || n.includes('unidos do jacare')) return 'unidos_do_jacare';
+  if (n.includes('infantes da piedade')) return 'infantes_da_piedade';
   if (n.includes('unidos da piedade')) return 'unidos_da_piedade';
   if (n.includes('união da piedade') || n.includes('uniao da piedade')) return 'uniao_da_piedade';
   if (n.includes('acadêmicos do engenho de dentro') || n.includes('academicos do engenho de dentro')) return 'academicos_do_engenho_de_dentro';
