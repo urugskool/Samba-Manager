@@ -994,6 +994,380 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  2016: [
+    {
+      rank: 1,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Se Veste nas Sete Cores do Arco-íris para Oxumarê Passar...',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Maracanã-Guaçu e o Ninho dos Deuses!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'imperio_da_uva',
+      schoolName: 'Império da Uva',
+      enredo: 'Nova Iguaçu, porque Te Amo',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'A Saga de um Guerreiro, cujo Peito É Incrustado de Aço!',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Optcha! Povo das Estrelas!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'IdeAlice - O Maravilhoso Mundo dos Sonhos!',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Sob o Brilho da Estrela, a Glória do Compositor!',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Bahia: Canto, Encanto e Magias!',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'Baixada Canta e Encanta, as Danças que a África nos Ensinou',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'matriz_de_sao_joao',
+      schoolName: 'Matriz de São João de Meriti',
+      enredo: 'Fluxo e Refluxo - A Diáspora Africana pelos Olhos de um Mensageiro entre Dois Mundos',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Bebeto, o Rei do Suingue!',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'imperio_da_zona_oeste',
+      schoolName: 'Império da Zona Oeste',
+      enredo: 'Esquenta, Junto e Misturado: Xô Preconceito',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Catcherê-Dominã - Lendas e Festas de Mãdubi',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'A Negritude que Implorou Liberdade Hoje dita Moda',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2015: [
+    {
+      rank: 1,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Aqui onde nada tinha - Quem a esse Porto vinha dava de cara com a Vizinha - Agora no Novo Porto!',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'Do sonho à realidade. O circo Coroado chegou!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'matriz_de_sao_joao',
+      schoolName: 'Matriz de São João de Meriti',
+      enredo: 'Sou negro, sou raiz, sou raça, sou Matriz!',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Cosmos no meu coração!',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'Gentileza: profeta, poeta, gênio e louco todo mundo tem um pouco!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: '450 anos do Rio de Janeiro',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Aos olhos do Redentor a delícia de ser Carioca!',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Vem brincar de boi!',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'A Chatuba canta, dança e se encanta na cultura nordestina!',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Os Bandeirantes e as pedras verdes',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'De noite ou de dia, 450 anos de alegria',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Pedimos licença para apresentar 50 anos do Boi da poesia!',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2014: [
+    {
+      rank: 1,
+      schoolId: 'unidos_das_vargens',
+      schoolName: 'Unidos das Vargens',
+      enredo: 'Mar: Horizonte de Todos, Poema da Vida',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'lins_imperial',
+      schoolName: 'Lins Imperial',
+      enredo: 'Tenha Fé!',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Unidos da Tijuca... Não é Segredo Eu Amar Você!',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'As Rainhas do Rádio Dão a Voz na Intendente',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Em Mangaratiba Tem Madeira de Lei, Um Compromisso com Todos',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Índios, Brancos e Negros - Miscigenação Raça Brasil!',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'Irajá de Cabo a Rabo',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'A Mais Doce Maravilha do Rio: Pão de Açúcar',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'matriz_de_sao_joao',
+      schoolName: 'Matriz de São João de Meriti',
+      enredo: 'Sou o Carnaval de Outrora! Sou Folião! Sou Confete e Serpentina! Sou Matriz de São João!',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Chatuba Apresenta: As Marchinhas que Encantaram a Guanabara',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'O Gato de Bonsucesso Pinta na Intendente com as Cores de Caribé!',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'De Mucama à Sinhá. Taí Essa Nega Fulô',
+      statusDescription: '12º Lugar'
+    }
+  ],
+  2013: [
+    {
+      rank: 1,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Dona Marta Mexe o Caldeirão da Pantera',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Filho de Mestre... Mestre Andrezinho É a Eterna Estrela do Samba',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Do Meu Nordeste ao seu Agreste, Hoje Sou Cabra da Peste!',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Rosele Nicolau Brilha no Cosmos: A Eterna Estrela da Zona Oeste!',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'matriz_de_sao_joao',
+      schoolName: 'Matriz de São João de Meriti',
+      enredo: 'Corcovado, Matriz Embarca Neste Trem!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: "De 'Repente' Manguinhos",
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Tem Gente Bamba... Na Casa do Samba',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Cabaret Chatuba',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Lembranças da Cinematografia Infantil. Inhaúma o Filme!',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'O Brasil Está em Festa. A Visão da Pioneira!',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Flor da Mina, Cinco Décadas de Histórias Numa Trajetória Cheia de Glórias...',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'tradicao_barreirense',
+      schoolName: 'Tradição Barreirense de Mesquita',
+      enredo: 'Sertão Carioca, Sua História, Comércio e Cultura',
+      statusDescription: '12º Lugar'
+    }
   ]
 };
 
@@ -1018,7 +1392,11 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2020: 'Grupo de Avaliação 2020 (LIESB / Quinta Divisão): 16 escolas desfilaram na Intendente Magalhães. Arrastão de Cascadura (campeã), Mocidade Unida do Santa Marta (vice), Novo Império (3ª), Acadêmicos do Dendê (4ª), Guerreiros Tricolores (5ª), Império de Petrópolis (6ª), União Cruzmaltina (7ª) e Acadêmicos de Jacarepaguá (8ª) conquistaram o acesso à Série Bronze.',
   2019: 'Grupo de Avaliação 2019 (Quinta Divisão): Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — União de Jacarepaguá (campeã), Botafogo Samba Clube (vice) e Independentes de Olaria (3ª) — foram promovidas à terceira divisão (Série Prata), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quarta divisão (Série Bronze). Chatuba de Mesquita (11ª) e Mocidade Unida do Santa Marta (12ª) permaneceram na quinta divisão.',
   2018: 'Grupo de Avaliação 2018 (Quinta Divisão): 13 escolas desfilaram na Intendente Magalhães. Unidos da Villa Rica (campeã), Acadêmicos de Madureira (vice) e Corações Unidos do Jardim Bangu (3ª) conquistaram o acesso à quarta divisão. Foi o último ano em que houve rebaixamento para o Grupo E (extinto em 2019), com Arrastão de Cascadura, Flor da Mina do Andaraí, Mocidade Independente de Inhaúma e Alegria do Vilar rebaixadas.',
-  2017: 'Grupo de Avaliação 2017 (Quinta Divisão / Série D): 14 escolas desfilaram na Intendente Magalhães. Império da Uva (campeã), Rosa de Ouro (vice) e Difícil é o Nome (3ª) conquistaram o acesso à quarta divisão. Unidos de Manguinhos, Acadêmicos do Dendê, Nação Insulana e Mocidade Unida da Cidade de Deus foram rebaixadas ao Grupo E.'
+  2017: 'Grupo de Avaliação 2017 (Quinta Divisão / Série D): 14 escolas desfilaram na Intendente Magalhães. Império da Uva (campeã), Rosa de Ouro (vice) e Difícil é o Nome (3ª) conquistaram o acesso à quarta divisão. Unidos de Manguinhos, Acadêmicos do Dendê, Nação Insulana e Mocidade Unida da Cidade de Deus foram rebaixadas ao Grupo E.',
+  2016: 'Grupo de Avaliação 2016 (Quinta Divisão / Série D): 14 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã) e Acadêmicos de Vigário Geral (vice) conquistaram o acesso à quarta divisão. Império da Zona Oeste, Gato de Bonsucesso e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.',
+  2015: 'Grupo de Avaliação 2015 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Vizinha Faladeira (campeã) e Coroado de Jacarepaguá (vice) conquistaram o acesso à quarta divisão. Unidos do Anil e Boi da Ilha do Governador foram rebaixadas ao Grupo E.',
+  2014: 'Grupo de Avaliação 2014 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Unidos das Vargens (campeã), Lins Imperial (vice), Unidos de Manguinhos (3ª) e Arrastão de Cascadura (4ª) conquistaram o acesso à quarta divisão. Não houve rebaixamento.',
+  2013: 'Grupo de Avaliação 2013 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Mocidade Unida do Santa Marta (campeã), Leão de Nova Iguaçu (vice) e Arame de Ricardo (3ª) conquistaram o acesso à quarta divisão.'
 };
 
 /**

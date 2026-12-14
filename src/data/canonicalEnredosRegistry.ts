@@ -681,6 +681,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('jacarezinho')) return 'jacarezinho';
   if (raw.includes('clemente')) return 'sao_clemente';
   if (raw.includes('caprichosos')) return 'caprichosos_de_pilares';
+  if (raw.includes('barreirense')) return 'tradicao_barreirense';
   if (raw.includes('tradição') || raw.includes('tradicao')) return 'tradicao';
   if (raw.includes('cubango')) return 'cubango';
   if (raw.includes('rocinha')) return 'rocinha';
@@ -828,6 +829,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('camisa 10') || raw.includes('camisa_10')) return 'camisa_10';
   if (raw.includes('rio minas') || raw.includes('rio_minas')) return 'uniao_rio_minas';
   if (raw.includes('insulana')) return 'nacao_insulana';
+  if (raw.includes('matriz de são joão') || raw.includes('matriz de sao joao') || raw.includes('matriz_de_sao_joao')) return 'matriz_de_sao_joao';
+  if (raw.includes('império da zona oeste') || raw.includes('imperio da zona oeste') || raw.includes('imperio_da_zona_oeste')) return 'imperio_da_zona_oeste';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

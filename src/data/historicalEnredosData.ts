@@ -1246,7 +1246,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_do_dende: 'Wandyr Trindade, sua estrela vira um sonho na Avenida!',
     abolicao: 'No encanto das águas, a Abolição lava a alma!',
     academicos_da_abolicao: 'No encanto das águas, a Abolição lava a alma!',
-    rosa_de_ouro: 'Abaçaí - Prontos para a guerra!'
+    rosa_de_ouro: 'Abaçaí - Prontos para a guerra!',
+    // Grupo de Avaliação (5ª divisão) 2016
+    flor_da_mina: 'Se Veste nas Sete Cores do Arco-íris para Oxumarê Passar...',
+    vigario_geral: 'Maracanã-Guaçu e o Ninho dos Deuses!',
+    academicos_de_vigario_geral: 'Maracanã-Guaçu e o Ninho dos Deuses!',
+    imperio_da_uva: 'Nova Iguaçu, porque Te Amo',
+    chatuba: 'A Saga de um Guerreiro, cujo Peito É Incrustado de Aço!',
+    mocidade_de_inhauma: 'Optcha! Povo das Estrelas!',
+    dificil_e_o_nome: 'IdeAlice - O Maravilhoso Mundo dos Sonhos!',
+    unidos_de_cosmos: 'Sob o Brilho da Estrela, a Glória do Compositor!',
+    villa_rica: 'Bahia: Canto, Encanto e Magias!',
+    unidos_da_villa_rica: 'Bahia: Canto, Encanto e Magias!',
+    alegria_do_vilar: 'Baixada Canta e Encanta, as Danças que a África nos Ensinou',
+    matriz_de_sao_joao: 'Fluxo e Refluxo - A Diáspora Africana pelos Olhos de um Mensageiro entre Dois Mundos',
+    unidos_de_manguinhos: 'Bebeto, o Rei do Suingue!',
+    imperio_da_zona_oeste: 'Esquenta, Junto e Misturado: Xô Preconceito',
+    gato_de_bonsucesso: 'Catcherê-Dominã - Lendas e Festas de Mãdubi',
+    vicente_de_carvalho: 'A Negritude que Implorou Liberdade Hoje dita Moda',
+    mocidade_de_vicente_de_carvalho: 'A Negritude que Implorou Liberdade Hoje dita Moda'
   },
   2015: {
     // Grupo Especial 2015
@@ -1348,7 +1366,21 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     villa_rica: 'Sou criança outra vez',
     unidos_da_villa_rica: 'Sou criança outra vez',
     vicente_de_carvalho: 'Karajás, o povo das águas claras!',
-    mocidade_de_vicente_de_carvalho: 'Karajás, o povo das águas claras!'
+    mocidade_de_vicente_de_carvalho: 'Karajás, o povo das águas claras!',
+    // Grupo de Avaliação (5ª divisão) 2015
+    vizinha_faladeira: 'Aqui onde nada tinha - Quem a esse Porto vinha dava de cara com a Vizinha - Agora no Novo Porto!',
+    coroado_jacarepagua: 'Do sonho à realidade. O circo Coroado chegou!',
+    matriz_de_sao_joao: 'Sou negro, sou raiz, sou raça, sou Matriz!',
+    unidos_de_cosmos: 'Cosmos no meu coração!',
+    amarelinho: 'Gentileza: profeta, poeta, gênio e louco todo mundo tem um pouco!',
+    gato_de_bonsucesso: '450 anos do Rio de Janeiro',
+    vigario_geral: 'Aos olhos do Redentor a delícia de ser Carioca!',
+    academicos_de_vigario_geral: 'Aos olhos do Redentor a delícia de ser Carioca!',
+    mocidade_de_inhauma: 'Vem brincar de boi!',
+    chatuba: 'A Chatuba canta, dança e se encanta na cultura nordestina!',
+    flor_da_mina: 'Os Bandeirantes e as pedras verdes',
+    unidos_anil: 'De noite ou de dia, 450 anos de alegria',
+    boi_da_ilha: 'Pedimos licença para apresentar 50 anos do Boi da poesia!'
   },
   2014: {
     // Grupo Especial 2014
@@ -1449,7 +1481,21 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_cidade_de_deus: 'Façam suas apostas: esse jogo vai mudar seu destino!',
     mocidade_unida_da_cidade_de_deus: 'Façam suas apostas: esse jogo vai mudar seu destino!',
     academicos_do_dende: 'Nosso samba tem história, nossa escola é de samba!',
-    boi_da_ilha: 'Um pierrot apaixonado, deixa essa paixão preencher seu coração'
+    boi_da_ilha: 'Um pierrot apaixonado, deixa essa paixão preencher seu coração',
+    // Grupo de Avaliação (5ª divisão) 2014
+    unidos_das_vargens: 'Mar: Horizonte de Todos, Poema da Vida',
+    lins_imperial: 'Tenha Fé!',
+    unidos_de_manguinhos: 'Unidos da Tijuca... Não é Segredo Eu Amar Você!',
+    arrastao_cascadura: 'As Rainhas do Rádio Dão a Voz na Intendente',
+    unidos_de_cosmos: 'Em Mangaratiba Tem Madeira de Lei, Um Compromisso com Todos',
+    unidos_anil: 'Índios, Brancos e Negros - Miscigenação Raça Brasil!',
+    amarelinho: 'Irajá de Cabo a Rabo',
+    vigario_geral: 'A Mais Doce Maravilha do Rio: Pão de Açúcar',
+    academicos_de_vigario_geral: 'A Mais Doce Maravilha do Rio: Pão de Açúcar',
+    matriz_de_sao_joao: 'Sou o Carnaval de Outrora! Sou Folião! Sou Confete e Serpentina! Sou Matriz de São João!',
+    chatuba: 'Chatuba Apresenta: As Marchinhas que Encantaram a Guanabara',
+    gato_de_bonsucesso: 'O Gato de Bonsucesso Pinta na Intendente com as Cores de Caribé!',
+    mocidade_de_inhauma: 'De Mucama à Sinhá. Taí Essa Nega Fulô'
   },
   2013: {
     // Grupo Especial 2013
@@ -1561,7 +1607,21 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     lins_imperial: 'Por um lugar ao sol',
     gato_de_bonsucesso: 'Gato malandro sonha mas não engole mosca',
     amarelinho: 'Caramuru',
-    coracoes_unidos_do_amarelinho: 'Caramuru'
+    coracoes_unidos_do_amarelinho: 'Caramuru',
+    // Grupo de Avaliação (5ª divisão) 2013
+    santa_marta: 'Dona Marta Mexe o Caldeirão da Pantera',
+    mocidade_unida_do_santa_marta: 'Dona Marta Mexe o Caldeirão da Pantera',
+    leao_de_nova_iguacu: 'Filho de Mestre... Mestre Andrezinho É a Eterna Estrela do Samba',
+    arame_de_ricardo: 'Do Meu Nordeste ao seu Agreste, Hoje Sou Cabra da Peste!',
+    unidos_de_cosmos: 'Rosele Nicolau Brilha no Cosmos: A Eterna Estrela da Zona Oeste!',
+    matriz_de_sao_joao: 'Corcovado, Matriz Embarca Neste Trem!',
+    unidos_de_manguinhos: "De 'Repente' Manguinhos",
+    unidos_anil: 'Tem Gente Bamba... Na Casa do Samba',
+    chatuba: 'Cabaret Chatuba',
+    mocidade_de_inhauma: 'Lembranças da Cinematografia Infantil. Inhaúma o Filme!',
+    vizinha_faladeira: 'O Brasil Está em Festa. A Visão da Pioneira!',
+    flor_da_mina: 'Flor da Mina, Cinco Décadas de Histórias Numa Trajetória Cheia de Glórias...',
+    tradicao_barreirense: 'Sertão Carioca, Sua História, Comércio e Cultura'
   },
   2012: {
     // Grupo Especial 2012
@@ -7736,6 +7796,9 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'camisa_10' || id.includes('camisa_10')) return 'camisa_10';
     if (id === 'uniao_rio_minas' || id.includes('rio_minas')) return 'uniao_rio_minas';
     if (id === 'nacao_insulana' || id.includes('insulana')) return 'nacao_insulana';
+    if (id === 'matriz_de_sao_joao' || id.includes('matriz_de_sao_joao')) return 'matriz_de_sao_joao';
+    if (id === 'imperio_da_zona_oeste' || id.includes('imperio_da_zona_oeste')) return 'imperio_da_zona_oeste';
+    if (id === 'tradicao_barreirense' || id.includes('barreirense')) return 'tradicao_barreirense';
     return id;
   }
   if (!rawName) return '';
@@ -7818,6 +7881,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('pedra branca')) return 'academicos_da_pedra_branca';
   if (n.includes('pedra')) return 'porto_da_pedra';
   if (n.includes('caprichosos')) return 'caprichosos_de_pilares';
+  if (n.includes('barreirense')) return 'tradicao_barreirense';
   if (n.includes('tradição') || n.includes('tradicao')) return 'tradicao';
   if (n.includes('ponte')) return 'unidos_da_ponte';
   if (n.includes('santa cruz')) return 'santa_cruz';
@@ -8046,6 +8110,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('camisa 10')) return 'camisa_10';
   if (n.includes('rio minas')) return 'uniao_rio_minas';
   if (n.includes('insulana')) return 'nacao_insulana';
+  if (n.includes('matriz de são joão') || n.includes('matriz de sao joao')) return 'matriz_de_sao_joao';
+  if (n.includes('império da zona oeste') || n.includes('imperio da zona oeste')) return 'imperio_da_zona_oeste';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }
