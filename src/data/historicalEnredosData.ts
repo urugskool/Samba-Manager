@@ -3031,7 +3031,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arrastao_cascadura: 'Brasil, mostra a sua cara',
     arrastao_de_cascadura: 'Brasil, mostra a sua cara',
     unidos_padre_miguel: 'Trinca de Ouro - Mocidade e seus tesouros',
-    padre_miguel: 'Trinca de Ouro - Mocidade e seus tesouros'
+    padre_miguel: 'Trinca de Ouro - Mocidade e seus tesouros',
+    // Grupo de Avaliação (5ª divisão) 2001
+    academicos_da_barra_da_tijuca: 'A Barra da Tijuca faz sua viagem encantada com seu golfinho coroado',
+    boemios_de_inhauma: 'Das trevas à luz - Oh! Mãe África Okê Arô',
+    abolicao: 'Miscigenação, a Cara do Povo',
+    academicos_da_abolicao: 'Miscigenação, a Cara do Povo',
+    vila_santa_tereza: 'Palmares, a festa da liberdade',
+    unidos_da_vila_santa_tereza: 'Palmares, a festa da liberdade',
+    unidos_do_cabral: 'Zeca Pagodinho e seu jeito moleque',
+    infantes_da_piedade: 'Guaraná - A Bateria Natural de Energia no Carnaval',
+    mocidade_cidade_de_deus: 'A paz é possível',
+    mocidade_unida_da_cidade_de_deus: 'A paz é possível',
+    vicente_de_carvalho: 'No Carnaval, o Rio de Janeiro dá o Tom da Folia',
+    mocidade_de_vicente_de_carvalho: 'No Carnaval, o Rio de Janeiro dá o Tom da Folia',
+    unidos_de_manguinhos: 'Na Virada do Milênio, Manguinhos é a Festa do Folclore Brasileiro',
+    vigario_geral: 'África, Glória e Êxtase',
+    academicos_de_vigario_geral: 'África, Glória e Êxtase',
+    arrastao_de_sao_joao: 'Palmares, um Canto de Liberdade',
+    sereno_campo_grande: 'O mundo mágico do circo',
+    sereno_de_campo_grande: 'O mundo mágico do circo',
+    sereno: 'O mundo mágico do circo'
   },
   2000: {
     imperatriz: 'Quem descobriu o Brasil, foi seu Cabral, no dia 22 de abril, dois meses depois do carnaval',
@@ -3128,7 +3148,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     boemios_de_inhauma: 'A Borboleta da Imaginação Pousa em Sua Flor Maior...',
     arrastao_de_sao_joao: 'Brasileiros, Quem Somos Nós???',
     vigario_geral: 'Nessa Terra Brasil',
-    academicos_de_vigario_geral: 'Nessa Terra Brasil'
+    academicos_de_vigario_geral: 'Nessa Terra Brasil',
+    // Grupo de Avaliação (5ª divisão) 2000
+    alegria_da_zona_sul: 'Negro, quem és',
+    alegria: 'Negro, quem és',
+    curicica: 'Na Virada do Milênio, a Esperança de um Povo',
+    parque_curicica: 'Na Virada do Milênio, a Esperança de um Povo',
+    uniao_do_parque_curicica: 'Na Virada do Milênio, a Esperança de um Povo',
+    imperial_de_nova_iguacu: 'Chegou o ano 2000, Manoel Reis, personalidade iguaçuana fez história no Brasil',
+    unidos_anil: 'Luxo e Nobreza, Sensualidade e Beleza, as Magias da Seda',
+    unidos_do_anil: 'Luxo e Nobreza, Sensualidade e Beleza, as Magias da Seda',
+    sereno_campo_grande: 'Adelino Moreira, um boêmio nos 500 anos do Brasil',
+    sereno_de_campo_grande: 'Adelino Moreira, um boêmio nos 500 anos do Brasil',
+    sereno: 'Adelino Moreira, um boêmio nos 500 anos do Brasil',
+    vila_santa_tereza: 'Riquezas Mil do Amado Brasil',
+    unidos_da_vila_santa_tereza: 'Riquezas Mil do Amado Brasil',
+    unidos_do_cabral: 'A estrela Elke brilha na folia de Momo',
+    infantes_da_piedade: 'Oruam nas estações do mundo',
+    academicos_do_dende: 'Dos Filhos deste Solo sou Mãe Gentil, Muito Prazer Pátria Brasil',
+    unidos_do_valeria: 'Valéria canta e samba o sucesso de Bonsucesso',
+    uniao_de_guaratiba: 'De Pascoal a Cabral. Terra à vista! Brasil',
+    arame_de_ricardo: 'Parabéns prá Você'
   },
   1999: {
     imperatriz: 'Brasil mostra a sua cara em... Theatrum Rerum Naturalium Brasiliae',
@@ -8018,6 +8058,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'imperio_da_zona_oeste' || id.includes('imperio_da_zona_oeste')) return 'imperio_da_zona_oeste';
     if (id === 'tradicao_barreirense' || id.includes('barreirense')) return 'tradicao_barreirense';
     if (id === 'paraiso_da_alvorada' || id.includes('alvorada')) return 'paraiso_da_alvorada';
+    if (id === 'unidos_do_valeria' || id.includes('valeria')) return 'unidos_do_valeria';
+    if (id === 'uniao_de_guaratiba' || id.includes('guaratiba')) return 'uniao_de_guaratiba';
     return id;
   }
   if (!rawName) return '';
@@ -8333,6 +8375,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('matriz de são joão') || n.includes('matriz de sao joao')) return 'matriz_de_sao_joao';
   if (n.includes('império da zona oeste') || n.includes('imperio da zona oeste')) return 'imperio_da_zona_oeste';
   if (n.includes('alvorada')) return 'paraiso_da_alvorada';
+  if (n.includes('valéria') || n.includes('valeria')) return 'unidos_do_valeria';
+  if (n.includes('guaratiba')) return 'uniao_de_guaratiba';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

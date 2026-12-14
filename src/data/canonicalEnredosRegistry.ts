@@ -833,6 +833,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('matriz de são joão') || raw.includes('matriz de sao joao') || raw.includes('matriz_de_sao_joao')) return 'matriz_de_sao_joao';
   if (raw.includes('império da zona oeste') || raw.includes('imperio da zona oeste') || raw.includes('imperio_da_zona_oeste')) return 'imperio_da_zona_oeste';
   if (raw.includes('alvorada')) return 'paraiso_da_alvorada';
+  if (raw.includes('valéria') || raw.includes('valeria')) return 'unidos_do_valeria';
+  if (raw.includes('guaratiba')) return 'uniao_de_guaratiba';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }
