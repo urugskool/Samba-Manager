@@ -1368,6 +1368,106 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Sertão Carioca, Sua História, Comércio e Cultura',
       statusDescription: '12º Lugar'
     }
+  ],
+  2012: [
+    {
+      rank: 1,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Hoje Tem Alegria? Tem sim Senhor... Um Mundo Circense, Uma História Alegre na Intendente...',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Prata)'
+    },
+    {
+      rank: 2,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Xangô, Rei de Oyó - O Orixá da Justiça',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Abdias Nascimento: Uma Vida de Lutas',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Loucos pela Ilha',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Minha Alma Canta... O Engenho da Rainha Mostra. O Orgulho de Ser Carioca!',
+      promoted: true,
+      statusDescription: '5º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 6,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'A Força da Nossa União',
+      promoted: true,
+      statusDescription: '6º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 7,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Cabo Frio - Terra da Costa do Sol. Santuário Cristalino',
+      promoted: true,
+      statusDescription: '7º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Yuri Gagarin Volta ao Cosmos',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'De Maxambomba à Nova Iguaçu... Um Caminho de Glórias Rumo ao Futuro',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'O Poder do Guaraná',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Manguinhos Canta: Mulheres Mangueirenses, Orgulho da Comunidade, Orgulho da Nação...',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'A Essência da Vida...O Progresso Social Sob a Liberdade e a Igualdade',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Eternamente, Tia Zica da Mangueira',
+      statusDescription: '13º Lugar'
+    }
   ]
 };
 
@@ -1396,7 +1496,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2016: 'Grupo de Avaliação 2016 (Quinta Divisão / Série D): 14 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã) e Acadêmicos de Vigário Geral (vice) conquistaram o acesso à quarta divisão. Império da Zona Oeste, Gato de Bonsucesso e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.',
   2015: 'Grupo de Avaliação 2015 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Vizinha Faladeira (campeã) e Coroado de Jacarepaguá (vice) conquistaram o acesso à quarta divisão. Unidos do Anil e Boi da Ilha do Governador foram rebaixadas ao Grupo E.',
   2014: 'Grupo de Avaliação 2014 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Unidos das Vargens (campeã), Lins Imperial (vice), Unidos de Manguinhos (3ª) e Arrastão de Cascadura (4ª) conquistaram o acesso à quarta divisão. Não houve rebaixamento.',
-  2013: 'Grupo de Avaliação 2013 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Mocidade Unida do Santa Marta (campeã), Leão de Nova Iguaçu (vice) e Arame de Ricardo (3ª) conquistaram o acesso à quarta divisão.'
+  2013: 'Grupo de Avaliação 2013 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Mocidade Unida do Santa Marta (campeã), Leão de Nova Iguaçu (vice) e Arame de Ricardo (3ª) conquistaram o acesso à quarta divisão.',
+  2012: 'Grupo de Avaliação 2012 (Quinta Divisão / Grupo D): Devido à reorganização dos grupos de acesso, a campeã Unidos de Lucas foi promovida à terceira divisão (Série Prata), de onde estava afastada desde 2008. As escolas classificadas entre o 2º e o 7º lugar — Mocidade Unida da Cidade de Deus, Acadêmicos de Vigário Geral, Acadêmicos do Dendê, Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho e Gato de Bonsucesso — foram promovidas à quarta divisão.'
 };
 
 /**

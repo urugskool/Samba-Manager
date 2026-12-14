@@ -1719,7 +1719,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_cabucu: 'Cabuçu, dá a Elza na Avenida!',
     abolicao: 'De acompanhante à prato principal, a Abolição vem mostrar o arroz no Carnaval!',
     academicos_da_abolicao: 'De acompanhante à prato principal, a Abolição vem mostrar o arroz no Carnaval!',
-    lins_imperial: 'Somos parte da Terra... Assim como ela faz parte de nós'
+    lins_imperial: 'Somos parte da Terra... Assim como ela faz parte de nós',
+    // Grupo de Avaliação (5ª divisão) 2012
+    unidos_de_lucas: 'Hoje Tem Alegria? Tem sim Senhor... Um Mundo Circense, Uma História Alegre na Intendente...',
+    mocidade_cidade_de_deus: 'Xangô, Rei de Oyó - O Orixá da Justiça',
+    mocidade_unida_da_cidade_de_deus: 'Xangô, Rei de Oyó - O Orixá da Justiça',
+    vigario_geral: 'Abdias Nascimento: Uma Vida de Lutas',
+    academicos_de_vigario_geral: 'Abdias Nascimento: Uma Vida de Lutas',
+    academicos_do_dende: 'Loucos pela Ilha',
+    engenho_da_rainha: 'Minha Alma Canta... O Engenho da Rainha Mostra. O Orgulho de Ser Carioca!',
+    academicos_do_engenho_da_rainha: 'Minha Alma Canta... O Engenho da Rainha Mostra. O Orgulho de Ser Carioca!',
+    amarelinho: 'A Força da Nossa União',
+    coracoes_unidos_do_amarelinho: 'A Força da Nossa União',
+    gato_de_bonsucesso: 'Cabo Frio - Terra da Costa do Sol. Santuário Cristalino',
+    unidos_de_cosmos: 'Yuri Gagarin Volta ao Cosmos',
+    leao_de_nova_iguacu: 'De Maxambomba à Nova Iguaçu... Um Caminho de Glórias Rumo ao Futuro',
+    unidos_anil: 'O Poder do Guaraná',
+    unidos_de_manguinhos: 'Manguinhos Canta: Mulheres Mangueirenses, Orgulho da Comunidade, Orgulho da Nação...',
+    vizinha_faladeira: 'A Essência da Vida...O Progresso Social Sob a Liberdade e a Igualdade',
+    flor_da_mina: 'Eternamente, Tia Zica da Mangueira'
   },
   2011: {
     // Grupo Especial 2011
