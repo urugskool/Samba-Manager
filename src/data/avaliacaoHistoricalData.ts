@@ -2671,6 +2671,99 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  1999: [
+    {
+      rank: 1,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'A Saudade Mata a Gente, Morena',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Segura o Andor Boêmios que Vai Passar na Avenida Um Samba Popular',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'arrastao_de_sao_joao',
+      schoolName: 'Arrastão de São João',
+      enredo: 'Gosto que Me Enrosco, Cem Anos de Heitor dos Prazeres',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Paixão Carioca',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_valeria',
+      schoolName: 'Unidos do Valéria',
+      enredo: 'Paraíso Verde é Um Sonho, a Realidade Depende de Nós',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Santa Tereza Voando nas Asas da Beija-Flor',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Abram Alas para a Paz',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'O Mundo Mágico das Cores',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Danças das Três Raças',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Ao Despertar do Relógio, que Sufoco... Vai Começar Tudo de Novo',
+      relegated: true,
+      statusDescription: '10º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 11,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Ontem, Hoje e Sempre - o Circo',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Brincar de Ser Criança',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -2712,7 +2805,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2003: 'Grupo de Avaliação 2003 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Independente da Praça da Bandeira (campeã) e Arrastão de Cascadura (vice-campeã) conquistaram o acesso à quarta divisão. Unidos da Vila Santa Tereza e Delírio da Zona Oeste foram rebaixadas ao Grupo E.',
   2002: 'Grupo de Avaliação 2002 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Mocidade de Vicente de Carvalho (campeã) e Acadêmicos da Abolição (vice-campeã) conquistaram o acesso à quarta divisão. Mocidade Unida da Cidade de Deus e Unidos de Padre Miguel foram rebaixadas ao Grupo E.',
   2001: 'Grupo de Avaliação 2001 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Acadêmicos da Barra da Tijuca (campeã) e Boêmios de Inhaúma (vice-campeã) conquistaram o acesso à quarta divisão. Arrastão de São João e Sereno de Campo Grande foram rebaixadas ao Grupo E.',
-  2000: 'Grupo de Avaliação 2000 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Alegria da Zona Sul (campeã), União do Parque Curicica (vice), Imperial de Nova Iguaçu (3ª) e Unidos do Anil (4ª) conquistaram o acesso à quarta divisão. Acadêmicos do Dendê, Unidos do Valéria, União de Guaratiba e Arame de Ricardo foram rebaixadas ao Grupo E.'
+  2000: 'Grupo de Avaliação 2000 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Alegria da Zona Sul (campeã), União do Parque Curicica (vice), Imperial de Nova Iguaçu (3ª) e Unidos do Anil (4ª) conquistaram o acesso à quarta divisão. Acadêmicos do Dendê, Unidos do Valéria, União de Guaratiba e Arame de Ricardo foram rebaixadas ao Grupo E.',
+  1999: 'Grupo de Avaliação 1999 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Renascer de Jacarepaguá (campeã), Boêmios de Inhaúma (vice), Arrastão de São João (3ª) e Unidos de Padre Miguel (4ª) conquistaram o acesso à quarta divisão. Acadêmicos da Abolição, União de Vaz Lobo e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.'
 };
 
 /**
