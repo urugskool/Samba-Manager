@@ -1468,6 +1468,935 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Eternamente, Tia Zica da Mangueira',
       statusDescription: '13º Lugar'
     }
+  ],
+  2011: [
+    {
+      rank: 1,
+      schoolId: 'imperio_da_praca_seca',
+      schoolName: 'Império da Praça Seca',
+      enredo: 'A benção minha madrinha: Império Serrano',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'África Carioca, o samba, a favela e o cotidiano',
+      statusDescription: 'Vice-Campeã'
+    },
+    {
+      rank: 3,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Saideira, uma paixão nacional',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Carnaval, folia, Manguinhos, eterna magia',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Amor, um sentimento universal',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Nas garras do Leão? Os sentidos da emoção',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'No Reino das Águas de Monteiro Lobato brota o ouro negro do pré-sal, Cosmos desvenda a história do petróleo nacional',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Sonhos',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Desejos',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Viajando na cidade de Nilópolis, delirando com a Beija-Flor. Um tributo à família David',
+      relegated: true,
+      statusDescription: '10º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 11,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'América, paraíso abençoado por Deus e cobiçada por todos',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Nem só de prata, nem só de ouro. Inhaúma revela seu tesouro',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Botafogo na folia, Santa Marta mais um ano de alegria!',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2010: [
+    {
+      rank: 1,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: '50 anos de história, assim conta minha senhora, Em Cima da Hora',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'As grandes conquistas da humanidade',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'favo_de_acari',
+      schoolName: 'Favo de Acari',
+      enredo: 'Em verde, rosa e ouro dou um grito: sou negro, sou raça e sou raiz!',
+      promoted: true,
+      statusDescription: '3º Lugar (Empatada • Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Da ousadia dos migrantes à construção de um sonho. Feira de São Cristóvão, o Nordeste carioca!',
+      promoted: true,
+      statusDescription: '3º Lugar (Empatada • Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Bendita Baderna',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Axé das águas',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Chiquinho da Mangueira – Da Vila Olímpica ao Maracanã, uma trajetória de esporte e cidadania',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Com orgulho e muito amor, sou da Silva e sou Delírio sim senhor',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Ciganos e magia, a Imperial te contagia',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'O esplendor do Egito na formação do povo negro',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Mitos, mistérios e magias do oculto e do sagrado',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Dos cantos que encantam ao voo para um lugar mágico',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Samba, suor e cerveja',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Em seus 80 anos, a União de Vaz Lobo se faz raiz, nesta terra que eu consumo para a terra que há de me consumir',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 15,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Eu quero é botar meu bloco na rua...',
+      relegated: true,
+      statusDescription: '15º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2009: [
+    {
+      rank: 1,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'Doces lembranças',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Ontem, hoje e amanhã... Brincando de médico e boneca de trança levam as crianças do futuro a esperança do nosso planeta',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Dos Cucumbis à pequena África ao esplendor do Ziriguidum',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Não há limite para o sonho. Quem ousa vence',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Sob as barbas de Noé, colori de azul e branco a Arca de Vinícius',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Chico Total! Sou Anil e faço carnaval',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Encantos e bruxarias na corte do Rei-Sol',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Usina de samba – praia e carnaval',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Gritos de liberdade',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Do templo da sabedoria ao fórum mundial da educação. A UNIG é a boa semente que germinou neste chão',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'E agora garçom, pode trazer a saideira...',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Amazonas, suas lendas, crenças e festejos',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'Da pré-história ao Carnaval, o Leão conta a sua história',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Imperador sal, tempera e salva nossas vidas',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 15,
+      schoolId: 'unidos_do_sacramento',
+      schoolName: 'Unidos do Sacramento',
+      enredo: 'Se todos fossem iguais a você. Maysa... eternamente, Maysa!',
+      relegated: true,
+      statusDescription: '15º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2008: [
+    {
+      rank: 1,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'A corte do samba e a corte real apresentam o Brasil Colonia',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'A brasilidade rítmica de Ivo Meirelles a encantar o samba de Manguinhos',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'O sertão carioca está em festa, parabéns Cosmos, 60 anos de samba!',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'O Astro Rei, o Sol que ilumina o meu Carnaval',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A corte de Uiara, deusa das águas, vem avisar que o ouro azul pode acabar',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'engenho_da_rainha',
+      schoolName: 'Acadêmicos do Engenho da Rainha',
+      enredo: 'De braços abertos, o Engenho embala a África em berço esplendido',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Domingo de sol na Quinta da Boa Vista',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Delírios e devaneios de sua alteza real D. Maria vai com as outras',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Os suburbanistas',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Pique Novo nos braços do povo',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'As sete vertentes do bem e do mal',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Entre armas e flores, Vandré, o anjo da canção',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Ó abre-alas que o Vaz Lobo vai passar!',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Terra Santa, registros da minha gente',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2007: [
+    {
+      rank: 1,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'Isto aqui, ô ô... É um pouquinho do Brasil, iá iá...',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'África - berço de civilizações',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'A noite dos tambores silenciosos, a explosão de uma raça',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Levando a vida no Arame',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Campanhia Docas, o Cais do Porto através dos tempos',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'A nação azul e branca de Parintins',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Diz no pé, toda a criação da humanidade',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Pré-história de uma festa americana',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Tradições nordestinas - Tem samba na feira',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Uraiti brinda a folia! É carnaval dos carnavais',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Sou Cosmos 100% negro, da Abolição aos dias atuais',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Da floresta amazônica a região banhada por igarapés',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'www.canariosdaslaranjeiras.com.br',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'unidos_do_sacramento',
+      schoolName: 'Unidos do Sacramento',
+      enredo: 'Sacramento exalta o lendário Mano Décio da Viola',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2006: [
+    {
+      rank: 1,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Festa dos deuses afro-brasileiros',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Com trabalho e cultura os afros-descendentes constroem o Brasil',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'O esplendor das maravilhas, Brasil de tudo dá',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Tia Alice e o seu país das maravilhas',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Me engana que eu gosto no circo da vida!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Cosmos faz a festa na Intendente',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Da Corte Real ao Pan. o Rio é Rei',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Santa Marta nas asas da imaginação',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Sou do Morro do Alemão, sou Paraíso de coração',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Portela, partícula do samba a brilhar com a Uraiti na Avenida',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Reflexos do Eldorado',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Madureira bom de samba, bom de bola, história e estória',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_do_sacramento',
+      schoolName: 'Unidos do Sacramento',
+      enredo: 'O prazer do cheiro',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'academicos_da_barra_da_tijuca',
+      schoolName: 'Acadêmicos da Barra da Tijuca',
+      enredo: 'Paz, um grito de liberdade e igualdade para todos',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2005: [
+    {
+      rank: 1,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Abram Alas que Eu Quero Passar. Sou Carnaval Carioca, Sou Unidos de Padre Miguel',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Uma Estrela Imortal - Clara Nunes',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Respeitável Público, o Circo Chegou',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'em_cima_da_hora',
+      schoolName: 'Em Cima da Hora',
+      enredo: 'Mãe Baiana, Signo da Africanidade Carioca',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Na História do Relógio, Tudo tem Hora Certa',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Com a Fina Flor da Malandragem, Cosmos Pede Passagem',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Todo Dia Era Dia de Índio',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Mata para que Te Quero...',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'A Vila Exalta Volta Redonda. Um Sonho Feito de Aço e Ousadia',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Realidade ou Ilusão? O Paraíso Conta a Abolição',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Viajando na Própria História, Manguinhos Revive... E Tá Danado de Bom',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'O Místico, o Sagrado e o Profano... Boêmios Exalta o Folclore Brasileiro',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 13,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Delírio, Previsões e Profecias, com Nostradamus na Folia',
+      relegated: true,
+      statusDescription: '13º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 14,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Brasil Feito a Mão',
+      relegated: true,
+      statusDescription: '14º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2004: [
+    {
+      rank: 1,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'O carnaval ganhou mais vida com a influência africana através do Salgueiro',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Tributo à Neguinho da Beija-Flor - 25 anos de fé e raiz',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'O Gato Conta e Encanta com a Estrela, Renato Lage',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'folioes_de_botafogo',
+      schoolName: 'Foliões de Botafogo',
+      enredo: 'Um conto Tapajó-Madeira, Foliões enfeitando a fauna brasileira',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'A Sabedoria é a Justiça para ser feliz - Xangô',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Cosmos viaja nos sonhos de Ney Roriz sem medo de ser feliz',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Da cana-caiana à purinha...',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'De Zé Pereira ao Rei Momo atual, a Manguinhos reconta a história do carnaval',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'O cruzeiro que traz o real desembarca no carnaval',
+      relegated: true,
+      statusDescription: '9º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 10,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Arlênio Lívio, a Bandeira do Samba',
+      relegated: true,
+      statusDescription: '10º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 11,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Sonhando, Brincando, sou Criança, sou o Samba',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Reciclar com criatividade, é construir com glória',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  2003: [
+    {
+      rank: 1,
+      schoolId: 'praca_da_bandeira',
+      schoolName: 'Independente da Praça da Bandeira',
+      enredo: 'Bio-diversidade com Justiça Ambiental: O Ouro Verde Voltará a Brilhar',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Tem Jangada no Mar, Hoje Tem Arrastão',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Cabral e Salgueiro, Um Centenário de Samba e Alegria!',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Do Iapoque ao Chuí, Yes Sou Mais Brasil!',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Ari Barroso, Mister Samba',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Carrum Novalis, Carnevale, Carnaval. Das Ruas aos Salões... Recordar É Viver!',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'O Brasil e os Seres Fantásticos',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'No Sonho do Carnaval, o Mangue Virou Paraíso e Manguinhos Afirma: O Futuro É Aqui',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Alô, Alô, Carmen Miranda',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Tem Banana na Banda, Tem Gato na Tuba, Estou na Área, Se Me Derrubar É Pênalti',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'A Cor do Pecado',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Um Passeio pela Estação de Ramos, Encantada com a Nobre Imperatriz, Delirando com o Samba Leopoldinense, Um Mergulho no Piscinão',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -1497,7 +2426,16 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2015: 'Grupo de Avaliação 2015 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Vizinha Faladeira (campeã) e Coroado de Jacarepaguá (vice) conquistaram o acesso à quarta divisão. Unidos do Anil e Boi da Ilha do Governador foram rebaixadas ao Grupo E.',
   2014: 'Grupo de Avaliação 2014 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Unidos das Vargens (campeã), Lins Imperial (vice), Unidos de Manguinhos (3ª) e Arrastão de Cascadura (4ª) conquistaram o acesso à quarta divisão. Não houve rebaixamento.',
   2013: 'Grupo de Avaliação 2013 (Quinta Divisão / Série D): 12 escolas desfilaram na Intendente Magalhães. Mocidade Unida do Santa Marta (campeã), Leão de Nova Iguaçu (vice) e Arame de Ricardo (3ª) conquistaram o acesso à quarta divisão.',
-  2012: 'Grupo de Avaliação 2012 (Quinta Divisão / Grupo D): Devido à reorganização dos grupos de acesso, a campeã Unidos de Lucas foi promovida à terceira divisão (Série Prata), de onde estava afastada desde 2008. As escolas classificadas entre o 2º e o 7º lugar — Mocidade Unida da Cidade de Deus, Acadêmicos de Vigário Geral, Acadêmicos do Dendê, Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho e Gato de Bonsucesso — foram promovidas à quarta divisão.'
+  2012: 'Grupo de Avaliação 2012 (Quinta Divisão / Grupo D): Devido à reorganização dos grupos de acesso, a campeã Unidos de Lucas foi promovida à terceira divisão (Série Prata), de onde estava afastada desde 2008. As escolas classificadas entre o 2º e o 7º lugar — Mocidade Unida da Cidade de Deus, Acadêmicos de Vigário Geral, Acadêmicos do Dendê, Acadêmicos do Engenho da Rainha, Corações Unidos do Amarelinho e Gato de Bonsucesso — foram promovidas à quarta divisão.',
+  2011: 'Grupo de Avaliação 2011 (Quinta Divisão / Grupo D): 13 escolas desfilaram na Intendente Magalhães. A campeã Império da Praça Seca conquistou o acesso à quarta divisão. Delírio da Zona Oeste, Imperial de Nova Iguaçu, Mocidade Independente de Inhaúma e Mocidade Unida do Santa Marta foram rebaixadas ao Grupo E.',
+  2010: 'Grupo de Avaliação 2010 (Quinta Divisão / Grupo RJ-3): 15 escolas desfilaram na Intendente Magalhães. Em Cima da Hora (campeã), Unidos da Villa Rica (vice), Favo de Acari e Rosa de Ouro (empatadas em 3º lugar) conquistaram o acesso à quarta divisão. Unidos de Lucas, União de Vaz Lobo e Unidos do Cabral foram rebaixadas ao Grupo E.',
+  2009: 'Grupo de Avaliação 2009 (Quinta Divisão / Grupo RJ-3): 15 escolas desfilaram na Intendente Magalhães. Acadêmicos do Engenho da Rainha (campeã), Unidos da Vila Santa Tereza (vice) e Unidos da Vila Kennedy (3ª) conquistaram o acesso à quarta divisão. Leão de Nova Iguaçu, Arame de Ricardo e Unidos do Sacramento foram rebaixadas ao Grupo E.',
+  2008: 'Grupo de Avaliação 2008 (Quinta Divisão / Grupo D): 14 escolas desfilaram na Intendente Magalhães. Acadêmicos do Sossego (campeã), Unidos de Manguinhos (vice) e Unidos de Cosmos (3ª) conquistaram o acesso à quarta divisão. Unidos da Villa Rica, União de Vaz Lobo e Unidos do Uraiti foram rebaixadas ao Grupo E.',
+  2007: 'Grupo de Avaliação 2007 (Quinta Divisão / Grupo D): 14 escolas desfilaram na Intendente Magalhães. Corações Unidos do Amarelinho (campeã) e Unidos do Anil (vice) conquistaram o acesso à quarta divisão. Paraíso da Alvorada, Canários das Laranjeiras e Unidos do Sacramento foram rebaixadas ao Grupo E.',
+  2006: 'Grupo de Avaliação 2006 (Quinta Divisão / Grupo D): 14 escolas desfilaram na Intendente Magalhães. Em Cima da Hora (campeã) e Acadêmicos do Dendê (vice) conquistaram o acesso à quarta divisão. Acadêmicos da Barra da Tijuca foi rebaixada ao Grupo E.',
+  2005: 'Grupo de Avaliação 2005 (Quinta Divisão / Grupo D): 14 escolas desfilaram na Intendente Magalhães. Unidos de Padre Miguel (campeã), Sereno de Campo Grande (vice) e Acadêmicos de Vigário Geral (3ª) conquistaram o acesso à quarta divisão. Boêmios de Inhaúma, Delírio da Zona Oeste e Mocidade Unida da Cidade de Deus foram rebaixadas ao Grupo E.',
+  2004: 'Grupo de Avaliação 2004 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã), Unidos do Cabral (vice), Gato de Bonsucesso (3ª) e Foliões de Botafogo (4ª) conquistaram o acesso à quarta divisão. Acadêmicos do Dendê, Acadêmicos de Vigário Geral, Mocidade Independente de Inhaúma e Imperial de Nova Iguaçu foram rebaixadas ao Grupo E.',
+  2003: 'Grupo de Avaliação 2003 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Independente da Praça da Bandeira (campeã) e Arrastão de Cascadura (vice-campeã) conquistaram o acesso à quarta divisão. Unidos da Vila Santa Tereza e Delírio da Zona Oeste foram rebaixadas ao Grupo E.'
 };
 
 /**

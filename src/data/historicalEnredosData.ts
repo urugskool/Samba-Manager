@@ -1843,7 +1843,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     coracoes_unidos_do_amarelinho: 'A vida é um jogo. E no jogo da vida eu sou o Rei!',
     flor_da_mina: 'Brasil coração de todos. Viva o povo brasileiro!',
     flor_da_mina_do_andarai: 'Brasil coração de todos. Viva o povo brasileiro!',
-    vizinha_faladeira: 'Vizinha Faladeira dá as cartas'
+    vizinha_faladeira: 'Vizinha Faladeira dá as cartas',
+    // Grupo de Avaliação (5ª divisão) 2011
+    imperio_da_praca_seca: 'A benção minha madrinha: Império Serrano',
+    praca_seca: 'A benção minha madrinha: Império Serrano',
+    mocidade_cidade_de_deus: 'África Carioca, o samba, a favela e o cotidiano',
+    mocidade_unida_da_cidade_de_deus: 'África Carioca, o samba, a favela e o cotidiano',
+    academicos_do_dende: 'Saideira, uma paixão nacional',
+    unidos_de_manguinhos: 'Carnaval, folia, Manguinhos, eterna magia',
+    vigario_geral: 'Amor, um sentimento universal',
+    academicos_de_vigario_geral: 'Amor, um sentimento universal',
+    leao_de_nova_iguacu: 'Nas garras do Leão? Os sentidos da emoção',
+    unidos_de_cosmos: 'No Reino das Águas de Monteiro Lobato brota o ouro negro do pré-sal, Cosmos desvenda a história do petróleo nacional',
+    unidos_anil: 'Sonhos',
+    gato_de_bonsucesso: 'Desejos',
+    delirio_da_zona_oeste: 'Viajando na cidade de Nilópolis, delirando com a Beija-Flor. Um tributo à família David',
+    imperial_de_nova_iguacu: 'América, paraíso abençoado por Deus e cobiçada por todos',
+    mocidade_de_inhauma: 'Nem só de prata, nem só de ouro. Inhaúma revela seu tesouro',
+    santa_marta: 'Botafogo na folia, Santa Marta mais um ano de alegria!',
+    mocidade_unida_do_santa_marta: 'Botafogo na folia, Santa Marta mais um ano de alegria!'
   },
   2010: {
     // Grupo Especial 2010
@@ -1946,7 +1964,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_do_engenho_da_rainha: 'Na calada da noite',
     unidos_de_cosmos: 'De pé no chão também se aprende a ler, Cosmo conta essa história popular',
     academicos_do_dende: 'O nascimento de uma estrela. De Niterói para a história, de Deixa Falar a Estácio de Sá, Ismael Silva, sua vida o Dendê contará!',
-    unidos_de_manguinhos: 'Manguinhos, sagrado e profano Unidos no folclore brasileiro'
+    unidos_de_manguinhos: 'Manguinhos, sagrado e profano Unidos no folclore brasileiro',
+    // Grupo de Avaliação (5ª divisão) 2010
+    em_cima_da_hora: '50 anos de história, assim conta minha senhora, Em Cima da Hora',
+    villa_rica: 'As grandes conquistas da humanidade',
+    unidos_da_villa_rica: 'As grandes conquistas da humanidade',
+    favo_de_acari: 'Em verde, rosa e ouro dou um grito: sou negro, sou raça e sou raiz!',
+    coracoes_unidos_do_favo_de_acari: 'Em verde, rosa e ouro dou um grito: sou negro, sou raça e sou raiz!',
+    rosa_de_ouro: 'Da ousadia dos migrantes à construção de um sonho. Feira de São Cristóvão, o Nordeste carioca!',
+    gato_de_bonsucesso: 'Bendita Baderna',
+    santa_marta: 'Axé das águas',
+    mocidade_unida_do_santa_marta: 'Axé das águas',
+    mocidade_cidade_de_deus: 'Chiquinho da Mangueira – Da Vila Olímpica ao Maracanã, uma trajetória de esporte e cidadania',
+    mocidade_unida_da_cidade_de_deus: 'Chiquinho da Mangueira – Da Vila Olímpica ao Maracanã, uma trajetória de esporte e cidadania',
+    delirio_da_zona_oeste: 'Com orgulho e muito amor, sou da Silva e sou Delírio sim senhor',
+    imperial_de_nova_iguacu: 'Ciganos e magia, a Imperial te contagia',
+    unidos_anil: 'O esplendor do Egito na formação do povo negro',
+    vigario_geral: 'Mitos, mistérios e magias do oculto e do sagrado',
+    academicos_de_vigario_geral: 'Mitos, mistérios e magias do oculto e do sagrado',
+    mocidade_de_inhauma: 'Dos cantos que encantam ao voo para um lugar mágico',
+    unidos_de_lucas: 'Samba, suor e cerveja',
+    uniao_vaz_lobo: 'Em seus 80 anos, a União de Vaz Lobo se faz raiz, nesta terra que eu consumo para a terra que há de me consumir',
+    unidos_do_cabral: 'Eu quero é botar meu bloco na rua...'
   },
   2009: {
     // Grupo Especial 2009
@@ -2046,7 +2085,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_lucas: 'Men sana in corpore sano - Reciclando a consciência para um mundo melhor',
     unidos_do_cabral: 'É o fim da picada, uma questão nacional',
     vigario_geral: 'Água, fonte de vida. Um grito de alerta ao patrimônio da Terra',
-    academicos_de_vigario_geral: 'Água, fonte de vida. Um grito de alerta ao patrimônio da Terra'
+    academicos_de_vigario_geral: 'Água, fonte de vida. Um grito de alerta ao patrimônio da Terra',
+    // Grupo de Avaliação (5ª divisão) 2009
+    engenho_da_rainha: 'Doces lembranças',
+    academicos_do_engenho_da_rainha: 'Doces lembranças',
+    vila_santa_tereza: 'Ontem, hoje e amanhã... Brincando de médico e boneca de trança levam as crianças do futuro a esperança do nosso planeta',
+    unidos_da_vila_santa_tereza: 'Ontem, hoje e amanhã... Brincando de médico e boneca de trança levam as crianças do futuro a esperança do nosso planeta',
+    unidos_da_vila_kennedy: 'Dos Cucumbis à pequena África ao esplendor do Ziriguidum',
+    vila_kennedy: 'Dos Cucumbis à pequena África ao esplendor do Ziriguidum',
+    rosa_de_ouro: 'Não há limite para o sonho. Quem ousa vence',
+    em_cima_da_hora: 'Sob as barbas de Noé, colori de azul e branco a Arca de Vinícius',
+    unidos_anil: 'Chico Total! Sou Anil e faço carnaval',
+    gato_de_bonsucesso: 'Encantos e bruxarias na corte do Rei-Sol',
+    mocidade_cidade_de_deus: 'Usina de samba – praia e carnaval',
+    mocidade_unida_da_cidade_de_deus: 'Usina de samba – praia e carnaval',
+    mocidade_de_inhauma: 'Gritos de liberdade',
+    imperial_de_nova_iguacu: 'Do templo da sabedoria ao fórum mundial da educação. A UNIG é a boa semente que germinou neste chão',
+    delirio_da_zona_oeste: 'E agora garçom, pode trazer a saideira...',
+    santa_marta: 'Amazonas, suas lendas, crenças e festejos',
+    mocidade_unida_do_santa_marta: 'Amazonas, suas lendas, crenças e festejos',
+    leao_de_nova_iguacu: 'Da pré-história ao Carnaval, o Leão conta a sua história',
+    arame_de_ricardo: 'Imperador sal, tempera e salva nossas vidas',
+    unidos_do_sacramento: 'Se todos fossem iguais a você. Maysa... eternamente, Maysa!'
   },
   2008: {
     // Grupo Especial 2008
@@ -2147,7 +2207,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     em_cima_da_hora: 'Entre pulgas e piolhos... Assim levaram nossos tesouros',
     leao_de_nova_iguacu: 'O que é que a Ciata tem',
     unidos_anil: '200 anos - A chegada da Família Real Portuguesa no Rio virou Carnaval',
-    unidos_do_anil: '200 anos - A chegada da Família Real Portuguesa no Rio virou Carnaval'
+    unidos_do_anil: '200 anos - A chegada da Família Real Portuguesa no Rio virou Carnaval',
+    // Grupo de Avaliação (5ª divisão) 2008
+    academicos_do_sossego: 'A corte do samba e a corte real apresentam o Brasil Colonia',
+    sossego: 'A corte do samba e a corte real apresentam o Brasil Colonia',
+    unidos_de_manguinhos: 'A brasilidade rítmica de Ivo Meirelles a encantar o samba de Manguinhos',
+    unidos_de_cosmos: 'O sertão carioca está em festa, parabéns Cosmos, 60 anos de samba!',
+    mocidade_de_inhauma: 'O Astro Rei, o Sol que ilumina o meu Carnaval',
+    unidos_da_vila_kennedy: 'A corte de Uiara, deusa das águas, vem avisar que o ouro azul pode acabar',
+    vila_kennedy: 'A corte de Uiara, deusa das águas, vem avisar que o ouro azul pode acabar',
+    engenho_da_rainha: 'De braços abertos, o Engenho embala a África em berço esplendido',
+    academicos_do_engenho_da_rainha: 'De braços abertos, o Engenho embala a África em berço esplendido',
+    santa_marta: 'Domingo de sol na Quinta da Boa Vista',
+    mocidade_unida_do_santa_marta: 'Domingo de sol na Quinta da Boa Vista',
+    gato_de_bonsucesso: 'Delírios e devaneios de sua alteza real D. Maria vai com as outras',
+    vila_santa_tereza: 'Os suburbanistas',
+    unidos_da_vila_santa_tereza: 'Os suburbanistas',
+    arame_de_ricardo: 'Pique Novo nos braços do povo',
+    rosa_de_ouro: 'As sete vertentes do bem e do mal',
+    villa_rica: 'Entre armas e flores, Vandré, o anjo da canção',
+    unidos_da_villa_rica: 'Entre armas e flores, Vandré, o anjo da canção',
+    uniao_vaz_lobo: 'Ó abre-alas que o Vaz Lobo vai passar!',
+    unidos_do_uraiti: 'Terra Santa, registros da minha gente'
   },
   2007: {
     // Grupo Especial 2007
@@ -2248,7 +2329,27 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_do_engenho_da_rainha: 'Ganga-Zumba, Raiz da Liberdade',
     villa_rica: 'Carukango',
     unidos_da_villa_rica: 'Carukango',
-    gato_de_bonsucesso: 'No milagre do povo brasileiro, a esperança é a última que morre'
+    gato_de_bonsucesso: 'No milagre do povo brasileiro, a esperança é a última que morre',
+    // Grupo de Avaliação (5ª divisão) 2007
+    amarelinho: 'Isto aqui, ô ô... É um pouquinho do Brasil, iá iá...',
+    coracoes_unidos_do_amarelinho: 'Isto aqui, ô ô... É um pouquinho do Brasil, iá iá...',
+    unidos_anil: 'África - berço de civilizações',
+    unidos_do_anil: 'África - berço de civilizações',
+    uniao_vaz_lobo: 'A noite dos tambores silenciosos, a explosão de uma raça',
+    arame_de_ricardo: 'Levando a vida no Arame',
+    unidos_da_vila_kennedy: 'Campanhia Docas, o Cais do Porto através dos tempos',
+    vila_kennedy: 'Campanhia Docas, o Cais do Porto através dos tempos',
+    academicos_do_sossego: 'A nação azul e branca de Parintins',
+    sossego: 'A nação azul e branca de Parintins',
+    rosa_de_ouro: 'Diz no pé, toda a criação da humanidade',
+    unidos_de_manguinhos: 'Pré-história de uma festa americana',
+    santa_marta: 'Tradições nordestinas - Tem samba na feira',
+    mocidade_unida_do_santa_marta: 'Tradições nordestinas - Tem samba na feira',
+    unidos_do_uraiti: 'Uraiti brinda a folia! É carnaval dos carnavais',
+    unidos_de_cosmos: 'Sou Cosmos 100% negro, da Abolição aos dias atuais',
+    paraiso_da_alvorada: 'Da floresta amazônica a região banhada por igarapés',
+    canarios_laranjeiras: 'www.canariosdaslaranjeiras.com.br',
+    unidos_do_sacramento: 'Sacramento exalta o lendário Mano Décio da Viola'
   },
   2006: {
     vila_isabel: 'Soy loco por ti América: a Vila canta a latinidade',
@@ -2347,7 +2448,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arrastao_de_cascadura: 'Dudu Alabukun do Arrastão Visita a Terra dos Yorubás',
     canarios_laranjeiras: 'Bahia de Caribé',
     canarios: 'Bahia de Caribé',
-    canarios_das_laranjeiras: 'Bahia de Caribé'
+    canarios_das_laranjeiras: 'Bahia de Caribé',
+    // Grupo de Avaliação (5ª divisão) 2006
+    em_cima_da_hora: 'Festa dos deuses afro-brasileiros',
+    academicos_do_dende: 'Com trabalho e cultura os afros-descendentes constroem o Brasil',
+    arame_de_ricardo: 'O esplendor das maravilhas, Brasil de tudo dá',
+    unidos_de_manguinhos: 'Tia Alice e o seu país das maravilhas',
+    academicos_do_sossego: 'Me engana que eu gosto no circo da vida!',
+    sossego: 'Me engana que eu gosto no circo da vida!',
+    unidos_de_cosmos: 'Cosmos faz a festa na Intendente',
+    unidos_da_vila_kennedy: 'Da Corte Real ao Pan. o Rio é Rei',
+    vila_kennedy: 'Da Corte Real ao Pan. o Rio é Rei',
+    santa_marta: 'Santa Marta nas asas da imaginação',
+    mocidade_unida_do_santa_marta: 'Santa Marta nas asas da imaginação',
+    paraiso_da_alvorada: 'Sou do Morro do Alemão, sou Paraíso de coração',
+    unidos_do_uraiti: 'Portela, partícula do samba a brilhar com a Uraiti na Avenida',
+    unidos_anil: 'Reflexos do Eldorado',
+    unidos_do_anil: 'Reflexos do Eldorado',
+    uniao_vaz_lobo: 'Madureira bom de samba, bom de bola, história e estória',
+    unidos_do_sacramento: 'O prazer do cheiro',
+    academicos_da_barra_da_tijuca: 'Paz, um grito de liberdade e igualdade para todos'
   },
   2005: {
     beija_flor: 'O Vento Corta as Terras dos Pampas. Em Nome do Pai, do Filho e do Espírito Guarani, Sete Povos na Fé e na Dor... Sete Missões de Amor',
@@ -2444,7 +2564,30 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_anil: 'Vila Isabel, berço do samba',
     unidos_do_anil: 'Vila Isabel, berço do samba',
     academicos_da_barra_da_tijuca: 'A revolta de Netuno contra a poluição das águas',
-    unidos_do_sacramento: 'Do barro ao jarro, uma história feita à mão'
+    unidos_do_sacramento: 'Do barro ao jarro, uma história feita à mão',
+    // Grupo de Avaliação (5ª divisão) 2005
+    unidos_padre_miguel: 'Abram Alas que Eu Quero Passar. Sou Carnaval Carioca, Sou Unidos de Padre Miguel',
+    padre_miguel: 'Abram Alas que Eu Quero Passar. Sou Carnaval Carioca, Sou Unidos de Padre Miguel',
+    sereno_campo_grande: 'Uma Estrela Imortal - Clara Nunes',
+    sereno_de_campo_grande: 'Uma Estrela Imortal - Clara Nunes',
+    sereno: 'Uma Estrela Imortal - Clara Nunes',
+    vigario_geral: 'Respeitável Público, o Circo Chegou',
+    academicos_de_vigario_geral: 'Respeitável Público, o Circo Chegou',
+    em_cima_da_hora: 'Mãe Baiana, Signo da Africanidade Carioca',
+    academicos_do_dende: 'Na História do Relógio, Tudo tem Hora Certa',
+    unidos_de_cosmos: 'Com a Fina Flor da Malandragem, Cosmos Pede Passagem',
+    santa_marta: 'Todo Dia Era Dia de Índio',
+    mocidade_unida_do_santa_marta: 'Todo Dia Era Dia de Índio',
+    academicos_do_sossego: 'Mata para que Te Quero...',
+    sossego: 'Mata para que Te Quero...',
+    unidos_da_vila_kennedy: 'A Vila Exalta Volta Redonda. Um Sonho Feito de Aço e Ousadia',
+    vila_kennedy: 'A Vila Exalta Volta Redonda. Um Sonho Feito de Aço e Ousadia',
+    paraiso_da_alvorada: 'Realidade ou Ilusão? O Paraíso Conta a Abolição',
+    unidos_de_manguinhos: 'Viajando na Própria História, Manguinhos Revive... E Tá Danado de Bom',
+    boemios_de_inhauma: 'O Místico, o Sagrado e o Profano... Boêmios Exalta o Folclore Brasileiro',
+    delirio_da_zona_oeste: 'Delírio, Previsões e Profecias, com Nostradamus na Folia',
+    mocidade_cidade_de_deus: 'Brasil Feito a Mão',
+    mocidade_unida_da_cidade_de_deus: 'Brasil Feito a Mão'
   },
   2004: {
     beija_flor: 'Manõa, Manaus, Amazônia, Terra Santa: Alimenta o Corpo, Equilibra a Alma e Transmite a Paz',
@@ -2540,7 +2683,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_kennedy: 'Que rei sou eu?',
     academicos_do_sossego: 'Hoje é Dia de Feijão',
     sossego: 'Hoje é Dia de Feijão',
-    em_cima_da_hora: 'Uai, nós somos brasileiros'
+    em_cima_da_hora: 'Uai, nós somos brasileiros',
+    // Grupo de Avaliação (5ª divisão) 2004
+    flor_da_mina: 'O carnaval ganhou mais vida com a influência africana através do Salgueiro',
+    flor_da_mina_do_andarai: 'O carnaval ganhou mais vida com a influência africana através do Salgueiro',
+    unidos_do_cabral: 'Tributo à Neguinho da Beija-Flor - 25 anos de fé e raiz',
+    gato_de_bonsucesso: 'O Gato Conta e Encanta com a Estrela, Renato Lage',
+    folioes_de_botafogo: 'Um conto Tapajó-Madeira, Foliões enfeitando a fauna brasileira',
+    boemios_de_inhauma: 'A Sabedoria é a Justiça para ser feliz - Xangô',
+    unidos_de_cosmos: 'Cosmos viaja nos sonhos de Ney Roriz sem medo de ser feliz',
+    sereno_campo_grande: 'Da cana-caiana à purinha...',
+    sereno_de_campo_grande: 'Da cana-caiana à purinha...',
+    sereno: 'Da cana-caiana à purinha...',
+    unidos_de_manguinhos: 'De Zé Pereira ao Rei Momo atual, a Manguinhos reconta a história do carnaval',
+    academicos_do_dende: 'O cruzeiro que traz o real desembarca no carnaval',
+    vigario_geral: 'Arlênio Lívio, a Bandeira do Samba',
+    academicos_de_vigario_geral: 'Arlênio Lívio, a Bandeira do Samba',
+    mocidade_de_inhauma: 'Sonhando, Brincando, sou Criança, sou o Samba',
+    imperial_de_nova_iguacu: 'Reciclar com criatividade, é construir com glória'
   },
   2003: {
     beija_flor: 'O Povo conta a sua história: saco vazio não para em pé, a mão que faz a guerra, faz a paz',
@@ -2638,7 +2798,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     folioes_de_botafogo: 'Elza Soares - Zumbi do morro e do samba',
     folioes: 'Elza Soares - Zumbi do morro e do samba',
     mocidade_de_inhauma: 'Ilê Saim à nação malê',
-    mocidade_independente_de_inhauma: 'Ilê Saim à nação malê'
+    mocidade_independente_de_inhauma: 'Ilê Saim à nação malê',
+    // Grupo de Avaliação (5ª divisão) 2003
+    praca_da_bandeira: 'Bio-diversidade com Justiça Ambiental: O Ouro Verde Voltará a Brilhar',
+    independente_da_praca_da_bandeira: 'Bio-diversidade com Justiça Ambiental: O Ouro Verde Voltará a Brilhar',
+    arrastao_cascadura: 'Tem Jangada no Mar, Hoje Tem Arrastão',
+    arrastao_de_cascadura: 'Tem Jangada no Mar, Hoje Tem Arrastão',
+    unidos_do_cabral: 'Cabral e Salgueiro, Um Centenário de Samba e Alegria!',
+    boemios_de_inhauma: 'Do Iapoque ao Chuí, Yes Sou Mais Brasil!',
+    vigario_geral: 'Ari Barroso, Mister Samba',
+    academicos_de_vigario_geral: 'Ari Barroso, Mister Samba',
+    sereno_campo_grande: 'Carrum Novalis, Carnevale, Carnaval. Das Ruas aos Salões... Recordar É Viver!',
+    sereno_de_campo_grande: 'Carrum Novalis, Carnevale, Carnaval. Das Ruas aos Salões... Recordar É Viver!',
+    sereno: 'Carrum Novalis, Carnevale, Carnaval. Das Ruas aos Salões... Recordar É Viver!',
+    academicos_do_dende: 'O Brasil e os Seres Fantásticos',
+    unidos_de_manguinhos: 'No Sonho do Carnaval, o Mangue Virou Paraíso e Manguinhos Afirma: O Futuro É Aqui',
+    imperial_de_nova_iguacu: 'Alô, Alô, Carmen Miranda',
+    gato_de_bonsucesso: 'Tem Banana na Banda, Tem Gato na Tuba, Estou na Área, Se Me Derrubar É Pênalti',
+    vila_santa_tereza: 'A Cor do Pecado',
+    unidos_da_vila_santa_tereza: 'A Cor do Pecado',
+    delirio_da_zona_oeste: 'Um Passeio pela Estação de Ramos, Encantada com a Nobre Imperatriz, Delirando com o Samba Leopoldinense, Um Mergulho no Piscinão'
   },
   2002: {
     mangueira: 'Brazil com Z é pra cabra da peste, Brasil com S é nação do Nordeste',
@@ -7817,6 +7996,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'matriz_de_sao_joao' || id.includes('matriz_de_sao_joao')) return 'matriz_de_sao_joao';
     if (id === 'imperio_da_zona_oeste' || id.includes('imperio_da_zona_oeste')) return 'imperio_da_zona_oeste';
     if (id === 'tradicao_barreirense' || id.includes('barreirense')) return 'tradicao_barreirense';
+    if (id === 'paraiso_da_alvorada' || id.includes('alvorada')) return 'paraiso_da_alvorada';
     return id;
   }
   if (!rawName) return '';
@@ -8130,6 +8310,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('insulana')) return 'nacao_insulana';
   if (n.includes('matriz de são joão') || n.includes('matriz de sao joao')) return 'matriz_de_sao_joao';
   if (n.includes('império da zona oeste') || n.includes('imperio da zona oeste')) return 'imperio_da_zona_oeste';
+  if (n.includes('alvorada')) return 'paraiso_da_alvorada';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }
