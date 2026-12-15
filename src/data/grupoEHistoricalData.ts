@@ -790,6 +790,70 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Uraiti, Contando e Cantando',
       statusDescription: '8º Lugar'
     }
+  ],
+  2009: [
+    {
+      rank: 1,
+      schoolId: 'favo_de_acari',
+      schoolName: 'Favo de Acari',
+      enredo: 'Uma viagem a um lugar onde a magia se transforma em fantasia',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo Rio de Janeiro 3 • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Villa Rica de janeiro a janeiro festeja o calendário brasileiro',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo Rio de Janeiro 3 • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Ao cair da noite, a Vaz Lobo traz trabalho',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo Rio de Janeiro 3 • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Os verdadeiros donos da terra chamada Brasil e seus descobridores',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Nilópolis, a saga dos imigrantes',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Samba, praia e futebol. Sorria você está no Rio de Janeiro!',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Ginga, a rainha quilombola',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Lendas e segredos do menino príncipe dos rios e matas - Logun Edé',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -813,7 +877,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2013: 'Carnaval de 2013: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
   2012: 'Grupo E 2012 (Sexta Divisão): 11 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso, a campeã Boca de Siri (atual Siri de Ramos) foi promovida diretamente ao Grupo C (4ª Divisão), enquanto as escolas classificadas do 2º ao 6º lugar — Chatuba de Mesquita, Mocidade Unida do Santa Marta, Matriz de São João de Meriti, Arame de Ricardo e Mocidade Independente de Inhaúma — foram promovidas ao Grupo D (5ª Divisão).',
   2011: 'Grupo E 2011 (Sexta Divisão): 12 escolas desfilaram na Intendente Magalhães. A campeã Unidos de Lucas conquistou o acesso à quinta divisão (Grupo D), enquanto a Matriz de São João de Meriti ficou com o vice-campeonato.',
-  2010: 'Grupo E 2010 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Leão de Nova Iguaçu (campeã) e Império da Praça Seca (vice-campeã) conquistaram o acesso à quinta divisão.'
+  2010: 'Grupo E 2010 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Leão de Nova Iguaçu (campeã) e Império da Praça Seca (vice-campeã) conquistaram o acesso à quinta divisão.',
+  2009: 'Grupo E 2009 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Favo de Acari (campeã), Unidos da Villa Rica (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão.'
 };
 
 /**

@@ -2238,7 +2238,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_unida_do_santa_marta: 'Amazonas, suas lendas, crenças e festejos',
     leao_de_nova_iguacu: 'Da pré-história ao Carnaval, o Leão conta a sua história',
     arame_de_ricardo: 'Imperador sal, tempera e salva nossas vidas',
-    unidos_do_sacramento: 'Se todos fossem iguais a você. Maysa... eternamente, Maysa!'
+    unidos_do_sacramento: 'Se todos fossem iguais a você. Maysa... eternamente, Maysa!',
+    // Grupo E (6ª divisão) 2009
+    favo_de_acari: 'Uma viagem a um lugar onde a magia se transforma em fantasia',
+    coracoes_unidos_do_favo_de_acari: 'Uma viagem a um lugar onde a magia se transforma em fantasia',
+    villa_rica: 'Villa Rica de janeiro a janeiro festeja o calendário brasileiro',
+    unidos_da_villa_rica: 'Villa Rica de janeiro a janeiro festeja o calendário brasileiro',
+    uniao_vaz_lobo: 'Ao cair da noite, a Vaz Lobo traz trabalho',
+    paraiso_da_alvorada: 'Os verdadeiros donos da terra chamada Brasil e seus descobridores',
+    infantes_da_piedade: 'Nilópolis, a saga dos imigrantes',
+    boemios_de_inhauma: 'Samba, praia e futebol. Sorria você está no Rio de Janeiro!',
+    unidos_do_uraiti: 'Ginga, a rainha quilombola',
+    uniao_de_guaratiba: 'Lendas e segredos do menino príncipe dos rios e matas - Logun Edé'
   },
   2008: {
     // Grupo Especial 2008
