@@ -854,6 +854,72 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Lendas e segredos do menino príncipe dos rios e matas - Logun Edé',
       statusDescription: '8º Lugar'
     }
+  ],
+  2008: [
+    {
+      rank: 1,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'A viagem fantástica de Ogum Guerreiro ao inebriante universo da cerveja',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Cartola, 100 anos de história',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Yeye Omon Ejá e a fé que deságua no mar',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_do_sacramento',
+      schoolName: 'Unidos do Sacramento',
+      enredo: 'Por ser um dia de sábado',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Exaltação - Vida e glória de Xangô da Mangueira',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Só deixo o meu Cariri, no último pau-de-arara - Luiz Gonzaga',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Mãe Terra - O índio, o branco e o negro. A saga em busca do pote de ouro. Primaverou!',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'O Negro na História do Brasil',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -878,7 +944,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2012: 'Grupo E 2012 (Sexta Divisão): 11 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso, a campeã Boca de Siri (atual Siri de Ramos) foi promovida diretamente ao Grupo C (4ª Divisão), enquanto as escolas classificadas do 2º ao 6º lugar — Chatuba de Mesquita, Mocidade Unida do Santa Marta, Matriz de São João de Meriti, Arame de Ricardo e Mocidade Independente de Inhaúma — foram promovidas ao Grupo D (5ª Divisão).',
   2011: 'Grupo E 2011 (Sexta Divisão): 12 escolas desfilaram na Intendente Magalhães. A campeã Unidos de Lucas conquistou o acesso à quinta divisão (Grupo D), enquanto a Matriz de São João de Meriti ficou com o vice-campeonato.',
   2010: 'Grupo E 2010 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Leão de Nova Iguaçu (campeã) e Império da Praça Seca (vice-campeã) conquistaram o acesso à quinta divisão.',
-  2009: 'Grupo E 2009 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Favo de Acari (campeã), Unidos da Villa Rica (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão.'
+  2009: 'Grupo E 2009 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Favo de Acari (campeã), Unidos da Villa Rica (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão.',
+  2008: 'Grupo E 2008 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Imperial de Nova Iguaçu (campeã), Mocidade Unida da Cidade de Deus (vice-campeã), Delírio da Zona Oeste (3ª) e Unidos do Sacramento (4ª) conquistaram o acesso à quinta divisão.'
 };
 
 /**

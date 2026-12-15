@@ -2371,7 +2371,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     villa_rica: 'Entre armas e flores, Vandré, o anjo da canção',
     unidos_da_villa_rica: 'Entre armas e flores, Vandré, o anjo da canção',
     uniao_vaz_lobo: 'Ó abre-alas que o Vaz Lobo vai passar!',
-    unidos_do_uraiti: 'Terra Santa, registros da minha gente'
+    unidos_do_uraiti: 'Terra Santa, registros da minha gente',
+    // Grupo E (6ª divisão) 2008
+    imperial_de_nova_iguacu: 'A viagem fantástica de Ogum Guerreiro ao inebriante universo da cerveja',
+    mocidade_cidade_de_deus: 'Cartola, 100 anos de história',
+    mocidade_unida_da_cidade_de_deus: 'Cartola, 100 anos de história',
+    delirio_da_zona_oeste: 'Yeye Omon Ejá e a fé que deságua no mar',
+    unidos_do_sacramento: 'Por ser um dia de sábado',
+    infantes_da_piedade: 'Exaltação - Vida e glória de Xangô da Mangueira',
+    paraiso_da_alvorada: 'Só deixo o meu Cariri, no último pau-de-arara - Luiz Gonzaga',
+    boemios_de_inhauma: 'Mãe Terra - O índio, o branco e o negro. A saga em busca do pote de ouro. Primaverou!',
+    canarios_laranjeiras: 'O Negro na História do Brasil',
+    canarios_das_laranjeiras: 'O Negro na História do Brasil'
   },
   2007: {
     // Grupo Especial 2007
