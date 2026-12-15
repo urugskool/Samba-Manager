@@ -2503,7 +2503,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_cosmos: 'Sou Cosmos 100% negro, da Abolição aos dias atuais',
     paraiso_da_alvorada: 'Da floresta amazônica a região banhada por igarapés',
     canarios_laranjeiras: 'www.canariosdaslaranjeiras.com.br',
-    unidos_do_sacramento: 'Sacramento exalta o lendário Mano Décio da Viola'
+    unidos_do_sacramento: 'Sacramento exalta o lendário Mano Décio da Viola',
+    // Grupo E (6ª divisão) 2007
+    mocidade_de_inhauma: 'A Negritude Está em Festa! Um Rei Negro É Coroado no Quilombo da Mocidade',
+    mocidade_independente_de_inhauma: 'A Negritude Está em Festa! Um Rei Negro É Coroado no Quilombo da Mocidade',
+    vila_santa_tereza: '50 Anos de Glórias, a Vila Canta e Conta a Sua História',
+    unidos_da_vila_santa_tereza: '50 Anos de Glórias, a Vila Canta e Conta a Sua História',
+    infantes_da_piedade: 'Êta Cafezinho Bom!',
+    boemios_de_inhauma: 'Estácio de Sá - Da Fundação da Cidade à Universidade do Samba, Formando a Comunidade',
+    delirio_da_zona_oeste: 'A Delírio Canta e Encanta com o Canto das Três Raças Brasileiras',
+    mocidade_cidade_de_deus: 'Reis dos Reis',
+    mocidade_unida_da_cidade_de_deus: 'Reis dos Reis',
+    imperial_de_nova_iguacu: 'Alô Doçura! Imperial Conta e Canta e Brinca Primeiro Aniversário'
   },
   2006: {
     vila_isabel: 'Soy loco por ti América: a Vila canta a latinidade',
