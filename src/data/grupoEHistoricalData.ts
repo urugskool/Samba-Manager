@@ -549,6 +549,97 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Samba é Nosso Conta a Diáspora no Brasil - A Criação do Candomblé',
       statusDescription: '9º Lugar'
     }
+  ],
+  2012: [
+    {
+      rank: 1,
+      schoolId: 'siri_de_ramos',
+      schoolName: 'Boca de Siri (Siri de Ramos)',
+      enredo: 'Personalidade Mulher',
+      promoted: true,
+      promotedToDivision: 'bronze',
+      statusDescription: 'Campeã (Promovida ao Grupo C • 4ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Seja Lenda ou Seja História, se Você Contar Eu Acredito',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'A Arte de se Expressar Através da Arte',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'matriz_de_sao_joao',
+      schoolName: 'Matriz de São João de Meriti',
+      enredo: 'Cor É Luz! Cor É Magia! Cor que Ilumina a Vida',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Com Prazer... Hiram Araújo!',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '5º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 6,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'O Filho do Imperador, Jorginho de Todos os Sambas',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '6º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Não Há Luar como Este do Sertão',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Da Coroa da Criação À Um Grito de Liberdade!',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'De Fato Nilopolitana',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Zona Oeste no Delírio das Lendas e Mitos da Mágica Amazônia',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Sou da Terra, Sou do Reino, Sou Canários de Laranjeiras!',
+      statusDescription: '11º Lugar'
+    }
   ]
 };
 
@@ -569,7 +660,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2016: 'Grupo E 2016 (Sexta Divisão): 14 escolas desfilaram na Intendente Magalhães. Nação Insulana (campeã) e Tupy de Brás de Pina (vice-campeã) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2015: 'Grupo E 2015 (Sexta Divisão • Retorno após hiato em 2013–2014): 9 escolas desfilaram na Intendente Magalhães. Império da Uva (campeã) e Alegria do Vilar (vice-campeã) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2014: 'Carnaval de 2014: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
-  2013: 'Carnaval de 2013: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.'
+  2013: 'Carnaval de 2013: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
+  2012: 'Grupo E 2012 (Sexta Divisão): 11 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso, a campeã Boca de Siri (atual Siri de Ramos) foi promovida diretamente ao Grupo C (4ª Divisão), enquanto as escolas classificadas do 2º ao 6º lugar — Chatuba de Mesquita, Mocidade Unida do Santa Marta, Matriz de São João de Meriti, Arame de Ricardo e Mocidade Independente de Inhaúma — foram promovidas ao Grupo D (5ª Divisão).'
 };
 
 /**

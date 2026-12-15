@@ -1824,7 +1824,25 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_anil: 'O Poder do Guaraná',
     unidos_de_manguinhos: 'Manguinhos Canta: Mulheres Mangueirenses, Orgulho da Comunidade, Orgulho da Nação...',
     vizinha_faladeira: 'A Essência da Vida...O Progresso Social Sob a Liberdade e a Igualdade',
-    flor_da_mina: 'Eternamente, Tia Zica da Mangueira'
+    flor_da_mina: 'Eternamente, Tia Zica da Mangueira',
+    // Grupo E (6ª divisão) 2012
+    siri_de_ramos: 'Personalidade Mulher',
+    boca_de_siri: 'Personalidade Mulher',
+    chatuba: 'Seja Lenda ou Seja História, se Você Contar Eu Acredito',
+    chatuba_de_mesquita: 'Seja Lenda ou Seja História, se Você Contar Eu Acredito',
+    santa_marta: 'A Arte de se Expressar Através da Arte',
+    mocidade_unida_do_santa_marta: 'A Arte de se Expressar Através da Arte',
+    matriz_de_sao_joao: 'Cor É Luz! Cor É Magia! Cor que Ilumina a Vida',
+    matriz_de_sao_joao_de_meriti: 'Cor É Luz! Cor É Magia! Cor que Ilumina a Vida',
+    arame_de_ricardo: 'Com Prazer... Hiram Araújo!',
+    mocidade_de_inhauma: 'O Filho do Imperador, Jorginho de Todos os Sambas',
+    mocidade_independente_de_inhauma: 'O Filho do Imperador, Jorginho de Todos os Sambas',
+    unidos_do_cabral: 'Não Há Luar como Este do Sertão',
+    imperial_de_nova_iguacu: 'Da Coroa da Criação À Um Grito de Liberdade!',
+    uniao_vaz_lobo: 'De Fato Nilopolitana',
+    delirio_da_zona_oeste: 'Zona Oeste no Delírio das Lendas e Mitos da Mágica Amazônia',
+    canarios_laranjeiras: 'Sou da Terra, Sou do Reino, Sou Canários de Laranjeiras!',
+    canarios_das_laranjeiras: 'Sou da Terra, Sou do Reino, Sou Canários de Laranjeiras!'
   },
   2011: {
     // Grupo Especial 2011
