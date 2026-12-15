@@ -2764,6 +2764,189 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  1998: [
+    {
+      rank: 1,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Emplumados da folia, chegou o nosso dia',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Noca, do Paraíso à Portela',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_anil',
+      schoolName: 'Unidos do Anil',
+      enredo: 'Esta Terra é Minha, Ninguém Tasca, eu Vi Primeiro',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Fogo, água, terra e ar, fontes da vida',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'arrastao_de_sao_joao',
+      schoolName: 'Arrastão de São João',
+      enredo: 'À Noite, Todos os Gatos são Pardos',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Vila Santa Tereza nas terras do Maranhão',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Pelo seu vôo quero me guiar para a Amazônia',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Na Boca, no Corpo ou no Prato',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'Sol e Chuva, Casamento de Viúva',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'O Despertar do Candomblé',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'A lenda da lua',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Das Matas aos Anais da História ... Salve Araribóia',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
+  ],
+  1997: [
+    {
+      rank: 1,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'Olha o Passarinho',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Capoeira, Um Balé à Brasileira',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'História de Uma Terra Preciosa',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'O Oráculo Sagrado de Atlântida',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'Alegria, Alegria, o Carnaval É Isso Aí!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Alô Brasil, Se Todos Se Dessem as Mãos, Seríamos Um dos Senhores do Amanhã',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'A Musa Negra do Carnaval',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Frutos do Mar',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Brava Gente Brasileira',
+      relegated: true,
+      statusDescription: '9º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 10,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'A Criação do Mundo Segundo os Carajás',
+      relegated: true,
+      statusDescription: '10º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 11,
+      schoolId: 'nacao_rubro_negra',
+      schoolName: 'Nação Rubro-Negra',
+      enredo: 'Sou Nação 2004, Um Rio de Integração',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Neide Coimbra, a Dama de Ferro do Carnaval',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -2806,7 +2989,9 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2002: 'Grupo de Avaliação 2002 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Mocidade de Vicente de Carvalho (campeã) e Acadêmicos da Abolição (vice-campeã) conquistaram o acesso à quarta divisão. Mocidade Unida da Cidade de Deus e Unidos de Padre Miguel foram rebaixadas ao Grupo E.',
   2001: 'Grupo de Avaliação 2001 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Acadêmicos da Barra da Tijuca (campeã) e Boêmios de Inhaúma (vice-campeã) conquistaram o acesso à quarta divisão. Arrastão de São João e Sereno de Campo Grande foram rebaixadas ao Grupo E.',
   2000: 'Grupo de Avaliação 2000 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Alegria da Zona Sul (campeã), União do Parque Curicica (vice), Imperial de Nova Iguaçu (3ª) e Unidos do Anil (4ª) conquistaram o acesso à quarta divisão. Acadêmicos do Dendê, Unidos do Valéria, União de Guaratiba e Arame de Ricardo foram rebaixadas ao Grupo E.',
-  1999: 'Grupo de Avaliação 1999 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Renascer de Jacarepaguá (campeã), Boêmios de Inhaúma (vice), Arrastão de São João (3ª) e Unidos de Padre Miguel (4ª) conquistaram o acesso à quarta divisão. Acadêmicos da Abolição, União de Vaz Lobo e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.'
+  1999: 'Grupo de Avaliação 1999 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Renascer de Jacarepaguá (campeã), Boêmios de Inhaúma (vice), Arrastão de São João (3ª) e Unidos de Padre Miguel (4ª) conquistaram o acesso à quarta divisão. Acadêmicos da Abolição, União de Vaz Lobo e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.',
+  1998: 'Grupo de Avaliação 1998 (Quinta Divisão / Grupo D): 12 escolas desfilaram. União de Jacarepaguá (campeã), Mocidade Independente de Inhaúma (vice) e Unidos do Anil (3ª) conquistaram o acesso à quarta divisão. Império do Marangá e Unidos do Uraiti foram rebaixadas ao Grupo E.',
+  1997: 'Grupo de Avaliação 1997 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Acadêmicos do Sossego (campeã) e Alegria da Zona Sul (vice-campeã) conquistaram o acesso à quarta divisão. Tupy de Brás de Pina, Boêmios de Inhaúma, Nação Rubro-Negra e União de Vaz Lobo foram rebaixadas ao Grupo E.'
 };
 
 /**

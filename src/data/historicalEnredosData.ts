@@ -3383,7 +3383,28 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vicente_de_carvalho: 'Tambores de Guerra, Malês e Mandelas',
     mocidade_de_vicente_de_carvalho: 'Tambores de Guerra, Malês e Mandelas',
     abolicao: 'Dê ao Rio o que É do Rio, porquê Eu Tô Maluco',
-    academicos_da_abolicao: 'Dê ao Rio o que É do Rio, porquê Eu Tô Maluco'
+    academicos_da_abolicao: 'Dê ao Rio o que É do Rio, porquê Eu Tô Maluco',
+    // Grupo de Avaliação (5ª divisão) 1998
+    uniao_de_jacarepagua: 'Emplumados da folia, chegou o nosso dia',
+    uniao_jacarepagua: 'Emplumados da folia, chegou o nosso dia',
+    mocidade_de_inhauma: 'Noca, do Paraíso à Portela',
+    mocidade_independente_de_inhauma: 'Noca, do Paraíso à Portela',
+    unidos_anil: 'Esta Terra é Minha, Ninguém Tasca, eu Vi Primeiro',
+    unidos_do_anil: 'Esta Terra é Minha, Ninguém Tasca, eu Vi Primeiro',
+    uniao_de_guaratiba: 'Fogo, água, terra e ar, fontes da vida',
+    arrastao_de_sao_joao: 'À Noite, Todos os Gatos são Pardos',
+    vila_santa_tereza: 'Vila Santa Tereza nas terras do Maranhão',
+    unidos_da_vila_santa_tereza: 'Vila Santa Tereza nas terras do Maranhão',
+    unidos_padre_miguel: 'Pelo seu vôo quero me guiar para a Amazônia',
+    unidos_de_padre_miguel: 'Pelo seu vôo quero me guiar para a Amazônia',
+    padre_miguel: 'Pelo seu vôo quero me guiar para a Amazônia',
+    imperial_de_nova_iguacu: 'Na Boca, no Corpo ou no Prato',
+    renascer_jacarepagua: 'Sol e Chuva, Casamento de Viúva',
+    renascer_de_jacarepagua: 'Sol e Chuva, Casamento de Viúva',
+    renascer: 'Sol e Chuva, Casamento de Viúva',
+    arame_de_ricardo: 'O Despertar do Candomblé',
+    imperio_do_maranga: 'A lenda da lua',
+    unidos_do_uraiti: 'Das Matas aos Anais da História ... Salve Araribóia'
   },
   1997: {
     viradouro: 'Trevas! Luz! A explosão do universo',
@@ -3475,7 +3496,30 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     inocentes_de_belford_roxo: 'Dandara, o sol da liberdade',
     imperial_de_nova_iguacu: 'Imperial Cine Show apresenta: os filmes inesquecíveis',
     independentes_cordovil: 'Pega na mentira',
-    independentes_de_cordovil: 'Pega na mentira'
+    independentes_de_cordovil: 'Pega na mentira',
+    // Grupo de Avaliação (5ª divisão) 1997
+    academicos_do_sossego: 'Olha o Passarinho',
+    sossego: 'Olha o Passarinho',
+    alegria_da_zona_sul: 'Capoeira, Um Balé à Brasileira',
+    alegria: 'Capoeira, Um Balé à Brasileira',
+    uniao_de_jacarepagua: 'História de Uma Terra Preciosa',
+    uniao_jacarepagua: 'História de Uma Terra Preciosa',
+    vila_santa_tereza: 'O Oráculo Sagrado de Atlântida',
+    unidos_da_vila_santa_tereza: 'O Oráculo Sagrado de Atlântida',
+    renascer_jacarepagua: 'Alegria, Alegria, o Carnaval É Isso Aí!',
+    renascer_de_jacarepagua: 'Alegria, Alegria, o Carnaval É Isso Aí!',
+    renascer: 'Alegria, Alegria, o Carnaval É Isso Aí!',
+    imperio_do_maranga: 'Alô Brasil, Se Todos Se Dessem as Mãos, Seríamos Um dos Senhores do Amanhã',
+    arame_de_ricardo: 'A Musa Negra do Carnaval',
+    unidos_padre_miguel: 'Frutos do Mar',
+    unidos_de_padre_miguel: 'Frutos do Mar',
+    padre_miguel: 'Frutos do Mar',
+    tupy_bras_de_pina: 'Brava Gente Brasileira',
+    tupy_de_bras_de_pina: 'Brava Gente Brasileira',
+    boemios_de_inhauma: 'A Criação do Mundo Segundo os Carajás',
+    nacao_rubro_negra: 'Sou Nação 2004, Um Rio de Integração',
+    uniao_vaz_lobo: 'Neide Coimbra, a Dama de Ferro do Carnaval',
+    uniao_de_vaz_lobo: 'Neide Coimbra, a Dama de Ferro do Carnaval'
   },
   1996: {
     // Grupo Especial 1996
@@ -8081,6 +8125,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'paraiso_da_alvorada' || id.includes('alvorada')) return 'paraiso_da_alvorada';
     if (id === 'unidos_do_valeria' || id.includes('valeria')) return 'unidos_do_valeria';
     if (id === 'uniao_de_guaratiba' || id.includes('guaratiba')) return 'uniao_de_guaratiba';
+    if (id === 'nacao_rubro_negra' || id.includes('nacao_rubro')) return 'nacao_rubro_negra';
     return id;
   }
   if (!rawName) return '';
@@ -8398,6 +8443,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('alvorada')) return 'paraiso_da_alvorada';
   if (n.includes('valéria') || n.includes('valeria')) return 'unidos_do_valeria';
   if (n.includes('guaratiba')) return 'uniao_de_guaratiba';
+  if (n.includes('nação rubro') || n.includes('nacao rubro')) return 'nacao_rubro_negra';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }
