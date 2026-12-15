@@ -480,6 +480,75 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'A Nobreza de uma Raça! Raiz, Coração e Alma',
       statusDescription: '14º Lugar'
     }
+  ],
+  2015: [
+    {
+      rank: 1,
+      schoolId: 'imperio_da_uva',
+      schoolName: 'Império da Uva',
+      enredo: 'Sou Trabalhador, Sou Guerreiro, Minha Alma É Feita de Sonhos',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'Os Quatro Filhos de Numiá',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'colibri_de_mesquita',
+      schoolName: 'Colibri de Mesquita',
+      enredo: 'Tá na Mesa, que Beleza a Culinária Brasileira!',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'chora_na_rampa',
+      schoolName: 'Chora na Rampa',
+      enredo: 'Soberania Africana',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'A Fantástica Fábrica dos Sonhos. Um Delírio da Zona Oeste',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Mistérios das Matas com Ossam, Ossanha e Oxóssi',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'O Grande Vencedor Se Ergue Além da Dor...',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'academicos_de_madureira',
+      schoolName: 'Acadêmicos de Madureira',
+      enredo: 'Vou Comprar, Vou Sambar, Saravá! Do Jongo à Capoeira, chegou Madureira!',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'samba_e_nosso',
+      schoolName: 'Samba é Nosso',
+      enredo: 'Samba é Nosso Conta a Diáspora no Brasil - A Criação do Candomblé',
+      statusDescription: '9º Lugar'
+    }
   ]
 };
 
@@ -498,8 +567,9 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2018: 'Grupo E 2018 (Sexta Divisão): 14 escolas desfilaram na Intendente Magalhães. Independentes de Olaria (campeã), Mocidade de Vicente de Carvalho (vice-campeã) e Independente da Praça da Bandeira (3ª colocada) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2017: 'Grupo E 2017 (Sexta Divisão): 15 escolas participaram na Intendente Magalhães. Império Ricardense (campeã), Acadêmicos de Madureira (vice-campeã) e Corações Unidos do Amarelinho (3ª colocada) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2016: 'Grupo E 2016 (Sexta Divisão): 14 escolas desfilaram na Intendente Magalhães. Nação Insulana (campeã) e Tupy de Brás de Pina (vice-campeã) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
-  2014: 'Carnaval de 2014: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.',
-  2013: 'Carnaval de 2013: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.'
+  2015: 'Grupo E 2015 (Sexta Divisão • Retorno após hiato em 2013–2014): 9 escolas desfilaram na Intendente Magalhães. Império da Uva (campeã) e Alegria do Vilar (vice-campeã) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
+  2014: 'Carnaval de 2014: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
+  2013: 'Carnaval de 2013: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.'
 };
 
 /**

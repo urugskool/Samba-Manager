@@ -844,6 +844,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('chora na rampa') || raw.includes('chora_na_rampa')) return 'chora_na_rampa';
   if (raw.includes('acadêmicos de pilares') || raw.includes('academicos de pilares') || raw.includes('academicos_de_pilares')) return 'academicos_de_pilares';
   if (raw.includes('cinelândia') || raw.includes('cinelandia')) return 'bohemios_da_cinelandia';
+  if (raw.includes('samba é nosso') || raw.includes('samba e nosso') || raw.includes('samba_e_nosso')) return 'samba_e_nosso';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

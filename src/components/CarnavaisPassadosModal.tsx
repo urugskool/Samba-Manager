@@ -707,6 +707,20 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                 <div className="flex flex-wrap items-center gap-1.5 max-h-40 overflow-y-auto p-1 custom-scrollbar">
                   {displayedCarnavals.map((c) => {
                     const isSelected = selectedPastYear === c.year;
+                    const isGrupoENoParadeYear =
+                      pastDivision === 'grupo_e' && (c.year === 2013 || c.year === 2014);
+                    const buttonTitle =
+                      pastDivision === 'grupo_e'
+                        ? c.year >= 2020
+                          ? `Grupo E ${c.year}: Divisão inativa desde 2020`
+                          : c.year === 2013 || c.year === 2014
+                          ? `Grupo E ${c.year}: Não houve desfiles desta divisão em 2013 e 2014`
+                          : c.year < 1996
+                          ? `Grupo E ${c.year}: Divisão ainda não criada (início em 1996)`
+                          : `Grupo E ${c.year}`
+                        : c.isNoCarnaval
+                        ? `Carnaval ${c.year} (Sem desfile)`
+                        : `Carnaval ${c.year}: Campeã ${c.championNames.join(' & ')}`;
                     return (
                       <button
                         key={c.year}
@@ -715,12 +729,14 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                           setExpandedSchoolId(null);
                           setSubgroupPrataTab('geral');
                         }}
-                        className={`px-3 py-1.5 rounded-xl font-bold transition flex items-center justify-center cursor-pointer text-xs active:scale-95 min-w-[3.75rem] ${
+                        className={`px-3 py-1.5 rounded-xl font-bold transition flex items-center justify-center gap-1 cursor-pointer text-xs active:scale-95 min-w-[3.75rem] ${
                           isSelected
                             ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black shadow-md shadow-amber-500/25 ring-2 ring-amber-400 scale-[1.02]'
+                            : isGrupoENoParadeYear
+                            ? 'bg-slate-900/70 hover:bg-slate-800 text-amber-300/80 hover:text-amber-200 border border-dashed border-amber-500/40'
                             : 'bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800'
                         }`}
-                        title={c.isNoCarnaval ? `Carnaval ${c.year} (Sem desfile)` : `Carnaval ${c.year}: Campeã ${c.championNames.join(' & ')}`}
+                        title={buttonTitle}
                       >
                         <span className="font-mono text-xs">{c.year}</span>
                       </button>
@@ -894,9 +910,9 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
                       pastDivision === 'grupo_e'
                         ? 'bg-slate-950/30 text-emerald-100'
-                        : 'bg-slate-800 text-slate-400'
+                        : 'bg-slate-800 text-amber-300/90'
                     }`}>
-                      sem desfile
+                      sem desfiles
                     </span>
                   ) : !currentPastGrupoECarnaval ? (
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
@@ -3482,12 +3498,15 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     </div>
                   </div>
                 ) : selectedPastYear === 2013 || selectedPastYear === 2014 ? (
-                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-emerald-700/40 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center text-emerald-400 mx-auto">
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-amber-500/40 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-amber-950/50 border border-amber-500/40 flex items-center justify-center text-amber-400 mx-auto">
                       <AlertTriangle className="w-6 h-6" />
                     </div>
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      Sexta Divisão • Sem Desfiles em 2013 e 2014
+                    </div>
                     <h3 className="text-lg font-black text-white">
-                      Não houve disputa do Grupo E em {selectedPastYear}
+                      Não houve desfiles do Grupo E em {selectedPastYear}
                     </h3>
                     <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
                       {getGrupoEYearNote(selectedPastYear)}
@@ -3495,13 +3514,31 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                       <button
                         onClick={() => {
-                          setSelectedPastYear(2019);
+                          setSelectedPastYear(2015);
                           setSelectedDecade('2010s');
                           setExpandedSchoolId(null);
                         }}
                         className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer"
                       >
-                        Ver Grupo E 2019
+                        Ver Retorno do Grupo E (2015)
+                      </button>
+                      <button
+                        onClick={() => {
+                          setPastDivision('avaliacao');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/35 text-purple-200 text-xs font-bold border border-purple-500/40 transition cursor-pointer"
+                      >
+                        Ver Grupo de Avaliação ({selectedPastYear})
+                      </button>
+                      <button
+                        onClick={() => {
+                          setPastDivision('especial');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                      >
+                        Ver Grupo Especial ({selectedPastYear})
                       </button>
                     </div>
                   </div>

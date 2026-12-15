@@ -1457,7 +1457,17 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     chatuba: 'A Chatuba canta, dança e se encanta na cultura nordestina!',
     flor_da_mina: 'Os Bandeirantes e as pedras verdes',
     unidos_anil: 'De noite ou de dia, 450 anos de alegria',
-    boi_da_ilha: 'Pedimos licença para apresentar 50 anos do Boi da poesia!'
+    boi_da_ilha: 'Pedimos licença para apresentar 50 anos do Boi da poesia!',
+    // Grupo E (6ª divisão) 2015
+    imperio_da_uva: 'Sou Trabalhador, Sou Guerreiro, Minha Alma É Feita de Sonhos',
+    alegria_do_vilar: 'Os Quatro Filhos de Numiá',
+    colibri_de_mesquita: 'Tá na Mesa, que Beleza a Culinária Brasileira!',
+    chora_na_rampa: 'Soberania Africana',
+    delirio_da_zona_oeste: 'A Fantástica Fábrica dos Sonhos. Um Delírio da Zona Oeste',
+    tupy_bras_de_pina: 'Mistérios das Matas com Ossam, Ossanha e Oxóssi',
+    unidos_do_cabral: 'O Grande Vencedor Se Ergue Além da Dor...',
+    academicos_de_madureira: 'Vou Comprar, Vou Sambar, Saravá! Do Jongo à Capoeira, chegou Madureira!',
+    samba_e_nosso: 'Samba é Nosso Conta a Diáspora no Brasil - A Criação do Candomblé'
   },
   2014: {
     // Grupo Especial 2014
@@ -8336,6 +8346,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'academicos_de_pilares' || id.includes('academicos_de_pilares')) return 'academicos_de_pilares';
     if (id === 'unidos_de_tres_coracoes' || id.includes('tres_coracoes')) return 'unidos_de_tres_coracoes';
     if (id === 'bohemios_da_cinelandia' || id.includes('cinelandia')) return 'bohemios_da_cinelandia';
+    if (id === 'samba_e_nosso' || id.includes('samba_e_nosso')) return 'samba_e_nosso';
     return id;
   }
   if (!rawName) return '';
@@ -8662,6 +8673,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('acadêmicos de pilares') || n.includes('academicos de pilares')) return 'academicos_de_pilares';
   if (n.includes('três corações') || n.includes('tres coracoes')) return 'unidos_de_tres_coracoes';
   if (n.includes('cinelândia') || n.includes('cinelandia')) return 'bohemios_da_cinelandia';
+  if (n.includes('samba é nosso') || n.includes('samba e nosso')) return 'samba_e_nosso';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

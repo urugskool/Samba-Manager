@@ -8,6 +8,7 @@ export function cleanSchoolName(nameOrSchool?: string | School | null): string {
   if (!nameOrSchool) return '';
   const name = typeof nameOrSchool === 'string' ? nameOrSchool : nameOrSchool.name || '';
   return name
+    .replace(/^Escola de Samba Cultural\s+/i, '')
     .replace(/^Escola de Samba\s+/i, '')
     .replace(/^Grêmio Recreativo Escola de Samba\s+/i, '')
     .replace(/^Grêmio Recreativo Escola de Artes e Samba\s+/i, '')
@@ -30,6 +31,8 @@ export function cleanSchoolName(nameOrSchool?: string | School | null): string {
     .replace(/^SRES\s+/i, '')
     .replace(/^G\.?R\.?E\.?S\.?V?\.?\s+/i, '')
     .replace(/^GRESV?\s+/i, '')
+    .replace(/^E\.?S\.?C\.?\s+/i, '')
+    .replace(/^ESC\s+/i, '')
     .replace(/^E\.?S\.?\s+/i, '')
     .replace(/^A\.?R\.?E\.?S\.?\s+/i, '')
     .replace(/^ARES\s+/i, '')
@@ -91,6 +94,9 @@ export function getSchoolDenomination(school: School): string {
 export function getSchoolDenominationExtenso(school: School): string {
   const denom = getSchoolDenomination(school);
   if (!denom) return cleanSchoolName(school);
+  if (denom === 'E.S.C.' || denom === 'ESC') {
+    return 'Escola de Samba Cultural';
+  }
   if (denom === 'E.S.' || denom === 'ES') {
     return 'Escola de Samba';
   }
@@ -170,6 +176,9 @@ export function getSchoolCorporateName(school: School): string {
   }
   if (denom === 'G.P.C.E.S.' || denom === 'GPCES') {
     return `Grêmio Popular e Cultural Escola de Samba ${clean}`;
+  }
+  if (denom === 'E.S.C.' || denom === 'ESC') {
+    return `Escola de Samba Cultural ${clean}`;
   }
   return `${denom} ${clean}`;
 }

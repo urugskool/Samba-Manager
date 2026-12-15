@@ -258,6 +258,7 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('acadêmicos de pilares') || name.includes('academicos de pilares') || clean === 'academicos_de_pilares') return 'academicos_de_pilares';
   if (name.includes('três corações') || name.includes('tres coracoes') || clean === 'unidos_de_tres_coracoes') return 'unidos_de_tres_coracoes';
   if (name.includes('cinelândia') || name.includes('cinelandia') || clean === 'bohemios_da_cinelandia') return 'bohemios_da_cinelandia';
+  if (name.includes('samba é nosso') || name.includes('samba e nosso') || clean === 'samba_e_nosso') return 'samba_e_nosso';
 
   return clean || name.replace(/\s+/g, '_');
 }
