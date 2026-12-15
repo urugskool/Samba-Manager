@@ -4000,7 +4000,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_vaz_lobo: 'Axé Palmares',
     uniao_de_vaz_lobo: 'Axé Palmares',
     imperial_de_nova_iguacu: 'Jogar não é melhor nem pior; a sorte é que decide',
-    unidos_da_matriz: 'Duelo de amor'
+    unidos_da_matriz: 'Duelo de amor',
+    // Grupo de Avaliação (5ª divisão) 1993
+    flor_da_mina: 'Alô, Alô Seu Garcia, de Conversa em Conversa, Desce Outra, Garçom',
+    flor_da_mina_do_andarai: 'Alô, Alô Seu Garcia, de Conversa em Conversa, Desce Outra, Garçom',
+    santa_marta: 'Os Africanos no Brasil',
+    mocidade_unida_do_santa_marta: 'Os Africanos no Brasil',
+    academicos_do_dende: 'Tem Cupido no Samba',
+    dende: 'Tem Cupido no Samba',
+    abolicao: 'Bons Ventos nos Trazem',
+    academicos_da_abolicao: 'Bons Ventos nos Trazem',
+    balanco_de_lucas: 'Bebeto, a Emoção do Gol',
+    alegria_da_zona_sul: 'Sou Mais Carioca',
+    renascer_jacarepagua: 'Vamos Falar de Maria',
+    renascer_de_jacarepagua: 'Vamos Falar de Maria',
+    unidos_padre_miguel: 'Tirei da Mente o que não Tinha no Bolso',
+    unidos_de_padre_miguel: 'Tirei da Mente o que não Tinha no Bolso',
+    uniao_de_rocha_miranda: 'Zumbi, Rei dos Palmares',
+    uniao_rocha_miranda: 'Zumbi, Rei dos Palmares'
   },
   1992: {
     // Grupo Especial 1992

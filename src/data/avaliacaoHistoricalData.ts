@@ -3155,6 +3155,75 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Festival de Cores',
       statusDescription: '9º Lugar'
     }
+  ],
+  1993: [
+    {
+      rank: 1,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'Alô, Alô Seu Garcia, de Conversa em Conversa, Desce Outra, Garçom',
+      promoted: true,
+      statusDescription: 'Campeã (Título Dividido • Promovida à Série Bronze)'
+    },
+    {
+      rank: 1,
+      schoolId: 'santa_marta',
+      schoolName: 'Mocidade Unida do Santa Marta',
+      enredo: 'Os Africanos no Brasil',
+      promoted: true,
+      statusDescription: 'Campeã (Título Dividido • Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Tem Cupido no Samba',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Bons Ventos nos Trazem',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'balanco_de_lucas',
+      schoolName: 'Balanço de Lucas',
+      enredo: 'Bebeto, a Emoção do Gol',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Sou Mais Carioca',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'Vamos Falar de Maria',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Tirei da Mente o que não Tinha no Bolso',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Zumbi, Rei dos Palmares',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -3202,7 +3271,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   1997: 'Grupo de Avaliação 1997 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Acadêmicos do Sossego (campeã) e Alegria da Zona Sul (vice-campeã) conquistaram o acesso à quarta divisão. Tupy de Brás de Pina, Boêmios de Inhaúma, Nação Rubro-Negra e União de Vaz Lobo foram rebaixadas ao Grupo E.',
   1996: 'Grupo de Avaliação 1996 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Unidos do Campinho (campeã) e Inocentes de Belford Roxo (vice-campeã) conquistaram o acesso à quarta divisão. Unidos do Uraiti, Unidos de Manguinhos, Acadêmicos do Cachambi e União de Rocha Miranda foram rebaixadas ao Grupo E.',
   1995: 'Grupo de Avaliação 1995 (Quinta Divisão / Grupo de Acesso B): 6 escolas desfilaram. União de Vaz Lobo (campeã) e Unidos de Padre Miguel (vice-campeã) conquistaram o acesso à quarta divisão. Não houve rebaixamento.',
-  1994: 'Grupo de Avaliação 1994 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Alegria da Zona Sul foi a campeã. Com a criação da nova liga (LIESGA), diversas alterações ocorreram nos grupos de acesso: as escolas filiadas à LIESGA foram promovidas à segunda e à terceira divisão — a vice-campeã Unidos do Porto da Pedra foi convidada para participar da segunda divisão (Série Ouro) de 1995, enquanto Renascer de Jacarepaguá (3ª), Inocentes de Belford Roxo (5ª) e União de Rocha Miranda (8ª) foram convidadas para integrar a terceira divisão (Série Prata).'
+  1994: 'Grupo de Avaliação 1994 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Alegria da Zona Sul foi a campeã. Com a criação da nova liga (LIESGA), diversas alterações ocorreram nos grupos de acesso: as escolas filiadas à LIESGA foram promovidas à segunda e à terceira divisão — a vice-campeã Unidos do Porto da Pedra foi convidada para participar da segunda divisão (Série Ouro) de 1995, enquanto Renascer de Jacarepaguá (3ª), Inocentes de Belford Roxo (5ª) e União de Rocha Miranda (8ª) foram convidadas para integrar a terceira divisão (Série Prata).',
+  1993: 'Grupo de Avaliação 1993 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Flor da Mina do Andaraí e Mocidade Unida do Santa Marta empataram em 1º lugar, dividindo o título de campeãs, e conquistaram o acesso à quarta divisão junto com Acadêmicos do Dendê (vice-campeã) e Acadêmicos da Abolição (3ª colocada).'
 };
 
 /**
