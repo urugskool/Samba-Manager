@@ -40,7 +40,9 @@ import {
   getPrataDivisionDisplayLabel,
   getPrataChampionCarnavalescosByYear,
   getBronzeDivisionDisplayLabel,
-  getBronzeChampionCarnavalescosByYear
+  getBronzeChampionCarnavalescosByYear,
+  getAvaliacaoDivisionDisplayLabel,
+  getAvaliacaoChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 interface GloriasViewProps {
@@ -383,7 +385,7 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
           <button
             onClick={() => setIsCarnavalescosModalOpen(true)}
             className="px-4 py-2.5 bg-gradient-to-r from-indigo-500/20 to-purple-600/20 hover:from-indigo-500/30 hover:to-purple-600/30 text-indigo-200 hover:text-white border border-indigo-400/40 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-md cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-            title="Abrir Ranking Histórico de Carnavalescos Campeões (1ª e 2ª Divisões • 1932–Presente)"
+            title="Abrir Ranking Histórico de Carnavalescos Campeões (1ª à 5ª Divisões • 1932–Presente)"
           >
             <Palette className="w-4 h-4 text-indigo-300" />
             <span>Ranking Carnavalescos</span>
@@ -1031,14 +1033,31 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
                   <span>✦ Grupo de Avaliação ({selectedStats.totalAvaliacaoTitles}):</span>
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {selectedStats.allAvaliacaoYears.map((entry, idx) => (
-                    <span
-                      key={`${entry.year}-${idx}`}
-                      className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-purple-600/20 text-purple-300 border border-purple-500/30"
-                    >
-                      {entry.year}
-                    </span>
-                  ))}
+                  {selectedStats.allAvaliacaoYears.map((entry, idx) => {
+                    const divLabel = getAvaliacaoDivisionDisplayLabel(entry.year);
+                    const yearChamps = getAvaliacaoChampionCarnavalescosByYear(
+                      entry.year,
+                      history || [],
+                      schools
+                    );
+                    const matchCarn = yearChamps.find(
+                      (c) =>
+                        c.schoolId === selectedSchool.id ||
+                        c.schoolName.toLowerCase() === cleanSchoolName(selectedSchool).toLowerCase()
+                    );
+                    const tooltipText = matchCarn
+                      ? `${divLabel} • Carnavalesco(s): ${matchCarn.displayLabel}`
+                      : divLabel;
+                    return (
+                      <span
+                        key={`${entry.year}-${idx}`}
+                        title={tooltipText}
+                        className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-purple-600/20 text-purple-300 border border-purple-500/30"
+                      >
+                        {entry.year}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             )}

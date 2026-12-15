@@ -441,6 +441,8 @@ export interface YearHistory {
   avaliacaoChampion?: string;
   avaliacaoRunnerUp?: string;
   avaliacaoPromoted?: string[];
+  avaliacaoChampionCarnavalesco?: string;
+  avaliacaoChampionCarnavalescoNames?: string[];
   avaliacaoRelegated?: string[];
   avaliacaoSuspended?: string[];
   especialStandings: { rank: number; schoolName: string; schoolId?: string; totalScore: number; enredo?: string }[];

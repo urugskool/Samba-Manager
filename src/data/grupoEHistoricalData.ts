@@ -264,6 +264,222 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Mulher, mulher, mulher',
       statusDescription: '14º Lugar'
     }
+  ],
+  2017: [
+    {
+      rank: 1,
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'La Ultima Noche de Carnaval',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_de_madureira',
+      schoolName: 'Acadêmicos de Madureira',
+      enredo: 'Se é feriado aqui, eu pulo pro lado de lá. Região dos Lagos, melhor lugar não há',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'Nas histórias de antigos carnavais da vovó, vista a sua fantasia e caia na folia!',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'academicos_do_jardim_bangu',
+      schoolName: 'Acadêmicos do Jardim Bangu',
+      enredo: 'No Jardim das Quatro Luas, Reluz o Machado de Xangô',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'A opereta de um boi em festa!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'A gosto de todos os gostos e crenças',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'feitico_carioca',
+      schoolName: 'Feitiço Carioca',
+      enredo: 'É um barato o feitiço do Chacrinha',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'colibri_de_mesquita',
+      schoolName: 'Colibri de Mesquita',
+      enredo: 'A cachaça, fonte de inspiração, poesia, samba, alegria e encanto… Colibri convida para a viagem nesse universo de sonhos!!!',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Tanto riso, oh, quanta alegria… São 50 anos de Máscara Negra!',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'embalo_do_engenho_novo',
+      schoolName: 'Embalo do Engenho Novo',
+      enredo: 'Império Serrano, 70 anos de glória!',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Delirando com saudades dos antigos carnavais',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'chora_na_rampa',
+      schoolName: 'Chora na Rampa',
+      enredo: 'Nordeste, encanto de um povo festeiro',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Somos todos Aparecida... simbologia, devoção e fé',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'salgueiro_de_sao_goncalo',
+      schoolName: 'Salgueiro de São Gonçalo',
+      statusDescription: '14º Lugar'
+    },
+    {
+      rank: 15,
+      schoolId: 'academicos_de_pilares',
+      schoolName: 'Acadêmicos de Pilares',
+      enredo: 'Vamos falar de Jorginho Moreira',
+      statusDescription: '15º Lugar'
+    }
+  ],
+  2016: [
+    {
+      rank: 1,
+      schoolId: 'nacao_insulana',
+      schoolName: 'Nação Insulana',
+      enredo: 'Na reação surge uma grande nação',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      enredo: 'Tânia Índio do Brasil, destaque da vida e do carnaval',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'imperio_ricardense',
+      schoolName: 'Império Ricardense',
+      enredo: 'Meu lugar...',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'academicos_de_madureira',
+      schoolName: 'Acadêmicos de Madureira',
+      enredo: 'Viva eu sim, para alegria de vocês... pra ser Cubango não se conta até três',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'embalo_do_engenho_novo',
+      schoolName: 'Embalo do Engenho Novo',
+      enredo: 'Sandra de Sá, retratos e canções',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'A guardiã dos amantes',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Vento que venta cá, venta lá...',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'bohemios_da_cinelandia',
+      schoolName: 'Bohêmios da Cinelândia',
+      enredo: 'Negro, a cor da vida',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_tres_coracoes',
+      schoolName: 'Unidos de Três Corações',
+      enredo: 'Sonho e Liberdade, Emoção em Duas Rodas',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'colibri_de_mesquita',
+      schoolName: 'Colibri de Mesquita',
+      enredo: 'Paralimpíadas - espírito em movimento',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Fúnlèfólorum - o grito de liberdade ecoou',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Paz, amor e esperança, o nosso carnaval faz a alegria das crianças',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'chora_na_rampa',
+      schoolName: 'Chora na Rampa',
+      enredo: 'Danças, ritmos e festas das regiões do meu Brasil',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'A Nobreza de uma Raça! Raiz, Coração e Alma',
+      statusDescription: '14º Lugar'
+    }
   ]
 };
 
@@ -280,6 +496,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2020: 'Carnaval de 2020: O Grupo E (Sexta Divisão) foi desativado/extinto após o Carnaval de 2019 em razão da reorganização dos grupos de acesso.',
   2019: 'Grupo E 2019 (Sexta Divisão • Última Edição Histórica): 14 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — Acadêmicos da Diversidade (campeã), Unidos de Manguinhos (vice) e Imperadores Rubro-Negros (3ª) — foram promovidas à quarta divisão (Série Bronze), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quinta divisão (Grupo de Avaliação). A partir de 2020, o Grupo E tornou-se inativo.',
   2018: 'Grupo E 2018 (Sexta Divisão): 14 escolas desfilaram na Intendente Magalhães. Independentes de Olaria (campeã), Mocidade de Vicente de Carvalho (vice-campeã) e Independente da Praça da Bandeira (3ª colocada) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
+  2017: 'Grupo E 2017 (Sexta Divisão): 15 escolas participaram na Intendente Magalhães. Império Ricardense (campeã), Acadêmicos de Madureira (vice-campeã) e Corações Unidos do Amarelinho (3ª colocada) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
+  2016: 'Grupo E 2016 (Sexta Divisão): 14 escolas desfilaram na Intendente Magalhães. Nação Insulana (campeã) e Tupy de Brás de Pina (vice-campeã) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2014: 'Carnaval de 2014: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.',
   2013: 'Carnaval de 2013: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.'
 };

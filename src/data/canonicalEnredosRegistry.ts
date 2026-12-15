@@ -576,6 +576,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('vila isabel')) return 'vila_isabel';
   // Distinção fundamental: Azul e Branco do Salgueiro e Unidos do Salgueiro vs Acadêmicos do Salgueiro
   if ((raw.includes('azul e branco') && raw.includes('salgueiro')) || raw.includes('azul_e_branco_salgueiro')) return 'azul_e_branco_salgueiro';
+  if (raw.includes('salgueiro de são gonçalo') || raw.includes('salgueiro de sao goncalo') || raw.includes('salgueiro_de_sao_goncalo')) return 'salgueiro_de_sao_goncalo';
   if (raw.includes('unidos do salgueiro') || raw.includes('unidos_do_salgueiro')) return 'unidos_do_salgueiro';
   if (raw.includes('salgueiro')) return 'salgueiro';
   if (raw.includes('imperatriz')) return 'imperatriz';
@@ -736,6 +737,7 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
     return 'imperio_de_jacarepagua';
   }
   if (raw.includes('amarelinho')) return 'amarelinho';
+  if (raw.includes('três corações') || raw.includes('tres coracoes') || raw.includes('tres_coracoes')) return 'unidos_de_tres_coracoes';
   if (raw.includes('coracoes unidos') || raw.includes('corações unidos')) return 'coracoes_unidos_jacarepagua';
   if (raw.includes('independente de jacarepagua') || raw.includes('independente de jacarepaguá')) return 'independente_de_jacarepagua';
   if (raw.includes('coroado')) return 'coroado_jacarepagua';
@@ -839,6 +841,9 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('unidos de queimados') || raw.includes('unidos_de_queimados') || raw.includes('queimados')) return 'unidos_de_queimados';
   if (raw.includes('guerreiros de jacarepaguá') || raw.includes('guerreiros de jacarepagua') || raw.includes('guerreiros_de_jacarepagua')) return 'guerreiros_de_jacarepagua';
   if (raw.includes('embalo do engenho novo') || raw.includes('embalo_do_engenho_novo') || raw.includes('embalo')) return 'embalo_do_engenho_novo';
+  if (raw.includes('chora na rampa') || raw.includes('chora_na_rampa')) return 'chora_na_rampa';
+  if (raw.includes('acadêmicos de pilares') || raw.includes('academicos de pilares') || raw.includes('academicos_de_pilares')) return 'academicos_de_pilares';
+  if (raw.includes('cinelândia') || raw.includes('cinelandia')) return 'bohemios_da_cinelandia';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

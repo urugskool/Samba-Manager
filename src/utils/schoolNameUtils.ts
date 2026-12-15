@@ -14,11 +14,14 @@ export function cleanSchoolName(nameOrSchool?: string | School | null): string {
     .replace(/^Grêmio Recreativo Escola de Artes\s+/i, '')
     .replace(/^Grêmio Recreativo Escola de Samba Educativa\s+/i, '')
     .replace(/^Grêmio Recreativo Cultural Social Escola de Samba\s+/i, '')
+    .replace(/^Grêmio Popular e Cultural Escola de Samba\s+/i, '')
     .replace(/^Sociedade Recreativa Escola de Samba\s+/i, '')
     .replace(/^Clube Carnavalesco Escola de Samba\s+/i, '')
     .replace(/^Associação Recreativista Escola de Samba\s+/i, '')
     .replace(/^Associação Recreativa Escola de Samba\s+/i, '')
     .replace(/^Sociedade Esportiva Recreativa Escola de Samba\s+/i, '')
+    .replace(/^G\.?P\.?C\.?E\.?S\.?\s+/i, '')
+    .replace(/^GPCES\s+/i, '')
     .replace(/^G\.?R\.?E\.?S\.?E\.?\s+/i, '')
     .replace(/^GRESE\s+/i, '')
     .replace(/^G\.?R\.?C\.?S\.?E\.?S\.?\s+/i, '')
@@ -97,6 +100,9 @@ export function getSchoolDenominationExtenso(school: School): string {
   if (denom === 'G.R.C.S.E.S.' || denom === 'GRCSES') {
     return 'Grêmio Recreativo Cultural Social Escola de Samba';
   }
+  if (denom === 'G.P.C.E.S.' || denom === 'GPCES') {
+    return 'Grêmio Popular e Cultural Escola de Samba';
+  }
   if (denom === 'S.R.E.S.' || denom === 'SRES') {
     return 'Sociedade Recreativa Escola de Samba';
   }
@@ -161,6 +167,9 @@ export function getSchoolCorporateName(school: School): string {
   }
   if (denom === 'SERES') {
     return `SERES ${clean}`;
+  }
+  if (denom === 'G.P.C.E.S.' || denom === 'GPCES') {
+    return `Grêmio Popular e Cultural Escola de Samba ${clean}`;
   }
   return `${denom} ${clean}`;
 }

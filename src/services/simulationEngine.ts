@@ -1711,6 +1711,9 @@ export class SimulationEngine {
     const bronzeChampStaffCarnavalesco = bronzeChamp?.staff?.carnavalesco;
     const bronzeChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(bronzeChampStaffCarnavalesco);
 
+    const avaliacaoChampStaffCarnavalesco = avaliacaoChamp?.staff?.carnavalesco;
+    const avaliacaoChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(avaliacaoChampStaffCarnavalesco);
+
     const cleanedNewSchoolNames = newSchoolNames.map(n => cleanSchoolName(n));
 
     const historyRecord: YearHistory = {
@@ -1749,6 +1752,11 @@ export class SimulationEngine {
       avaliacaoChampion: avaliacaoChamp ? cleanSchoolName(avaliacaoChamp) : 'Desconhecida',
       avaliacaoRunnerUp: avaliacaoVice ? cleanSchoolName(avaliacaoVice) : (avaliacaoStandings.length > 1 ? avaliacaoStandings[1]?.schoolName : undefined),
       avaliacaoPromoted: avaliacaoPromotedNames.map(n => cleanSchoolName(n)),
+      avaliacaoChampionCarnavalesco:
+        avaliacaoChampCarnavalescoNames.length > 0
+          ? avaliacaoChampCarnavalescoNames.join(', ')
+          : avaliacaoChampStaffCarnavalesco?.name,
+      avaliacaoChampionCarnavalescoNames: avaliacaoChampCarnavalescoNames,
       avaliacaoRelegated: avaliacaoAfastadasNames.map(n => cleanSchoolName(n)),
       avaliacaoSuspended: avaliacaoAfastadasNames.map(n => cleanSchoolName(n)),
       especialStandings: espStandings,

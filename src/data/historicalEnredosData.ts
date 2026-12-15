@@ -1190,7 +1190,24 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_manguinhos: 'GRES Unidos de Manguinhos Apresenta… No Só Para Quem Pode, Boêmios e Periquitos da Mangueira',
     academicos_do_dende: 'Viagem Fantástica na Arca do Poetinha',
     nacao_insulana: 'Nas Asas da Águia, o Orgulho de uma Nação',
-    mocidade_cidade_de_deus: 'Da Avenida Central à Rio Branco do Carnaval'
+    mocidade_cidade_de_deus: 'Da Avenida Central à Rio Branco do Carnaval',
+    // Grupo E (6ª divisão) 2017
+    imperio_ricardense: 'La Ultima Noche de Carnaval',
+    academicos_de_madureira: 'Se é feriado aqui, eu pulo pro lado de lá. Região dos Lagos, melhor lugar não há',
+    amarelinho: 'Nas histórias de antigos carnavais da vovó, vista a sua fantasia e caia na folia!',
+    coracoes_unidos_do_amarelinho: 'Nas histórias de antigos carnavais da vovó, vista a sua fantasia e caia na folia!',
+    academicos_do_jardim_bangu: 'No Jardim das Quatro Luas, Reluz o Machado de Xangô',
+    gato_de_bonsucesso: 'A opereta de um boi em festa!',
+    boemios_de_inhauma: 'A gosto de todos os gostos e crenças',
+    feitico_carioca: 'É um barato o feitiço do Chacrinha',
+    colibri_de_mesquita: 'A cachaça, fonte de inspiração, poesia, samba, alegria e encanto… Colibri convida para a viagem nesse universo de sonhos!!!',
+    boi_da_ilha: 'Tanto riso, oh, quanta alegria… São 50 anos de Máscara Negra!',
+    boi_da_ilha_do_governador: 'Tanto riso, oh, quanta alegria… São 50 anos de Máscara Negra!',
+    embalo_do_engenho_novo: 'Império Serrano, 70 anos de glória!',
+    delirio_da_zona_oeste: 'Delirando com saudades dos antigos carnavais',
+    chora_na_rampa: 'Nordeste, encanto de um povo festeiro',
+    unidos_do_cabral: 'Somos todos Aparecida... simbologia, devoção e fé',
+    academicos_de_pilares: 'Vamos falar de Jorginho Moreira'
   },
   2016: {
     // Grupo Especial 2016
@@ -1309,7 +1326,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     imperio_da_zona_oeste: 'Esquenta, Junto e Misturado: Xô Preconceito',
     gato_de_bonsucesso: 'Catcherê-Dominã - Lendas e Festas de Mãdubi',
     vicente_de_carvalho: 'A Negritude que Implorou Liberdade Hoje dita Moda',
-    mocidade_de_vicente_de_carvalho: 'A Negritude que Implorou Liberdade Hoje dita Moda'
+    mocidade_de_vicente_de_carvalho: 'A Negritude que Implorou Liberdade Hoje dita Moda',
+    // Grupo E (6ª divisão) 2016
+    nacao_insulana: 'Na reação surge uma grande nação',
+    tupy_bras_de_pina: 'Tânia Índio do Brasil, destaque da vida e do carnaval',
+    imperio_ricardense: 'Meu lugar...',
+    academicos_de_madureira: 'Viva eu sim, para alegria de vocês... pra ser Cubango não se conta até três',
+    embalo_do_engenho_novo: 'Sandra de Sá, retratos e canções',
+    boemios_de_inhauma: 'A guardiã dos amantes',
+    unidos_do_cabral: 'Vento que venta cá, venta lá...',
+    bohemios_da_cinelandia: 'Negro, a cor da vida',
+    unidos_de_tres_coracoes: 'Sonho e Liberdade, Emoção em Duas Rodas',
+    colibri_de_mesquita: 'Paralimpíadas - espírito em movimento',
+    boi_da_ilha: 'Fúnlèfólorum - o grito de liberdade ecoou',
+    delirio_da_zona_oeste: 'Paz, amor e esperança, o nosso carnaval faz a alegria das crianças',
+    chora_na_rampa: 'Danças, ritmos e festas das regiões do meu Brasil',
+    uniao_vaz_lobo: 'A Nobreza de uma Raça! Raiz, Coração e Alma'
   },
   2015: {
     // Grupo Especial 2015
@@ -8179,6 +8211,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id.includes('alem_do_horizonte')) return 'alem_do_horizonte';
     if (id.includes('santa_tereza') || id.includes('santa_theresa')) return 'vila_santa_tereza';
     if (id === 'azul_e_branco_salgueiro' || id.includes('azul_e_branco_salgueiro')) return 'azul_e_branco_salgueiro';
+    if (id === 'salgueiro_de_sao_goncalo' || id.includes('salgueiro_de_sao_goncalo')) return 'salgueiro_de_sao_goncalo';
     if (id === 'unidos_do_salgueiro' || id.includes('unidos_do_salgueiro')) return 'unidos_do_salgueiro';
     if (id === 'salgueiro' || id.includes('academicos_do_salgueiro')) return 'salgueiro';
     if (
@@ -8299,6 +8332,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'unidos_de_queimados' || id.includes('unidos_de_queimados') || id.includes('queimados')) return 'unidos_de_queimados';
     if (id === 'guerreiros_de_jacarepagua' || id.includes('guerreiros_de_jacarepagua')) return 'guerreiros_de_jacarepagua';
     if (id === 'embalo_do_engenho_novo' || id.includes('embalo_do_engenho_novo') || id.includes('embalo')) return 'embalo_do_engenho_novo';
+    if (id === 'chora_na_rampa' || id.includes('chora_na_rampa')) return 'chora_na_rampa';
+    if (id === 'academicos_de_pilares' || id.includes('academicos_de_pilares')) return 'academicos_de_pilares';
+    if (id === 'unidos_de_tres_coracoes' || id.includes('tres_coracoes')) return 'unidos_de_tres_coracoes';
+    if (id === 'bohemios_da_cinelandia' || id.includes('cinelandia')) return 'bohemios_da_cinelandia';
     return id;
   }
   if (!rawName) return '';
@@ -8309,6 +8346,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('viradouro')) return 'viradouro';
   if (n.includes('beija-flor') || n.includes('beija flor')) return 'beija_flor';
   if (n.includes('vila isabel')) return 'vila_isabel';
+  if (n.includes('salgueiro de são gonçalo') || n.includes('salgueiro de sao goncalo') || (n.includes('unidos do salgueiro') && (n.includes('são gonçalo') || n.includes('sao goncalo')))) return 'salgueiro_de_sao_goncalo';
   if (n.includes('unidos do salgueiro')) return 'unidos_do_salgueiro';
   if (n.includes('azul e branco') && n.includes('salgueiro')) return 'azul_e_branco_salgueiro';
   if (n.includes('salgueiro')) return 'salgueiro';
@@ -8620,6 +8658,10 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('unidos de queimados') || n.includes('queimados')) return 'unidos_de_queimados';
   if (n.includes('guerreiros de jacarepaguá') || n.includes('guerreiros de jacarepagua')) return 'guerreiros_de_jacarepagua';
   if (n.includes('embalo do engenho novo') || n.includes('embalo')) return 'embalo_do_engenho_novo';
+  if (n.includes('chora na rampa')) return 'chora_na_rampa';
+  if (n.includes('acadêmicos de pilares') || n.includes('academicos de pilares')) return 'academicos_de_pilares';
+  if (n.includes('três corações') || n.includes('tres coracoes')) return 'unidos_de_tres_coracoes';
+  if (n.includes('cinelândia') || n.includes('cinelandia')) return 'bohemios_da_cinelandia';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }
@@ -8759,10 +8801,30 @@ export function getHistoricalEnredo(
     return undefined;
   }
 
+  // Isolamento estrito: A.R.E.S. Unidos do Salgueiro (Salgueiro de São Gonçalo, fundada em 2004)
+  const isSalgueiroSaoGoncaloTarget =
+    key === 'salgueiro_de_sao_goncalo' ||
+    schoolId === 'salgueiro_de_sao_goncalo' ||
+    canonKey === 'salgueiro_de_sao_goncalo' ||
+    (schoolName &&
+      (schoolName.toLowerCase().includes('salgueiro de são gonçalo') ||
+        schoolName.toLowerCase().includes('salgueiro de sao goncalo')));
+
+  if (isSalgueiroSaoGoncaloTarget) {
+    if (year < 2004) return undefined;
+    const yrRecs = HISTORICAL_ENREDOS_BY_YEAR[year];
+    if (yrRecs) {
+      const enredo = yrRecs['salgueiro_de_sao_goncalo'];
+      if (enredo) return enredo;
+    }
+    return undefined;
+  }
+
   // Acadêmicos do Salgueiro (fundada em 1953, primeiro desfile em 1954): nunca herda enredos anteriores a 1954
   const isSalgueiroTarget =
     (key === 'salgueiro' || schoolId === 'salgueiro' || canonKey === 'salgueiro' || (schoolName && schoolName.toLowerCase().includes('salgueiro'))) &&
     !isAzulEBrancoSalgueiroTarget &&
+    !isSalgueiroSaoGoncaloTarget &&
     key !== 'unidos_do_salgueiro' &&
     schoolId !== 'unidos_do_salgueiro' &&
     canonKey !== 'unidos_do_salgueiro' &&
@@ -9424,9 +9486,18 @@ export function getSchoolHistoricalEnredosList(
     !isUnidosDoTuiuti &&
     !isEscolaTuiuti;
 
+  const isSalgueiroSaoGoncalo =
+    key === 'salgueiro_de_sao_goncalo' ||
+    schoolId === 'salgueiro_de_sao_goncalo' ||
+    canonKey === 'salgueiro_de_sao_goncalo' ||
+    (schoolName &&
+      (schoolName.toLowerCase().includes('salgueiro de são gonçalo') ||
+        schoolName.toLowerCase().includes('salgueiro de sao goncalo')));
+
   const isSalgueiro =
     (key === 'salgueiro' || schoolId === 'salgueiro' || canonKey === 'salgueiro' || (schoolName && schoolName.toLowerCase().includes('salgueiro'))) &&
     !isAzulEBrancoSalgueiro &&
+    !isSalgueiroSaoGoncalo &&
     key !== 'unidos_do_salgueiro' &&
     schoolId !== 'unidos_do_salgueiro' &&
     canonKey !== 'unidos_do_salgueiro' &&

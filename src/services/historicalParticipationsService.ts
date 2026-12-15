@@ -75,6 +75,8 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('mangueira')) return 'mangueira';
   if (name.includes('viradouro')) return 'viradouro';
   if (name.includes('beija-flor') || name.includes('beija flor')) return 'beija_flor';
+  if (name.includes('salgueiro de são gonçalo') || name.includes('salgueiro de sao goncalo') || clean === 'salgueiro_de_sao_goncalo') return 'salgueiro_de_sao_goncalo';
+  if (name.includes('unidos do salgueiro') || clean === 'unidos_do_salgueiro') return 'unidos_do_salgueiro';
   if (name.includes('salgueiro')) return 'salgueiro';
   if (name.includes('vila isabel')) return 'vila_isabel';
   if (name.includes('imperatriz')) return 'imperatriz';
@@ -252,6 +254,10 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('guerreiros de jacarepaguá') || name.includes('guerreiros de jacarepagua') || clean === 'guerreiros_de_jacarepagua') return 'guerreiros_de_jacarepagua';
   if (name.includes('embalo do engenho novo') || name.includes('embalo') || clean === 'embalo_do_engenho_novo') return 'embalo_do_engenho_novo';
   if (name.includes('colibri') || clean === 'colibri_de_mesquita') return 'colibri_de_mesquita';
+  if (name.includes('chora na rampa') || clean === 'chora_na_rampa') return 'chora_na_rampa';
+  if (name.includes('acadêmicos de pilares') || name.includes('academicos de pilares') || clean === 'academicos_de_pilares') return 'academicos_de_pilares';
+  if (name.includes('três corações') || name.includes('tres coracoes') || clean === 'unidos_de_tres_coracoes') return 'unidos_de_tres_coracoes';
+  if (name.includes('cinelândia') || name.includes('cinelandia') || clean === 'bohemios_da_cinelandia') return 'bohemios_da_cinelandia';
 
   return clean || name.replace(/\s+/g, '_');
 }

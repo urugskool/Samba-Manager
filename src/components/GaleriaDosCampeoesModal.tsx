@@ -30,7 +30,9 @@ import {
   getPrataDivisionDisplayLabel,
   getPrataChampionCarnavalescosByYear,
   getBronzeDivisionDisplayLabel,
-  getBronzeChampionCarnavalescosByYear
+  getBronzeChampionCarnavalescosByYear,
+  getAvaliacaoDivisionDisplayLabel,
+  getAvaliacaoChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 export type GaleriaDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupoE';
@@ -537,7 +539,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
         timelineMap.set(r.year, {
           year: r.year,
           division: 'avaliacao' as GaleriaDivisionTab,
-          divisionLabel: 'Grupo de Avaliação',
+          divisionLabel: getAvaliacaoDivisionDisplayLabel(r.year),
           champions: r.champions.map((c) => ({
             ...c,
             school: resolveSchool(c.schoolId, c.schoolName) || schoolsMap.get(c.schoolId)
@@ -574,7 +576,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
             timelineMap.set(h.year, {
               year: h.year,
               division: 'avaliacao' as GaleriaDivisionTab,
-              divisionLabel: 'Grupo de Avaliação',
+              divisionLabel: getAvaliacaoDivisionDisplayLabel(h.year),
               champions: champName ? [{ schoolId: champId, schoolName: champName, school: champSchool }] : [],
               runnerUps: viceName ? [{ schoolId: viceId, schoolName: viceName, school: viceSchool }] : [],
               note: promotedList
@@ -591,7 +593,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
               timelineMap.set(ach.year, {
                 year: ach.year,
                 division: 'avaliacao' as GaleriaDivisionTab,
-                divisionLabel: 'Grupo de Avaliação',
+                divisionLabel: getAvaliacaoDivisionDisplayLabel(ach.year),
                 champions: [],
                 runnerUps: [],
                 note: 'Carnaval disputado na Superliga'
@@ -1366,7 +1368,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
                                 </span>
                               )}
                             </div>
-                            {(selectedDivision === 'especial' || selectedDivision === 'ouro' || selectedDivision === 'prata' || selectedDivision === 'bronze') && (() => {
+                            {(selectedDivision === 'especial' || selectedDivision === 'ouro' || selectedDivision === 'prata' || selectedDivision === 'bronze' || selectedDivision === 'avaliacao') && (() => {
                               const yearCarnavalescos =
                                 selectedDivision === 'especial'
                                   ? getChampionCarnavalescosByYear(item.year, history, schools)
@@ -1374,7 +1376,9 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
                                   ? getOuroChampionCarnavalescosByYear(item.year, history, schools)
                                   : selectedDivision === 'prata'
                                   ? getPrataChampionCarnavalescosByYear(item.year, history, schools)
-                                  : getBronzeChampionCarnavalescosByYear(item.year, history, schools);
+                                  : selectedDivision === 'bronze'
+                                  ? getBronzeChampionCarnavalescosByYear(item.year, history, schools)
+                                  : getAvaliacaoChampionCarnavalescosByYear(item.year, history, schools);
                               if (yearCarnavalescos.length === 0) return null;
                               const summary =
                                 yearCarnavalescos.length === 1
