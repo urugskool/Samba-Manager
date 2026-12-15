@@ -3039,6 +3039,122 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  1995: [
+    {
+      rank: 1,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Banzo, Saudades da Terra',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Tahira-Can, o Homem Estrela',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'As Sete Cores do Arco-íris',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Sonhos dourados',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Fantasias, Confetes e Serpentinas',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Balança Rio',
+      statusDescription: '6º Lugar'
+    }
+  ],
+  1994: [
+    {
+      rank: 1,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Na Dança das Cores Preto não É Cor mas Negro É Raça',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'porto_da_pedra',
+      schoolName: 'Unidos do Porto da Pedra',
+      enredo: 'O Novo Sol do Amanhã',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Ouro via LIESGA)'
+    },
+    {
+      rank: 3,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'Vamos Sambar que a Festa é Sua',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Prata via LIESGA)'
+    },
+    {
+      rank: 4,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Taí o Que Te Embriaga',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'inocentes',
+      schoolName: 'Inocentes de Belford Roxo',
+      enredo: 'Alô, Alô, Carnaval, Taí Carmen Miranda',
+      promoted: true,
+      statusDescription: '5º Lugar (Promovida à Série Prata via LIESGA)'
+    },
+    {
+      rank: 6,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Clara Guerreira',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Parabéns pra Quem? Vamos Comemorar o Quê?',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Rocha Miranda e Suas Pedras Preciosas',
+      promoted: true,
+      statusDescription: '8º Lugar (Promovida à Série Prata via LIESGA)'
+    },
+    {
+      rank: 9,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Festival de Cores',
+      statusDescription: '9º Lugar'
+    }
   ]
 };
 
@@ -3084,7 +3200,9 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   1999: 'Grupo de Avaliação 1999 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Renascer de Jacarepaguá (campeã), Boêmios de Inhaúma (vice), Arrastão de São João (3ª) e Unidos de Padre Miguel (4ª) conquistaram o acesso à quarta divisão. Acadêmicos da Abolição, União de Vaz Lobo e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.',
   1998: 'Grupo de Avaliação 1998 (Quinta Divisão / Grupo D): 12 escolas desfilaram. União de Jacarepaguá (campeã), Mocidade Independente de Inhaúma (vice) e Unidos do Anil (3ª) conquistaram o acesso à quarta divisão. Império do Marangá e Unidos do Uraiti foram rebaixadas ao Grupo E.',
   1997: 'Grupo de Avaliação 1997 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Acadêmicos do Sossego (campeã) e Alegria da Zona Sul (vice-campeã) conquistaram o acesso à quarta divisão. Tupy de Brás de Pina, Boêmios de Inhaúma, Nação Rubro-Negra e União de Vaz Lobo foram rebaixadas ao Grupo E.',
-  1996: 'Grupo de Avaliação 1996 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Unidos do Campinho (campeã) e Inocentes de Belford Roxo (vice-campeã) conquistaram o acesso à quarta divisão. Unidos do Uraiti, Unidos de Manguinhos, Acadêmicos do Cachambi e União de Rocha Miranda foram rebaixadas ao Grupo E.'
+  1996: 'Grupo de Avaliação 1996 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Unidos do Campinho (campeã) e Inocentes de Belford Roxo (vice-campeã) conquistaram o acesso à quarta divisão. Unidos do Uraiti, Unidos de Manguinhos, Acadêmicos do Cachambi e União de Rocha Miranda foram rebaixadas ao Grupo E.',
+  1995: 'Grupo de Avaliação 1995 (Quinta Divisão / Grupo de Acesso B): 6 escolas desfilaram. União de Vaz Lobo (campeã) e Unidos de Padre Miguel (vice-campeã) conquistaram o acesso à quarta divisão. Não houve rebaixamento.',
+  1994: 'Grupo de Avaliação 1994 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Alegria da Zona Sul foi a campeã. Com a criação da nova liga (LIESGA), diversas alterações ocorreram nos grupos de acesso: as escolas filiadas à LIESGA foram promovidas à segunda e à terceira divisão — a vice-campeã Unidos do Porto da Pedra foi convidada para participar da segunda divisão (Série Ouro) de 1995, enquanto Renascer de Jacarepaguá (3ª), Inocentes de Belford Roxo (5ª) e União de Rocha Miranda (8ª) foram convidadas para integrar a terceira divisão (Série Prata).'
 };
 
 /**

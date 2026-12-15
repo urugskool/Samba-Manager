@@ -3754,7 +3754,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     imperial_de_nova_iguacu: 'De Volta ao Passado',
     boemios_de_inhauma: 'Sou Brasileiro, Privilégio de Poucos Boêmios, Anseio de Muitos',
     unidos_de_bangu: 'Rosa, Uma Flor Mulher',
-    mocidade_de_vasconcelos: 'Primeiro de Abril'
+    mocidade_de_vasconcelos: 'Primeiro de Abril',
+    // Grupo de Avaliação (5ª divisão) 1995
+    uniao_vaz_lobo: 'Banzo, Saudades da Terra',
+    uniao_de_vaz_lobo: 'Banzo, Saudades da Terra',
+    unidos_padre_miguel: 'Tahira-Can, o Homem Estrela',
+    unidos_de_padre_miguel: 'Tahira-Can, o Homem Estrela',
+    padre_miguel: 'Tahira-Can, o Homem Estrela',
+    vila_santa_tereza: 'As Sete Cores do Arco-íris',
+    unidos_da_vila_santa_tereza: 'As Sete Cores do Arco-íris',
+    arame_de_ricardo: 'Sonhos dourados',
+    unidos_do_uraiti: 'Fantasias, Confetes e Serpentinas',
+    academicos_do_cachambi: 'Balança Rio'
   },
   1994: {
     // Grupo Especial 1994
@@ -3864,7 +3875,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vila_kennedy: 'No Reino Encantado da Folia Caipira',
     imperio_do_maranga: 'Águas de Meninos',
     vila_santa_tereza: 'O Coração do Mundo do Samba',
-    unidos_da_vila_santa_tereza: 'O Coração do Mundo do Samba'
+    unidos_da_vila_santa_tereza: 'O Coração do Mundo do Samba',
+    // Grupo de Avaliação (5ª divisão) 1994
+    alegria_da_zona_sul: 'Na Dança das Cores Preto não É Cor mas Negro É Raça',
+    alegria: 'Na Dança das Cores Preto não É Cor mas Negro É Raça',
+    porto_da_pedra: 'O Novo Sol do Amanhã',
+    unidos_do_porto_da_pedra: 'O Novo Sol do Amanhã',
+    renascer_jacarepagua: 'Vamos Sambar que a Festa é Sua',
+    renascer_de_jacarepagua: 'Vamos Sambar que a Festa é Sua',
+    renascer: 'Vamos Sambar que a Festa é Sua',
+    imperial_de_nova_iguacu: 'Taí o Que Te Embriaga',
+    inocentes: 'Alô, Alô, Carnaval, Taí Carmen Miranda',
+    inocentes_de_belford_roxo: 'Alô, Alô, Carnaval, Taí Carmen Miranda',
+    inocentes_da_baixada: 'Alô, Alô, Carnaval, Taí Carmen Miranda',
+    uniao_vaz_lobo: 'Clara Guerreira',
+    uniao_de_vaz_lobo: 'Clara Guerreira',
+    unidos_padre_miguel: 'Parabéns pra Quem? Vamos Comemorar o Quê?',
+    unidos_de_padre_miguel: 'Parabéns pra Quem? Vamos Comemorar o Quê?',
+    padre_miguel: 'Parabéns pra Quem? Vamos Comemorar o Quê?',
+    uniao_de_rocha_miranda: 'Rocha Miranda e Suas Pedras Preciosas',
+    academicos_do_cachambi: 'Festival de Cores'
   },
   1993: {
     // Grupo Especial 1993
