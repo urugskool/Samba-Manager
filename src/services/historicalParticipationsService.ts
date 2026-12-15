@@ -19,6 +19,10 @@ import { OFFICIAL_PRATA_HISTORICAL_STANDINGS } from '../data/prataHistoricalData
 import { OFFICIAL_BRONZE_HISTORICAL_STANDINGS } from '../data/bronzeHistoricalData';
 import { OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS } from '../data/avaliacaoHistoricalData';
 import { OFFICIAL_AVALIACAO_YEARLY_RESULTS, OFFICIAL_AVALIACAO_RECORDS_BY_SCHOOL } from '../data/avaliacaoChampionsData';
+import { OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS } from '../data/grupoEHistoricalData';
+import { OFFICIAL_GRUPO_E_YEARLY_RESULTS, OFFICIAL_GRUPO_E_RECORDS_BY_SCHOOL } from '../data/grupoEChampionsData';
+
+export type ParticipationsDivisionId = DivisionId | 'grupo_e';
 
 export interface GroupParticipationRecord {
   position: number;
@@ -240,6 +244,12 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (name.includes('coqueiro') || clean === 'unidos_do_coqueiro') return 'unidos_do_coqueiro';
   if (name.includes('paraíso da floresta') || name.includes('paraiso da floresta') || clean === 'paraiso_da_floresta') return 'paraiso_da_floresta';
   if (name.includes('boa união') || name.includes('boa uniao') || name.includes('coelho da rocha') || clean === 'boa_uniao_de_coelho_da_rocha') return 'boa_uniao_de_coelho_da_rocha';
+  if (name.includes('coroado') || clean === 'coroado_jacarepagua' || clean === 'coroado_de_jacarepagua') return 'coroado_jacarepagua';
+  if (name.includes('delírio') || name.includes('delirio') || clean === 'delirio_da_zona_oeste') return 'delirio_da_zona_oeste';
+  if ((name.includes('união de campo grande') || name.includes('uniao de campo grande')) && name.includes('2015')) return 'uniao_de_campo_grande_2015';
+  if (clean === 'uniao_de_campo_grande_2015') return 'uniao_de_campo_grande_2015';
+  if (name.includes('unidos de queimados') || name.includes('queimados') || clean === 'unidos_de_queimados') return 'unidos_de_queimados';
+  if (name.includes('guerreiros de jacarepaguá') || name.includes('guerreiros de jacarepagua') || clean === 'guerreiros_de_jacarepagua') return 'guerreiros_de_jacarepagua';
 
   return clean || name.replace(/\s+/g, '_');
 }
@@ -248,7 +258,7 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
  * Computa o ranking de participações para qualquer divisão solicitada
  */
 export function computeDivisionParticipationsList(
-  division: DivisionId,
+  division: ParticipationsDivisionId,
   allSchools: School[] = INITIAL_SCHOOLS,
   inGameHistory: YearHistory[] = []
 ): GroupParticipationRecord[] {
@@ -491,6 +501,40 @@ export function computeDivisionParticipationsList(
     });
   }
 
+  // 6. GRUPO E (SEXTA DIVISÃO — INATIVO DESDE 2019)
+  else if (division === 'grupo_e') {
+    OFFICIAL_GRUPO_E_YEARLY_RESULTS.forEach((yrRes) => {
+      yrRes.champions.forEach((c) => {
+        const item = getOrCreate(c.schoolId, c.schoolName);
+        item.years.add(yrRes.year);
+        item.titlesCount++;
+      });
+      yrRes.runnerUps.forEach((r) => {
+        const item = getOrCreate(r.schoolId, r.schoolName);
+        item.years.add(yrRes.year);
+        item.vicesCount++;
+      });
+    });
+
+    Object.entries(OFFICIAL_GRUPO_E_RECORDS_BY_SCHOOL).forEach(([sId, rec]) => {
+      const sch = schoolsMap.get(sId);
+      const item = getOrCreate(sId, sch ? sch.name : undefined);
+      rec.titleYears?.forEach((y) => item.years.add(y));
+      rec.runnerUpYears?.forEach((y) => item.years.add(y));
+    });
+
+    Object.entries(OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS).forEach(([yrStr, standings]) => {
+      const yr = Number(yrStr);
+      standings.forEach((st) => {
+        const item = getOrCreate(st.schoolId, st.schoolName);
+        const alreadyHadYear = item.years.has(yr);
+        item.years.add(yr);
+        if (st.rank === 1 && !alreadyHadYear && !st.isHorsConcours) item.titlesCount++;
+        else if (st.rank === 2 && !alreadyHadYear && !st.isHorsConcours) item.vicesCount++;
+      });
+    });
+  }
+
   // Converte para array ordenado
   const list = Array.from(participationsMap.values())
     .filter((item) => item.years.size > 0)
@@ -508,7 +552,7 @@ export function computeDivisionParticipationsList(
         titlesCount: item.titlesCount,
         vicesCount: item.vicesCount,
         currentDivision: sch?.division,
-        isCurrentlyInGroup: sch?.division === division
+        isCurrentlyInGroup: division !== 'grupo_e' && sch?.division === division
       };
     });
 

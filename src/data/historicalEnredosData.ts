@@ -918,7 +918,30 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     imperio_ricardense: 'Ama, o brado das Amazonas',
     unidos_de_cosmos: 'O Nordeste que ninguém viu! Do gelo emergiu o tesouro do Brasil!',
     chatuba: 'A mística magia dos contos infantis',
-    santa_marta: 'Dona Marta é superstar no país onde a carne mais barata do mercado é a carne negra'
+    santa_marta: 'Dona Marta é superstar no país onde a carne mais barata do mercado é a carne negra',
+    // Grupo E (6ª divisão) 2019
+    academicos_da_diversidade: 'Vovó Catarina das Almas, Cura e Caridade. A História da Cura por Negros no Brasil',
+    diversidade: 'Vovó Catarina das Almas, Cura e Caridade. A História da Cura por Negros no Brasil',
+    unidos_de_manguinhos: 'Carnevale',
+    manguinhos: 'Carnevale',
+    imperadores_rubro_negros: 'Paixão Pelo Clube, Amor Pelo Samba: Uma História de Futebol e Carnaval',
+    unidos_da_barra_da_tijuca: 'Eu Não Sei Se Você É, mas Eu Sei Que Eu Sou, Barra da Tijuca, Meu Amor!',
+    feitico_carioca: 'Do Sagrado ao Profano, Tem Batuque na Pedra do Sal',
+    arrastao_cascadura: 'Casca d’Ouro',
+    arrastao_de_cascadura: 'Casca d’Ouro',
+    arrastao: 'Casca d’Ouro',
+    alegria_do_vilar: 'Opará: Por Onde Passo Te Banho de Cultura!',
+    mocidade_cidade_de_deus: 'Quilombo dos Palmares, Um Paraíso Negro',
+    mocidade_unida_da_cidade_de_deus: 'Quilombo dos Palmares, Um Paraíso Negro',
+    cidade_de_deus: 'Quilombo dos Palmares, Um Paraíso Negro',
+    coroado_jacarepagua: 'O Gigante Reino dos Pequenos',
+    coroado_de_jacarepagua: 'O Gigante Reino dos Pequenos',
+    academicos_do_dende: 'Mburukujá - "…E Por Falar em Paixão!…"',
+    dende: 'Mburukujá - "…E Por Falar em Paixão!…"',
+    delirio_da_zona_oeste: 'Delirando com as Lendas e Mistérios da Amazônia',
+    uniao_de_campo_grande_2015: 'Uma Viagem com o Povo pelo Comércio e Indústria, que Fazem Desse Bairro um Exemplo',
+    unidos_de_queimados: 'Queimados - O Aroma do Progresso',
+    guerreiros_de_jacarepagua: 'Cid Carvalho: Guerreiro Que É Guerreiro Não Foge à Luta'
   },
   2018: {
     // Grupo Especial 2018
@@ -8251,6 +8274,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'unidos_do_valeria' || id.includes('valeria')) return 'unidos_do_valeria';
     if (id === 'uniao_de_guaratiba' || id.includes('guaratiba')) return 'uniao_de_guaratiba';
     if (id === 'nacao_rubro_negra' || id.includes('nacao_rubro')) return 'nacao_rubro_negra';
+    if (id === 'unidos_de_queimados' || id.includes('unidos_de_queimados') || id.includes('queimados')) return 'unidos_de_queimados';
+    if (id === 'guerreiros_de_jacarepagua' || id.includes('guerreiros_de_jacarepagua')) return 'guerreiros_de_jacarepagua';
     return id;
   }
   if (!rawName) return '';
@@ -8569,6 +8594,8 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('valéria') || n.includes('valeria')) return 'unidos_do_valeria';
   if (n.includes('guaratiba')) return 'uniao_de_guaratiba';
   if (n.includes('nação rubro') || n.includes('nacao rubro')) return 'nacao_rubro_negra';
+  if (n.includes('unidos de queimados') || n.includes('queimados')) return 'unidos_de_queimados';
+  if (n.includes('guerreiros de jacarepaguá') || n.includes('guerreiros de jacarepagua')) return 'guerreiros_de_jacarepagua';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

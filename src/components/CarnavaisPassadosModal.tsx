@@ -26,8 +26,13 @@ import {
   OFFICIAL_AVALIACAO_NOTES_BY_YEAR
 } from '../data/avaliacaoHistoricalData';
 import {
+  getHistoricalGrupoECarnavalsList,
+  getGrupoEYearNote
+} from '../data/grupoEHistoricalData';
+import {
   computeDivisionParticipationsList,
-  GroupParticipationRecord
+  GroupParticipationRecord,
+  ParticipationsDivisionId
 } from '../services/historicalParticipationsService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import {
@@ -82,12 +87,13 @@ interface CarnavaisPassadosModalProps {
   initialTab?: 'carnavais_passados' | 'participacoes' | 'nomenclatura';
 }
 
-const PARTICIPATIONS_GROUP_CONFIGS: { id: DivisionId; label: string; short: string; badge: string }[] = [
+const PARTICIPATIONS_GROUP_CONFIGS: { id: ParticipationsDivisionId; label: string; short: string; badge: string }[] = [
   { id: 'especial', label: 'Grupo Especial', short: 'Especial', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
   { id: 'ouro', label: 'Série Ouro', short: 'Série Ouro', badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' },
   { id: 'prata', label: 'Série Prata', short: 'Série Prata', badge: 'bg-slate-300/20 text-slate-200 border-slate-400/40' },
   { id: 'bronze', label: 'Série Bronze', short: 'Série Bronze', badge: 'bg-amber-700/20 text-amber-400 border-amber-600/40' },
-  { id: 'avaliacao', label: 'Grupo de Avaliação', short: 'Avaliação', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/40' }
+  { id: 'avaliacao', label: 'Grupo de Avaliação', short: 'Avaliação', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/40' },
+  { id: 'grupo_e', label: 'Grupo E (6ª Div • Inativo)', short: 'Grupo E', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
 ];
 
 export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
@@ -101,9 +107,9 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
   initialTab = 'carnavais_passados'
 }) => {
   const [activeTab, setActiveTab] = useState<'carnavais_passados' | 'participacoes' | 'nomenclatura'>(initialTab);
-  const [pastDivision, setPastDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao'>('especial');
+  const [pastDivision, setPastDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e'>('especial');
   const [nomenclatureDivision, setNomenclatureDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze'>('especial');
-  const [participationsGroup, setParticipationsGroup] = useState<DivisionId>('especial');
+  const [participationsGroup, setParticipationsGroup] = useState<ParticipationsDivisionId>('especial');
   const [selectedPastYear, setSelectedPastYear] = useState<number>(2026);
   const [selectedDecade, setSelectedDecade] = useState<string>('recentes');
   const [searchQuery, setSearchQuery] = useState('');
@@ -351,6 +357,38 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
       );
     });
   }, [currentPastAvaliacaoCarnaval, searchQuery, schools, inGameHistory]);
+
+  // Lista dos carnavais catalogados do Grupo E (6ª divisão • inativo desde 2019)
+  const historicalGrupoECarnavals = useMemo(() => {
+    return getHistoricalGrupoECarnavalsList();
+  }, []);
+
+  const currentPastGrupoECarnaval = useMemo(() => {
+    return historicalGrupoECarnavals.find((c) => c.year === selectedPastYear);
+  }, [historicalGrupoECarnavals, selectedPastYear]);
+
+  // Colocações filtradas do Grupo E do carnaval selecionado
+  const filteredPastGrupoEStandings = useMemo(() => {
+    if (!currentPastGrupoECarnaval) return [];
+    const baseList = currentPastGrupoECarnaval.standings || [];
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return baseList;
+    return baseList.filter((st) => {
+      const enr =
+        st.enredo ||
+        getHistoricalEnredo(
+          currentPastGrupoECarnaval.year,
+          st.schoolId || '',
+          st.schoolName,
+          schools.find((s) => s.id === st.schoolId),
+          inGameHistory
+        );
+      return (
+        st.schoolName.toLowerCase().includes(q) ||
+        (enr && enr.toLowerCase().includes(q))
+      );
+    });
+  }, [currentPastGrupoECarnaval, searchQuery, schools, inGameHistory]);
 
   // Configuração e Lista da Aba de Participações por Grupo
   const currentGroupConfig = useMemo(() => {
@@ -803,6 +841,53 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
                       pastDivision === 'avaliacao'
                         ? 'bg-slate-950/30 text-purple-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      em catalogação
+                    </span>
+                  ) : null}
+                </button>
+                <button
+                  onClick={() => {
+                    setPastDivision('grupo_e');
+                    setExpandedSchoolId(null);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+                    pastDivision === 'grupo_e'
+                      ? 'bg-emerald-600 text-white font-black shadow-md shadow-emerald-600/25'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Grupo E</span>
+                  {selectedPastYear >= 2020 ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'grupo_e'
+                        ? 'bg-slate-950/30 text-emerald-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      inativo
+                    </span>
+                  ) : selectedPastYear < 1996 ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'grupo_e'
+                        ? 'bg-slate-950/30 text-emerald-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      a partir de 1996
+                    </span>
+                  ) : selectedPastYear === 2013 || selectedPastYear === 2014 ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'grupo_e'
+                        ? 'bg-slate-950/30 text-emerald-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      sem desfile
+                    </span>
+                  ) : !currentPastGrupoECarnaval ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'grupo_e'
+                        ? 'bg-slate-950/30 text-emerald-100'
                         : 'bg-slate-800 text-slate-400'
                     }`}>
                       em catalogação
@@ -3017,6 +3102,400 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                         className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black transition cursor-pointer"
                       >
                         Ver Grupo de Avaliação 2026
+                      </button>
+                    </div>
+                  </div>
+                )
+              )}
+
+              {/* GRUPO E VIEW (Sexta Divisão — Histórico 1996–2019, Inativo desde 2020) */}
+              {pastDivision === 'grupo_e' && (
+                currentPastGrupoECarnaval ? (
+                  <>
+                    {/* Summary Card Grupo E */}
+                    <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950/35 border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
+                            Sexta Divisão • Grupo E (Inativo desde 2020)
+                          </span>
+                          <span className="text-xs text-slate-300 font-mono font-bold tabular-nums">
+                            Carnaval {currentPastGrupoECarnaval.year}
+                          </span>
+                          <span className="text-[10px] text-slate-400">
+                            ({currentPastGrupoECarnaval.totalSchools} agremiações)
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                          <div className="flex items-center gap-1.5">
+                            <Crown className="w-4 h-4 text-amber-400" />
+                            <span className="text-slate-400">Campeã:</span>
+                            <span className="text-white font-black">
+                              {currentPastGrupoECarnaval.championNames.join(' & ')}
+                            </span>
+                          </div>
+                          {currentPastGrupoECarnaval.viceChampionNames.length > 0 && (
+                            <div className="flex items-center gap-1.5">
+                              <Medal className="w-4 h-4 text-slate-300" />
+                              <span className="text-slate-400">Vice:</span>
+                              <span className="text-slate-200 font-bold">
+                                {currentPastGrupoECarnaval.viceChampionNames.join(' & ')}
+                              </span>
+                            </div>
+                          )}
+                          {currentPastGrupoECarnaval.promotedNames.length > 0 && (
+                            <div className="flex items-center gap-1.5">
+                              <ArrowUpCircle className="w-4 h-4 text-emerald-400" />
+                              <span className="text-slate-400">Promovidas:</span>
+                              <span className="text-emerald-300 font-bold">
+                                {currentPastGrupoECarnaval.promotedNames.join(', ')}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        {currentPastGrupoECarnaval.notes && (
+                          <p className="text-[11px] text-slate-400 leading-relaxed max-w-3xl">
+                            {currentPastGrupoECarnaval.notes}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Tabela de Classificação do Grupo E */}
+                    <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-xl">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="bg-slate-900/90 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                              <th className="py-3 px-4 w-24">Classificação</th>
+                              <th className="py-3 px-4">Agremiação</th>
+                              <th className="py-3 px-4 hidden md:table-cell">Enredo Oficial</th>
+                              <th className="py-3 px-4 text-center">Movimentação / Status</th>
+                              <th className="py-3 px-3 text-right w-14"></th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60 font-medium">
+                            {filteredPastGrupoEStandings.map((st, idx) => {
+                              const isExpanded = expandedSchoolId === `grupo_e_${st.schoolId}_${idx}`;
+                              const isUser =
+                                userSchool &&
+                                (userSchool.id === st.schoolId ||
+                                  userSchool.name.toLowerCase() === st.schoolName.toLowerCase());
+                              const schoolObj = schools.find(
+                                (s) =>
+                                  s.id === st.schoolId ||
+                                  s.name.toLowerCase() === st.schoolName.toLowerCase()
+                              );
+                              const enredoTitle =
+                                st.enredo ||
+                                getHistoricalEnredo(
+                                  currentPastGrupoECarnaval.year,
+                                  st.schoolId,
+                                  st.schoolName,
+                                  schoolObj,
+                                  inGameHistory
+                                );
+                              const displayRank = st.rank > 0 ? st.rank : st.nightRank ?? 0;
+                              const isOverallChamp = st.rank === 1 && !st.isHorsConcours;
+                              const isOverallVice =
+                                !st.isHorsConcours &&
+                                currentPastGrupoECarnaval.viceChampionNames.some(
+                                  (v) => v === st.schoolName || v.startsWith(`${st.schoolName} (`)
+                                );
+                              const isOut = Boolean(st.relegated || st.suspended);
+
+                              return (
+                                <React.Fragment key={`grupo_e_${st.schoolId || idx}_${idx}`}>
+                                  <tr
+                                    onClick={() => toggleExpand(`grupo_e_${st.schoolId}_${idx}`)}
+                                    className={`hover:bg-slate-800/40 transition cursor-pointer ${
+                                      isUser ? 'bg-emerald-700/15' : ''
+                                    }`}
+                                  >
+                                    <td className="py-3 px-4 whitespace-nowrap">
+                                      <span
+                                        className={`inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black ${
+                                          st.isHorsConcours || displayRank === 0
+                                            ? isOut
+                                              ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold text-[10px]'
+                                              : 'bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 font-bold text-[10px]'
+                                            : isOverallChamp
+                                            ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                                            : st.promoted
+                                            ? st.promotedToDivision === 'bronze'
+                                              ? 'bg-amber-600/25 text-amber-200 border border-amber-500/50 font-black'
+                                              : 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 font-black'
+                                            : isOut
+                                            ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold'
+                                            : 'bg-slate-900 text-slate-300 border border-slate-800 font-mono'
+                                        }`}
+                                      >
+                                        {isOut && <ArrowDownCircle className="w-3.5 h-3.5 text-rose-400" />}
+                                        {isOverallChamp && <Crown className="w-3.5 h-3.5 text-slate-950 fill-slate-950" />}
+                                        {!isOverallChamp && st.promoted && (
+                                          <ArrowUpCircle
+                                            className={`w-3.5 h-3.5 ${
+                                              st.promotedToDivision === 'bronze' ? 'text-amber-300' : 'text-emerald-300'
+                                            }`}
+                                          />
+                                        )}
+                                        {st.isHorsConcours || displayRank === 0
+                                          ? st.statusDescription?.toLowerCase().includes('desclassificad')
+                                            ? 'DESC'
+                                            : st.statusDescription?.toLowerCase().includes('não desfilou')
+                                            ? 'ND'
+                                            : 'HC'
+                                          : `${displayRank}ª`}
+                                      </span>
+                                    </td>
+
+                                    <td className="py-3 px-4 font-bold text-white">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        {schoolObj?.colors && (
+                                          <div
+                                            className="w-3 h-3 rounded-full shrink-0 border border-white/20"
+                                            style={{ backgroundColor: schoolObj.colors.primary }}
+                                          />
+                                        )}
+                                        <span className={isUser ? 'text-emerald-300' : ''}>{st.schoolName}</span>
+                                        {isUser && (
+                                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-700/30 text-emerald-200 font-bold border border-emerald-500/40">
+                                            Sua Escola
+                                          </span>
+                                        )}
+                                      </div>
+                                      {enredoTitle && (
+                                        <div className="md:hidden text-[11px] font-normal italic text-slate-400 mt-0.5 line-clamp-1">
+                                          "{enredoTitle}"
+                                        </div>
+                                      )}
+                                    </td>
+
+                                    <td
+                                      className="py-3 px-4 text-slate-300 italic text-[11px] max-w-xs truncate hidden md:table-cell"
+                                      title={enredoTitle}
+                                    >
+                                      {enredoTitle ? `"${enredoTitle}"` : '—'}
+                                    </td>
+
+                                    <td className="py-3 px-4 text-center whitespace-nowrap">
+                                      {st.isHorsConcours || displayRank === 0 ? (
+                                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                                          <span>{st.statusDescription || 'Hors concours'}</span>
+                                        </span>
+                                      ) : st.promoted || isOverallChamp ? (
+                                        <span
+                                          className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm ${
+                                            st.promotedToDivision === 'bronze'
+                                              ? 'bg-amber-600/20 text-amber-200 border border-amber-500/40'
+                                              : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                          }`}
+                                        >
+                                          <ArrowUpCircle
+                                            className={`w-3.5 h-3.5 ${
+                                              st.promotedToDivision === 'bronze' ? 'text-amber-400' : 'text-emerald-400'
+                                            }`}
+                                          />
+                                          <span>
+                                            {st.promotedToDivision === 'bronze'
+                                              ? isOverallChamp
+                                                ? 'Campeã • Subiu (4ª Div)'
+                                                : isOverallVice
+                                                ? 'Vice • Subiu (4ª Div)'
+                                                : 'Subiu (4ª Divisão)'
+                                              : isOverallChamp
+                                              ? 'Campeã • Subiu (5ª Div)'
+                                              : isOverallVice
+                                              ? 'Vice • Subiu (5ª Div)'
+                                              : 'Subiu (5ª Divisão)'}
+                                          </span>
+                                        </span>
+                                      ) : isOut ? (
+                                        <span className="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                                          <ArrowDownCircle className="w-3.5 h-3.5 text-rose-400" />
+                                          <span>Afastada / Suspensa</span>
+                                        </span>
+                                      ) : (
+                                        <span className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800 text-[10px] font-medium">
+                                          {currentPastGrupoECarnaval.year === 2019
+                                            ? 'Grupo extinto após 2019'
+                                            : 'Permanece no Grupo E'}
+                                        </span>
+                                      )}
+                                    </td>
+
+                                    <td className="py-3 px-3 text-right">
+                                      <ChevronRight
+                                        className={`w-4 h-4 text-slate-500 transition-transform ${
+                                          isExpanded ? 'rotate-90 text-emerald-400' : ''
+                                        }`}
+                                      />
+                                    </td>
+                                  </tr>
+
+                                  {isExpanded && (
+                                    <tr className="bg-slate-900/80">
+                                      <td colSpan={5} className="p-4 border-t border-slate-800 space-y-2">
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2">
+                                          <div>
+                                            <span className="text-slate-400">
+                                              Enredo Oficial de {currentPastGrupoECarnaval.year}:{' '}
+                                            </span>
+                                            <span className="text-white font-bold italic">
+                                              {enredoTitle ? `"${enredoTitle}"` : 'Registro em catálogo'}
+                                            </span>
+                                          </div>
+                                          {st.statusDescription && (
+                                            <div className="text-[11px] text-emerald-300 font-medium">
+                                              {st.statusDescription}
+                                            </div>
+                                          )}
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  )}
+                                </React.Fragment>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </>
+                ) : selectedPastYear >= 2020 ? (
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-emerald-700/40 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center text-emerald-400 mx-auto">
+                      <AlertTriangle className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-black text-white">
+                      Grupo E Inativo em {selectedPastYear} (Extinto após 2019)
+                    </h3>
+                    <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                      {getGrupoEYearNote(selectedPastYear)}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(2019);
+                          setSelectedDecade('2010s');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver Última Edição do Grupo E (2019)
+                      </button>
+                      <button
+                        onClick={() => {
+                          setPastDivision('avaliacao');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/35 text-purple-200 text-xs font-bold border border-purple-500/40 transition cursor-pointer"
+                      >
+                        Ver Grupo de Avaliação ({selectedPastYear})
+                      </button>
+                      <button
+                        onClick={() => {
+                          setPastDivision('especial');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                      >
+                        Ver Grupo Especial ({selectedPastYear})
+                      </button>
+                    </div>
+                  </div>
+                ) : selectedPastYear < 1996 ? (
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-emerald-700/40 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center text-emerald-400 mx-auto">
+                      <History className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-black text-white">
+                      O Grupo E ainda não havia sido criado em {selectedPastYear}
+                    </h3>
+                    <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                      {getGrupoEYearNote(selectedPastYear)}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(2019);
+                          setSelectedDecade('2010s');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver Grupo E 2019
+                      </button>
+                      {selectedPastYear >= 1989 && (
+                        <button
+                          onClick={() => {
+                            setPastDivision('avaliacao');
+                            setExpandedSchoolId(null);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/35 text-purple-200 text-xs font-bold border border-purple-500/40 transition cursor-pointer"
+                        >
+                          Ver Grupo de Avaliação ({selectedPastYear})
+                        </button>
+                      )}
+                      <button
+                        onClick={() => {
+                          setPastDivision('especial');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                      >
+                        Ver Grupo Especial ({selectedPastYear})
+                      </button>
+                    </div>
+                  </div>
+                ) : selectedPastYear === 2013 || selectedPastYear === 2014 ? (
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-emerald-700/40 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center text-emerald-400 mx-auto">
+                      <AlertTriangle className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-black text-white">
+                      Não houve disputa do Grupo E em {selectedPastYear}
+                    </h3>
+                    <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                      {getGrupoEYearNote(selectedPastYear)}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(2019);
+                          setSelectedDecade('2010s');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver Grupo E 2019
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-slate-700 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-emerald-400 mx-auto">
+                      <Info className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-black text-white">
+                      Grupo E ({selectedPastYear}) — em catalogação
+                    </h3>
+                    <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                      {getGrupoEYearNote(selectedPastYear)}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(2019);
+                          setSelectedDecade('2010s');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver Última Edição do Grupo E (2019)
                       </button>
                     </div>
                   </div>

@@ -836,6 +836,8 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('valéria') || raw.includes('valeria')) return 'unidos_do_valeria';
   if (raw.includes('guaratiba')) return 'uniao_de_guaratiba';
   if (raw.includes('nação rubro') || raw.includes('nacao rubro') || raw.includes('nacao_rubro_negra')) return 'nacao_rubro_negra';
+  if (raw.includes('unidos de queimados') || raw.includes('unidos_de_queimados') || raw.includes('queimados')) return 'unidos_de_queimados';
+  if (raw.includes('guerreiros de jacarepaguá') || raw.includes('guerreiros de jacarepagua') || raw.includes('guerreiros_de_jacarepagua')) return 'guerreiros_de_jacarepagua';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
 }

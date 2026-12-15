@@ -1,0 +1,231 @@
+/**
+ * REGISTRO HISTÓRICO OFICIAL DO GRUPO E (SEXTA DIVISÃO — INATIVO DESDE 2019)
+ *
+ * Fonte da verdade para resultados históricos oficiais, colocações, enredos
+ * e movimentações de acesso do extinto Grupo E (6ª divisão) do Carnaval Carioca
+ * (disputado oficialmente entre 1996 e 2019, com hiato em 2013 e 2014).
+ */
+
+export interface GrupoEStandingRecord {
+  rank: number;
+  nightRank?: number;
+  night?: string;
+  league?: string;
+  schoolId: string;
+  schoolName: string;
+  totalScore?: number;
+  enredo?: string;
+  promoted?: boolean; // Subiu para a 5ª divisão (ou 4ª divisão em reorganizações)
+  promotedToDivision?: 'bronze' | 'avaliacao';
+  relegated?: boolean; // Afastada / Suspensa / Rebaixada
+  suspended?: boolean;
+  isHorsConcours?: boolean; // Hors concours / Não desfilou / Desclassificada
+  statusDescription?: string;
+}
+
+export interface GrupoEHistoricalCarnaval {
+  year: number;
+  standings: GrupoEStandingRecord[];
+  notes?: string;
+  championNames: string[];
+  viceChampionNames: string[];
+  promotedNames: string[];
+  relegatedNames: string[];
+  totalSchools: number;
+  isNoCarnaval?: boolean;
+}
+
+/**
+ * Resultados Oficiais do Grupo E (6ª divisão) catalogados por ano
+ */
+export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandingRecord[]> = {
+  2019: [
+    {
+      rank: 1,
+      schoolId: 'academicos_da_diversidade',
+      schoolName: 'Acadêmicos da Diversidade',
+      enredo: 'Vovó Catarina das Almas, Cura e Caridade. A História da Cura por Negros no Brasil',
+      promoted: true,
+      promotedToDivision: 'bronze',
+      statusDescription: 'Campeã (Promovida à Série Bronze • 4ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Carnevale',
+      promoted: true,
+      promotedToDivision: 'bronze',
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze • 4ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'imperadores_rubro_negros',
+      schoolName: 'Imperadores Rubro-Negros',
+      enredo: 'Paixão Pelo Clube, Amor Pelo Samba: Uma História de Futebol e Carnaval',
+      promoted: true,
+      promotedToDivision: 'bronze',
+      statusDescription: '3º Lugar (Promovida à Série Bronze • 4ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_da_barra_da_tijuca',
+      schoolName: 'Unidos da Barra da Tijuca',
+      enredo: 'Eu Não Sei Se Você É, mas Eu Sei Que Eu Sou, Barra da Tijuca, Meu Amor!',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'feitico_carioca',
+      schoolName: 'Feitiço Carioca',
+      enredo: 'Do Sagrado ao Profano, Tem Batuque na Pedra do Sal',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '5º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 6,
+      schoolId: 'arrastao_cascadura',
+      schoolName: 'Arrastão de Cascadura',
+      enredo: 'Casca d’Ouro',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '6º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 7,
+      schoolId: 'alegria_do_vilar',
+      schoolName: 'Alegria do Vilar',
+      enredo: 'Opará: Por Onde Passo Te Banho de Cultura!',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '7º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 8,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Quilombo dos Palmares, Um Paraíso Negro',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '8º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 9,
+      schoolId: 'coroado_jacarepagua',
+      schoolName: 'Coroado de Jacarepaguá',
+      enredo: 'O Gigante Reino dos Pequenos',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '9º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 10,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Mburukujá - "…E Por Falar em Paixão!…"',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '10º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 11,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Delirando com as Lendas e Mistérios da Amazônia',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'uniao_de_campo_grande_2015',
+      schoolName: 'União de Campo Grande (2015)',
+      enredo: 'Uma Viagem com o Povo pelo Comércio e Indústria, que Fazem Desse Bairro um Exemplo',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'unidos_de_queimados',
+      schoolName: 'Unidos de Queimados',
+      enredo: 'Queimados - O Aroma do Progresso',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'guerreiros_de_jacarepagua',
+      schoolName: 'Guerreiros de Jacarepaguá',
+      enredo: 'Cid Carvalho: Guerreiro Que É Guerreiro Não Foge à Luta',
+      statusDescription: '14º Lugar'
+    }
+  ]
+};
+
+/**
+ * Notas históricas oficiais do Grupo E (6ª divisão)
+ */
+export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
+  2026: 'Carnaval de 2026: O Grupo E (Sexta Divisão) está inativo desde 2019, quando foi realizada sua última edição oficial antes da extinção da sexta divisão.',
+  2025: 'Carnaval de 2025: O Grupo E (Sexta Divisão) está inativo desde 2019, quando foi realizada sua última edição oficial antes da extinção da sexta divisão.',
+  2024: 'Carnaval de 2024: O Grupo E (Sexta Divisão) está inativo desde 2019, quando foi realizada sua última edição oficial antes da extinção da sexta divisão.',
+  2023: 'Carnaval de 2023: O Grupo E (Sexta Divisão) está inativo desde 2019, quando foi realizada sua última edição oficial antes da extinção da sexta divisão.',
+  2022: 'Carnaval de 2022: O Grupo E (Sexta Divisão) está inativo desde 2019, quando foi realizada sua última edição oficial antes da extinção da sexta divisão.',
+  2021: 'Carnaval de 2021: O Grupo E (Sexta Divisão) já se encontrava inativo desde 2019 (além do cancelamento geral dos desfiles em 2021 pela pandemia de COVID-19).',
+  2020: 'Carnaval de 2020: O Grupo E (Sexta Divisão) foi desativado/extinto após o Carnaval de 2019 em razão da reorganização dos grupos de acesso.',
+  2019: 'Grupo E 2019 (Sexta Divisão • Última Edição Histórica): 14 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — Acadêmicos da Diversidade (campeã), Unidos de Manguinhos (vice) e Imperadores Rubro-Negros (3ª) — foram promovidas à quarta divisão (Série Bronze), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quinta divisão (Grupo de Avaliação). A partir de 2020, o Grupo E tornou-se inativo.',
+  2014: 'Carnaval de 2014: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.',
+  2013: 'Carnaval de 2013: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.'
+};
+
+/**
+ * Retorna a nota contextual do Grupo E para qualquer ano (inclusive anos futuros do save >= 2020 ou anteriores a 1996)
+ */
+export function getGrupoEYearNote(year: number): string {
+  if (OFFICIAL_GRUPO_E_NOTES_BY_YEAR[year]) {
+    return OFFICIAL_GRUPO_E_NOTES_BY_YEAR[year];
+  }
+  if (year >= 2020) {
+    return `Carnaval de ${year}: O Grupo E (Sexta Divisão) está inativo desde o término do Carnaval de 2019, quando realizou sua última edição oficial.`;
+  }
+  if (year < 1996) {
+    return `Carnaval de ${year}: O Grupo E (Sexta Divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1996.`;
+  }
+  return `Os resultados e enredos do Grupo E (Sexta Divisão) para o Carnaval de ${year} ainda estão sendo catalogados.`;
+}
+
+/**
+ * Retorna lista de carnavais históricos do Grupo E catalogados em ordem decrescente
+ */
+export function getHistoricalGrupoECarnavalsList(): GrupoEHistoricalCarnaval[] {
+  const result: GrupoEHistoricalCarnaval[] = [];
+
+  const catalogedYears = Object.keys(OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS)
+    .map(Number)
+    .sort((a, b) => b - a);
+
+  catalogedYears.forEach((yr) => {
+    const stands = OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS[yr] || [];
+    const champs = stands
+      .filter((s) => s.rank === 1 && !s.isHorsConcours)
+      .map((s) => (s.league === 'LIVRES' ? `${s.schoolName} (LIVRES)` : s.schoolName));
+    const vices = stands
+      .filter((s) => s.rank === 2 && !s.isHorsConcours)
+      .map((s) => (s.league === 'LIVRES' ? `${s.schoolName} (LIVRES)` : s.schoolName));
+    const promoted = stands.filter((s) => s.promoted).map((s) => s.schoolName);
+    const relegated = stands.filter((s) => s.relegated || s.suspended).map((s) => s.schoolName);
+
+    result.push({
+      year: yr,
+      standings: stands,
+      notes: getGrupoEYearNote(yr),
+      championNames: champs,
+      viceChampionNames: vices,
+      promotedNames: promoted,
+      relegatedNames: relegated,
+      totalSchools: stands.length,
+      isNoCarnaval: false
+    });
+  });
+
+  return result;
+}
