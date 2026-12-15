@@ -250,6 +250,8 @@ function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<strin
   if (clean === 'uniao_de_campo_grande_2015') return 'uniao_de_campo_grande_2015';
   if (name.includes('unidos de queimados') || name.includes('queimados') || clean === 'unidos_de_queimados') return 'unidos_de_queimados';
   if (name.includes('guerreiros de jacarepaguá') || name.includes('guerreiros de jacarepagua') || clean === 'guerreiros_de_jacarepagua') return 'guerreiros_de_jacarepagua';
+  if (name.includes('embalo do engenho novo') || name.includes('embalo') || clean === 'embalo_do_engenho_novo') return 'embalo_do_engenho_novo';
+  if (name.includes('colibri') || clean === 'colibri_de_mesquita') return 'colibri_de_mesquita';
 
   return clean || name.replace(/\s+/g, '_');
 }

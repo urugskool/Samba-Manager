@@ -1052,7 +1052,29 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arrastao_cascadura: 'Chico Frota... Na frequência desse som',
     flor_da_mina: 'Hoje tem doce! Tem Cosme! Hoje tem alegria! Tem Damião! É dia de festa e fé no Andaraí!',
     mocidade_de_inhauma: 'Velho Tronco - Baobá, olhar sobre à África!',
-    alegria_do_vilar: 'Uma sublime visão nas lendas, contos e assombrações do Rio São Francisco - Opará'
+    alegria_do_vilar: 'Uma sublime visão nas lendas, contos e assombrações do Rio São Francisco - Opará',
+    // Grupo E (6ª divisão) 2018
+    independentes_olaria: 'Janaína, a índia que virou sereia do mar',
+    independentes_de_olaria: 'Janaína, a índia que virou sereia do mar',
+    vicente_de_carvalho: 'O ciclo da vida',
+    mocidade_de_vicente_de_carvalho: 'O ciclo da vida',
+    praca_da_bandeira: 'Heranças da Mãe África',
+    independente_da_praca_da_bandeira: 'Heranças da Mãe África',
+    embalo_do_engenho_novo: '33, destino D. Pedro II',
+    feitico_carioca: 'Peça é gente no tabuleiro da Intendente!',
+    uniao_de_campo_grande_2015: 'Campo Grande canta e encanta com o canto das três raças brasileiras',
+    unidos_de_manguinhos: 'Hoje a festa é do povo da floresta',
+    manguinhos: 'Hoje a festa é do povo da floresta',
+    mensageiros_da_paz: 'Com a bênção do meu Padim Padre Cícero, a Mensageiros da Paz vem exaltar a brava nação nordestina',
+    academicos_do_dende: 'Feira de Caruaru',
+    dende: 'Feira de Caruaru',
+    mocidade_cidade_de_deus: 'Eu prefiro ser essa biblioteca ambulante!',
+    mocidade_unida_da_cidade_de_deus: 'Eu prefiro ser essa biblioteca ambulante!',
+    cidade_de_deus: 'Eu prefiro ser essa biblioteca ambulante!',
+    colibri_de_mesquita: 'Ditado popular é o bicho!',
+    nacao_insulana: 'Nas páginas da memória, a Nação resgata essa história: Nilópolis no esplendor de sua glória!',
+    boemios_de_inhauma: 'Os Saltimbancos - Uma aventura em busca da felicidade',
+    gato_de_bonsucesso: 'Mulher, mulher, mulher'
   },
   2017: {
     // Grupo Especial 2017
@@ -8276,6 +8298,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
     if (id === 'nacao_rubro_negra' || id.includes('nacao_rubro')) return 'nacao_rubro_negra';
     if (id === 'unidos_de_queimados' || id.includes('unidos_de_queimados') || id.includes('queimados')) return 'unidos_de_queimados';
     if (id === 'guerreiros_de_jacarepagua' || id.includes('guerreiros_de_jacarepagua')) return 'guerreiros_de_jacarepagua';
+    if (id === 'embalo_do_engenho_novo' || id.includes('embalo_do_engenho_novo') || id.includes('embalo')) return 'embalo_do_engenho_novo';
     return id;
   }
   if (!rawName) return '';
@@ -8596,6 +8619,7 @@ function normalizeId(rawId?: string, rawName?: string): string {
   if (n.includes('nação rubro') || n.includes('nacao rubro')) return 'nacao_rubro_negra';
   if (n.includes('unidos de queimados') || n.includes('queimados')) return 'unidos_de_queimados';
   if (n.includes('guerreiros de jacarepaguá') || n.includes('guerreiros de jacarepagua')) return 'guerreiros_de_jacarepagua';
+  if (n.includes('embalo do engenho novo') || n.includes('embalo')) return 'embalo_do_engenho_novo';
   if (n.includes('sacramento')) return 'unidos_do_sacramento';
   return '';
 }

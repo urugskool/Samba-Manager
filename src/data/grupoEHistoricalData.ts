@@ -158,6 +158,112 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Cid Carvalho: Guerreiro Que É Guerreiro Não Foge à Luta',
       statusDescription: '14º Lugar'
     }
+  ],
+  2018: [
+    {
+      rank: 1,
+      schoolId: 'independentes_olaria',
+      schoolName: 'Independentes de Olaria',
+      enredo: 'Janaína, a índia que virou sereia do mar',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'O ciclo da vida',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'praca_da_bandeira',
+      schoolName: 'Independente da Praça da Bandeira',
+      enredo: 'Heranças da Mãe África',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo de Avaliação • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'embalo_do_engenho_novo',
+      schoolName: 'Embalo do Engenho Novo',
+      enredo: '33, destino D. Pedro II',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'feitico_carioca',
+      schoolName: 'Feitiço Carioca',
+      enredo: 'Peça é gente no tabuleiro da Intendente!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'uniao_de_campo_grande_2015',
+      schoolName: 'União de Campo Grande (2015)',
+      enredo: 'Campo Grande canta e encanta com o canto das três raças brasileiras',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Hoje a festa é do povo da floresta',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'mensageiros_da_paz',
+      schoolName: 'Mensageiros da Paz',
+      enredo: 'Com a bênção do meu Padim Padre Cícero, a Mensageiros da Paz vem exaltar a brava nação nordestina',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Feira de Caruaru',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Eu prefiro ser essa biblioteca ambulante!',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'colibri_de_mesquita',
+      schoolName: 'Colibri de Mesquita',
+      enredo: 'Ditado popular é o bicho!',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'nacao_insulana',
+      schoolName: 'Nação Insulana',
+      enredo: 'Nas páginas da memória, a Nação resgata essa história: Nilópolis no esplendor de sua glória!',
+      statusDescription: '12º Lugar'
+    },
+    {
+      rank: 13,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Os Saltimbancos - Uma aventura em busca da felicidade',
+      statusDescription: '13º Lugar'
+    },
+    {
+      rank: 14,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Mulher, mulher, mulher',
+      statusDescription: '14º Lugar'
+    }
   ]
 };
 
@@ -173,6 +279,7 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2021: 'Carnaval de 2021: O Grupo E (Sexta Divisão) já se encontrava inativo desde 2019 (além do cancelamento geral dos desfiles em 2021 pela pandemia de COVID-19).',
   2020: 'Carnaval de 2020: O Grupo E (Sexta Divisão) foi desativado/extinto após o Carnaval de 2019 em razão da reorganização dos grupos de acesso.',
   2019: 'Grupo E 2019 (Sexta Divisão • Última Edição Histórica): 14 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso para o carnaval de 2020, as três primeiras colocadas — Acadêmicos da Diversidade (campeã), Unidos de Manguinhos (vice) e Imperadores Rubro-Negros (3ª) — foram promovidas à quarta divisão (Série Bronze), enquanto as sete escolas seguintes (4ª à 10ª) foram promovidas à quinta divisão (Grupo de Avaliação). A partir de 2020, o Grupo E tornou-se inativo.',
+  2018: 'Grupo E 2018 (Sexta Divisão): 14 escolas desfilaram na Intendente Magalhães. Independentes de Olaria (campeã), Mocidade de Vicente de Carvalho (vice-campeã) e Independente da Praça da Bandeira (3ª colocada) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2014: 'Carnaval de 2014: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.',
   2013: 'Carnaval de 2013: Não houve disputa do Grupo E (Sexta Divisão) em 2013 e 2014; o grupo retornou oficialmente no Carnaval de 2015.'
 };
