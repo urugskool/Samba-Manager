@@ -1966,7 +1966,23 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     imperial_de_nova_iguacu: 'América, paraíso abençoado por Deus e cobiçada por todos',
     mocidade_de_inhauma: 'Nem só de prata, nem só de ouro. Inhaúma revela seu tesouro',
     santa_marta: 'Botafogo na folia, Santa Marta mais um ano de alegria!',
-    mocidade_unida_do_santa_marta: 'Botafogo na folia, Santa Marta mais um ano de alegria!'
+    mocidade_unida_do_santa_marta: 'Botafogo na folia, Santa Marta mais um ano de alegria!',
+    // Grupo E (6ª divisão) 2011
+    unidos_de_lucas: 'Um Amor de Carnaval!',
+    matriz_de_sao_joao: 'Brincar é Legal! Até Virou Carnaval!',
+    matriz_de_sao_joao_de_meriti: 'Brincar é Legal! Até Virou Carnaval!',
+    unidos_do_cabral: 'Cabral - 58 Anos de Praia!',
+    uniao_vaz_lobo: 'Yabás, Senhoras do Tempo, Deusas da Natureza, Mães dos Nossos Destinos',
+    chatuba: 'Pro Calor do Carnaval, a Chatuba Traz Uma Delícia Glacial!',
+    chatuba_de_mesquita: 'Pro Calor do Carnaval, a Chatuba Traz Uma Delícia Glacial!',
+    arame_de_ricardo: 'O Arame é Fogo!',
+    paraiso_da_alvorada: 'Alvorada da Silva, Um Carioca Maneiro Passeando no Paraíso',
+    canarios_laranjeiras: 'Lugar de Mulher é na História',
+    canarios_das_laranjeiras: 'Lugar de Mulher é na História',
+    boemios_de_inhauma: 'Vem Quente que Estou Fervendo. A Boêmios de Inhaúma é Fogo!',
+    unidos_do_uraiti: 'Uirapuru, o Rei da Sorte e do Amor',
+    uniao_de_guaratiba: 'Eu Conto Um Conto e Mostro Um Ponto. Com Pó de Pirlimpimpim a Fantasia Chegou. Monteiro Lobato, Sua História é sem Fim',
+    infantes_da_piedade: 'Que Rei Sou Eu? Que Rei é Você?'
   },
   2010: {
     // Grupo Especial 2010

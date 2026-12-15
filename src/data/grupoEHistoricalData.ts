@@ -640,6 +640,94 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Sou da Terra, Sou do Reino, Sou Canários de Laranjeiras!',
       statusDescription: '11º Lugar'
     }
+  ],
+  2011: [
+    {
+      rank: 1,
+      schoolId: 'unidos_de_lucas',
+      schoolName: 'Unidos de Lucas',
+      enredo: 'Um Amor de Carnaval!',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'matriz_de_sao_joao',
+      schoolName: 'Matriz de São João de Meriti',
+      enredo: 'Brincar é Legal! Até Virou Carnaval!',
+      statusDescription: 'Vice-Campeã'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Cabral - 58 Anos de Praia!',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Yabás, Senhoras do Tempo, Deusas da Natureza, Mães dos Nossos Destinos',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'chatuba',
+      schoolName: 'Chatuba de Mesquita',
+      enredo: 'Pro Calor do Carnaval, a Chatuba Traz Uma Delícia Glacial!',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'O Arame é Fogo!',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Alvorada da Silva, Um Carioca Maneiro Passeando no Paraíso',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Lugar de Mulher é na História',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Vem Quente que Estou Fervendo. A Boêmios de Inhaúma é Fogo!',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Uirapuru, o Rei da Sorte e do Amor',
+      statusDescription: '10º Lugar'
+    },
+    {
+      rank: 11,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Eu Conto Um Conto e Mostro Um Ponto. Com Pó de Pirlimpimpim a Fantasia Chegou. Monteiro Lobato, Sua História é sem Fim',
+      statusDescription: '11º Lugar'
+    },
+    {
+      rank: 12,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Que Rei Sou Eu? Que Rei é Você?',
+      statusDescription: '12º Lugar'
+    }
   ]
 };
 
@@ -661,7 +749,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2015: 'Grupo E 2015 (Sexta Divisão • Retorno após hiato em 2013–2014): 9 escolas desfilaram na Intendente Magalhães. Império da Uva (campeã) e Alegria do Vilar (vice-campeã) conquistaram o acesso à quinta divisão (Grupo de Avaliação).',
   2014: 'Carnaval de 2014: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
   2013: 'Carnaval de 2013: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
-  2012: 'Grupo E 2012 (Sexta Divisão): 11 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso, a campeã Boca de Siri (atual Siri de Ramos) foi promovida diretamente ao Grupo C (4ª Divisão), enquanto as escolas classificadas do 2º ao 6º lugar — Chatuba de Mesquita, Mocidade Unida do Santa Marta, Matriz de São João de Meriti, Arame de Ricardo e Mocidade Independente de Inhaúma — foram promovidas ao Grupo D (5ª Divisão).'
+  2012: 'Grupo E 2012 (Sexta Divisão): 11 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso, a campeã Boca de Siri (atual Siri de Ramos) foi promovida diretamente ao Grupo C (4ª Divisão), enquanto as escolas classificadas do 2º ao 6º lugar — Chatuba de Mesquita, Mocidade Unida do Santa Marta, Matriz de São João de Meriti, Arame de Ricardo e Mocidade Independente de Inhaúma — foram promovidas ao Grupo D (5ª Divisão).',
+  2011: 'Grupo E 2011 (Sexta Divisão): 12 escolas desfilaram na Intendente Magalhães. A campeã Unidos de Lucas conquistou o acesso à quinta divisão (Grupo D), enquanto a Matriz de São João de Meriti ficou com o vice-campeonato.'
 };
 
 /**
