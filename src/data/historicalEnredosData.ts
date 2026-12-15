@@ -2106,7 +2106,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_de_inhauma: 'Dos cantos que encantam ao voo para um lugar mágico',
     unidos_de_lucas: 'Samba, suor e cerveja',
     uniao_vaz_lobo: 'Em seus 80 anos, a União de Vaz Lobo se faz raiz, nesta terra que eu consumo para a terra que há de me consumir',
-    unidos_do_cabral: 'Eu quero é botar meu bloco na rua...'
+    unidos_do_cabral: 'Eu quero é botar meu bloco na rua...',
+    // Grupo E (6ª divisão) 2010
+    leao_de_nova_iguacu: 'De Neguinho da Vala, a Neguinho da Beija-Flor. Um Príncipe Negro na Corte do Leão',
+    imperio_da_praca_seca: 'A Vinda da Corte Cultural Africana para o País do Samba',
+    praca_seca: 'A Vinda da Corte Cultural Africana para o País do Samba',
+    paraiso_da_alvorada: 'Respeitável Público!!! Abram as Cortinas, e com Vocês, o Espetáculo do Nosso Grande Circo Paraíso da Alvorada',
+    boemios_de_inhauma: 'Música, Amor e Dor. Lado a Lado, Noel Rosa',
+    infantes_da_piedade: 'Anastácia, a Escrava Santa do Brasil',
+    canarios_laranjeiras: 'Bahia de Todos os Deuses, Templo de Tradição e Fé!',
+    canarios_das_laranjeiras: 'Bahia de Todos os Deuses, Templo de Tradição e Fé!',
+    arame_de_ricardo: 'Orgulho de Ser Afro Brasileiro',
+    unidos_do_uraiti: 'Uraiti, Contando e Cantando'
   },
   2009: {
     // Grupo Especial 2009

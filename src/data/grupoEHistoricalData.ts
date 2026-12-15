@@ -728,6 +728,68 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Que Rei Sou Eu? Que Rei é Você?',
       statusDescription: '12º Lugar'
     }
+  ],
+  2010: [
+    {
+      rank: 1,
+      schoolId: 'leao_de_nova_iguacu',
+      schoolName: 'Leão de Nova Iguaçu',
+      enredo: 'De Neguinho da Vala, a Neguinho da Beija-Flor. Um Príncipe Negro na Corte do Leão',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo Rio de Janeiro 3 • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'imperio_da_praca_seca',
+      schoolName: 'Império da Praça Seca',
+      enredo: 'A Vinda da Corte Cultural Africana para o País do Samba',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo Rio de Janeiro 3 • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Respeitável Público!!! Abram as Cortinas, e com Vocês, o Espetáculo do Nosso Grande Circo Paraíso da Alvorada',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Música, Amor e Dor. Lado a Lado, Noel Rosa',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Anastácia, a Escrava Santa do Brasil',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Bahia de Todos os Deuses, Templo de Tradição e Fé!',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Orgulho de Ser Afro Brasileiro',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Uraiti, Contando e Cantando',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -750,7 +812,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2014: 'Carnaval de 2014: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
   2013: 'Carnaval de 2013: Não houve desfiles do Grupo E (Sexta Divisão) em 2013 e 2014. A divisão ficou sem disputa nesse biênio e retornou oficialmente no Carnaval de 2015.',
   2012: 'Grupo E 2012 (Sexta Divisão): 11 escolas desfilaram na Intendente Magalhães. Devido à reorganização dos grupos de acesso, a campeã Boca de Siri (atual Siri de Ramos) foi promovida diretamente ao Grupo C (4ª Divisão), enquanto as escolas classificadas do 2º ao 6º lugar — Chatuba de Mesquita, Mocidade Unida do Santa Marta, Matriz de São João de Meriti, Arame de Ricardo e Mocidade Independente de Inhaúma — foram promovidas ao Grupo D (5ª Divisão).',
-  2011: 'Grupo E 2011 (Sexta Divisão): 12 escolas desfilaram na Intendente Magalhães. A campeã Unidos de Lucas conquistou o acesso à quinta divisão (Grupo D), enquanto a Matriz de São João de Meriti ficou com o vice-campeonato.'
+  2011: 'Grupo E 2011 (Sexta Divisão): 12 escolas desfilaram na Intendente Magalhães. A campeã Unidos de Lucas conquistou o acesso à quinta divisão (Grupo D), enquanto a Matriz de São João de Meriti ficou com o vice-campeonato.',
+  2010: 'Grupo E 2010 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Leão de Nova Iguaçu (campeã) e Império da Praça Seca (vice-campeã) conquistaram o acesso à quinta divisão.'
 };
 
 /**
