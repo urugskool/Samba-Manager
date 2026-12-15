@@ -2947,6 +2947,98 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       relegated: true,
       statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
     }
+  ],
+  1996: [
+    {
+      rank: 1,
+      schoolId: 'unidos_do_campinho',
+      schoolName: 'Unidos do Campinho',
+      enredo: 'Brasil, Despertar da Cultura Popular',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'inocentes',
+      schoolName: 'Inocentes de Belford Roxo',
+      enredo: 'Que Lourinha Gostosa',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_de_jacarepagua',
+      schoolName: 'União de Jacarepaguá',
+      enredo: 'Folias Brejeiras',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Lecy, Grito de Uma Raça',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Maria Augusta, É Mestra, É Sorte, É Carnaval',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'mocidade_de_vasconcelos',
+      schoolName: 'Mocidade de Vasconcelos',
+      enredo: 'Do Caminho do Egito à Rua Mais Carioca',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'renascer_jacarepagua',
+      schoolName: 'Renascer de Jacarepaguá',
+      enredo: 'Hoje Tem Marmelada! Hoje Tem Alegria! Hoje Tem Carequinha!',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Um Sonho de Liberdade',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'De Face em Face, a Unidos do Uraiti Mostra a Sua Arte',
+      relegated: true,
+      statusDescription: '9º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 10,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Os Discípulos de Zumbi',
+      relegated: true,
+      statusDescription: '10º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 11,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Araribóia, o Cobra da Tempestade',
+      relegated: true,
+      statusDescription: '11º Lugar (Rebaixada ao Grupo E)'
+    },
+    {
+      rank: 12,
+      schoolId: 'uniao_de_rocha_miranda',
+      schoolName: 'União de Rocha Miranda',
+      enredo: 'Século XVII, o Brasil Se Veste de Dourado',
+      relegated: true,
+      statusDescription: '12º Lugar (Rebaixada ao Grupo E)'
+    }
   ]
 };
 
@@ -2991,7 +3083,8 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   2000: 'Grupo de Avaliação 2000 (Quinta Divisão / Grupo D): 12 escolas desfilaram na Intendente Magalhães. Alegria da Zona Sul (campeã), União do Parque Curicica (vice), Imperial de Nova Iguaçu (3ª) e Unidos do Anil (4ª) conquistaram o acesso à quarta divisão. Acadêmicos do Dendê, Unidos do Valéria, União de Guaratiba e Arame de Ricardo foram rebaixadas ao Grupo E.',
   1999: 'Grupo de Avaliação 1999 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Renascer de Jacarepaguá (campeã), Boêmios de Inhaúma (vice), Arrastão de São João (3ª) e Unidos de Padre Miguel (4ª) conquistaram o acesso à quarta divisão. Acadêmicos da Abolição, União de Vaz Lobo e Mocidade de Vicente de Carvalho foram rebaixadas ao Grupo E.',
   1998: 'Grupo de Avaliação 1998 (Quinta Divisão / Grupo D): 12 escolas desfilaram. União de Jacarepaguá (campeã), Mocidade Independente de Inhaúma (vice) e Unidos do Anil (3ª) conquistaram o acesso à quarta divisão. Império do Marangá e Unidos do Uraiti foram rebaixadas ao Grupo E.',
-  1997: 'Grupo de Avaliação 1997 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Acadêmicos do Sossego (campeã) e Alegria da Zona Sul (vice-campeã) conquistaram o acesso à quarta divisão. Tupy de Brás de Pina, Boêmios de Inhaúma, Nação Rubro-Negra e União de Vaz Lobo foram rebaixadas ao Grupo E.'
+  1997: 'Grupo de Avaliação 1997 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Acadêmicos do Sossego (campeã) e Alegria da Zona Sul (vice-campeã) conquistaram o acesso à quarta divisão. Tupy de Brás de Pina, Boêmios de Inhaúma, Nação Rubro-Negra e União de Vaz Lobo foram rebaixadas ao Grupo E.',
+  1996: 'Grupo de Avaliação 1996 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Unidos do Campinho (campeã) e Inocentes de Belford Roxo (vice-campeã) conquistaram o acesso à quarta divisão. Unidos do Uraiti, Unidos de Manguinhos, Acadêmicos do Cachambi e União de Rocha Miranda foram rebaixadas ao Grupo E.'
 };
 
 /**

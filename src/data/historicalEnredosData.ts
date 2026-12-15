@@ -3621,7 +3621,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_padre_miguel: 'Uma Festa Caipira no Mês de Fevereiro',
     unidos_de_padre_miguel: 'Uma Festa Caipira no Mês de Fevereiro',
     uniao_vaz_lobo: 'Caboclo bronze de nossa raiz',
-    uniao_de_vaz_lobo: 'Caboclo bronze de nossa raiz'
+    uniao_de_vaz_lobo: 'Caboclo bronze de nossa raiz',
+    // Grupo de Avaliação (5ª divisão) 1996
+    unidos_do_campinho: 'Brasil, Despertar da Cultura Popular',
+    inocentes: 'Que Lourinha Gostosa',
+    inocentes_de_belford_roxo: 'Que Lourinha Gostosa',
+    inocentes_da_baixada: 'Que Lourinha Gostosa',
+    uniao_de_jacarepagua: 'Folias Brejeiras',
+    uniao_jacarepagua: 'Folias Brejeiras',
+    arame_de_ricardo: 'Lecy, Grito de Uma Raça',
+    vila_santa_tereza: 'Maria Augusta, É Mestra, É Sorte, É Carnaval',
+    unidos_da_vila_santa_tereza: 'Maria Augusta, É Mestra, É Sorte, É Carnaval',
+    mocidade_de_vasconcelos: 'Do Caminho do Egito à Rua Mais Carioca',
+    renascer_jacarepagua: 'Hoje Tem Marmelada! Hoje Tem Alegria! Hoje Tem Carequinha!',
+    renascer_de_jacarepagua: 'Hoje Tem Marmelada! Hoje Tem Alegria! Hoje Tem Carequinha!',
+    renascer: 'Hoje Tem Marmelada! Hoje Tem Alegria! Hoje Tem Carequinha!',
+    imperio_do_maranga: 'Um Sonho de Liberdade',
+    unidos_do_uraiti: 'De Face em Face, a Unidos do Uraiti Mostra a Sua Arte',
+    unidos_de_manguinhos: 'Os Discípulos de Zumbi',
+    academicos_do_cachambi: 'Araribóia, o Cobra da Tempestade',
+    uniao_de_rocha_miranda: 'Século XVII, o Brasil Se Veste de Dourado'
   },
   1995: {
     // Grupo Especial 1995
