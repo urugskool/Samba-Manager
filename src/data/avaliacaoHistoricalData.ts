@@ -3224,6 +3224,258 @@ export const OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS: Record<number, AvaliacaoSt
       enredo: 'Zumbi, Rei dos Palmares',
       statusDescription: '8º Lugar'
     }
+  ],
+  1992: [
+    {
+      rank: 1,
+      schoolId: 'vigario_geral',
+      schoolName: 'Acadêmicos de Vigário Geral',
+      enredo: 'Cem Anos nas Ondas de Copacabana',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'mocidade_de_vasconcelos',
+      schoolName: 'Mocidade de Vasconcelos',
+      enredo: 'Quem É Ele? Ele É Luiz de Ogum',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'O Nascimento dos Orixás',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Capoeira, Berimbau, Afoxé no Carnaval',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Rio, Glória e Tradição',
+      promoted: true,
+      statusDescription: '5º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Brasil Folclórico',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'A Lenda do Dragão Dourado',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_campo_grande',
+      schoolName: 'União de Campo Grande',
+      enredo: 'Sonhar com Brizolão É Sonhar com Educação',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Aonde o Samba Fala Mais Alto com Portas Abertas - Rubens Gerardi',
+      statusDescription: '9º Lugar'
+    }
+  ],
+  1991: [
+    {
+      rank: 1,
+      schoolId: 'villa_rica',
+      schoolName: 'Unidos da Villa Rica',
+      enredo: 'Três Raças e a Eterna Coroação de Momo',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Diz no Pé, Brasil',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Amazonas, a Maravilha do Mundo',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'A Lenda da Vitória Régia',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Vamos Dizer não à Destruição',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Samba, Suor e Cerveja, Tradições do Carnaval',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_de_campo_grande',
+      schoolName: 'União de Campo Grande',
+      enredo: 'Tributo às Nossas Raízes no Cinquentenário',
+      statusDescription: '7º Lugar'
+    }
+  ],
+  1990: [
+    {
+      rank: 1,
+      schoolId: 'vizinha_faladeira',
+      schoolName: 'Vizinha Faladeira',
+      enredo: 'Clara Nunes, o Canto de Um Povo',
+      promoted: true,
+      statusDescription: 'Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Rua da Carioca',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Dê Asas à Imaginação',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Máscaras',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Obrigado Madrinha, Valeu Padrinho',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'uniao_de_campo_grande',
+      schoolName: 'União de Campo Grande',
+      enredo: 'Flor, Uma Festa de Amor',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Alegria, Alegria, Carnaval dos Carnavais',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Do Lendário Arco-Íris ao Oxumarê',
+      statusDescription: '8º Lugar'
+    }
+  ],
+  1989: [
+    {
+      rank: 1,
+      schoolId: 'rocinha',
+      schoolName: 'Acadêmicos da Rocinha',
+      enredo: 'O Divino Esplendor dos Orixás',
+      promoted: true,
+      statusDescription: 'Campeã Inaugural (Promovida à Série Bronze)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_do_campinho',
+      schoolName: 'Unidos do Campinho',
+      enredo: 'Carioca da Gema',
+      promoted: true,
+      statusDescription: 'Vice-Campeã (Promovida à Série Bronze)'
+    },
+    {
+      rank: 3,
+      schoolId: 'dificil_e_o_nome',
+      schoolName: 'Difícil é o Nome',
+      enredo: 'Seu Sorriso é a Nossa Alegria - Sílvio Santos',
+      promoted: true,
+      statusDescription: '3º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 4,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Roberto Dinamite, a Explosão do Gol',
+      promoted: true,
+      statusDescription: '4º Lugar (Promovida à Série Bronze)'
+    },
+    {
+      rank: 5,
+      schoolId: 'canarios_laranjeiras',
+      schoolName: 'Canários das Laranjeiras',
+      enredo: 'Mestre Vitalino',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'boi_da_ilha',
+      schoolName: 'Boi da Ilha do Governador',
+      enredo: 'Esplendor de Sedução',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Feitiço ou Bruxaria',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_da_vila_kennedy',
+      schoolName: 'Unidos da Vila Kennedy',
+      enredo: 'Vila que Te Quero Vila',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'uniao_de_campo_grande',
+      schoolName: 'União de Campo Grande',
+      enredo: 'Coisas e Mitos da Bahia',
+      statusDescription: '9º Lugar'
+    }
   ]
 };
 
@@ -3272,7 +3524,68 @@ export const OFFICIAL_AVALIACAO_NOTES_BY_YEAR: Record<number, string> = {
   1996: 'Grupo de Avaliação 1996 (Quinta Divisão / Grupo D): 12 escolas desfilaram. Unidos do Campinho (campeã) e Inocentes de Belford Roxo (vice-campeã) conquistaram o acesso à quarta divisão. Unidos do Uraiti, Unidos de Manguinhos, Acadêmicos do Cachambi e União de Rocha Miranda foram rebaixadas ao Grupo E.',
   1995: 'Grupo de Avaliação 1995 (Quinta Divisão / Grupo de Acesso B): 6 escolas desfilaram. União de Vaz Lobo (campeã) e Unidos de Padre Miguel (vice-campeã) conquistaram o acesso à quarta divisão. Não houve rebaixamento.',
   1994: 'Grupo de Avaliação 1994 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Alegria da Zona Sul foi a campeã. Com a criação da nova liga (LIESGA), diversas alterações ocorreram nos grupos de acesso: as escolas filiadas à LIESGA foram promovidas à segunda e à terceira divisão — a vice-campeã Unidos do Porto da Pedra foi convidada para participar da segunda divisão (Série Ouro) de 1995, enquanto Renascer de Jacarepaguá (3ª), Inocentes de Belford Roxo (5ª) e União de Rocha Miranda (8ª) foram convidadas para integrar a terceira divisão (Série Prata).',
-  1993: 'Grupo de Avaliação 1993 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Flor da Mina do Andaraí e Mocidade Unida do Santa Marta empataram em 1º lugar, dividindo o título de campeãs, e conquistaram o acesso à quarta divisão junto com Acadêmicos do Dendê (vice-campeã) e Acadêmicos da Abolição (3ª colocada).'
+  1993: 'Grupo de Avaliação 1993 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Flor da Mina do Andaraí e Mocidade Unida do Santa Marta empataram em 1º lugar, dividindo o título de campeãs, e conquistaram o acesso à quarta divisão junto com Acadêmicos do Dendê (vice-campeã) e Acadêmicos da Abolição (3ª colocada).',
+  1992: 'Grupo de Avaliação 1992 (Quinta Divisão / Grupo de Avaliação): 9 escolas desfilaram. Acadêmicos de Vigário Geral (campeã), Mocidade de Vasconcelos (vice-campeã), Boêmios de Inhaúma (3ª), Mocidade de Vicente de Carvalho (4ª) e Imperial de Nova Iguaçu (5ª) conquistaram o acesso à quarta divisão.',
+  1991: 'Grupo de Avaliação 1991 (Quinta Divisão / Grupo de Avaliação): 7 escolas desfilaram. Unidos da Villa Rica (campeã) e Boi da Ilha do Governador (vice-campeã) conquistaram o acesso à quarta divisão.',
+  1990: 'Grupo de Avaliação 1990 (Quinta Divisão / Grupo de Avaliação): 8 escolas desfilaram. Vizinha Faladeira (campeã) e Unidos da Vila Kennedy (vice-campeã) conquistaram o acesso à quarta divisão.',
+  1989: 'Carnaval de 1989: Primeira realização da história da Quinta Divisão (atual Grupo de Avaliação). 9 escolas desfilaram. Acadêmicos da Rocinha foi a campeã inaugural, conquistando o acesso à quarta divisão junto com Unidos do Campinho (vice), Difícil é o Nome (3ª) e Boêmios de Inhaúma (4ª).',
+  1988: 'Carnaval de 1988: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1987: 'Carnaval de 1987: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1986: 'Carnaval de 1986: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1985: 'Carnaval de 1985: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1984: 'Carnaval de 1984: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1983: 'Carnaval de 1983: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1982: 'Carnaval de 1982: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1981: 'Carnaval de 1981: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1980: 'Carnaval de 1980: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1979: 'Carnaval de 1979: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1978: 'Carnaval de 1978: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1977: 'Carnaval de 1977: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1976: 'Carnaval de 1976: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1975: 'Carnaval de 1975: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1974: 'Carnaval de 1974: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1973: 'Carnaval de 1973: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1972: 'Carnaval de 1972: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1971: 'Carnaval de 1971: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1970: 'Carnaval de 1970: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1969: 'Carnaval de 1969: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1968: 'Carnaval de 1968: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1967: 'Carnaval de 1967: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1966: 'Carnaval de 1966: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1965: 'Carnaval de 1965: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1964: 'Carnaval de 1964: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1963: 'Carnaval de 1963: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1962: 'Carnaval de 1962: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1961: 'Carnaval de 1961: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1960: 'Carnaval de 1960: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1959: 'Carnaval de 1959: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1958: 'Carnaval de 1958: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1957: 'Carnaval de 1957: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1956: 'Carnaval de 1956: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1955: 'Carnaval de 1955: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1954: 'Carnaval de 1954: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1953: 'Carnaval de 1953: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1952: 'Carnaval de 1952: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1951: 'Carnaval de 1951: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1950: 'Carnaval de 1950: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1949: 'Carnaval de 1949: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1948: 'Carnaval de 1948: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1947: 'Carnaval de 1947: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1946: 'Carnaval de 1946: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1945: 'Carnaval de 1945: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1944: 'Carnaval de 1944: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1943: 'Carnaval de 1943: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1942: 'Carnaval de 1942: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1941: 'Carnaval de 1941: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1940: 'Carnaval de 1940: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1939: 'Carnaval de 1939: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1938: 'Carnaval de 1938: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1937: 'Carnaval de 1937: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1936: 'Carnaval de 1936: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1935: 'Carnaval de 1935: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1934: 'Carnaval de 1934: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1933: 'Carnaval de 1933: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.',
+  1932: 'Carnaval de 1932: O Grupo de Avaliação (quinta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1989.'
 };
 
 /**

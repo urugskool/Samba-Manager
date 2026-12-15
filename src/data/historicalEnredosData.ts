@@ -4123,7 +4123,20 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_uraiti: 'O Reino Que Ossanha Encantou',
     uraiti: 'O Reino Que Ossanha Encantou',
     uniao_de_rocha_miranda: 'Negro Brasil, das Raízes Africanas ao Delírio Barroco',
-    uniao_rocha_miranda: 'Negro Brasil, das Raízes Africanas ao Delírio Barroco'
+    uniao_rocha_miranda: 'Negro Brasil, das Raízes Africanas ao Delírio Barroco',
+    // Grupo de Avaliação (5ª divisão) 1992
+    vigario_geral: 'Cem Anos nas Ondas de Copacabana',
+    academicos_de_vigario_geral: 'Cem Anos nas Ondas de Copacabana',
+    mocidade_de_vasconcelos: 'Quem É Ele? Ele É Luiz de Ogum',
+    boemios_de_inhauma: 'O Nascimento dos Orixás',
+    vicente_de_carvalho: 'Capoeira, Berimbau, Afoxé no Carnaval',
+    mocidade_de_vicente_de_carvalho: 'Capoeira, Berimbau, Afoxé no Carnaval',
+    imperial_de_nova_iguacu: 'Rio, Glória e Tradição',
+    unidos_padre_miguel: 'Brasil Folclórico',
+    unidos_de_padre_miguel: 'Brasil Folclórico',
+    academicos_do_cachambi: 'A Lenda do Dragão Dourado',
+    uniao_de_campo_grande: 'Sonhar com Brizolão É Sonhar com Educação',
+    unidos_de_cosmos: 'Aonde o Samba Fala Mais Alto com Portas Abertas - Rubens Gerardi'
   },
   1991: {
     // Grupo Especial 1991
@@ -4225,7 +4238,19 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_nilopolis: 'Aconteceu, Virou Manchete',
     unidos_do_uraiti: 'Rubem Gerardi, Um Homem Chamado Samba',
     uraiti: 'Rubem Gerardi, Um Homem Chamado Samba',
-    boemios_de_inhauma: 'Desperta Brasil'
+    boemios_de_inhauma: 'Desperta Brasil',
+    // Grupo de Avaliação (5ª divisão) 1991
+    villa_rica: 'Três Raças e a Eterna Coroação de Momo',
+    unidos_da_villa_rica: 'Três Raças e a Eterna Coroação de Momo',
+    boi_da_ilha: 'Diz no Pé, Brasil',
+    boi_da_ilha_do_governador: 'Diz no Pé, Brasil',
+    vicente_de_carvalho: 'Amazonas, a Maravilha do Mundo',
+    mocidade_de_vicente_de_carvalho: 'Amazonas, a Maravilha do Mundo',
+    academicos_do_cachambi: 'A Lenda da Vitória Régia',
+    unidos_padre_miguel: 'Vamos Dizer não à Destruição',
+    unidos_de_padre_miguel: 'Vamos Dizer não à Destruição',
+    imperial_de_nova_iguacu: 'Samba, Suor e Cerveja, Tradições do Carnaval',
+    uniao_de_campo_grande: 'Tributo às Nossas Raízes no Cinquentenário'
   },
   1990: {
     // Grupo Especial 1990
@@ -4320,7 +4345,22 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_bangu: 'O encanto da vida é recordar',
     unidos_de_nilopolis: 'Com que roupa eu vou',
     unidos_do_uraiti: 'Coisas do Rio',
-    uraiti: 'Coisas do Rio'
+    uraiti: 'Coisas do Rio',
+    // Grupo de Avaliação (5ª divisão) 1990
+    vizinha_faladeira: 'Clara Nunes, o Canto de Um Povo',
+    vizinha: 'Clara Nunes, o Canto de Um Povo',
+    unidos_da_vila_kennedy: 'Rua da Carioca',
+    vila_kennedy: 'Rua da Carioca',
+    boi_da_ilha: 'Dê Asas à Imaginação',
+    boi_da_ilha_do_governador: 'Dê Asas à Imaginação',
+    canarios_laranjeiras: 'Máscaras',
+    canarios_das_laranjeiras: 'Máscaras',
+    canarios: 'Máscaras',
+    vicente_de_carvalho: 'Obrigado Madrinha, Valeu Padrinho',
+    mocidade_de_vicente_de_carvalho: 'Obrigado Madrinha, Valeu Padrinho',
+    uniao_de_campo_grande: 'Flor, Uma Festa de Amor',
+    unidos_de_cosmos: 'Alegria, Alegria, Carnaval dos Carnavais',
+    imperial_de_nova_iguacu: 'Do Lendário Arco-Íris ao Oxumarê'
   },
   1989: {
     // Grupo Especial 1989
@@ -4413,7 +4453,26 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_de_manguinhos: 'Canta Brasil',
     folioes_de_botafogo: 'Deu a Louca na Mitologia',
     unidos_de_cosmos: 'Arigatô 80 Anos, Brasil',
-    academicos_do_cachambi: 'Carnaval é Isto'
+    academicos_do_cachambi: 'Carnaval é Isto',
+    // Grupo de Avaliação (5ª divisão) 1989
+    rocinha: 'O Divino Esplendor dos Orixás',
+    academicos_da_rocinha: 'O Divino Esplendor dos Orixás',
+    unidos_do_campinho: 'Carioca da Gema',
+    unidos_de_campinho: 'Carioca da Gema',
+    campinho: 'Carioca da Gema',
+    dificil_e_o_nome: 'Seu Sorriso é a Nossa Alegria - Sílvio Santos',
+    dificil: 'Seu Sorriso é a Nossa Alegria - Sílvio Santos',
+    boemios_de_inhauma: 'Roberto Dinamite, a Explosão do Gol',
+    canarios_laranjeiras: 'Mestre Vitalino',
+    canarios_das_laranjeiras: 'Mestre Vitalino',
+    canarios: 'Mestre Vitalino',
+    boi_da_ilha: 'Esplendor de Sedução',
+    boi_da_ilha_do_governador: 'Esplendor de Sedução',
+    vicente_de_carvalho: 'Feitiço ou Bruxaria',
+    mocidade_de_vicente_de_carvalho: 'Feitiço ou Bruxaria',
+    unidos_da_vila_kennedy: 'Vila que Te Quero Vila',
+    vila_kennedy: 'Vila que Te Quero Vila',
+    uniao_de_campo_grande: 'Coisas e Mitos da Bahia'
   },
   1988: {
     // Grupo Especial 1988

@@ -791,7 +791,15 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Grupo de Avaliação</span>
-                  {!currentPastAvaliacaoCarnaval && (
+                  {selectedPastYear < 1989 ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                      pastDivision === 'avaliacao'
+                        ? 'bg-slate-950/30 text-purple-100'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}>
+                      a partir de 1989
+                    </span>
+                  ) : !currentPastAvaliacaoCarnaval ? (
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
                       pastDivision === 'avaliacao'
                         ? 'bg-slate-950/30 text-purple-100'
@@ -799,7 +807,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     }`}>
                       em catalogação
                     </span>
-                  )}
+                  ) : null}
                 </button>
               </div>
 
@@ -2920,6 +2928,73 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                       </div>
                     </>
                   )
+                ) : selectedPastYear < 1989 ? (
+                  <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-purple-700/40 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-purple-950/60 border border-purple-700/50 flex items-center justify-center text-purple-400 mx-auto">
+                      <History className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-black text-white">
+                      O Grupo de Avaliação ainda não havia sido criado em {selectedPastYear}
+                    </h3>
+                    <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                      {OFFICIAL_AVALIACAO_NOTES_BY_YEAR[selectedPastYear] ||
+                        `A quinta divisão do Carnaval Carioca (atual Grupo de Avaliação) ainda não havia sido criada em ${selectedPastYear}. Seu primeiro desfile oficial foi realizado apenas em 1989.`}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button
+                        onClick={() => {
+                          setSelectedPastYear(1989);
+                          setSelectedDecade('1980s');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black transition cursor-pointer"
+                      >
+                        Ver 1º Ano do Grupo de Avaliação (1989)
+                      </button>
+                      {selectedPastYear >= 1979 && (
+                        <button
+                          onClick={() => {
+                            setPastDivision('bronze');
+                            setExpandedSchoolId(null);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-amber-700/25 hover:bg-amber-700/35 text-amber-200 text-xs font-bold border border-amber-600/40 transition cursor-pointer"
+                        >
+                          Ver Série Bronze ({selectedPastYear})
+                        </button>
+                      )}
+                      {selectedPastYear >= 1960 && (
+                        <button
+                          onClick={() => {
+                            setPastDivision('prata');
+                            setExpandedSchoolId(null);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-slate-200/15 hover:bg-slate-200/25 text-slate-200 text-xs font-bold border border-slate-500/40 transition cursor-pointer"
+                        >
+                          Ver Série Prata ({selectedPastYear})
+                        </button>
+                      )}
+                      {selectedPastYear >= 1952 && (
+                        <button
+                          onClick={() => {
+                            setPastDivision('ouro');
+                            setExpandedSchoolId(null);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-200 text-xs font-bold border border-yellow-500/40 transition cursor-pointer"
+                        >
+                          Ver Série Ouro ({selectedPastYear})
+                        </button>
+                      )}
+                      <button
+                        onClick={() => {
+                          setPastDivision('especial');
+                          setExpandedSchoolId(null);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                      >
+                        Ver Grupo Especial ({selectedPastYear})
+                      </button>
+                    </div>
+                  </div>
                 ) : (
                   <div className="p-8 rounded-2xl bg-slate-950/60 border border-dashed border-slate-700 text-center space-y-3">
                     <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-purple-400 mx-auto">
@@ -2930,7 +3005,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     </h3>
                     <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                       {OFFICIAL_AVALIACAO_NOTES_BY_YEAR[selectedPastYear] ||
-                        'A classificação detalhada com enredos da quinta divisão para este ano ainda está em catalogação. Você já pode consultar os resultados oficiais de 2026 e as temporadas simuladas no seu save.'}
+                        'A classificação detalhada com enredos da quinta divisão para este ano ainda está em catalogação. Os registros oficiais estão disponíveis a partir de 1989.'}
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                       <button
