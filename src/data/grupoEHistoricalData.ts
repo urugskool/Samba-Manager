@@ -1037,6 +1037,56 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Se ficar o bicho pega, sacode a poeira Boêmios, vai passar na Avenida um samba popular',
       statusDescription: '8º Lugar'
     }
+  ],
+  2005: [
+    {
+      rank: 1,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Rildo Menezes, Um Amigo do Rei. Do País do Futebol para o Mundo',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'O Arame Arma a Lona da Alegria. Respeitável Público - Assim Anuncia o Apresentador do Espetáculo...',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Da Escravidão à Ascensão, o Negro que Deu Certo',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'A Lenda da Vitória-régia',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Max Lopes, na Magia da Criação',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperial_de_nova_iguacu',
+      schoolName: 'Imperial de Nova Iguaçu',
+      enredo: 'Uma Viagem Imperial de Queluz à Madureira, Rumo ao Centenário de Natal',
+      statusDescription: '6º Lugar'
+    }
   ]
 };
 
@@ -1064,7 +1114,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2009: 'Grupo E 2009 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Favo de Acari (campeã), Unidos da Villa Rica (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão.',
   2008: 'Grupo E 2008 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Imperial de Nova Iguaçu (campeã), Mocidade Unida da Cidade de Deus (vice-campeã), Delírio da Zona Oeste (3ª) e Unidos do Sacramento (4ª) conquistaram o acesso à quinta divisão.',
   2007: 'Grupo E 2007 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Mocidade Independente de Inhaúma (campeã — bicampeã da divisão) e Unidos da Vila Santa Tereza (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
-  2006: 'Grupo E 2006 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Corações Unidos do Amarelinho (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).'
+  2006: 'Grupo E 2006 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Corações Unidos do Amarelinho (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
+  2005: 'Grupo E 2005 (Sexta Divisão): 6 escolas desfilaram na Intendente Magalhães. Unidos do Uraiti (campeã), Arame de Ricardo (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão (Grupo D).'
 };
 
 /**

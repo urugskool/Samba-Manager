@@ -2765,7 +2765,17 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     boemios_de_inhauma: 'O Místico, o Sagrado e o Profano... Boêmios Exalta o Folclore Brasileiro',
     delirio_da_zona_oeste: 'Delírio, Previsões e Profecias, com Nostradamus na Folia',
     mocidade_cidade_de_deus: 'Brasil Feito a Mão',
-    mocidade_unida_da_cidade_de_deus: 'Brasil Feito a Mão'
+    mocidade_unida_da_cidade_de_deus: 'Brasil Feito a Mão',
+    // Grupo E (6ª divisão) 2005
+    unidos_do_uraiti: 'Rildo Menezes, Um Amigo do Rei. Do País do Futebol para o Mundo',
+    arame_de_ricardo: 'O Arame Arma a Lona da Alegria. Respeitável Público - Assim Anuncia o Apresentador do Espetáculo...',
+    uniao_vaz_lobo: 'Da Escravidão à Ascensão, o Negro que Deu Certo',
+    unidos_de_vaz_lobo: 'Da Escravidão à Ascensão, o Negro que Deu Certo',
+    mocidade_de_inhauma: 'A Lenda da Vitória-régia',
+    mocidade_independente_de_inhauma: 'A Lenda da Vitória-régia',
+    vila_santa_tereza: 'Max Lopes, na Magia da Criação',
+    unidos_da_vila_santa_tereza: 'Max Lopes, na Magia da Criação',
+    imperial_de_nova_iguacu: 'Uma Viagem Imperial de Queluz à Madureira, Rumo ao Centenário de Natal'
   },
   2004: {
     beija_flor: 'Manõa, Manaus, Amazônia, Terra Santa: Alimenta o Corpo, Equilibra a Alma e Transmite a Paz',
