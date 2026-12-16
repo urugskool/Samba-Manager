@@ -1167,6 +1167,68 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Não há mal que sempre dure e que uma fezinha na sorte não cure',
       statusDescription: '10º Lugar'
     }
+  ],
+  2003: [
+    {
+      rank: 1,
+      schoolId: 'flor_da_mina',
+      schoolName: 'Flor da Mina do Andaraí',
+      enredo: 'São Gonçalo visita São Sebastião e conta sua história',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_de_cosmos',
+      schoolName: 'Unidos de Cosmos',
+      enredo: 'Cosmos 5.5 reverencia Heitor dos Prazeres',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'E a minha infância aonde andará?',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'O folclore dos primeiros imigrantes em Terras Brasilis',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Se o lixo é o luxo, para quê a Arame quer o lixo?',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Unidos pela preservação, somos mensageiros da floresta',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Um, dois, três, com a Uraiti sou criança outra vez',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Sacode, mexe-mexe, vamos ver o que vai dar. Na era do zodíaco cada um tem seu lugar',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -1196,7 +1258,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2007: 'Grupo E 2007 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Mocidade Independente de Inhaúma (campeã — bicampeã da divisão) e Unidos da Vila Santa Tereza (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
   2006: 'Grupo E 2006 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Corações Unidos do Amarelinho (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
   2005: 'Grupo E 2005 (Sexta Divisão): 6 escolas desfilaram na Intendente Magalhães. Unidos do Uraiti (campeã), Arame de Ricardo (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão (Grupo D).',
-  2004: 'Grupo E 2004 (Sexta Divisão): 10 escolas desfilaram na Intendente Magalhães. Mocidade Unida da Cidade de Deus (campeã), Unidos de Padre Miguel (vice-campeã), Paraíso da Alvorada (3ª) e Delírio da Zona Oeste (4ª) conquistaram o acesso à quinta divisão (Grupo D).'
+  2004: 'Grupo E 2004 (Sexta Divisão): 10 escolas desfilaram na Intendente Magalhães. Mocidade Unida da Cidade de Deus (campeã), Unidos de Padre Miguel (vice-campeã), Paraíso da Alvorada (3ª) e Delírio da Zona Oeste (4ª) conquistaram o acesso à quinta divisão (Grupo D).',
+  2003: 'Grupo E 2003 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã) e Unidos de Cosmos (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).'
 };
 
 /**

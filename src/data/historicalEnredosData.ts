@@ -3019,7 +3019,19 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     gato_de_bonsucesso: 'Tem Banana na Banda, Tem Gato na Tuba, Estou na Área, Se Me Derrubar É Pênalti',
     vila_santa_tereza: 'A Cor do Pecado',
     unidos_da_vila_santa_tereza: 'A Cor do Pecado',
-    delirio_da_zona_oeste: 'Um Passeio pela Estação de Ramos, Encantada com a Nobre Imperatriz, Delirando com o Samba Leopoldinense, Um Mergulho no Piscinão'
+    delirio_da_zona_oeste: 'Um Passeio pela Estação de Ramos, Encantada com a Nobre Imperatriz, Delirando com o Samba Leopoldinense, Um Mergulho no Piscinão',
+    // Grupo E (6ª divisão) 2003
+    flor_da_mina: 'São Gonçalo visita São Sebastião e conta sua história',
+    flor_da_mina_do_andarai: 'São Gonçalo visita São Sebastião e conta sua história',
+    unidos_de_cosmos: 'Cosmos 5.5 reverencia Heitor dos Prazeres',
+    mocidade_cidade_de_deus: 'E a minha infância aonde andará?',
+    mocidade_unida_da_cidade_de_deus: 'E a minha infância aonde andará?',
+    uniao_vaz_lobo: 'O folclore dos primeiros imigrantes em Terras Brasilis',
+    arame_de_ricardo: 'Se o lixo é o luxo, para quê a Arame quer o lixo?',
+    unidos_padre_miguel: 'Unidos pela preservação, somos mensageiros da floresta',
+    padre_miguel: 'Unidos pela preservação, somos mensageiros da floresta',
+    unidos_do_uraiti: 'Um, dois, três, com a Uraiti sou criança outra vez',
+    uniao_de_guaratiba: 'Sacode, mexe-mexe, vamos ver o que vai dar. Na era do zodíaco cada um tem seu lugar'
   },
   2002: {
     mangueira: 'Brazil com Z é pra cabra da peste, Brasil com S é nação do Nordeste',
