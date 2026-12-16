@@ -2888,7 +2888,21 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     vigario_geral: 'Arlênio Lívio, a Bandeira do Samba',
     academicos_de_vigario_geral: 'Arlênio Lívio, a Bandeira do Samba',
     mocidade_de_inhauma: 'Sonhando, Brincando, sou Criança, sou o Samba',
-    imperial_de_nova_iguacu: 'Reciclar com criatividade, é construir com glória'
+    imperial_de_nova_iguacu: 'Reciclar com criatividade, é construir com glória',
+    // Grupo E (6ª divisão) 2004
+    mocidade_cidade_de_deus: 'Olodumaré, o senhor do destino',
+    mocidade_unida_da_cidade_de_deus: 'Olodumaré, o senhor do destino',
+    unidos_padre_miguel: 'Bangu, glória em séculos de história',
+    padre_miguel: 'Bangu, glória em séculos de história',
+    paraiso_da_alvorada: 'Da floresta amazônica à região banhada por igarapés',
+    delirio_da_zona_oeste: 'Delirando com saudades dos antigos carnavais',
+    uniao_vaz_lobo: 'Portela... Vida, arte e glória - 80 anos de história',
+    vila_santa_tereza: 'Na ginga do samba, 70 anos de glórias da Associação das Escolas de Samba',
+    unidos_da_vila_santa_tereza: 'Na ginga do samba, 70 anos de glórias da Associação das Escolas de Samba',
+    arame_de_ricardo: 'Lafond, sua vida, suas glórias... Hoje o Arame conta sua história',
+    unidos_do_uraiti: 'Abram alas para a folia, aí vem a Uraiti',
+    infantes_da_piedade: 'Sorria, você está em Piedade, lugar de sambistas de verdade',
+    uniao_de_guaratiba: 'Não há mal que sempre dure e que uma fezinha na sorte não cure'
   },
   2003: {
     beija_flor: 'O Povo conta a sua história: saco vazio não para em pé, a mão que faz a guerra, faz a paz',

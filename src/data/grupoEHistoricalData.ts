@@ -1087,6 +1087,86 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Uma Viagem Imperial de Queluz à Madureira, Rumo ao Centenário de Natal',
       statusDescription: '6º Lugar'
     }
+  ],
+  2004: [
+    {
+      rank: 1,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'Olodumaré, o senhor do destino',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'unidos_padre_miguel',
+      schoolName: 'Unidos de Padre Miguel',
+      enredo: 'Bangu, glória em séculos de história',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'paraiso_da_alvorada',
+      schoolName: 'Paraíso da Alvorada',
+      enredo: 'Da floresta amazônica à região banhada por igarapés',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Delirando com saudades dos antigos carnavais',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Portela... Vida, arte e glória - 80 anos de história',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Na ginga do samba, 70 anos de glórias da Associação das Escolas de Samba',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Lafond, sua vida, suas glórias... Hoje o Arame conta sua história',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Abram alas para a folia, aí vem a Uraiti',
+      statusDescription: '8º Lugar'
+    },
+    {
+      rank: 9,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Sorria, você está em Piedade, lugar de sambistas de verdade',
+      statusDescription: '9º Lugar'
+    },
+    {
+      rank: 10,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Não há mal que sempre dure e que uma fezinha na sorte não cure',
+      statusDescription: '10º Lugar'
+    }
   ]
 };
 
@@ -1115,7 +1195,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2008: 'Grupo E 2008 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Imperial de Nova Iguaçu (campeã), Mocidade Unida da Cidade de Deus (vice-campeã), Delírio da Zona Oeste (3ª) e Unidos do Sacramento (4ª) conquistaram o acesso à quinta divisão.',
   2007: 'Grupo E 2007 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Mocidade Independente de Inhaúma (campeã — bicampeã da divisão) e Unidos da Vila Santa Tereza (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
   2006: 'Grupo E 2006 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Corações Unidos do Amarelinho (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
-  2005: 'Grupo E 2005 (Sexta Divisão): 6 escolas desfilaram na Intendente Magalhães. Unidos do Uraiti (campeã), Arame de Ricardo (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão (Grupo D).'
+  2005: 'Grupo E 2005 (Sexta Divisão): 6 escolas desfilaram na Intendente Magalhães. Unidos do Uraiti (campeã), Arame de Ricardo (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão (Grupo D).',
+  2004: 'Grupo E 2004 (Sexta Divisão): 10 escolas desfilaram na Intendente Magalhães. Mocidade Unida da Cidade de Deus (campeã), Unidos de Padre Miguel (vice-campeã), Paraíso da Alvorada (3ª) e Delírio da Zona Oeste (4ª) conquistaram o acesso à quinta divisão (Grupo D).'
 };
 
 /**
