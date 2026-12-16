@@ -42,7 +42,9 @@ import {
   getBronzeDivisionDisplayLabel,
   getBronzeChampionCarnavalescosByYear,
   getAvaliacaoDivisionDisplayLabel,
-  getAvaliacaoChampionCarnavalescosByYear
+  getAvaliacaoChampionCarnavalescosByYear,
+  getGrupoEDivisionDisplayLabel,
+  getGrupoEChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 interface GloriasViewProps {
@@ -1088,14 +1090,27 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
                   <span>✦ Grupo E - Sexta Divisão ({selectedStats.totalGrupoETitles || 0}):</span>
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {selectedStats.allGrupoEYears.map((entry, idx) => (
-                    <span
-                      key={`${entry.year}-${idx}`}
-                      className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"
-                    >
-                      {entry.year}
-                    </span>
-                  ))}
+                  {selectedStats.allGrupoEYears.map((entry, idx) => {
+                    const divLabel = getGrupoEDivisionDisplayLabel(entry.year);
+                    const yearChamps = getGrupoEChampionCarnavalescosByYear(entry.year);
+                    const matchCarn = yearChamps.find(
+                      (c) =>
+                        c.schoolId === selectedSchool.id ||
+                        c.schoolName.toLowerCase() === cleanSchoolName(selectedSchool).toLowerCase()
+                    );
+                    const tooltipText = matchCarn
+                      ? `${divLabel} • Carnavalesco(s): ${matchCarn.displayLabel}`
+                      : divLabel;
+                    return (
+                      <span
+                        key={`${entry.year}-${idx}`}
+                        title={tooltipText}
+                        className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"
+                      >
+                        {entry.year}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             )}

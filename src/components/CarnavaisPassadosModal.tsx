@@ -76,7 +76,10 @@ import {
   HISTORICAL_BRONZE_DIVISION_TIMELINE,
   getAvaliacaoDivisionMetadata,
   getAvaliacaoChampionCarnavalescosByYear,
-  HISTORICAL_AVALIACAO_DIVISION_TIMELINE
+  HISTORICAL_AVALIACAO_DIVISION_TIMELINE,
+  getGrupoEDivisionMetadata,
+  getGrupoEChampionCarnavalescosByYear,
+  HISTORICAL_GRUPO_E_DIVISION_TIMELINE
 } from '../services/carnavalescosRankingService';
 
 interface CarnavaisPassadosModalProps {
@@ -111,7 +114,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'carnavais_passados' | 'participacoes' | 'nomenclatura'>(initialTab);
   const [pastDivision, setPastDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e'>('especial');
-  const [nomenclatureDivision, setNomenclatureDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao'>('especial');
+  const [nomenclatureDivision, setNomenclatureDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e'>('especial');
   const [participationsGroup, setParticipationsGroup] = useState<ParticipationsDivisionId>('especial');
   const [selectedPastYear, setSelectedPastYear] = useState<number>(2026);
   const [selectedDecade, setSelectedDecade] = useState<string>('recentes');
@@ -487,6 +490,17 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
     if (!currentPastAvaliacaoCarnaval) return [];
     return getAvaliacaoChampionCarnavalescosByYear(currentPastAvaliacaoCarnaval.year, inGameHistory, schools);
   }, [currentPastAvaliacaoCarnaval, inGameHistory, schools]);
+
+  const currentGrupoEDivisionMeta = useMemo(() => {
+    return currentPastGrupoECarnaval
+      ? getGrupoEDivisionMetadata(currentPastGrupoECarnaval.year)
+      : getGrupoEDivisionMetadata(2019);
+  }, [currentPastGrupoECarnaval]);
+
+  const currentGrupoEYearCarnavalescos = useMemo(() => {
+    if (!currentPastGrupoECarnaval) return [];
+    return getGrupoEChampionCarnavalescosByYear(currentPastGrupoECarnaval.year);
+  }, [currentPastGrupoECarnaval]);
 
   if (!isOpen) return null;
 
@@ -3162,14 +3176,17 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950/35 border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
-                            Sexta Divisão • Grupo E (Inativo desde 2020)
+                          <span
+                            className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40"
+                            title={currentGrupoEDivisionMeta.organizerFull}
+                          >
+                            {currentGrupoEDivisionMeta.badgeText}
                           </span>
                           <span className="text-xs text-slate-300 font-mono font-bold tabular-nums">
                             Carnaval {currentPastGrupoECarnaval.year}
                           </span>
                           <span className="text-[10px] text-slate-400">
-                            ({currentPastGrupoECarnaval.totalSchools} agremiações)
+                            ({currentPastGrupoECarnaval.totalSchools} agremiações • 6ª Divisão • {currentGrupoEDivisionMeta.divisionName})
                           </span>
                         </div>
 
@@ -3181,6 +3198,19 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                               {currentPastGrupoECarnaval.championNames.join(' & ')}
                             </span>
                           </div>
+                          {currentGrupoEYearCarnavalescos.length > 0 && (
+                            <div className="flex items-center gap-1.5">
+                              <Palette className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                              <span className="text-slate-400">Carnavalesco(s):</span>
+                              <span className="text-emerald-200 font-semibold">
+                                {currentGrupoEYearCarnavalescos.length === 1
+                                  ? currentGrupoEYearCarnavalescos[0].displayLabel
+                                  : currentGrupoEYearCarnavalescos
+                                      .map((c) => `${c.schoolName}: ${c.displayLabel}`)
+                                      .join(' | ')}
+                              </span>
+                            </div>
+                          )}
                           {currentPastGrupoECarnaval.viceChampionNames.length > 0 && (
                             <div className="flex items-center gap-1.5">
                               <Medal className="w-4 h-4 text-slate-300" />
@@ -3781,6 +3811,18 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <Award className="w-3.5 h-3.5" />
                     <span>5ª Divisão (Grupo de Avaliação • 1989–Presente)</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setNomenclatureDivision('grupo_e')}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer ${
+                      nomenclatureDivision === 'grupo_e'
+                        ? 'bg-emerald-600 text-white font-black shadow-md shadow-emerald-600/25'
+                        : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                    }`}
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>6ª Divisão (Grupo E • 1996–2019)</span>
+                  </button>
                 </div>
               </div>
 
@@ -3801,9 +3843,13 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                   <>
                     Criada em <strong className="text-amber-400">1979</strong> como <em>Grupo 2-B</em> pela <strong className="text-amber-400">AESCRJ</strong>, a 4ª divisão recebeu diversas nomenclaturas ao longo das décadas — incluindo <strong className="text-amber-400">Grupo 4, Grupo C, Grupo 1 (1995), Grupo Rio de Janeiro 2, Série C</strong> e <strong className="text-amber-400">Grupo de Acesso da Intendente Magalhães</strong>, sob organização de <strong className="text-amber-400">AESCRJ, LIERJ, ACSN, LIESB e LIVRES</strong> — até se consolidar como <strong className="text-amber-400">Série Bronze</strong> sob comando da <strong className="text-amber-400">Superliga</strong>.
                   </>
-                ) : (
+                ) : nomenclatureDivision === 'avaliacao' ? (
                   <>
                     Criada em <strong className="text-purple-300">1989</strong> como <em>Desfile de Avaliação</em> pela <strong className="text-purple-300">AESCRJ</strong>, a 5ª divisão recebeu diversas nomenclaturas ao longo dos anos — incluindo <strong className="text-purple-300">Grupo 2 (1995), Grupo D, Grupo Rio de Janeiro 3</strong> e <strong className="text-purple-300">Série D</strong>, sob organização de <strong className="text-purple-300">AESCRJ, LIERJ, ACSN, LIESB e ACAS</strong> — até se consolidar como <strong className="text-purple-300">Grupo de Avaliação</strong> sob comando da <strong className="text-purple-300">Superliga</strong>.
+                  </>
+                ) : (
+                  <>
+                    Criada em <strong className="text-emerald-300">1996</strong> como <em>Grupo E</em> pela <strong className="text-emerald-300">AESCRJ</strong>, a 6ª divisão passou pelas nomenclaturas <strong className="text-emerald-300">Grupo E, Grupo Rio de Janeiro 4</strong> e <strong className="text-emerald-300">Série E</strong>, sob organização de <strong className="text-emerald-300">AESCRJ, LIERJ, ACSN, LIESB e ACAS</strong>, com hiato sem desfiles em <strong className="text-emerald-300">2013 e 2014</strong> e extinção definitiva após o Carnaval de <strong className="text-emerald-300">2019</strong>.
                   </>
                 )}
               </div>
@@ -3828,7 +3874,9 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                         ? HISTORICAL_PRATA_DIVISION_TIMELINE
                         : nomenclatureDivision === 'bronze'
                         ? HISTORICAL_BRONZE_DIVISION_TIMELINE
-                        : HISTORICAL_AVALIACAO_DIVISION_TIMELINE
+                        : nomenclatureDivision === 'avaliacao'
+                        ? HISTORICAL_AVALIACAO_DIVISION_TIMELINE
+                        : HISTORICAL_GRUPO_E_DIVISION_TIMELINE
                       )
                         .filter((period) => {
                           const q = searchQuery.toLowerCase().trim();
@@ -3853,7 +3901,9 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                                   ? 'text-slate-200'
                                   : nomenclatureDivision === 'bronze'
                                   ? 'text-amber-400'
-                                  : 'text-purple-300'
+                                  : nomenclatureDivision === 'avaliacao'
+                                  ? 'text-purple-300'
+                                  : 'text-emerald-300'
                               }`}
                             >
                               {period.periodLabel}

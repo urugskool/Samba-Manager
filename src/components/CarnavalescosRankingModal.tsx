@@ -198,7 +198,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                   ? `Palmarés da 4ª Divisão (Série Bronze) • 1979–${latestCompletedYear}`
                   : divisionScope === 'avaliacao'
                   ? `Palmarés da 5ª Divisão (Grupo de Avaliação) • 1989–${latestCompletedYear}`
-                  : `Palmarés Unificado (1ª à 5ª Divisões) • 1932–${latestCompletedYear}`}
+                  : divisionScope === 'grupo_e'
+                  ? 'Palmarés da 6ª Divisão (Grupo E • Inativo) • 1996–2019'
+                  : `Palmarés Unificado (1ª à 6ª Divisões) • 1932–${latestCompletedYear}`}
               </span>
             </div>
             <h2 className="text-lg sm:text-xl font-black text-white mt-0.5 truncate">
@@ -274,6 +276,17 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                 }`}
               >
                 5ª Divisão (Avaliação)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScopeChange('grupo_e')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  divisionScope === 'grupo_e'
+                    ? 'bg-emerald-600 text-white font-black'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                6ª Divisão (Grupo E)
               </button>
               <button
                 type="button"
@@ -355,7 +368,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                     ? 'Série Bronze'
                     : divisionScope === 'avaliacao'
                     ? 'Grupo de Avaliação'
-                    : 'Especial, Ouro, Prata, Bronze & Avaliação'}
+                    : divisionScope === 'grupo_e'
+                    ? 'Grupo E / Série E'
+                    : '1ª à 6ª Divisões (Histórico Completo)'}
                 </span>
                 <span className="text-[11px] font-mono text-slate-400 shrink-0">
                   {divisionScope === 'especial'
@@ -368,7 +383,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                     ? `Superliga (2022–${latestCompletedYear})`
                     : divisionScope === 'avaliacao'
                     ? `Superliga (2022–${latestCompletedYear})`
-                    : 'LIESA, LIGA RJ & Superliga'}
+                    : divisionScope === 'grupo_e'
+                    ? 'Extinto desde 2020 (1996–2019)'
+                    : 'LIESA, LIGA RJ, Superliga & Históricas'}
                 </span>
               </div>
             </div>
@@ -660,7 +677,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                                                         ? 'bg-slate-400/15 text-slate-200 border-slate-400/40'
                                                         : title.divisionTier === 'bronze'
                                                         ? 'bg-amber-700/20 text-amber-400 border-amber-600/40'
-                                                        : 'bg-purple-500/20 text-purple-300 border-purple-500/40'
+                                                        : title.divisionTier === 'avaliacao'
+                                                        ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
+                                                        : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                                     }`}
                                                   >
                                                     {title.divisionTier === 'especial'
@@ -671,7 +690,9 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                                                       ? '3ª Div.'
                                                       : title.divisionTier === 'bronze'
                                                       ? '4ª Div.'
-                                                      : '5ª Div.'}
+                                                      : title.divisionTier === 'avaliacao'
+                                                      ? '5ª Div.'
+                                                      : '6ª Div.'}
                                                   </span>
                                                 )}
                                                 {title.isInGame && (
@@ -732,7 +753,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
                   • Em títulos conquistados em dupla ou comissão de carnaval, cada carnavalesco integrante recebe 1 título na soma total, com discriminação clara entre conquistas <strong>Solo</strong> e <strong>Dupla / Comissão</strong>.
                 </p>
                 <p>
-                  • Edições sem julgamento oficial (<strong>1938</strong> e <strong>1952</strong> na 1ª divisão) e sem desfile (<strong>2021</strong> pela pandemia de COVID-19) não geram títulos. Na 1ª divisão em <strong>1984</strong>, a dobradinha da Mangueira conta como 1 conquista da edição para Max Lopes. As conquistas registradas como <em>Comissão de Carnaval</em> (<strong>1998</strong> e <strong>1999</strong> na 3ª divisão; <strong>1995</strong> e <strong>1998</strong> na 4ª divisão; <strong>1993, 1996, 2001 e 2003</strong> na 5ª divisão) aparecem em <strong>Direções / Entidades</strong>, e títulos sem autoria documentada nos arquivos (<strong>1934 A Hora</strong> e <strong>1950 UGESB</strong> na 1ª divisão; registros marcados com <strong>*</strong> entre <strong>1952 e 1963</strong> na 2ª divisão, entre <strong>1962 e 1982</strong> na 3ª divisão e entre <strong>1980 e 1996</strong> na 4ª divisão) não são atribuídos artificialmente.
+                  • Edições sem julgamento oficial (<strong>1938</strong> e <strong>1952</strong> na 1ª divisão), sem desfile (<strong>2021</strong> pela pandemia de COVID-19; <strong>2013 e 2014</strong> na 6ª divisão) não geram títulos. Na 1ª divisão em <strong>1984</strong>, a dobradinha da Mangueira conta como 1 conquista da edição para Max Lopes. As conquistas registradas como <em>Comissão de Carnaval</em> (<strong>1998</strong> e <strong>1999</strong> na 3ª divisão; <strong>1995</strong> e <strong>1998</strong> na 4ª divisão; <strong>1993, 1996, 2001 e 2003</strong> na 5ª divisão; <strong>2002 e 2003</strong> na 6ª divisão) aparecem em <strong>Direções / Entidades</strong>, e títulos sem autoria documentada nos arquivos (<strong>1934 A Hora</strong> e <strong>1950 UGESB</strong> na 1ª divisão; registros marcados com <strong>*</strong> entre <strong>1952 e 1963</strong> na 2ª divisão, entre <strong>1962 e 1982</strong> na 3ª divisão, entre <strong>1980 e 1996</strong> na 4ª divisão e <strong>1997 Cachambi</strong> na 6ª divisão) não são atribuídos artificialmente.
                 </p>
               </div>
           </>

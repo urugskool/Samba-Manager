@@ -32,7 +32,9 @@ import {
   getBronzeDivisionDisplayLabel,
   getBronzeChampionCarnavalescosByYear,
   getAvaliacaoDivisionDisplayLabel,
-  getAvaliacaoChampionCarnavalescosByYear
+  getAvaliacaoChampionCarnavalescosByYear,
+  getGrupoEDivisionDisplayLabel,
+  getGrupoEChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
 
 export type GaleriaDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupoE';
@@ -621,7 +623,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
       return OFFICIAL_GRUPO_E_YEARLY_RESULTS.map((r) => ({
         year: r.year,
         division: 'grupoE' as GaleriaDivisionTab,
-        divisionLabel: 'Grupo E (6ª Divisão • Histórico)',
+        divisionLabel: getGrupoEDivisionDisplayLabel(r.year),
         champions: r.champions.map((c) => ({
           ...c,
           school: resolveSchool(c.schoolId, c.schoolName) || schoolsMap.get(c.schoolId)
@@ -1368,7 +1370,7 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
                                 </span>
                               )}
                             </div>
-                            {(selectedDivision === 'especial' || selectedDivision === 'ouro' || selectedDivision === 'prata' || selectedDivision === 'bronze' || selectedDivision === 'avaliacao') && (() => {
+                            {(selectedDivision === 'especial' || selectedDivision === 'ouro' || selectedDivision === 'prata' || selectedDivision === 'bronze' || selectedDivision === 'avaliacao' || selectedDivision === 'grupoE') && (() => {
                               const yearCarnavalescos =
                                 selectedDivision === 'especial'
                                   ? getChampionCarnavalescosByYear(item.year, history, schools)
@@ -1378,7 +1380,9 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
                                   ? getPrataChampionCarnavalescosByYear(item.year, history, schools)
                                   : selectedDivision === 'bronze'
                                   ? getBronzeChampionCarnavalescosByYear(item.year, history, schools)
-                                  : getAvaliacaoChampionCarnavalescosByYear(item.year, history, schools);
+                                  : selectedDivision === 'avaliacao'
+                                  ? getAvaliacaoChampionCarnavalescosByYear(item.year, history, schools)
+                                  : getGrupoEChampionCarnavalescosByYear(item.year);
                               if (yearCarnavalescos.length === 0) return null;
                               const summary =
                                 yearCarnavalescos.length === 1

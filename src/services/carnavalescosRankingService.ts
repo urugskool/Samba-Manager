@@ -3,6 +3,7 @@ import { OFFICIAL_OURO_HISTORICAL_STANDINGS } from '../data/ouroHistoricalData';
 import { OFFICIAL_PRATA_HISTORICAL_STANDINGS } from '../data/prataHistoricalData';
 import { OFFICIAL_BRONZE_HISTORICAL_STANDINGS } from '../data/bronzeHistoricalData';
 import { OFFICIAL_AVALIACAO_HISTORICAL_STANDINGS } from '../data/avaliacaoHistoricalData';
+import { OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS } from '../data/grupoEHistoricalData';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 
 export interface TopDivisionMetadata {
@@ -793,6 +794,138 @@ export function getAvaliacaoDivisionDisplayLabel(year: number): string {
   return `${meta.divisionName} • ${meta.organizer}`;
 }
 
+/**
+ * Linha do tempo oficial da nomenclatura da 6ª Divisão do Carnaval Carioca (Grupo E • 1996–2019, extinta desde 2020)
+ * e suas respectivas entidades organizadoras.
+ */
+export const HISTORICAL_GRUPO_E_DIVISION_TIMELINE: TopDivisionMetadata[] = [
+  {
+    periodLabel: '1996–2008',
+    startYear: 1996,
+    endYear: 2008,
+    divisionName: 'Grupo E',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO E • AESCRJ',
+    notes: 'Criação e consolidação da 6ª divisão do Carnaval Carioca como Grupo E sob organização da AESCRJ.'
+  },
+  {
+    periodLabel: '2009–2010',
+    startYear: 2009,
+    endYear: 2010,
+    divisionName: 'Grupo Rio de Janeiro 4',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO RIO DE JANEIRO 4 • AESCRJ',
+    notes: 'Rebatismo temporário das divisões de acesso pela AESCRJ, adotando a nomenclatura Grupo Rio de Janeiro 4.'
+  },
+  {
+    periodLabel: '2011–2012',
+    startYear: 2011,
+    endYear: 2012,
+    divisionName: 'Grupo E',
+    organizer: 'AESCRJ',
+    organizerFull: 'Associação das Escolas de Samba da Cidade do Rio de Janeiro (AESCRJ)',
+    badgeText: 'GRUPO E • AESCRJ',
+    notes: 'Retorno à nomenclatura tradicional Grupo E sob organização da AESCRJ antes da suspensão temporária da divisão.'
+  },
+  {
+    periodLabel: '2013–2014',
+    startYear: 2013,
+    endYear: 2014,
+    divisionName: 'Sem desfiles',
+    organizer: '—',
+    organizerFull: 'Não houve desfiles nesta divisão em 2013 e 2014',
+    badgeText: 'SEM DESFILES (2013–2014)',
+    notes: 'Não houve desfiles da 6ª divisão nos carnavais de 2013 e 2014 após a reestruturação das séries de acesso.'
+  },
+  {
+    periodLabel: '2015',
+    startYear: 2015,
+    endYear: 2015,
+    divisionName: 'Série E',
+    organizer: 'LIERJ',
+    organizerFull: 'Liga das Escolas de Samba do Rio de Janeiro (LIERJ)',
+    badgeText: 'SÉRIE E • LIERJ',
+    notes: 'Retomada oficial da 6ª divisão em 2015 sob a nomenclatura Série E, organizada pela LIERJ.'
+  },
+  {
+    periodLabel: '2016',
+    startYear: 2016,
+    endYear: 2016,
+    divisionName: 'Grupo E',
+    organizer: 'ACSN',
+    organizerFull: 'Associação Cultural Samba é Nosso (ACSN)',
+    badgeText: 'GRUPO E • ACSN',
+    notes: 'Em 2016, a divisão retornou ao nome Grupo E sob organização da Associação Cultural Samba é Nosso (ACSN).'
+  },
+  {
+    periodLabel: '2017–2018',
+    startYear: 2017,
+    endYear: 2018,
+    divisionName: 'Série E',
+    organizer: 'LIESB',
+    organizerFull: 'Liga Independente das Escolas de Samba do Brasil (LIESB)',
+    badgeText: 'SÉRIE E • LIESB',
+    notes: 'Organização da 6ª divisão pela LIESB sob a nomenclatura Série E na Estrada Intendente Magalhães.'
+  },
+  {
+    periodLabel: '2019',
+    startYear: 2019,
+    endYear: 2019,
+    divisionName: 'Série E',
+    organizer: 'ACAS',
+    organizerFull: 'Associação Cultural Amigos do Samba (ACAS)',
+    badgeText: 'SÉRIE E • ACAS',
+    notes: 'Última edição oficial da 6ª divisão, organizada pela ACAS em 2019. A divisão foi extinta/inativada a partir de 2020.'
+  }
+];
+
+/**
+ * Retorna a nomenclatura exata da 6ª divisão (Grupo E • 1996–2019) e o organizador oficial para determinado ano.
+ */
+export function getGrupoEDivisionMetadata(year: number): TopDivisionMetadata {
+  if (year < 1996) {
+    return {
+      periodLabel: 'Pré-1996',
+      startYear: 1932,
+      endYear: 1995,
+      divisionName: 'Sexta Divisão Inexistente',
+      organizer: '—',
+      organizerFull: 'Divisão criada apenas em 1996',
+      badgeText: 'DIVISÃO CRIADA EM 1996',
+      notes: 'O Grupo E (sexta divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1996.'
+    };
+  }
+  if (year >= 2020) {
+    return {
+      periodLabel: '2020–Presente',
+      startYear: 2020,
+      endYear: null,
+      divisionName: 'Divisão Inativa / Extinta',
+      organizer: '—',
+      organizerFull: 'Sexta divisão extinta a partir de 2020',
+      badgeText: 'DIVISÃO INATIVA DESDE 2020',
+      notes: 'A sexta divisão (Grupo E / Série E) foi extinta após o Carnaval de 2019, não havendo mais desfiles desde 2020.'
+    };
+  }
+  const found = HISTORICAL_GRUPO_E_DIVISION_TIMELINE.find(
+    (entry) => year >= entry.startYear && (entry.endYear === null || year <= entry.endYear)
+  );
+  return found || HISTORICAL_GRUPO_E_DIVISION_TIMELINE[HISTORICAL_GRUPO_E_DIVISION_TIMELINE.length - 1];
+}
+
+/**
+ * Rótulo curto da 6ª divisão + organizador para exibição em cards cronológicos e badges.
+ */
+export function getGrupoEDivisionDisplayLabel(year: number): string {
+  if (year < 1996) return 'Divisão criada em 1996';
+  if (year >= 2020) return 'Grupo E • Inativo desde 2020';
+  if (year === 2013 || year === 2014) return 'Sem desfiles (2013–2014)';
+  const meta = getGrupoEDivisionMetadata(year);
+  return `${meta.divisionName} • ${meta.organizer}`;
+}
+
 export type CarnavalescoEntryType = 'individual' | 'institutional' | 'unknown';
 
 export interface ChampionCarnavalescoRecord {
@@ -1194,6 +1327,38 @@ export const AVALIACAO_CARNAVALESCOS_CAMPEOES_HISTORICO: ChampionCarnavalescoRec
   { year: 2026, schoolId: 'casa_de_malandro', schoolName: 'Casa de Malandro', carnavalescos: ['Marcus Ferreira'], entryType: 'individual', leagueOrRound: 'Superliga' }
 ];
 
+/**
+ * Catálogo histórico integral de carnavalescos campeões da 6ª divisão do Rio de Janeiro (Grupo E / Série E • 1996–2019).
+ * Inclui anos com duas campeãs (1997 e 2002), Comissão de Carnaval (2002 e 2003), registro sem autoria documentada (1997 Cachambi *)
+ * e respeita o hiato sem desfiles em 2013–2014 bem como a extinção a partir de 2020.
+ */
+export const GRUPO_E_CARNAVALESCOS_CAMPEOES_HISTORICO: ChampionCarnavalescoRecord[] = [
+  { year: 1996, schoolId: 'alegria_da_zona_sul', schoolName: 'Alegria da Zona Sul', carnavalescos: ['Oswaldo Luiz Corrêa de Araújo (Deco)'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1997, schoolId: 'academicos_do_cachambi', schoolName: 'Acadêmicos do Cachambi', carnavalescos: [], entryType: 'unknown', leagueOrRound: 'AESCRJ', notes: 'Ano com duas campeãs oficiais declaradas • Carnavalesco sem registro' },
+  { year: 1997, schoolId: 'mocidade_de_inhauma', schoolName: 'Mocidade Independente de Inhaúma', carnavalescos: ['Oswaldo Nascimento'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Ano com duas campeãs oficiais declaradas' },
+  { year: 1998, schoolId: 'boemios_de_inhauma', schoolName: 'Boêmios de Inhaúma', carnavalescos: ['Márcio Marins'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 1999, schoolId: 'curicica', schoolName: 'União do Parque Curicica', carnavalescos: ['José Marcos Bonsucesso'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2000, schoolId: 'academicos_da_barra_da_tijuca', schoolName: 'Acadêmicos da Barra da Tijuca', carnavalescos: ['Marcos Roza', 'Ronaldo Souza'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2001, schoolId: 'academicos_do_dende', schoolName: 'Acadêmicos do Dendê', carnavalescos: ['Antônio Carlos da Costa'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2002, schoolId: 'praca_da_bandeira', schoolName: 'Independente da Praça da Bandeira', carnavalescos: ['Comissão de Carnaval'], entryType: 'institutional', leagueOrRound: 'AESCRJ', notes: 'Ano com duas campeãs oficiais declaradas' },
+  { year: 2002, schoolId: 'sereno_campo_grande', schoolName: 'Sereno de Campo Grande', carnavalescos: ['Gil Pinto'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Ano com duas campeãs oficiais declaradas' },
+  { year: 2003, schoolId: 'flor_da_mina', schoolName: 'Flor da Mina do Andaraí', carnavalescos: ['Comissão de Carnaval'], entryType: 'institutional', leagueOrRound: 'AESCRJ' },
+  { year: 2004, schoolId: 'mocidade_cidade_de_deus', schoolName: 'Mocidade Unida da Cidade de Deus', carnavalescos: ['Luiz Cavalcante', 'Marinaldo Bezerra'], entryType: 'individual', leagueOrRound: 'AESCRJ', notes: 'Desfilou sob a denominação histórica Mocidade Unida de Jacarepaguá' },
+  { year: 2005, schoolId: 'unidos_do_uraiti', schoolName: 'Unidos do Uraiti', carnavalescos: ['Walmir Oliveira'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2006, schoolId: 'rosa_de_ouro', schoolName: 'Rosa de Ouro', carnavalescos: ['Humberto Abrantes', 'Osmar Costa', 'Gilberto Barros'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2007, schoolId: 'mocidade_de_inhauma', schoolName: 'Mocidade Independente de Inhaúma', carnavalescos: ['Edson Siqueira'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2008, schoolId: 'imperial_de_nova_iguacu', schoolName: 'Imperial de Nova Iguaçu', carnavalescos: ['Juninho'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2009, schoolId: 'favo_de_acari', schoolName: 'Favo de Acari', carnavalescos: ['Nelson Costa'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2010, schoolId: 'leao_de_nova_iguacu', schoolName: 'Leão de Nova Iguaçu', carnavalescos: ['Léo Mídia'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2011, schoolId: 'unidos_de_lucas', schoolName: 'Unidos de Lucas', carnavalescos: ['Leandro Mourão'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2012, schoolId: 'siri_de_ramos', schoolName: 'Boca de Siri (Siri de Ramos)', carnavalescos: ['Valério Guidinelle'], entryType: 'individual', leagueOrRound: 'AESCRJ' },
+  { year: 2015, schoolId: 'imperio_da_uva', schoolName: 'Império da Uva', carnavalescos: ['Sílvio César'], entryType: 'individual', leagueOrRound: 'LIERJ' },
+  { year: 2016, schoolId: 'nacao_insulana', schoolName: 'Nação Insulana', carnavalescos: ['Manoel Júnior'], entryType: 'individual', leagueOrRound: 'ACSN' },
+  { year: 2017, schoolId: 'imperio_ricardense', schoolName: 'Império Ricardense', carnavalescos: ['Arilton Smith', 'Fabio Giampietro'], entryType: 'individual', leagueOrRound: 'LIESB' },
+  { year: 2018, schoolId: 'independentes_olaria', schoolName: 'Independentes de Olaria', carnavalescos: ['Guilherme Diniz', 'Rodrigo Marques', 'Vinícius do Nascimento'], entryType: 'individual', leagueOrRound: 'LIESB' },
+  { year: 2019, schoolId: 'academicos_da_diversidade', schoolName: 'Acadêmicos da Diversidade', carnavalescos: ['André Araújo', 'Ismael Costa Silva'], entryType: 'individual', leagueOrRound: 'ACAS' }
+];
+
 const CARNAVALESCO_ALIASES: Record<string, string> = {
   'tarcisio zanon': 'Tarcísio Zanon',
   'nelson de andrade': 'Nelson de Andrade',
@@ -1274,6 +1439,7 @@ const CARNAVALESCO_ALIASES: Record<string, string> = {
   'sergio kautzmann': 'Sérgio Kautzmann',
   'sergio marimba': 'Sérgio Marimba',
   'oswaldo luiz correa de araujo (deco)': 'Oswaldo Luiz Corrêa de Araújo (Deco)',
+  'oswaldo luis correa de araujo (deco)': 'Oswaldo Luiz Corrêa de Araújo (Deco)',
   'oswaldo luiz (deco)': 'Oswaldo Luiz Corrêa de Araújo (Deco)',
   'anangue': 'Ananguê',
   'carlos andre': 'Carlos André',
@@ -1290,6 +1456,14 @@ const CARNAVALESCO_ALIASES: Record<string, string> = {
   'alan porfirio': 'Alan Porfirio',
   'plinio santos': 'Plínio Santos',
   'andre morim': 'André Morim',
+  'marcio marins': 'Márcio Marins',
+  'jose marcos bonsucesso': 'José Marcos Bonsucesso',
+  'antonio carlos da costa': 'Antônio Carlos da Costa',
+  'valerio guidinelle': 'Valério Guidinelle',
+  'silvio cesar': 'Sílvio César',
+  'manoel junior': 'Manoel Júnior',
+  'vinicius do nascimento': 'Vinícius do Nascimento',
+  'andre araujo': 'André Araújo',
   'comissao de carnaval': 'Comissão de Carnaval',
   'direcao de carnaval': 'Direção de Carnaval',
   'funcionarios da casa da moeda': 'Funcionários da Casa da Moeda',
@@ -1344,7 +1518,7 @@ export interface YearChampionCarnavalescoInfo {
   carnavalescos: string[];
   displayLabel: string;
   entryType: CarnavalescoEntryType;
-  divisionTier?: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao';
+  divisionTier?: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e';
   leagueOrRound?: string;
   notes?: string;
   isInGame?: boolean;
@@ -1695,7 +1869,32 @@ export function getAvaliacaoChampionCarnavalescosByYear(
   });
 }
 
-export type CarnavalescosRankingScope = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'all';
+/**
+ * Retorna os carnavalescos campeões da 6ª divisão (Grupo E / Série E • 1996–2019, divisão inativa desde 2020).
+ */
+export function getGrupoEChampionCarnavalescosByYear(
+  year: number
+): YearChampionCarnavalescoInfo[] {
+  const histRecords = GRUPO_E_CARNAVALESCOS_CAMPEOES_HISTORICO.filter((r) => r.year === year);
+  if (histRecords.length === 0) return [];
+  return histRecords.map((r) => ({
+    year: r.year,
+    schoolId: r.schoolId,
+    schoolName: r.schoolName,
+    carnavalescos: r.carnavalescos,
+    displayLabel:
+      r.entryType === 'unknown'
+        ? 'Não registrado'
+        : r.carnavalescos.join(', '),
+    entryType: r.entryType,
+    divisionTier: 'grupo_e',
+    leagueOrRound: r.leagueOrRound,
+    notes: r.notes,
+    isInGame: false
+  }));
+}
+
+export type CarnavalescosRankingScope = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e' | 'all';
 
 export interface CarnavalescoTitleDetail {
   year: number;
@@ -1705,7 +1904,7 @@ export interface CarnavalescoTitleDetail {
   enredo?: string;
   coCreators: string[];
   isSolo: boolean;
-  divisionTier: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao';
+  divisionTier: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e';
   divisionName: string;
   organizer: string;
   leagueOrRound?: string;
@@ -1744,7 +1943,7 @@ function resolveHistoricalEnredoForSchool(
   schoolName: string,
   schoolsMap: Map<string, School>,
   inGameHistory: YearHistory[],
-  divisionTier: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao'
+  divisionTier: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e'
 ): string | undefined {
   const simYear = inGameHistory.find((h) => h.year === year);
   if (simYear?.schoolEnredos) {
@@ -1774,6 +1973,12 @@ function resolveHistoricalEnredoForSchool(
       (r) => r.schoolId === schoolId || r.schoolName.toLowerCase() === schoolName.toLowerCase()
     );
     if (avalRow?.enredo) return avalRow.enredo;
+  }
+  if (divisionTier === 'grupo_e' && OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS[year]) {
+    const grupoERow = OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS[year].find(
+      (r) => r.schoolId === schoolId || r.schoolName.toLowerCase() === schoolName.toLowerCase()
+    );
+    if (grupoERow?.enredo) return grupoERow.enredo;
   }
   const school = schoolsMap.get(schoolId) || Array.from(schoolsMap.values()).find(
     (s) => cleanSchoolName(s).toLowerCase() === schoolName.toLowerCase()
@@ -1934,6 +2139,23 @@ export function computeCarnavalescosRanking(
     });
   }
 
+  if (scope === 'grupo_e' || scope === 'all') {
+    GRUPO_E_CARNAVALESCOS_CAMPEOES_HISTORICO.forEach((r) => {
+      allChampionRecords.push({
+        year: r.year,
+        schoolId: r.schoolId,
+        schoolName: r.schoolName,
+        carnavalescos: r.carnavalescos.map(canonicalizeCarnavalescoName),
+        displayLabel: r.carnavalescos.join(', '),
+        entryType: r.entryType,
+        divisionTier: 'grupo_e',
+        leagueOrRound: r.leagueOrRound,
+        notes: r.notes,
+        isInGame: false
+      });
+    });
+  }
+
   const aggregator = new Map<
     string,
     {
@@ -1949,8 +2171,10 @@ export function computeCarnavalescosRanking(
   const catalogedYearsSet = new Set<string>();
 
   allChampionRecords.forEach((rec) => {
-    const tier: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' =
-      rec.divisionTier === 'avaliacao'
+    const tier: 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e' =
+      rec.divisionTier === 'grupo_e'
+        ? 'grupo_e'
+        : rec.divisionTier === 'avaliacao'
         ? 'avaliacao'
         : rec.divisionTier === 'bronze'
         ? 'bronze'
@@ -1966,7 +2190,9 @@ export function computeCarnavalescosRanking(
     }
 
     const divMeta =
-      tier === 'avaliacao'
+      tier === 'grupo_e'
+        ? getGrupoEDivisionMetadata(rec.year)
+        : tier === 'avaliacao'
         ? getAvaliacaoDivisionMetadata(rec.year)
         : tier === 'bronze'
         ? getBronzeDivisionMetadata(rec.year)
