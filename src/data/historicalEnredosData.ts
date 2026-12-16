@@ -3147,7 +3147,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     mocidade_cidade_de_deus: 'Brincadeiras, Sonhos e Travessuras',
     mocidade_unida_da_cidade_de_deus: 'Brincadeiras, Sonhos e Travessuras',
     unidos_padre_miguel: 'Brasil de Ouro, Cinco Séculos de Tesouro',
-    unidos_de_padre_miguel: 'Brasil de Ouro, Cinco Séculos de Tesouro'
+    unidos_de_padre_miguel: 'Brasil de Ouro, Cinco Séculos de Tesouro',
+    // Grupo E (6ª divisão) 2002
+    praca_da_bandeira: 'No Movimento das Águas, Sou Fonte de Vida e Luta em Defesa da Preservação',
+    independente_da_praca_da_bandeira: 'No Movimento das Águas, Sou Fonte de Vida e Luta em Defesa da Preservação',
+    sereno_campo_grande: 'Mitos, Ritos e Danças... Bahia Terra da Esperança',
+    sereno_de_campo_grande: 'Mitos, Ritos e Danças... Bahia Terra da Esperança',
+    sereno: 'Mitos, Ritos e Danças... Bahia Terra da Esperança',
+    delirio_da_zona_oeste: 'A Seropédica Legal É o Delírio Neste Carnaval',
+    arame_de_ricardo: 'E o Bicho Virou Homem',
+    unidos_do_uraiti: 'Luz - Do Início da Vida ao Novo Milênio',
+    uniao_de_guaratiba: 'Brilha a Luz, Reluz o Ouro, Salve Oxum e Seus Tesouros',
+    uniao_vaz_lobo: 'Velhas Guardas, Antigas Sentinelas do Samba'
   },
   2001: {
     imperatriz: 'Cana-caiana, cana roxa, cana fita, cana preta, amarela, pernambuco... Quero vê descê o cuco, na pancada do ganzá',
@@ -3265,7 +3276,15 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     arrastao_de_sao_joao: 'Palmares, um Canto de Liberdade',
     sereno_campo_grande: 'O mundo mágico do circo',
     sereno_de_campo_grande: 'O mundo mágico do circo',
-    sereno: 'O mundo mágico do circo'
+    sereno: 'O mundo mágico do circo',
+    // Grupo E (6ª divisão) 2001
+    academicos_do_dende: 'Kid Morengueira, o Malandro no Dendê',
+    gato_de_bonsucesso: 'Ilha Grande, a Pérola da Costa Verde',
+    arame_de_ricardo: 'Fernando Moreno, Sem Medo de Ser Feliz!',
+    uniao_de_guaratiba: 'Atlântica, a Lenda do Paraíso Perdido',
+    uniao_vaz_lobo: 'Meu Querido Vaz Lobo... É Bairro, É Raça, É Samba, É União',
+    delirio_da_zona_oeste: 'Viajando para o Espaço Sideral, Encantado com o Universo, Vou Brincar o Carnaval',
+    unidos_do_uraiti: 'O Tempo da Criação... E Se Fez o Mundo'
   },
   2000: {
     imperatriz: 'Quem descobriu o Brasil, foi seu Cabral, no dia 22 de abril, dois meses depois do carnaval',
@@ -3382,7 +3401,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     academicos_do_dende: 'Dos Filhos deste Solo sou Mãe Gentil, Muito Prazer Pátria Brasil',
     unidos_do_valeria: 'Valéria canta e samba o sucesso de Bonsucesso',
     uniao_de_guaratiba: 'De Pascoal a Cabral. Terra à vista! Brasil',
-    arame_de_ricardo: 'Parabéns prá Você'
+    arame_de_ricardo: 'Parabéns prá Você',
+    // Grupo E (6ª divisão) 2000
+    academicos_da_barra_da_tijuca: 'Da Barra da Tijuca para o Brasil 2000',
+    abolicao: 'Brasil Te Amo Ainda Mais',
+    academicos_da_abolicao: 'Brasil Te Amo Ainda Mais',
+    vicente_de_carvalho: 'Brasil, 500 Anos de Cultura Folclórica',
+    mocidade_de_vicente_de_carvalho: 'Brasil, 500 Anos de Cultura Folclórica',
+    unidos_de_manguinhos: 'Fui Inconfidente, Sou Brasil, Quero Ser Independente',
+    delirio_da_zona_oeste: 'Ser Brasileiro, Anseio de Muitos, Privilégio de Poucos',
+    gato_de_bonsucesso: 'Maria Helena, a Imperatriz do Samba',
+    uniao_vaz_lobo: 'Quinhentos Anos de Danças no Brasil',
+    unidos_do_uraiti: 'Santos Ferreira na Ginga do Samba'
   },
   1999: {
     imperatriz: 'Brasil mostra a sua cara em... Theatrum Rerum Naturalium Brasiliae',

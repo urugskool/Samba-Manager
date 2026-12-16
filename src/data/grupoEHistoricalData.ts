@@ -1229,6 +1229,184 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Sacode, mexe-mexe, vamos ver o que vai dar. Na era do zodíaco cada um tem seu lugar',
       statusDescription: '8º Lugar'
     }
+  ],
+  2002: [
+    {
+      rank: 1,
+      schoolId: 'praca_da_bandeira',
+      schoolName: 'Independente da Praça da Bandeira',
+      enredo: 'No Movimento das Águas, Sou Fonte de Vida e Luta em Defesa da Preservação',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Título Dividido • Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 1,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Mitos, Ritos e Danças... Bahia Terra da Esperança',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Título Dividido • Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'A Seropédica Legal É o Delírio Neste Carnaval',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'E o Bicho Virou Homem',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Luz - Do Início da Vida ao Novo Milênio',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Brilha a Luz, Reluz o Ouro, Salve Oxum e Seus Tesouros',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Velhas Guardas, Antigas Sentinelas do Samba',
+      statusDescription: '7º Lugar'
+    }
+  ],
+  2001: [
+    {
+      rank: 1,
+      schoolId: 'academicos_do_dende',
+      schoolName: 'Acadêmicos do Dendê',
+      enredo: 'Kid Morengueira, o Malandro no Dendê',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Ilha Grande, a Pérola da Costa Verde',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'arame_de_ricardo',
+      schoolName: 'Arame de Ricardo',
+      enredo: 'Fernando Moreno, Sem Medo de Ser Feliz!',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Atlântica, a Lenda do Paraíso Perdido',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Meu Querido Vaz Lobo... É Bairro, É Raça, É Samba, É União',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Viajando para o Espaço Sideral, Encantado com o Universo, Vou Brincar o Carnaval',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'O Tempo da Criação... E Se Fez o Mundo',
+      statusDescription: '7º Lugar'
+    }
+  ],
+  2000: [
+    {
+      rank: 1,
+      schoolId: 'academicos_da_barra_da_tijuca',
+      schoolName: 'Acadêmicos da Barra da Tijuca',
+      enredo: 'Da Barra da Tijuca para o Brasil 2000',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'abolicao',
+      schoolName: 'Acadêmicos da Abolição',
+      enredo: 'Brasil Te Amo Ainda Mais',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vicente_de_carvalho',
+      schoolName: 'Mocidade de Vicente de Carvalho',
+      enredo: 'Brasil, 500 Anos de Cultura Folclórica',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Fui Inconfidente, Sou Brasil, Quero Ser Independente',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'Ser Brasileiro, Anseio de Muitos, Privilégio de Poucos',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'gato_de_bonsucesso',
+      schoolName: 'Gato de Bonsucesso',
+      enredo: 'Maria Helena, a Imperatriz do Samba',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Quinhentos Anos de Danças no Brasil',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Santos Ferreira na Ginga do Samba',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -1259,7 +1437,10 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2006: 'Grupo E 2006 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Corações Unidos do Amarelinho (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
   2005: 'Grupo E 2005 (Sexta Divisão): 6 escolas desfilaram na Intendente Magalhães. Unidos do Uraiti (campeã), Arame de Ricardo (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão (Grupo D).',
   2004: 'Grupo E 2004 (Sexta Divisão): 10 escolas desfilaram na Intendente Magalhães. Mocidade Unida da Cidade de Deus (campeã), Unidos de Padre Miguel (vice-campeã), Paraíso da Alvorada (3ª) e Delírio da Zona Oeste (4ª) conquistaram o acesso à quinta divisão (Grupo D).',
-  2003: 'Grupo E 2003 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã) e Unidos de Cosmos (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).'
+  2003: 'Grupo E 2003 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã) e Unidos de Cosmos (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
+  2002: 'Grupo E 2002 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Independente da Praça da Bandeira e Sereno de Campo Grande empataram em 1º lugar, dividindo o título da divisão, e conquistaram o acesso à quinta divisão (Grupo D) junto com a 3ª colocada Delírio da Zona Oeste.',
+  2001: 'Grupo E 2001 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Acadêmicos do Dendê (campeã) e Gato de Bonsucesso (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
+  2000: 'Grupo E 2000 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Acadêmicos da Barra da Tijuca (campeã), Acadêmicos da Abolição (vice-campeã), Mocidade de Vicente de Carvalho (3ª) e Unidos de Manguinhos (4ª) conquistaram o acesso à quinta divisão (Grupo D).'
 };
 
 /**
@@ -1293,9 +1474,16 @@ export function getHistoricalGrupoECarnavalsList(): GrupoEHistoricalCarnaval[] {
     const champs = stands
       .filter((s) => s.rank === 1 && !s.isHorsConcours)
       .map((s) => (s.league === 'LIVRES' ? `${s.schoolName} (LIVRES)` : s.schoolName));
-    const vices = stands
-      .filter((s) => s.rank === 2 && !s.isHorsConcours)
-      .map((s) => (s.league === 'LIVRES' ? `${s.schoolName} (LIVRES)` : s.schoolName));
+    const explicitVices = stands.filter((s) => s.rank === 2 && !s.isHorsConcours);
+    const viceRecords =
+      explicitVices.length > 0
+        ? explicitVices
+        : champs.length > 1
+        ? stands.filter((s) => s.rank === champs.length + 1 && !s.isHorsConcours)
+        : [];
+    const vices = viceRecords.map((s) =>
+      s.league === 'LIVRES' ? `${s.schoolName} (LIVRES)` : s.schoolName
+    );
     const promoted = stands.filter((s) => s.promoted).map((s) => s.schoolName);
     const relegated = stands.filter((s) => s.relegated || s.suspended).map((s) => s.schoolName);
 
