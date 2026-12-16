@@ -3458,8 +3458,11 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center text-emerald-400 mx-auto">
                       <History className="w-6 h-6" />
                     </div>
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                      Sexta Divisão • 1932–1995 (Ainda Não Criada)
+                    </div>
                     <h3 className="text-lg font-black text-white">
-                      O Grupo E ainda não havia sido criado em {selectedPastYear}
+                      O Grupo E (Sexta Divisão) ainda não havia sido criado em {selectedPastYear}
                     </h3>
                     <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
                       {getGrupoEYearNote(selectedPastYear)}
@@ -3467,13 +3470,13 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                       <button
                         onClick={() => {
-                          setSelectedPastYear(2019);
-                          setSelectedDecade('2010s');
+                          setSelectedPastYear(1996);
+                          setSelectedDecade('1990s');
                           setExpandedSchoolId(null);
                         }}
                         className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition cursor-pointer"
                       >
-                        Ver Grupo E 2019
+                        Ver 1ª Edição do Grupo E (1996)
                       </button>
                       {selectedPastYear >= 1989 && (
                         <button

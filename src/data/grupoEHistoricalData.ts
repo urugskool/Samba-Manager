@@ -1407,6 +1407,205 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Santos Ferreira na Ginga do Samba',
       statusDescription: '8º Lugar'
     }
+  ],
+  1999: [
+    {
+      rank: 1,
+      schoolId: 'curicica',
+      schoolName: 'União do Parque Curicica',
+      enredo: 'Brasil, quá quá quá no Ano 2000',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'sereno_campo_grande',
+      schoolName: 'Sereno de Campo Grande',
+      enredo: 'Elza Soares, Nega Mil para o Ano 2000',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'unidos_do_cabral',
+      schoolName: 'Unidos do Cabral',
+      enredo: 'Diana, a Princesa que Encantou o Mundo',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'Donana, Assombração na Ilha do Maranhão',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'Uraiti não Se Aquieta e Oferece Uma Feijoada Completa',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'imperio_do_maranga',
+      schoolName: 'Império do Marangá',
+      enredo: 'Ceará, Terra do Sol',
+      statusDescription: '6º Lugar'
+    }
+  ],
+  1998: [
+    {
+      rank: 1,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Cosy Ewê, Salve as Folhas',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'uniao_vaz_lobo',
+      schoolName: 'União de Vaz Lobo',
+      enredo: 'Samba Nosso de Cada Dia',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'tupy_bras_de_pina',
+      schoolName: 'Tupy de Brás de Pina',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'Virgulino Ferreira, o Lampião',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'História da História de Um Carnaval que Era do Povo, e Será?',
+      statusDescription: '5º Lugar'
+    }
+  ],
+  1997: [
+    {
+      rank: 1,
+      schoolId: 'academicos_do_cachambi',
+      schoolName: 'Acadêmicos do Cachambi',
+      enredo: 'Carnaval dos Carnavais',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Título Dividido • Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 1,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Sonhar É Viver',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Título Dividido • Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'arrastao_de_sao_joao',
+      schoolName: 'Arrastão de São João',
+      enredo: 'E Foi Assim que Tudo Começou',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '3º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 4,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Esse Rio É Meu! Rio 2004 Eu Também Quero',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: '4º Lugar (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 5,
+      schoolId: 'unidos_do_uraiti',
+      schoolName: 'Unidos do Uraiti',
+      enredo: 'África Brasil, a Arte É Cultura de Uma Raça',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Mocidade Independente, Uma Estrela do Céu para Brilhar em Padre Miguel',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'unidos_de_manguinhos',
+      schoolName: 'Unidos de Manguinhos',
+      enredo: 'O Encanto das Águas, Mistérios das Profundezas',
+      statusDescription: '7º Lugar'
+    }
+  ],
+  1996: [
+    {
+      rank: 1,
+      schoolId: 'alegria_da_zona_sul',
+      schoolName: 'Alegria da Zona Sul',
+      enredo: 'Olha que Coisa Mais Linda Mais Cheia de Graça',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã Inaugural (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'academicos_do_sossego',
+      schoolName: 'Acadêmicos do Sossego',
+      enredo: 'E o Cinema Virou Samba, Tem Pipoca no Ar',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'uniao_de_guaratiba',
+      schoolName: 'União de Guaratiba',
+      enredo: 'Oh! Divina Luz que Me Seduz',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'arrastao_de_sao_joao',
+      schoolName: 'Arrastão de São João',
+      enredo: 'De Traíra Ponga a Meriti',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Na Raiz da Criação Nasce Uma Escola',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'unidos_de_bangu',
+      schoolName: 'Unidos de Bangu',
+      enredo: 'Oh! Que Saudade Eu Tenho',
+      statusDescription: '6º Lugar'
+    }
   ]
 };
 
@@ -1440,7 +1639,11 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2003: 'Grupo E 2003 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Flor da Mina do Andaraí (campeã) e Unidos de Cosmos (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
   2002: 'Grupo E 2002 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Independente da Praça da Bandeira e Sereno de Campo Grande empataram em 1º lugar, dividindo o título da divisão, e conquistaram o acesso à quinta divisão (Grupo D) junto com a 3ª colocada Delírio da Zona Oeste.',
   2001: 'Grupo E 2001 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Acadêmicos do Dendê (campeã) e Gato de Bonsucesso (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
-  2000: 'Grupo E 2000 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Acadêmicos da Barra da Tijuca (campeã), Acadêmicos da Abolição (vice-campeã), Mocidade de Vicente de Carvalho (3ª) e Unidos de Manguinhos (4ª) conquistaram o acesso à quinta divisão (Grupo D).'
+  2000: 'Grupo E 2000 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Acadêmicos da Barra da Tijuca (campeã), Acadêmicos da Abolição (vice-campeã), Mocidade de Vicente de Carvalho (3ª) e Unidos de Manguinhos (4ª) conquistaram o acesso à quinta divisão (Grupo D).',
+  1999: 'Grupo E 1999 (Sexta Divisão): 6 escolas desfilaram. União do Parque Curicica (campeã), Sereno de Campo Grande (vice-campeã), Unidos do Cabral (3ª) e Infantes da Piedade (4ª) conquistaram o acesso à quinta divisão (Grupo D).',
+  1998: 'Grupo E 1998 (Sexta Divisão): 5 escolas desfilaram. Boêmios de Inhaúma (campeã) e União de Vaz Lobo (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
+  1997: 'Grupo E 1997 (Sexta Divisão): 7 escolas desfilaram. Acadêmicos do Cachambi e Mocidade Independente de Inhaúma empataram em 1º lugar, dividindo o título da divisão, e conquistaram o acesso à quinta divisão (Grupo D) junto com Arrastão de São João (3ª) e União de Guaratiba (4ª).',
+  1996: 'Grupo E 1996 (Sexta Divisão • Primeira Edição Histórica): Estreia oficial da Sexta Divisão do Carnaval Carioca com 6 escolas participantes. Alegria da Zona Sul foi a campeã inaugural e conquistou o acesso à quinta divisão (Grupo D) ao lado da vice-campeã Acadêmicos do Sossego.'
 };
 
 /**
@@ -1454,7 +1657,7 @@ export function getGrupoEYearNote(year: number): string {
     return `Carnaval de ${year}: O Grupo E (Sexta Divisão) está inativo desde o término do Carnaval de 2019, quando realizou sua última edição oficial.`;
   }
   if (year < 1996) {
-    return `Carnaval de ${year}: O Grupo E (Sexta Divisão) ainda não havia sido criado. Seu primeiro desfile oficial ocorreu apenas em 1996.`;
+    return `Carnaval de ${year} (1932–1995): O Grupo E (Sexta Divisão) ainda não havia sido criado. Sua primeira edição oficial aconteceu apenas no Carnaval de 1996.`;
   }
   return `Os resultados e enredos do Grupo E (Sexta Divisão) para o Carnaval de ${year} ainda estão sendo catalogados.`;
 }

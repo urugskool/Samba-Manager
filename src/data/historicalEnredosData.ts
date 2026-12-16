@@ -3530,7 +3530,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     uniao_vaz_lobo: 'Ontem, Hoje e Sempre - o Circo',
     uniao_de_vaz_lobo: 'Ontem, Hoje e Sempre - o Circo',
     vicente_de_carvalho: 'Brincar de Ser Criança',
-    mocidade_de_vicente_de_carvalho: 'Brincar de Ser Criança'
+    mocidade_de_vicente_de_carvalho: 'Brincar de Ser Criança',
+    // Grupo E (6ª divisão) 1999
+    curicica: 'Brasil, quá quá quá no Ano 2000',
+    parque_curicica: 'Brasil, quá quá quá no Ano 2000',
+    uniao_do_parque_curicica: 'Brasil, quá quá quá no Ano 2000',
+    sereno_campo_grande: 'Elza Soares, Nega Mil para o Ano 2000',
+    sereno_de_campo_grande: 'Elza Soares, Nega Mil para o Ano 2000',
+    sereno: 'Elza Soares, Nega Mil para o Ano 2000',
+    unidos_do_cabral: 'Diana, a Princesa que Encantou o Mundo',
+    infantes_da_piedade: 'Donana, Assombração na Ilha do Maranhão',
+    unidos_do_uraiti: 'Uraiti não Se Aquieta e Oferece Uma Feijoada Completa',
+    imperio_do_maranga: 'Ceará, Terra do Sol'
   },
   1998: {
     beija_flor: 'O mundo místico dos Caruanas nas águas do Patu-Anu',
@@ -3648,7 +3659,13 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     renascer: 'Sol e Chuva, Casamento de Viúva',
     arame_de_ricardo: 'O Despertar do Candomblé',
     imperio_do_maranga: 'A lenda da lua',
-    unidos_do_uraiti: 'Das Matas aos Anais da História ... Salve Araribóia'
+    unidos_do_uraiti: 'Das Matas aos Anais da História ... Salve Araribóia',
+    // Grupo E (6ª divisão) 1998
+    boemios_de_inhauma: 'Cosy Ewê, Salve as Folhas',
+    uniao_vaz_lobo: 'Samba Nosso de Cada Dia',
+    unidos_de_manguinhos: 'Virgulino Ferreira, o Lampião',
+    unidos_de_bangu: 'História da História de Um Carnaval que Era do Povo, e Será?',
+    bangu: 'História da História de Um Carnaval que Era do Povo, e Será?'
   },
   1997: {
     viradouro: 'Trevas! Luz! A explosão do universo',
@@ -3763,7 +3780,17 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     boemios_de_inhauma: 'A Criação do Mundo Segundo os Carajás',
     nacao_rubro_negra: 'Sou Nação 2004, Um Rio de Integração',
     uniao_vaz_lobo: 'Neide Coimbra, a Dama de Ferro do Carnaval',
-    uniao_de_vaz_lobo: 'Neide Coimbra, a Dama de Ferro do Carnaval'
+    uniao_de_vaz_lobo: 'Neide Coimbra, a Dama de Ferro do Carnaval',
+    // Grupo E (6ª divisão) 1997
+    academicos_do_cachambi: 'Carnaval dos Carnavais',
+    mocidade_de_inhauma: 'Sonhar É Viver',
+    mocidade_independente_de_inhauma: 'Sonhar É Viver',
+    arrastao_de_sao_joao: 'E Foi Assim que Tudo Começou',
+    uniao_de_guaratiba: 'Esse Rio É Meu! Rio 2004 Eu Também Quero',
+    unidos_do_uraiti: 'África Brasil, a Arte É Cultura de Uma Raça',
+    unidos_de_bangu: 'Mocidade Independente, Uma Estrela do Céu para Brilhar em Padre Miguel',
+    bangu: 'Mocidade Independente, Uma Estrela do Céu para Brilhar em Padre Miguel',
+    unidos_de_manguinhos: 'O Encanto das Águas, Mistérios das Profundezas'
   },
   1996: {
     // Grupo Especial 1996
@@ -3884,7 +3911,18 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_uraiti: 'De Face em Face, a Unidos do Uraiti Mostra a Sua Arte',
     unidos_de_manguinhos: 'Os Discípulos de Zumbi',
     academicos_do_cachambi: 'Araribóia, o Cobra da Tempestade',
-    uniao_de_rocha_miranda: 'Século XVII, o Brasil Se Veste de Dourado'
+    uniao_de_rocha_miranda: 'Século XVII, o Brasil Se Veste de Dourado',
+    // Grupo E (6ª divisão) 1996 — Primeira edição
+    alegria_da_zona_sul: 'Olha que Coisa Mais Linda Mais Cheia de Graça',
+    alegria: 'Olha que Coisa Mais Linda Mais Cheia de Graça',
+    academicos_do_sossego: 'E o Cinema Virou Samba, Tem Pipoca no Ar',
+    sossego: 'E o Cinema Virou Samba, Tem Pipoca no Ar',
+    uniao_de_guaratiba: 'Oh! Divina Luz que Me Seduz',
+    arrastao_de_sao_joao: 'De Traíra Ponga a Meriti',
+    mocidade_de_inhauma: 'Na Raiz da Criação Nasce Uma Escola',
+    mocidade_independente_de_inhauma: 'Na Raiz da Criação Nasce Uma Escola',
+    unidos_de_bangu: 'Oh! Que Saudade Eu Tenho',
+    bangu: 'Oh! Que Saudade Eu Tenho'
   },
   1995: {
     // Grupo Especial 1995
