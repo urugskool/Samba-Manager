@@ -2632,7 +2632,20 @@ export const HISTORICAL_ENREDOS_BY_YEAR: Record<number, Record<string, string>> 
     unidos_do_anil: 'Reflexos do Eldorado',
     uniao_vaz_lobo: 'Madureira bom de samba, bom de bola, história e estória',
     unidos_do_sacramento: 'O prazer do cheiro',
-    academicos_da_barra_da_tijuca: 'Paz, um grito de liberdade e igualdade para todos'
+    academicos_da_barra_da_tijuca: 'Paz, um grito de liberdade e igualdade para todos',
+    // Grupo E (6ª divisão) 2006
+    rosa_de_ouro: 'Rosa de Ouro é comércio, festa e arte na Feira de Caruaru',
+    amarelinho: 'De Pinóquio ao vídeo game. O Amarelinho conta a irreverência dos brinquedos',
+    coracoes_unidos_do_amarelinho: 'De Pinóquio ao vídeo game. O Amarelinho conta a irreverência dos brinquedos',
+    vila_santa_tereza: 'Que comédia é essa?',
+    unidos_da_vila_santa_tereza: 'Que comédia é essa?',
+    mocidade_de_inhauma: 'Zé Ketti, a voz do morro sou eu mesmo sim senhor',
+    mocidade_independente_de_inhauma: 'Zé Ketti, a voz do morro sou eu mesmo sim senhor',
+    delirio_da_zona_oeste: 'A Delírio neste universo de fantasia, encanta a passarela com mistério e magia',
+    infantes_da_piedade: 'O bailado do mestre-sala e porta-bandeira, Manoel Dionísio, nossa bandeira',
+    mocidade_cidade_de_deus: 'As águas vão rolar para a Mocidade ver o que vai dar',
+    mocidade_unida_da_cidade_de_deus: 'As águas vão rolar para a Mocidade ver o que vai dar',
+    boemios_de_inhauma: 'Se ficar o bicho pega, sacode a poeira Boêmios, vai passar na Avenida um samba popular'
   },
   2005: {
     beija_flor: 'O Vento Corta as Terras dos Pampas. Em Nome do Pai, do Filho e do Espírito Guarani, Sete Povos na Fé e na Dor... Sete Missões de Amor',

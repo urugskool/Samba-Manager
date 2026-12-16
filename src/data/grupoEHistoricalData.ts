@@ -975,6 +975,68 @@ export const OFFICIAL_GRUPO_E_HISTORICAL_STANDINGS: Record<number, GrupoEStandin
       enredo: 'Alô Doçura! Imperial Conta e Canta e Brinca Primeiro Aniversário',
       statusDescription: '7º Lugar'
     }
+  ],
+  2006: [
+    {
+      rank: 1,
+      schoolId: 'rosa_de_ouro',
+      schoolName: 'Rosa de Ouro',
+      enredo: 'Rosa de Ouro é comércio, festa e arte na Feira de Caruaru',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 2,
+      schoolId: 'amarelinho',
+      schoolName: 'Corações Unidos do Amarelinho',
+      enredo: 'De Pinóquio ao vídeo game. O Amarelinho conta a irreverência dos brinquedos',
+      promoted: true,
+      promotedToDivision: 'avaliacao',
+      statusDescription: 'Vice-Campeã (Promovida ao Grupo D • 5ª Divisão)'
+    },
+    {
+      rank: 3,
+      schoolId: 'vila_santa_tereza',
+      schoolName: 'Unidos da Vila Santa Tereza',
+      enredo: 'Que comédia é essa?',
+      statusDescription: '3º Lugar'
+    },
+    {
+      rank: 4,
+      schoolId: 'mocidade_de_inhauma',
+      schoolName: 'Mocidade Independente de Inhaúma',
+      enredo: 'Zé Ketti, a voz do morro sou eu mesmo sim senhor',
+      statusDescription: '4º Lugar'
+    },
+    {
+      rank: 5,
+      schoolId: 'delirio_da_zona_oeste',
+      schoolName: 'Delírio da Zona Oeste',
+      enredo: 'A Delírio neste universo de fantasia, encanta a passarela com mistério e magia',
+      statusDescription: '5º Lugar'
+    },
+    {
+      rank: 6,
+      schoolId: 'infantes_da_piedade',
+      schoolName: 'Infantes da Piedade',
+      enredo: 'O bailado do mestre-sala e porta-bandeira, Manoel Dionísio, nossa bandeira',
+      statusDescription: '6º Lugar'
+    },
+    {
+      rank: 7,
+      schoolId: 'mocidade_cidade_de_deus',
+      schoolName: 'Mocidade Unida da Cidade de Deus',
+      enredo: 'As águas vão rolar para a Mocidade ver o que vai dar',
+      statusDescription: '7º Lugar'
+    },
+    {
+      rank: 8,
+      schoolId: 'boemios_de_inhauma',
+      schoolName: 'Boêmios de Inhaúma',
+      enredo: 'Se ficar o bicho pega, sacode a poeira Boêmios, vai passar na Avenida um samba popular',
+      statusDescription: '8º Lugar'
+    }
   ]
 };
 
@@ -1001,7 +1063,8 @@ export const OFFICIAL_GRUPO_E_NOTES_BY_YEAR: Record<number, string> = {
   2010: 'Grupo E 2010 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Leão de Nova Iguaçu (campeã) e Império da Praça Seca (vice-campeã) conquistaram o acesso à quinta divisão.',
   2009: 'Grupo E 2009 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Favo de Acari (campeã), Unidos da Villa Rica (vice-campeã) e União de Vaz Lobo (3ª colocada) conquistaram o acesso à quinta divisão.',
   2008: 'Grupo E 2008 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Imperial de Nova Iguaçu (campeã), Mocidade Unida da Cidade de Deus (vice-campeã), Delírio da Zona Oeste (3ª) e Unidos do Sacramento (4ª) conquistaram o acesso à quinta divisão.',
-  2007: 'Grupo E 2007 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Mocidade Independente de Inhaúma (campeã — bicampeã da divisão) e Unidos da Vila Santa Tereza (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).'
+  2007: 'Grupo E 2007 (Sexta Divisão): 7 escolas desfilaram na Intendente Magalhães. Mocidade Independente de Inhaúma (campeã — bicampeã da divisão) e Unidos da Vila Santa Tereza (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).',
+  2006: 'Grupo E 2006 (Sexta Divisão): 8 escolas desfilaram na Intendente Magalhães. Rosa de Ouro (campeã) e Corações Unidos do Amarelinho (vice-campeã) conquistaram o acesso à quinta divisão (Grupo D).'
 };
 
 /**
