@@ -6,6 +6,7 @@ import {
   EnredoApproachOption
 } from '../services/enredoResearchService';
 import { ParadeScript, ParadeScriptService } from '../services/paradeScriptService';
+import { ParadeScriptReviewEditor } from './ParadeScriptReviewEditor';
 import { soundService } from '../services/soundService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { DIVISION_REGULATIONS } from '../config/obrigatoriedadesConfig';
@@ -101,7 +102,6 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
   // Roteiro Gerado
   const [generatedScript, setGeneratedScript] = useState<ParadeScript | null>(null);
   const [isBuildingScript, setIsBuildingScript] = useState(false);
-  const [selectedScriptTab, setSelectedScriptTab] = useState<'setores' | 'segmentos' | 'regulamento' | 'resumo'>('setores');
 
   // --------------------------------------------------------------------------
   // FLUXO 1: PESQUISA INTEGRADA DO JOGO
@@ -212,57 +212,71 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
   };
 
   // --------------------------------------------------------------------------
-  // MONTAGEM DO ROTEIRO: SEGUINDO A SINOPSE & REGULAMENTOS VIGENTES
+  // MONTAGEM DO ROTEIRO: INTERPRETANDO PESQUISA + SINOPSE & REGULAMENTOS
   // --------------------------------------------------------------------------
-  const handleBuildParadeScript = async () => {
-    if (!selectedApproach) return;
-    soundService.playClick();
-    setIsBuildingScript(true);
-
-    // Garante que qualquer alteração final feita na sinopse seja refletida
+  const buildFinalEnredoObject = (): Enredo | null => {
+    if (!selectedApproach) return null;
     const title = customTitle.trim() || selectedApproach.suggestedTitle;
     const synopsis = customSynopsis.trim() || selectedApproach.synopsis;
-
     const finalApproach: EnredoApproachOption = {
       ...selectedApproach,
       suggestedTitle: title,
-      synopsis: synopsis
+      synopsis
     };
+    const enredo = EnredoResearchService.createEnredoFromApproach(school, finalApproach);
+    return {
+      ...enredo,
+      researchDossier: dossier || undefined
+    };
+  };
 
-    // Tenta primeiro gerar o roteiro canônico via IA (se online com Gemini)
-    let script: ParadeScript | null = null;
+  const handleBuildParadeScript = async () => {
+    const enredoObj = buildFinalEnredoObject();
+    if (!enredoObj) return;
+    soundService.playClick();
+    setIsBuildingScript(true);
+
     try {
-      script = await ParadeScriptService.gerarRoteiroAbreAlasIA(
+      const proposal = await ParadeScriptService.generateScriptProposal(
         school,
-        title,
-        synopsis,
-        finalApproach.themeType,
+        enredoObj,
+        dossier || undefined,
         effectiveDiv
       );
-    } catch {
-      // Fallback procedural local
+      setGeneratedScript(proposal.script);
+      setStep('script');
+      soundService.playLevelUp();
+    } finally {
+      setIsBuildingScript(false);
     }
+  };
 
-    // Se offline ou não retornado da API, executa o motor procedural canônico da LIESA
-    if (!script) {
-      script = EnredoResearchService.buildParadeScript(school, finalApproach, effectiveDiv);
-    }
-
-    setGeneratedScript(script);
-    setIsBuildingScript(false);
+  const handleBuildManualParadeScript = () => {
+    const enredoObj = buildFinalEnredoObject();
+    if (!enredoObj) return;
+    soundService.playClick();
+    const manualScript = ParadeScriptService.createManualScriptTemplate(
+      school,
+      enredoObj,
+      dossier || undefined,
+      effectiveDiv
+    );
+    setGeneratedScript(manualScript);
     setStep('script');
-    soundService.playLevelUp();
   };
 
   // --------------------------------------------------------------------------
-  // HOMOLOGAÇÃO FINAL DO ENREDO E ROTEIRO NA ESCOLA
+  // SALVAR RASCUNHO OU CONFIRMAR ROTEIRO E ENVIAR AO BARRACÃO
   // --------------------------------------------------------------------------
-  const handleConfirmAndHomologate = () => {
-    if (!selectedApproach || !generatedScript) return;
-
-    const enredo = EnredoResearchService.createEnredoFromApproach(school, selectedApproach);
-    soundService.playVictory();
-    onSaveEnredo(enredo, generatedScript);
+  const handleSaveScriptResult = (finalScript: ParadeScript) => {
+    const enredoObj = buildFinalEnredoObject();
+    if (!enredoObj) return;
+    if (finalScript.status === 'confirmado') {
+      soundService.playVictory();
+    } else {
+      soundService.playSuccess();
+    }
+    onSaveEnredo(enredoObj, finalScript);
     onClose();
   };
 
@@ -649,12 +663,22 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
           {/* ================================================================= */}
           {step === 'dossier' && dossier && (
             <div className="space-y-6 animate-fadeIn">
+              {dossier.aiNotice && (
+                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/40 flex items-start gap-2.5 text-xs text-amber-100">
+                  <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-amber-300 block">Base Local Sem IA</strong>
+                    <span>{dossier.aiNotice}</span>
+                  </div>
+                </div>
+              )}
+
               {/* Banner de Síntese da Pesquisa */}
               <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/40 border border-amber-500/40 shadow-xl space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black uppercase">
-                      Dossiê da Pesquisa Concluído
+                      {dossier.sourceType === 'ia' ? 'Dossiê da Pesquisa Concluído' : 'Base Temática Local (Editável)'}
                     </span>
                     <span className="text-xs text-slate-400 font-mono">
                       Gênero: <strong>{dossier.detectedGenre}</strong>
@@ -983,7 +1007,7 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
               </div>
 
               {/* Botões de Ação */}
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setStep(creationOrigin === 'autoral' ? 'input' : 'dossier')}
@@ -992,290 +1016,48 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
                   <ChevronLeft className="w-4 h-4" /> Voltar
                 </button>
 
-                <button
-                  type="button"
-                  disabled={isBuildingScript}
-                  onClick={handleBuildParadeScript}
-                  className="px-7 py-4 rounded-2xl font-black text-sm bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 hover:brightness-110 shadow-2xl shadow-amber-500/30 active:scale-95 flex items-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  <Sparkles className={`w-5 h-5 text-slate-950 ${isBuildingScript ? 'animate-spin' : ''}`} />
-                  <span>{isBuildingScript ? 'Redigindo Livro Abre-Alas Oficial da LIESA...' : 'Criar Roteiro de Desfile (Livro Abre-Alas Oficial)'}</span>
-                  <ArrowRight className="w-5 h-5 text-slate-950" />
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={isBuildingScript}
+                    onClick={handleBuildManualParadeScript}
+                    className="px-4 py-3.5 rounded-2xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                  >
+                    <Edit3 className="w-4 h-4" />
+                    <span>Criar Roteiro Manualmente</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isBuildingScript}
+                    onClick={handleBuildParadeScript}
+                    className="px-6 py-3.5 rounded-2xl font-black text-sm bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 hover:brightness-110 shadow-2xl shadow-amber-500/30 active:scale-95 flex items-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    <Sparkles className={`w-5 h-5 text-slate-950 ${isBuildingScript ? 'animate-spin' : ''}`} />
+                    <span>{isBuildingScript ? 'Interpretando Pesquisa & Sinopse...' : 'Gerar Proposta de Roteiro para Revisão'}</span>
+                    <ArrowRight className="w-5 h-5 text-slate-950" />
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
           {/* ================================================================= */}
-          {/* PASSO 3: ROTEIRO DE DESFILE GERADO & HOMOLOGAÇÃO                 */}
+          {/* PASSO 3: REVISÃO INTERATIVA DO ROTEIRO & ENVIO AO BARRACÃO        */}
           {/* ================================================================= */}
           {step === 'script' && generatedScript && selectedApproach && (
-            <div className="space-y-6 animate-fadeIn">
-              {/* Ficha Técnica do Desfile Criado */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-indigo-950/60 border-2 border-amber-500/50 shadow-xl space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Roteiro Criado em Conformidade com o Regulamento
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">
-                      Divisão: <strong>{generatedScript.divisionLabel}</strong> ({reg.governingBody})
-                    </span>
-                  </div>
-                  <span className="text-xs text-amber-300 font-bold">
-                    A sinopse ditou 100% da narrativa e dos setores!
-                  </span>
-                </div>
-
-                <div>
-                  <h4 className="text-base sm:text-2xl font-black text-white leading-tight">
-                    {generatedScript.enredoTitle}
-                  </h4>
-                  <p className="text-xs text-amber-300/90 font-medium italic mt-0.5">
-                    {selectedApproach.subTitle}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-300 border-t border-slate-800">
-                  <span><strong>Comissão de Frente:</strong> {generatedScript.obrigatoriedades.comissaoDeFrenteCount} bailarinos</span>
-                  <span>•</span>
-                  <span><strong>Alegorias:</strong> {generatedScript.obrigatoriedades.totalAlegorias}</span>
-                  <span>•</span>
-                  <span><strong>Tripés:</strong> {generatedScript.obrigatoriedades.totalTripes}</span>
-                  <span>•</span>
-                  <span><strong>Baianas:</strong> {generatedScript.obrigatoriedades.baianasCount}</span>
-                  <span>•</span>
-                  <span><strong>Bateria:</strong> {generatedScript.obrigatoriedades.ritmistasCount}</span>
-                  <span>•</span>
-                  <span><strong>Total Alas:</strong> {generatedScript.obrigatoriedades.totalAlas}</span>
-                </div>
-              </div>
-
-              {/* Navegação de Abas do Roteiro */}
-              <div className="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto">
-                <button
-                  type="button"
-                  onClick={() => setSelectedScriptTab('setores')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
-                    selectedScriptTab === 'setores'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>Setores da Sinopse na Passarela ({generatedScript.setores.length})</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedScriptTab('segmentos')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
-                    selectedScriptTab === 'segmentos'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Crown className="w-3.5 h-3.5" />
-                  <span>Cortejo Completo ({generatedScript.elements.length} Elementos)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedScriptTab('regulamento')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
-                    selectedScriptTab === 'regulamento'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Scale className="w-3.5 h-3.5" />
-                  <span>Checklist do Regulamento Vigente</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedScriptTab('resumo')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
-                    selectedScriptTab === 'resumo'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Sinopse Oficial Completa</span>
-                </button>
-              </div>
-
-              {/* ABA 1: SETORES DA PASSARELA DERIVADOS DA SINOPSE */}
-              {selectedScriptTab === 'setores' && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300">
-                    A narrativa da sinopse foi decomposta em <strong>{generatedScript.setores.length} setores oficiais</strong> para evolução na passarela, cada um conduzindo um arco temático do enredo:
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {generatedScript.setores.map((setor) => (
-                      <div
-                        key={setor.sectorNumber}
-                        className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 shadow-sm"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">
-                            {setor.sectorNumber}
-                          </span>
-                          <h5 className="font-bold text-sm text-white">
-                            {setor.title}
-                          </h5>
-                        </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">
-                          {setor.themeSynopsis}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* ABA 2: CORTEJO COMPLETO & ELEMENTOS */}
-              {selectedScriptTab === 'segmentos' && (
-                <div className="space-y-3 animate-fadeIn">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {generatedScript.elements.slice(0, 12).map((el) => (
-                      <div
-                        key={el.id}
-                        className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5"
-                      >
-                        <div className="flex items-center justify-between text-[10px]">
-                          <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold uppercase">
-                            {el.categoryLabel}
-                          </span>
-                          <span className="text-slate-400">Setor {el.sectorNumber}</span>
-                        </div>
-                        <h5 className="text-xs font-black text-white">
-                          {el.name}
-                        </h5>
-                        <p className="text-[11px] text-slate-300 line-clamp-2">
-                          {el.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                  {generatedScript.elements.length > 12 && (
-                    <p className="text-[11px] text-slate-400 text-center italic">
-                      + mais {generatedScript.elements.length - 12} alas e segmentos detalhados no Livro Abre-Alas completo!
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {/* ABA 3: CHECKLIST DE REGULAMENTO VIGENTE */}
-              {selectedScriptTab === 'regulamento' && (
-                <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4 animate-fadeIn text-xs">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <div>
-                      <span className="font-black text-white text-sm block">
-                        Conformidade com o Regulamento da {reg.governingBody}
-                      </span>
-                      <span className="text-slate-400 text-[11px]">
-                        Verificação dos requisitos técnicos e disciplinares da divisão {reg.divisionLabel}
-                      </span>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold uppercase text-[10px]">
-                      100% Homologado
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                      <div className="flex items-center justify-between font-bold text-white">
-                        <span>Alegorias & Carros</span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-mono">
-                          <Check className="w-3.5 h-3.5" /> {generatedScript.obrigatoriedades.totalAlegorias} (Regulamento: {reg.rules.alegorias?.min || 1}-{reg.rules.alegorias?.max || 6})
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{reg.rules.alegorias?.description || 'Quantidade rigorosamente dentro dos limites regulamentares.'}</p>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                      <div className="flex items-center justify-between font-bold text-white">
-                        <span>Comissão de Frente</span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-mono">
-                          <Check className="w-3.5 h-3.5" /> {generatedScript.obrigatoriedades.comissaoDeFrenteCount} (Regulamento: {reg.rules.comissaoDeFrente?.min || 10}-{reg.rules.comissaoDeFrente?.max || 15})
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{reg.rules.comissaoDeFrente?.description || 'Dançarinos oficiais cadastrados.'}</p>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                      <div className="flex items-center justify-between font-bold text-white">
-                        <span>Ala das Baianas</span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-mono">
-                          <Check className="w-3.5 h-3.5" /> {generatedScript.obrigatoriedades.baianasCount} (Mínimo: {reg.rules.baianas?.min || 15})
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{reg.rules.baianas?.description || 'Matriarcas agrupadas em ala exclusiva.'}</p>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                      <div className="flex items-center justify-between font-bold text-white">
-                        <span>Bateria Oficial</span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-mono">
-                          <Check className="w-3.5 h-3.5" /> {generatedScript.obrigatoriedades.ritmistasCount} (Mínimo: {reg.rules.ritmistas?.min || 80})
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{reg.rules.ritmistas?.description || 'Ritmistas uniformizados na bateria oficial.'}</p>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                      <div className="flex items-center justify-between font-bold text-white">
-                        <span>Tripés Cenográficos</span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-mono">
-                          <Check className="w-3.5 h-3.5" /> {generatedScript.obrigatoriedades.totalTripes} (Máximo: {reg.rules.tripes?.max || 0})
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{reg.rules.tripes?.description || 'Estruturas cenográficas móveis sem motorização.'}</p>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                      <div className="flex items-center justify-between font-bold text-white">
-                        <span>Total de Componentes</span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-mono">
-                          <Check className="w-3.5 h-3.5" /> {generatedScript.obrigatoriedades.totalComponentes} desfilantes
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400">{reg.rules.componentes?.description || 'Contingente total dentro da faixa regulamentar.'}</p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* ABA 4: SINOPSE OFICIAL COMPLETA */}
-              {selectedScriptTab === 'resumo' && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 text-xs leading-relaxed text-slate-200 animate-fadeIn whitespace-pre-line">
-                  {generatedScript.synopsis}
-                </div>
-              )}
-
-              {/* Botões de Ação Final */}
-              <div className="pt-4 flex items-center justify-between border-t border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setStep('synopsis_ready')}
-                  className="px-4 py-2.5 rounded-xl text-xs text-slate-400 hover:text-white border border-slate-800 hover:bg-slate-800 transition cursor-pointer flex items-center gap-1.5"
-                >
-                  <ChevronLeft className="w-4 h-4" /> Voltar à Sinopse
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleConfirmAndHomologate}
-                  className="px-6 py-3.5 rounded-2xl font-black text-sm bg-gradient-to-r from-emerald-500 to-emerald-600 text-slate-950 hover:brightness-110 shadow-xl shadow-emerald-500/20 active:scale-95 flex items-center gap-2 cursor-pointer"
-                >
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span>Homologar Enredo & Assinar Projeto no Barracão</span>
-                </button>
-              </div>
+            <div className="animate-fadeIn">
+              <ParadeScriptReviewEditor
+                school={school}
+                initialScript={generatedScript}
+                existingConfirmedScript={school.customParadeScript as ParadeScript | undefined}
+                researchDossier={dossier || undefined}
+                onSaveDraft={(draft) => handleSaveScriptResult(draft)}
+                onConfirmScript={(confirmed) => handleSaveScriptResult(confirmed)}
+                onCancel={() => setStep('synopsis_ready')}
+                draftButtonLabel="Salvar Enredo e Roteiro como Rascunho"
+                confirmButtonLabel="Confirmar Roteiro e Enviar ao Barracão"
+              />
             </div>
           )}
         </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { School, DivisionId } from '../types/carnaval';
 import { ParadeScriptService, ParadeScriptElement, ParadeElementType } from '../services/paradeScriptService';
+import { getOriginBadgeStyle } from './ParadeScriptReviewEditor';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import {
   X,
@@ -43,8 +44,9 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
 
   const div = division || school.division;
   const script = ParadeScriptService.getOrGenerateParadeScript(school, div);
+  const activeElements = ParadeScriptService.getOrderedAvenueElements(script);
 
-  const filteredElements = script.elements.filter((el) => {
+  const filteredElements = activeElements.filter((el) => {
     if (selectedSector !== 'all' && el.sectorNumber !== selectedSector) return false;
     if (selectedFilter === 'alegorias') return el.isAllegoryOrTripod;
     if (selectedFilter === 'alas') return el.type === 'ala' || el.type === 'baianas' || el.type === 'passistas' || el.type === 'velha_guarda';
@@ -356,6 +358,34 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                               <span className="text-[10px] text-slate-400 flex items-center gap-1">
                                 <Users className="w-3 h-3 text-slate-500" />
                                 {el.componentsCount} desfilantes
+                              </span>
+                            )}
+                            {el.sourceOrigin && (
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${getOriginBadgeStyle(el.sourceOrigin).className}`}>
+                                {getOriginBadgeStyle(el.sourceOrigin).label}
+                              </span>
+                            )}
+                            {el.isAllegoryOrTripod && (
+                              <span className="text-[10px] font-mono text-slate-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                                Dimensões: {el.dimensions || 'A definir'}
+                              </span>
+                            )}
+                            {el.barracaoProduction && (
+                              <span
+                                className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                                  el.barracaoProduction.status === 'concluido'
+                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                    : el.barracaoProduction.status === 'em_construcao'
+                                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+                                    : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                                }`}
+                              >
+                                Barracão:{' '}
+                                {el.barracaoProduction.status === 'concluido'
+                                  ? 'Concluído'
+                                  : el.barracaoProduction.status === 'em_construcao'
+                                  ? 'Em construção'
+                                  : 'Planejado'}
                               </span>
                             )}
                           </div>

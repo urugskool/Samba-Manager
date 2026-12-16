@@ -27,7 +27,8 @@ import {
   AlertCircle,
   Crown,
   Hammer,
-  Music
+  Music,
+  ClipboardCheck
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { generateParadeReport, ParadeReport } from '../utils/paradeReports';
@@ -37,6 +38,7 @@ import { DIVISION_REGULATIONS } from '../config/obrigatoriedadesConfig';
 import { RegulamentoObrigatoriedadesModal } from './RegulamentoObrigatoriedadesModal';
 import { ParadeScriptModal } from './ParadeScriptModal';
 import { ParadeLogisticsModal } from './ParadeLogisticsModal';
+import { PreParadeChecklistModal } from './PreParadeChecklistModal';
 import { ParadeScriptService } from '../services/paradeScriptService';
 import { LogisticsService } from '../services/logisticsService';
 import { CarnavalSorteio, SorteioSlot, ParadeDay, PARADE_DAYS_ORDER } from '../types/sorteio';
@@ -89,10 +91,16 @@ interface DesfileSimulatorProps {
 }
 
 interface ParadeEvent {
+  id?: string;
   minute: number;
   sector: string;
   description: string;
   type: 'highlight' | 'bateria' | 'casal' | 'comissao' | 'alegoria' | 'finish';
+  orderNumber?: number;
+  totalElements?: number;
+  elementName?: string;
+  categoryLabel?: string;
+  barracaoStatus?: 'planejado' | 'em_construcao' | 'concluido';
 }
 
 export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
@@ -142,6 +150,8 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
   const [regulamentoModalDiv, setRegulamentoModalDiv] = useState<DivisionId>('especial');
   const [scriptModalSchool, setScriptModalSchool] = useState<School | null>(null);
   const [logisticsModalSchool, setLogisticsModalSchool] = useState<School | null>(null);
+  const [checklistModalSchool, setChecklistModalSchool] = useState<School | null>(null);
+  const [checklistIsPreFlight, setChecklistIsPreFlight] = useState<boolean>(false);
 
   // Dynamic live parade simulation state
   const [activeParadeSim, setActiveParadeSim] = useState<{
@@ -202,88 +212,109 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
     );
   };
 
-  // Generate dynamic parade script for a school (proporcional à duração do grupo)
-  const getParadeScript = (sch: School, duration: number): ParadeEvent[] => {
-    const venue = VENUES[PARADE_CONFIG[sch.division].venue];
-    const at = (f: number) => Math.max(1, Math.round(duration * f));
-    const enredoTitle = sch.currentEnredo?.title || 'o Enredo Oficial da Temporada';
-    const script = ParadeScriptService.getOrGenerateParadeScript(sch, sch.division);
-
-    const comissaoElem = script.elements.find((e) => e.type === 'comissao_frente');
-    const abreAlasElem = script.elements.find((e) => e.type === 'abre_alas');
-    const baianasElem = script.elements.find((e) => e.type === 'baianas');
-    const alegorias = script.elements.filter((e) => e.type === 'alegoria');
-    const alas = script.elements.filter((e) => e.type === 'ala');
-
-    const firstAla = alas[0];
-    const middleAla = alas[Math.floor(alas.length / 2)] || alas[1];
-    const lastAlegoria = alegorias[alegorias.length - 1] || abreAlasElem;
-
-    return [
-      {
-        minute: at(0.03),
-        sector: venue.eventSectors[0],
-        description: `A ${cleanSchoolName(sch)} entra em ${venue.name}! O intérprete ${sch.staff.interprete.name} solta o grito de guerra clássico ecoando o enredo "${enredoTitle}"!`,
-        type: 'highlight'
-      },
-      {
-        minute: at(0.15),
-        sector: venue.eventSectors[1],
-        description: `Comissão de Frente: "${comissaoElem?.name || 'Abertura Triunfal'}" (${comissaoElem?.costumeDetails || 'Indumentária de gala'}). Coreografia de ${sch.staff.coreografo.name} ovacionada pelos jurados!`,
-        type: 'comissao'
-      },
-      {
-        minute: at(0.28),
-        sector: venue.eventSectors[2],
-        description: `Abre-Alas: "${abreAlasElem?.name || 'O Grande Pavilhão Ancestral'}". Escultura monumental de ${sch.staff.carnavalesco.name} nas cores ${sch.colors.primary} e ${sch.colors.secondary}!`,
-        type: 'alegoria'
-      },
-      {
-        minute: at(0.42),
-        sector: venue.eventSectors[2],
-        description: `Passeiam com elegância as Baianas: "${baianasElem?.name || 'As Matriarcas da Terra'}" com ${script.obrigatoriedades.baianasCount} senhoras rodando! Logo atrás, a Ala "${firstAla?.name || 'Povo da Floresta'}".`,
-        type: 'highlight'
-      },
-      {
-        minute: at(0.55),
-        sector: venue.eventSectors[3],
-        description: `O 1º Casal de Mestre-Sala e Porta-Bandeira ${sch.staff.mestreSalaPortaBandeira.name} reverencia a cabine com giros perfeitos, desfraldando o pavilhão sagrado com maestria.`,
-        type: 'casal'
-      },
-      {
-        minute: at(0.70),
-        sector: venue.eventSectors[4],
-        description: `Momento épico no recuo! Mestre ${sch.staff.mestreBateria.name} comanda ${script.obrigatoriedades.ritmistasCount} ritmistas com paradinhas arrojadas! Ala "${middleAla?.name || 'Guardiões do Ritmo'}" canta forte!`,
-        type: 'bateria'
-      },
-      {
-        minute: at(0.85),
-        sector: venue.eventSectors[5],
-        description: `Harmonia impecável na reta final! Alegoria "${lastAlegoria?.name || 'Apoteose da Comunidade'}" arrasta a multidão com efeitos cenográficos vibrantes.`,
-        type: 'alegoria'
-      },
-      {
-        minute: duration,
-        sector: venue.eventSectors[6],
-        description: `A última ala cruza a faixa final aos ${duration} minutos de desfile! Portões lacrados com rigor regulamentar e aplausos efusivos ${venue.endPhrase}!`,
-        type: 'finish'
-      }
-    ];
+  const getElementCategoryLabel = (type: string): string => {
+    const labels: Record<string, string> = {
+      comissao_frente: 'Comissão de Frente',
+      casal_mspb: 'Casal de Mestre-Sala e Porta-Bandeira',
+      abre_alas: 'Carro Abre-Alas',
+      alegoria: 'Alegoria',
+      tripe: 'Tripé',
+      baianas: 'Ala das Baianas',
+      ala: 'Ala',
+      bateria: 'Bateria',
+      velha_guarda: 'Velha Guarda',
+      passistas: 'Ala de Passistas',
+      criancas: 'Ala das Crianças',
+      destaque: 'Destaque',
+      encerramento: 'Encerramento'
+    };
+    return labels[type] || 'Elemento de Desfile';
   };
 
-  // Start watching a school's live runway parade (only if not yet completed)
-  const handleLaunchLiveParade = (school: School) => {
-    // If the school has already desfilado, re-simulation is strictly prohibited
+  const mapElementTypeToEventType = (type: string): ParadeEvent['type'] => {
+    if (type === 'comissao_frente') return 'comissao';
+    if (type === 'casal_mspb') return 'casal';
+    if (type === 'bateria') return 'bateria';
+    if (type === 'abre_alas' || type === 'alegoria' || type === 'tripe') return 'alegoria';
+    return 'highlight';
+  };
+
+  // Apresenta a sequência fiel do roteiro aprovado/atual da escola, sem inventar outra lista na hora
+  const getParadeScript = (sch: School, duration: number): ParadeEvent[] => {
+    const venue = VENUES[PARADE_CONFIG[sch.division].venue];
+    const enredoTitle = sch.currentEnredo?.title || 'o Enredo Oficial da Temporada';
+    const script = ParadeScriptService.getOrGenerateParadeScript(sch, sch.division);
+    const orderedElements = ParadeScriptService.getOrderedAvenueElements(script);
+    const sectorMap = new Map((script.setores || []).map((sec) => [sec.sectorNumber, sec]));
+
+    const eventsList: ParadeEvent[] = [
+      {
+        id: `evt_start_${sch.id}`,
+        minute: 1,
+        sector: venue.eventSectors[0],
+        categoryLabel: 'Início de Apresentação',
+        elementName: cleanSchoolName(sch),
+        description: `A ${cleanSchoolName(sch)} inicia sua apresentação em ${venue.name} com o enredo "${enredoTitle}", seguindo a ordem definida no roteiro (${orderedElements.length} elementos).`,
+        type: 'highlight'
+      }
+    ];
+
+    const usableSpan = Math.max(1, duration - 2);
+    const total = orderedElements.length;
+
+    orderedElements.forEach((el, idx) => {
+      const progress = total <= 1 ? 0.5 : idx / Math.max(1, total - 1);
+      const scheduledMinute = Math.min(
+        Math.max(1, duration - 1),
+        Math.max(1, 1 + Math.round(progress * usableSpan))
+      );
+      const sectorObj = sectorMap.get(el.sectorNumber);
+      const sectorLabel = sectorObj
+        ? `Setor ${sectorObj.sectorNumber}: ${sectorObj.title}`
+        : el.sectorTitle || `Setor ${el.sectorNumber}`;
+      const explanation =
+        el.description?.trim() ||
+        el.defesaEnredo?.trim() ||
+        el.personagemOuConceito?.trim() ||
+        'Elemento narrativo integrante do roteiro da escola.';
+      const extraInfo =
+        el.componentsCount && el.componentsCount > 0
+          ? ` (${el.componentsCount} componentes previstos)`
+          : el.dimensions
+          ? ` (Dimensões: ${el.dimensions})`
+          : '';
+
+      eventsList.push({
+        id: `evt_el_${el.id}_${idx}`,
+        minute: scheduledMinute,
+        sector: sectorLabel,
+        orderNumber: idx + 1,
+        totalElements: total,
+        elementName: el.name,
+        categoryLabel: el.categoryLabel || getElementCategoryLabel(el.type),
+        barracaoStatus: el.barracaoProduction?.status,
+        description: `${explanation}${extraInfo}`,
+        type: mapElementTypeToEventType(el.type)
+      });
+    });
+
+    eventsList.push({
+      id: `evt_finish_${sch.id}`,
+      minute: Math.max(1, duration),
+      sector: venue.eventSectors[venue.eventSectors.length - 1],
+      categoryLabel: 'Encerramento',
+      elementName: 'Fechamento do Desfile',
+      description: `Todos os ${total} elementos do roteiro completaram a apresentação aos ${duration} minutos ${venue.endPhrase}.`,
+      type: 'finish'
+    });
+
+    return eventsList;
+  };
+
+  // Start live parade directly (after optional pre-parade checklist)
+  const startLiveParadeDirect = (school: School) => {
     if (completedSchoolIds.includes(school.id)) {
       return;
-    }
-
-    if (sorteio && sorteio.isCompleted) {
-      const lockCheck = SorteioEngine.isSchoolUnlocked(school.id, sorteio, completedSchoolIds);
-      if (!lockCheck.unlocked) {
-        soundService.playBuzzer();
-        return;
-      }
     }
 
     const timeSim = simulateParadeDuration(school);
@@ -300,6 +331,30 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
     setIsPlaying(true);
     setSpeed(1);
     soundService.playGavel();
+  };
+
+  // Start watching a school's live runway parade (opens pre-parade check for user school first)
+  const handleLaunchLiveParade = (school: School, skipChecklist = false) => {
+    // If the school has already desfilado, re-simulation is strictly prohibited
+    if (completedSchoolIds.includes(school.id)) {
+      return;
+    }
+
+    if (sorteio && sorteio.isCompleted) {
+      const lockCheck = SorteioEngine.isSchoolUnlocked(school.id, sorteio, completedSchoolIds);
+      if (!lockCheck.unlocked) {
+        soundService.playBuzzer();
+        return;
+      }
+    }
+
+    if (!skipChecklist && userSchool && school.id === userSchool.id) {
+      setChecklistModalSchool(school);
+      setChecklistIsPreFlight(true);
+      return;
+    }
+
+    startLiveParadeDirect(school);
   };
 
   // Timer loop for active parade
@@ -327,11 +382,15 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
     }
 
     const script = getParadeScript(activeParadeSchool, paradeDuration);
-    const matchEvent = script.find((e) => e.minute === minute);
-    if (matchEvent) {
+    const matchedEvents = script.filter((e) => e.minute === minute);
+    if (matchedEvents.length > 0) {
       setEvents((cur) => {
-        if (cur.some((e) => e.minute === matchEvent.minute)) return cur;
-        return [matchEvent, ...cur];
+        const existingKeys = new Set(cur.map((e) => e.id || `${e.minute}_${e.description}`));
+        const newlyTriggered = matchedEvents.filter(
+          (e) => !existingKeys.has(e.id || `${e.minute}_${e.description}`)
+        );
+        if (newlyTriggered.length === 0) return cur;
+        return [...newlyTriggered.reverse(), ...cur];
       });
       soundService.playScoreRevealTone(10.0);
     }
@@ -971,6 +1030,16 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
 
                 <div className="flex items-center gap-2 mt-3 flex-wrap">
                   <button
+                    onClick={() => {
+                      setChecklistModalSchool(activeParadeSchool);
+                      setChecklistIsPreFlight(false);
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+                  >
+                    <ClipboardCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Conferência do Roteiro</span>
+                  </button>
+                  <button
                     onClick={() => setScriptModalSchool(activeParadeSchool)}
                     className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm"
                   >
@@ -1121,13 +1190,20 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
 
           {/* Live Parade Commentary & Completion Box */}
           <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Volume2 className="w-5 h-5 text-amber-400" />
-                <h3 className="text-lg font-bold text-white">Transmissão da Passarela & Destaques</h3>
+                <div>
+                  <h3 className="text-lg font-bold text-white">Ordem de Apresentação na Avenida</h3>
+                  <p className="text-[11px] text-slate-400">
+                    {activeParadeSchool.customParadeScript?.status === 'confirmado'
+                      ? 'Seguindo o roteiro confirmado pela escola na sequência escolhida.'
+                      : 'Seguindo a sequência do roteiro da escola.'}
+                  </p>
+                </div>
               </div>
               <span className="text-xs text-slate-400 font-mono">
-                {events.length} momento(s) registrado(s)
+                {events.length} registro(s) apresentados
               </span>
             </div>
 
@@ -1136,20 +1212,56 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
                 Pressione "Dar a Partida no Desfile" para que a agremiação inicie a apresentação em {activeVenue?.name}!
               </div>
             ) : (
-              <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+              <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
                 {events.map((evt, idx) => (
                   <div
-                    key={idx}
+                    key={evt.id || idx}
                     className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3 animate-fadeIn"
                   >
-                    <div className="px-2 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-bold text-xs flex-shrink-0">
-                      {evt.minute} min
-                    </div>
-                    <div className="space-y-1">
-                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                        {evt.sector}
+                    <div className="flex flex-col items-center gap-1 shrink-0">
+                      <div className="px-2 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-bold text-xs">
+                        {evt.minute} min
                       </div>
-                      <p className="text-xs text-slate-200 leading-relaxed font-medium">
+                      {evt.orderNumber && evt.totalElements && (
+                        <span className="text-[10px] font-mono text-slate-400">
+                          #{evt.orderNumber}/{evt.totalElements}
+                        </span>
+                      )}
+                    </div>
+                    <div className="space-y-1 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {evt.sector}
+                        </span>
+                        {evt.categoryLabel && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-semibold">
+                            {evt.categoryLabel}
+                          </span>
+                        )}
+                        {evt.barracaoStatus && (
+                          <span
+                            className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
+                              evt.barracaoStatus === 'concluido'
+                                ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                : evt.barracaoStatus === 'em_construcao'
+                                ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                                : 'bg-slate-800 text-slate-300 border border-slate-700'
+                            }`}
+                          >
+                            {evt.barracaoStatus === 'concluido'
+                              ? 'Barracão: Concluído'
+                              : evt.barracaoStatus === 'em_construcao'
+                              ? 'Barracão: Em construção'
+                              : 'Barracão: Planejado'}
+                          </span>
+                        )}
+                      </div>
+                      {evt.elementName && (
+                        <div className="text-sm font-bold text-white leading-snug">
+                          {evt.elementName}
+                        </div>
+                      )}
+                      <p className="text-xs text-slate-300 leading-relaxed">
                         {evt.description}
                       </p>
                     </div>
@@ -1685,7 +1797,7 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
                               </div>
                             </div>
 
-                            {/* Enredo Script & Logistics Action Buttons */}
+                            {/* Enredo Script, Pre-Parade Checklist & Logistics Action Buttons */}
                             <div className="grid grid-cols-2 gap-2">
                               <button
                                 onClick={() => setScriptModalSchool(sch)}
@@ -1704,6 +1816,25 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
                                 <span>Logística & Ordem</span>
                               </button>
                             </div>
+
+                            <button
+                              onClick={() => {
+                                setChecklistModalSchool(sch);
+                                setChecklistIsPreFlight(false);
+                              }}
+                              className="w-full py-1.5 px-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-sm"
+                              title="Conferir ordem do roteiro, pendências do barracão e alertas do regulamento antes do desfile"
+                            >
+                              <ClipboardCheck className="w-3.5 h-3.5 text-emerald-400" />
+                              <span>
+                                Conferência Pré-Desfile
+                                {sch.customParadeScript?.status === 'confirmado'
+                                  ? ' (Roteiro Confirmado)'
+                                  : sch.customParadeScript?.status === 'rascunho'
+                                  ? ' (Rascunho)'
+                                  : ''}
+                              </span>
+                            </button>
 
                             {/* Lock Warning if locked */}
                             {!isCompleted && !schoolLock.unlocked && (
@@ -1892,6 +2023,28 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
           school={logisticsModalSchool}
           slot={schoolSlotMap.get(logisticsModalSchool.id)}
           onClose={() => setLogisticsModalSchool(null)}
+        />
+      )}
+
+      {checklistModalSchool && (
+        <PreParadeChecklistModal
+          school={checklistModalSchool}
+          onClose={() => {
+            setChecklistModalSchool(null);
+            setChecklistIsPreFlight(false);
+          }}
+          onProceedToParade={
+            checklistIsPreFlight
+              ? () => {
+                  const target = checklistModalSchool;
+                  setChecklistModalSchool(null);
+                  setChecklistIsPreFlight(false);
+                  if (target) {
+                    startLiveParadeDirect(target);
+                  }
+                }
+              : undefined
+          }
         />
       )}
     </div>

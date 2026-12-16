@@ -53,6 +53,10 @@ export interface EnredoResearchDossier {
   };
   researchHighlights: string[];
   approaches: EnredoApproachOption[];
+  /** Indica honestamente se a pesquisa veio da IA conectada ou de estrutura local sem IA */
+  sourceType?: 'ia' | 'acervo_local';
+  /** Aviso claro quando a IA não esteve disponível */
+  aiNotice?: string;
 }
 
 export class EnredoResearchService {
@@ -84,18 +88,27 @@ export class EnredoResearchService {
         })
       });
 
-      if (response.ok) {
+      if (response.ok && response.status !== 204) {
         const data = await response.json();
         if (data && data.approaches && data.approaches.length > 0) {
-          return data as EnredoResearchDossier;
+          return {
+            ...(data as EnredoResearchDossier),
+            sourceType: 'ia',
+            aiNotice: undefined
+          };
         }
       }
     } catch {
-      // Falha silenciosa no fetch -> usa o motor carnavalesco offline-first
+      // IA indisponível -> segue para estrutura local com aviso transparente
     }
 
-    // Executa o motor enciclopédico de pesquisa carnavalesca
-    return this.generateProceduralDossier(school, cleanTheme, cleanNotes, customGenre);
+    const localDossier = this.generateProceduralDossier(school, cleanTheme, cleanNotes, customGenre);
+    return {
+      ...localDossier,
+      sourceType: 'acervo_local',
+      aiNotice:
+        'IA indisponível no momento. Esta base foi organizada localmente a partir do tema e das anotações informadas — não houve pesquisa externa nem geração por IA. Você pode revisar e editar tudo manualmente.'
+    };
   }
 
   /**

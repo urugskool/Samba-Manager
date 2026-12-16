@@ -151,151 +151,336 @@ Retorne APENAS um objeto JSON com a seguinte estrutura:
   res.status(204).end();
 });
 
+app.get('/api/enredo/ai-status', (_req: Request, res: Response) => {
+  const aiAvailable = Boolean(getGeminiClient());
+  res.json({
+    aiAvailable,
+    reason: aiAvailable
+      ? 'Serviço de IA disponível no servidor.'
+      : 'Serviço de IA indisponível neste ambiente. O sistema funciona integralmente em modo manual e estruturado local.'
+  });
+});
+
 /**
- * Endpoint de Geração do Roteiro Oficial do Desfile (Livro Abre-Alas) com IA
- * Cria o roteiro 100% derivado da sinopse e do tema no padrão LIESA
+ * Endpoint de Geração do Roteiro Narrativo de Desfile com IA (Gemini Interactions API)
+ * Interpreta pesquisa aprovada + sinopse oficial e distingue origem: pesquisa, sinopse ou sugestao_criativa.
  */
 app.post('/api/enredo/gerar-roteiro', async (req: Request, res: Response) => {
-  const { schoolName, shortName, enredoTitle, synopsis, themeType, division, colors, staff } = req.body;
+  const {
+    schoolName,
+    enredoTitle,
+    synopsis,
+    themeType,
+    division,
+    divisionLabel,
+    colors,
+    staff,
+    researchDossier,
+    regulationLimits
+  } = req.body || {};
 
   if (!synopsis || typeof synopsis !== 'string') {
-    res.status(400).json({ error: 'Sinopse não fornecida' });
+    res.status(400).json({ aiAvailable: false, error: 'Sinopse não fornecida.' });
     return;
   }
 
   const ai = getGeminiClient();
-  if (ai) {
-    try {
-      const prompt = `Você é um Enredista e Carnavalesco consagrado do Carnaval do Rio de Janeiro (LIESA/Série Ouro).
-Sua missão é redigir o roteiro oficial do desfile no formato rigoroso do "Livro Abre-Alas" da LIESA para a agremiação ${schoolName || 'Escola de Samba'} (Cores: ${colors?.join(', ') || 'Tradicionais'}), Divisão ${division || 'especial'}.
+  if (!ai) {
+    res.json({
+      aiAvailable: false,
+      error: 'IA indisponível no servidor. Utilize o modo manual ou a estruturação local a partir da sua sinopse.'
+    });
+    return;
+  }
 
-Título do Enredo: "${enredoTitle || 'Enredo Oficial'}"
-Linha Temática: ${themeType || 'Cultural'}
-Sinopse Oficial do Enredo:
+  try {
+    const researchBlock = researchDossier
+      ? JSON.stringify(
+          {
+            theme: researchDossier.theme,
+            historicalContext: researchDossier.historicalContext,
+            centralFigures: researchDossier.centralFigures,
+            iconography: researchDossier.iconography,
+            dramaticTension: researchDossier.dramaticTension,
+            researchHighlights: researchDossier.researchHighlights
+          },
+          null,
+          2
+        )
+      : 'Nenhum dossiê de pesquisa formal anexado (utilize exclusivamente a sinopse como fonte e marque elaborações novas como "sugestao_criativa").';
+
+    const limitsBlock = regulationLimits
+      ? JSON.stringify(regulationLimits, null, 2)
+      : 'Respeitar os limites padrão da divisão informada.';
+
+    const systemInstruction = `Você é um carnavalesco e enredista experiente do Carnaval carioca.
+Regras inegociáveis:
+1. Interprete fielmente a PESQUISA APROVADA (quando fornecida) e a SINOPSE OFICIAL.
+2. NUNCA apresente uma invenção como fato pesquisado. Para cada setor e cada elemento, classifique "sourceOrigin" estritamente como:
+   - "pesquisa": apenas quando diretamente baseado em fato, personagem, símbolo ou nota presente na pesquisa fornecida.
+   - "sinopse": quando diretamente derivado do texto da sinopse aprovada.
+   - "sugestao_criativa": sempre que propuser uma ideia visual, alegórica, coreográfica ou narrativa nova que não esteja explícita na pesquisa/sinopse.
+3. Evite clichês genéricos e repetições: comissão de frente, alas, fantasias, tripés, alegorias, casais de MS/PB, bateria e encerramento devem contar partes DIFERENTES e COMPLEMENTARES da história (abertura -> desenvolvimento -> encerramento).
+4. Para todas as alegorias e tripés, defina "dimensions": "A definir". Nunca invente medidas, distâncias de avenida, tempos de setor ou capacidades de recuo.
+5. Responda estritamente no JSON estruturado solicitado, em português do Brasil.`;
+
+    const prompt = `Gere uma proposta completa de roteiro narrativo de desfile para revisão do jogador:
+- Escola: ${schoolName || 'Escola de Samba'} (Cores: ${Array.isArray(colors) ? colors.join(', ') : 'Tradicionais'})
+- Divisão: ${divisionLabel || division || 'Grupo Especial'}
+- Título do Enredo: "${enredoTitle || 'Enredo Oficial'}"
+- Vertente: ${themeType || 'Cultural'}
+- Equipe: Carnavalesco=${staff?.carnavalesco?.name || 'A definir'}, Coreógrafo=${staff?.coreografo?.name || 'A definir'}, Mestre de Bateria=${staff?.mestreBateria?.name || 'A definir'}, 1º Casal=${staff?.mestreSalaPortaBandeira?.name || 'A definir'}
+- Parâmetros do Regulamento da Divisão:
+${limitsBlock}
+
+PESQUISA APROVADA:
+${researchBlock}
+
+SINOPSE APROVADA:
 """
 ${synopsis}
 """
 
-DIRETRIZES FUNDAMENTAIS:
-1. SEM PRÉ-DEFINIÇÕES OU CLICHÊS GENÉRICOS: Todo o roteiro, cada setor, ala, alegoria e personagem deve nascer EXCLUSIVAMENTE das passagens, metáforas, histórias e conceitos da sinopse e do tema fornecidos.
-2. TRANSPOSIÇÃO VISUAL RIGOROSA: Cada ala e alegoria deve traduzir um trecho concreto da sinopse em indumentária (cabeça, costeiro, adereço de mão, tecidos, texturas e paleta de cores).
-3. DRAMATURGIA SETORIZADA: O desfile deve ser dividido entre 4 e 5 setores numerados, cada um com um título poético extraído da narrativa da sinopse e um resumo da sua função narrativa no enredo.
-4. SEGMENTOS OBRIGATÓRIOS INTEGRADOS AO ENREDO:
-   - Comissão de Frente: Nome da encenação, elemento cênico e ação coreográfica (atos).
-   - 1º Casal de Mestre-Sala e Porta-Bandeira: Fantasia do casal e dos seus guardiões inserida no Setor 1 com defesa da dança ritual.
-   - 2º Casal de Mestre-Sala e Porta-Bandeira: Fantasia inserida nos setores intermediários.
-   - Ala das Baianas: Figurino monumental e simbólico em setor de grande peso.
-   - Bateria e Rainha: Fantasia contextualizada ao setor em que desfilam.
-   - Passistas e Velha-Guarda: Fantasias temáticas.
-5. ALEGORIAS DETALHADAS: Para cada carro alegórico e tripé, forneça título poético, descrição cenográfica minuciosa (esculturas, módulos, iluminação, acabamento), Destaque Central Alto, Destaques Baixos/Médios, Semi-Destaques Laterais, Composições e Convidados.
-6. FICHAS TÉCNICAS:
-   - Bateria com 4 arranjos/bossas (nome, trecho do samba, sinal do mestre e defesa rítmica).
-   - Samba-enredo com letra poética, defesa estrofe a estrofe e defesa melódica.
+Estruture em 3 a 5 setores narrativos cobrindo abertura, desenvolvimento e encerramento, com:
+- Comissão de frente (conceito, personagens, figurino, coreografia sugerida e ligação com a abertura)
+- 1º Casal de Mestre-Sala e Porta-Bandeira (e 2º casal se compatível)
+- Carro Abre-Alas e demais alegorias/tripés dentro dos limites do regulamento (todos com dimensions: "A definir", visualConcept e symbols)
+- Ala das Baianas, Bateria, Passistas, Velha Guarda e alas temáticas complementares (cada uma com função narrativa própria, descrição de fantasia, cores e materiais sugeridos)
+- Elemento/conjunto de Encerramento (apoteose ou ala final) concluindo a história.`;
 
-Retorne APENAS um objeto JSON válido, pronto para o motor do jogo, seguindo este esquema:
-{
-  "tituloEnredo": "${enredoTitle}",
-  "justificativaEnredo": "Texto denso e formal de justificativa do enredo para os jurados da LIESA",
-  "pesquisaBibliografica": ["Livro ou documento 1", "Tese ou consulta 2", "Arquivo 3"],
-  "setores": [
-    {
-      "numeroSetor": 1,
-      "tituloSetor": "Título Poético do Setor 1",
-      "resumoConceitual": "Resumo conceitual do setor desdobrado da sinopse"
-    }
-  ],
-  "elementos": [
-    {
-      "tipo": "comissao_frente" | "casal_mspb" | "ala" | "baianas" | "bateria" | "passistas" | "velha_guarda" | "tripe" | "abre_alas" | "alegoria" | "apoteose" | "musa_destaque_chao",
-      "ordem": 1,
-      "nomeElemento": "Nome poético do elemento",
-      "categoryLabel": "Categoria (ex: Comissão de Frente, Ala 01, Abre-Alas, etc.)",
-      "setorNumero": 1,
-      "setorTitulo": "Título do Setor",
-      "personagemOuConceito": "O que representa na narrativa",
-      "defesaEnredo": "Texto de defesa para a comissão julgadora",
-      "responsavelAla": "Nome do responsável ou ateliê",
-      "highlightPeople": "Destaque central ou coreógrafo/mestre",
-      "componentsCount": 15,
-      "isAllegoryOrTripod": false,
-      "detalhesPlasticos": {
-        "paletaCores": ["#cor1", "#cor2"],
-        "elementosVisuais": "Descrição minuciosa da cabeça, costeiro, corpo, tecidos e adereço de mão",
-        "destaquesComposicoes": "Destaques centrais, laterais e composições de chassi (para alegorias)"
-      }
-    }
-  ],
-  "fichaBateria": {
-    "mestreGeral": "${staff?.mestreBateria?.name || 'Mestre da Bateria'}",
-    "diretores": "Diretores de Tamborim, Repique, Caixa e Marcação",
-    "totalRitmistas": 250,
-    "instrumentos": { "1ª Marcação": 14, "2ª Marcação": 14, "3ª Marcação": 14, "Caixa": 90, "Tarol": 30, "Tamborim": 35, "Repinique": 40, "Cuíca": 25, "Agogô": 24, "Chocalho": 25 },
-    "particularidades": "Defesa conceitual da bateria alinhada ao enredo",
-    "bossas": [
-      {
-        "numero": 1,
-        "nome": "Nome do arranjo 1",
-        "trechoSamba": "Verso do samba em que ocorre a bossa",
-        "sinal": "Gesto do mestre",
-        "defesa": "Defesa da convenção rítmica"
-      }
-    ]
-  },
-  "fichaSambaEnredo": {
-    "compositores": ["Compositor 1", "Compositor 2"],
-    "interprete": "${staff?.interprete?.name || 'Intérprete Oficial'}",
-    "letra": "Letra completa do samba dividida em estrofes",
-    "defesaLetra": [
-      { "versoOuEstrofe": "Trecho da letra", "explicacao": "Defesa de como o verso traduz a sinopse" }
-    ],
-    "defesaMelodia": "Análise da tonalidade, modulações harmônicas e andamento"
-  },
-  "fichaComissaoFrente": {
-    "coreografo": "${staff?.coreografo?.name || 'Coreógrafo Oficial'}",
-    "nomeApresentacao": "Nome da coreografia",
-    "elementoCenografico": "Nome e tipo do tripé/plataforma cênica",
-    "totalComponentes": 15,
-    "sinopseAcao": "Sinopse dramatúrgica da apresentação na pista",
-    "atos": [
-      { "ato": "Ato 1 - O Chamado", "descricao": "Descrição da movimentação cênica" },
-      { "ato": "Ato 2 - O Conflito", "descricao": "Transformação e impacto visual" },
-      { "ato": "Ato 3 - A Celebração", "descricao": "Bailado e efeito de palco" },
-      { "ato": "Ato 4 - A Apoteose", "descricao": "Desfecho perante as cabines de jurados" }
-    ]
-  },
-  "casaisMSPB": [
-    {
-      "numeroCasal": 1,
-      "portaBandeira": "Nome da Porta-Bandeira",
-      "mestreSala": "Nome do Mestre-Sala",
-      "fantasiaCasal": "Nome da fantasia oficial",
-      "fantasiaGuardioes": "Nome da fantasia dos guardiões",
-      "defesaDança": "Defesa ritual da coreografia e reverência ao pavilhão"
-    }
-  ]
-}`;
-
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.8-flash',
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json'
+    const scriptSchema = {
+      type: 'object',
+      properties: {
+        narrativeInterpretation: {
+          type: 'object',
+          properties: {
+            centralTheme: { type: 'string' },
+            centralMessage: { type: 'string' },
+            openingArc: { type: 'string' },
+            developmentArc: { type: 'string' },
+            closingArc: { type: 'string' },
+            researchedReferences: {
+              type: 'object',
+              properties: {
+                characters: { type: 'array', items: { type: 'string' } },
+                places: { type: 'array', items: { type: 'string' } },
+                events: { type: 'array', items: { type: 'string' } },
+                symbols: { type: 'array', items: { type: 'string' } },
+                notes: { type: 'array', items: { type: 'string' } }
+              },
+              required: ['characters', 'places', 'events', 'symbols', 'notes']
+            }
+          },
+          required: ['centralTheme', 'centralMessage', 'openingArc', 'developmentArc', 'closingArc', 'researchedReferences']
+        },
+        justificativaEnredo: { type: 'string' },
+        setores: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              sectorNumber: { type: 'integer' },
+              title: { type: 'string' },
+              themeSynopsis: { type: 'string' },
+              narrativeStage: { type: 'string', enum: ['abertura', 'desenvolvimento', 'encerramento'] },
+              sourceOrigin: { type: 'string', enum: ['pesquisa', 'sinopse', 'sugestao_criativa'] },
+              sourceExcerpt: { type: 'string' }
+            },
+            required: ['sectorNumber', 'title', 'themeSynopsis', 'narrativeStage', 'sourceOrigin', 'sourceExcerpt']
+          }
+        },
+        elementos: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              type: {
+                type: 'string',
+                enum: [
+                  'comissao_frente',
+                  'casal_mspb',
+                  'ala',
+                  'baianas',
+                  'bateria',
+                  'passistas',
+                  'velha_guarda',
+                  'tripe',
+                  'abre_alas',
+                  'alegoria',
+                  'apoteose',
+                  'musa_destaque_chao'
+                ]
+              },
+              orderNumber: { type: 'integer' },
+              sectorNumber: { type: 'integer' },
+              categoryLabel: { type: 'string' },
+              name: { type: 'string' },
+              description: { type: 'string' },
+              visualConcept: { type: 'string' },
+              costumeDescription: { type: 'string' },
+              componentsCount: { type: 'integer' },
+              colorPalette: { type: 'array', items: { type: 'string' } },
+              suggestedMaterials: { type: 'array', items: { type: 'string' } },
+              symbols: { type: 'array', items: { type: 'string' } },
+              characters: { type: 'array', items: { type: 'string' } },
+              choreographyIdea: { type: 'string' },
+              dimensions: { type: 'string' },
+              sourceOrigin: { type: 'string', enum: ['pesquisa', 'sinopse', 'sugestao_criativa'] },
+              sourceReference: { type: 'string' }
+            },
+            required: [
+              'type',
+              'orderNumber',
+              'sectorNumber',
+              'categoryLabel',
+              'name',
+              'description',
+              'costumeDescription',
+              'componentsCount',
+              'sourceOrigin',
+              'sourceReference'
+            ]
+          }
         }
-      });
+      },
+      required: ['narrativeInterpretation', 'setores', 'elementos']
+    };
 
-      if (response.text) {
-        const parsed = JSON.parse(response.text);
-        if (parsed && parsed.setores && parsed.elementos) {
-          res.json(parsed);
-          return;
-        }
+    const interaction = await ai.interactions.create({
+      model: 'gemini-4-hydrogen',
+      input: prompt,
+      system_instruction: systemInstruction,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: scriptSchema
+      },
+      store: false
+    });
+
+    const rawText = interaction.output_text;
+    if (rawText) {
+      const parsed = JSON.parse(rawText);
+      if (parsed && Array.isArray(parsed.setores) && Array.isArray(parsed.elementos) && parsed.elementos.length > 0) {
+        res.json({
+          aiAvailable: true,
+          ...parsed
+        });
+        return;
       }
-    } catch {
-      // Falha silenciosa na IA -> status 204 para fallback procedural local
     }
+
+    res.json({
+      aiAvailable: false,
+      error: 'A IA retornou uma resposta incompleta. Você pode criar e editar o roteiro manualmente.'
+    });
+  } catch (err: any) {
+    console.warn('[gerar-roteiro] Falha na chamada Gemini:', err?.message || err);
+    res.json({
+      aiAvailable: false,
+      error: 'Não foi possível conectar à IA para gerar o roteiro. Modo manual e estruturação local disponíveis.'
+    });
+  }
+});
+
+/**
+ * Endpoint para regenerar APENAS UM elemento do roteiro sem alterar os demais.
+ */
+app.post('/api/enredo/regenerar-elemento', async (req: Request, res: Response) => {
+  const {
+    schoolName,
+    enredoTitle,
+    synopsis,
+    researchDossier,
+    sector,
+    targetElement,
+    otherElementsSummary
+  } = req.body || {};
+
+  if (!targetElement || !synopsis) {
+    res.status(400).json({ aiAvailable: false, error: 'Elemento alvo ou sinopse não informados.' });
+    return;
   }
 
-  res.status(204).end();
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.json({
+      aiAvailable: false,
+      error: 'IA indisponível no servidor. Edite este elemento manualmente ou gere uma variação local.'
+    });
+    return;
+  }
+
+  try {
+    const systemInstruction = `Você é um carnavalesco revisando APENAS UM elemento específico de um roteiro de desfile.
+Regras:
+1. Gere uma nova proposta criativa e específica para o elemento alvo, complementar aos demais elementos já existentes (SEM repetir nomes nem ideias dos outros elementos).
+2. Classifique "sourceOrigin" honestamente como "pesquisa", "sinopse" ou "sugestao_criativa" (nunca trate invenção como fato pesquisado).
+3. Se for alegoria, abre_alas, apoteose ou tripe, mantenha "dimensions": "A definir".
+4. Responda apenas no JSON estruturado solicitado em português do Brasil.`;
+
+    const prompt = `Regenere SOMENTE este elemento do desfile da escola ${schoolName || 'Escola de Samba'}:
+- Enredo: "${enredoTitle || 'Enredo Oficial'}"
+- Sinopse: """${synopsis}"""
+- Pesquisa disponível: ${researchDossier ? JSON.stringify({ theme: researchDossier.theme, centralFigures: researchDossier.centralFigures, iconography: researchDossier.iconography, researchHighlights: researchDossier.researchHighlights }) : 'Nenhuma pesquisa formal anexada.'}
+- Setor do elemento: Setor ${sector?.sectorNumber || targetElement.sectorNumber} — ${sector?.title || ''} (${sector?.themeSynopsis || ''})
+- Elemento atual a substituir: ${JSON.stringify({ type: targetElement.type, categoryLabel: targetElement.categoryLabel, name: targetElement.name, description: targetElement.description, componentsCount: targetElement.componentsCount })}
+- Outros elementos já presentes no roteiro (NÃO repetir estes conceitos): ${JSON.stringify(otherElementsSummary || [])}`;
+
+    const elementSchema = {
+      type: 'object',
+      properties: {
+        name: { type: 'string' },
+        description: { type: 'string' },
+        visualConcept: { type: 'string' },
+        costumeDescription: { type: 'string' },
+        colorPalette: { type: 'array', items: { type: 'string' } },
+        suggestedMaterials: { type: 'array', items: { type: 'string' } },
+        symbols: { type: 'array', items: { type: 'string' } },
+        characters: { type: 'array', items: { type: 'string' } },
+        choreographyIdea: { type: 'string' },
+        dimensions: { type: 'string' },
+        sourceOrigin: { type: 'string', enum: ['pesquisa', 'sinopse', 'sugestao_criativa'] },
+        sourceReference: { type: 'string' }
+      },
+      required: ['name', 'description', 'costumeDescription', 'sourceOrigin', 'sourceReference']
+    };
+
+    const interaction = await ai.interactions.create({
+      model: 'gemini-4-hydrogen',
+      input: prompt,
+      system_instruction: systemInstruction,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: elementSchema
+      },
+      store: false
+    });
+
+    const rawText = interaction.output_text;
+    if (rawText) {
+      const parsed = JSON.parse(rawText);
+      if (parsed && parsed.name && parsed.description) {
+        res.json({
+          aiAvailable: true,
+          element: parsed
+        });
+        return;
+      }
+    }
+
+    res.json({
+      aiAvailable: false,
+      error: 'A IA não retornou uma proposta válida para este elemento.'
+    });
+  } catch (err: any) {
+    console.warn('[regenerar-elemento] Falha na chamada Gemini:', err?.message || err);
+    res.json({
+      aiAvailable: false,
+      error: 'Falha ao contatar a IA. Você pode editar este elemento manualmente.'
+    });
+  }
 });
 
 /**

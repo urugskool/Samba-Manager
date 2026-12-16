@@ -35,6 +35,7 @@ import { RegulamentoObrigatoriedadesModal } from './RegulamentoObrigatoriedadesM
 import { RoteiroDesfileModal } from './RoteiroDesfileModal';
 import { EnredoCreatorModal } from './EnredoCreatorModal';
 import { LaboratorioEnredoModal } from './LaboratorioEnredoModal';
+import { BarracaoScriptProductionPanel } from './BarracaoScriptProductionPanel';
 import { ParadeScriptService, ParadeScript } from '../services/paradeScriptService';
 import { GestaoFinanceiraEscola, TipoBarracao } from '../types/financasFM';
 import {
@@ -74,7 +75,9 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
     ParadeScriptService.registerCustomScript(school.id, script);
     onUpdateSchool(updated);
     onShowMessage(
-      `🎭 Enredo autoral "${newEnredo.title}" homologado com sucesso! O roteiro de desfile completo foi registrado no barracão!`,
+      script.status === 'confirmado'
+        ? `🎭 Enredo "${newEnredo.title}" salvo e roteiro confirmado no barracão! Todos os elementos aceitos estão disponíveis para planejamento.`
+        : `📝 Enredo "${newEnredo.title}" salvo com o roteiro em rascunho. Continue a revisão quando desejar antes de confirmar no barracão.`,
       'success'
     );
   };
@@ -575,6 +578,14 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Planejamento de Produção do Roteiro de Desfile no Barracão */}
+      <BarracaoScriptProductionPanel
+        school={school}
+        onUpdateSchool={onUpdateSchool}
+        onOpenRoteiroModal={() => setShowRoteiroModal(true)}
+        onShowMessage={onShowMessage}
+      />
 
       {/* Ficha Técnica & Obrigatoriedades do Desfile Section */}
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">

@@ -68,6 +68,7 @@ export interface Enredo {
   historicalAffinity?: number; // 0 - 100% afinidade com a tradição da escola
   commercialTradeoff?: string; // Observações críticas / contrapartidas
   proponent?: string; // Quem propôs o enredo (ex: 'Carnavalesco', 'Conselho Deliberativo', 'Patrocinador')
+  researchDossier?: any; // Dossiê de pesquisa opcional aprovado junto à sinopse (compatível com saves antigos)
 }
 
 export interface ThematicSponsorOffer {
@@ -171,6 +172,8 @@ export interface TitleYearEntry {
   isHistorical: boolean;
   source: string;
   label?: string;
+  /** Dossiê de pesquisa aprovado que originou a sinopse (opcional para manter compatibilidade com saves antigos) */
+  researchDossier?: any;
 }
 
 export interface ConsolidatedSchoolStats {

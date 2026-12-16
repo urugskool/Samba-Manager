@@ -56,6 +56,7 @@ import { TransferMarketService } from './services/transferMarketService';
 import { getCanonical2026Enredo } from './data/canonicalEnredosRegistry';
 import { SaveGameModal } from './components/SaveGameModal';
 import { saveManager } from './services/saveManager';
+import { ParadeScriptService } from './services/paradeScriptService';
 import { ThematicSponsorService } from './services/thematicSponsorService';
 import { DemonstrativoFinanceiroService } from './services/demonstrativoFinanceiroService';
 import { EscolasMirinsView, MirimSubTab } from './components/EscolasMirinsView';
@@ -458,13 +459,22 @@ function sanitizeSchoolsData(
     }
 
     const targetYear = savedYear || (school as any).currentYear || 2027;
+    const normalizedCustomScript = school.customParadeScript
+      ? ParadeScriptService.normalizeParadeScript(school.customParadeScript)
+      : undefined;
+    const hasPlayerCustomEnredo = Boolean(
+      normalizedCustomScript ||
+      school.currentEnredo?.researchDossier ||
+      (school.currentEnredo?.id && !school.currentEnredo.id.startsWith(`enr_${school.id}_`))
+    );
     const canonical = getCanonical2026Enredo(school.id, school.name);
 
-    // Se for o ano de 2026 e houver enredo canônico oficial catalogado, ele é a autoridade máxima
-    if (canonical && targetYear === 2026) {
+    // Se for o ano de 2026 e houver enredo canônico oficial catalogado, não sobrescreve enredo/roteiro salvo pelo jogador
+    if (canonical && targetYear === 2026 && !hasPlayerCustomEnredo) {
       usedTitlesThisSeason.add(canonical.title);
       return {
         ...school,
+        customParadeScript: normalizedCustomScript,
         suspensionReason: undefined,
         inactiveReason: undefined,
         currentEnredo: {
@@ -474,7 +484,8 @@ function sanitizeSchoolsData(
           themeType: canonical.themeType || school.currentEnredo?.themeType || 'Cultural',
           qualityBoost: school.currentEnredo?.qualityBoost || 11,
           cost: school.currentEnredo?.cost || 130000,
-          proponent: school.currentEnredo?.proponent || 'Carnavalesco'
+          proponent: school.currentEnredo?.proponent || 'Carnavalesco',
+          researchDossier: school.currentEnredo?.researchDossier
         },
         enredo: canonical.title,
         tituloEnredo: canonical.title,
@@ -507,6 +518,7 @@ function sanitizeSchoolsData(
           };
       return {
         ...school,
+        customParadeScript: normalizedCustomScript,
         suspensionReason: undefined,
         inactiveReason: undefined,
         currentEnredo: syncedCurrentEnredo,
