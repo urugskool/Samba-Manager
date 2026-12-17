@@ -33,11 +33,13 @@ import {
   Compass
 } from 'lucide-react';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { getEnredoStageLabel, getSchoolEnredoStage, isEnredoAnnounced } from '../services/enredoLifecycleService';
 
 interface ParadeScriptModalProps {
   school: School;
   division?: DivisionId;
   slot?: SorteioSlot;
+  isOwnerSchool?: boolean;
   onClose: () => void;
 }
 
@@ -45,15 +47,39 @@ export const ParadeScriptModal: React.FC<ParadeScriptModalProps> = ({
   school,
   division,
   slot,
+  isOwnerSchool = true,
   onClose
 }) => {
-  const effectiveDivision = division || school.division;
-  const script: ParadeScript = ParadeScriptService.getOrGenerateParadeScript(school, effectiveDivision);
-
   const [activeTab, setActiveTab] = useState<'cortejo' | 'sinopse_setores' | 'bateria' | 'samba' | 'comissao_casais'>('cortejo');
   const [selectedSector, setSelectedSector] = useState<number | 'all'>('all');
   const [filterType, setFilterType] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
+
+  const canViewScript = isOwnerSchool || isEnredoAnnounced(school);
+  if (!canViewScript) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+        <div className="w-full max-w-md bg-slate-900 border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-4 text-center">
+          <div className="text-xs font-black uppercase tracking-wider text-amber-400">
+            Roteiro Ainda Não Divulgado
+          </div>
+          <h3 className="text-lg font-black text-white">{cleanSchoolName(school)}</h3>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Esta agremiação está na etapa <strong>{getEnredoStageLabel(getSchoolEnredoStage(school))}</strong> e ainda não anunciou oficialmente seu enredo. O roteiro público só fica disponível após o anúncio oficial.
+          </p>
+          <button
+            onClick={onClose}
+            className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const effectiveDivision = division || school.division;
+  const script: ParadeScript = ParadeScriptService.getOrGenerateParadeScript(school, effectiveDivision);
 
   const activeElements = ParadeScriptService.getOrderedAvenueElements(script);
 

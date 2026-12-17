@@ -1,15 +1,17 @@
-import { atribuirEnredosAleatorios } from './enredoService';
+import { initializeFreshSeasonForAllSchools } from './enredoLifecycleService';
+import { School } from '../types/carnaval';
 
 export function iniciarNovaTemporada(estadoAtual: any) {
-  // Sorteia novos enredos para as IAs para a temporada seguinte
-  const escolasAtualizadas = atribuirEnredosAleatorios(
-    estadoAtual.escolas,
-    estadoAtual.jogadorEscolaId // Mantém a do jogador limpa para ele definir na tela de enredo
+  const proximoAno = (estadoAtual.ano || 2027) + 1;
+  // Todas as escolas ativas iniciam a nova temporada sem enredo definido
+  const escolasAtualizadas = initializeFreshSeasonForAllSchools(
+    (estadoAtual.escolas || []) as School[],
+    proximoAno
   );
 
   return {
     ...estadoAtual,
-    ano: estadoAtual.ano + 1,
+    ano: proximoAno,
     faseTemporada: 'escolha_enredo',
     escolas: escolasAtualizadas
   };

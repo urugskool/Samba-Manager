@@ -1,5 +1,6 @@
 import {
   DivisionId,
+  Enredo,
   JuradoScores,
   QuesitoId,
   School,
@@ -11,7 +12,7 @@ import { QUESITOS, getSchoolConsolidatedStats, generateRandomCarnavalSchool, Sch
 import { PARADE_CONFIG } from '../config/paradeConfig';
 import { evaluateSchoolParadeObrigatoriedades } from '../config/obrigatoriedadesConfig';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
-import { EnredoService } from './enredoService';
+import { createStaggeredScheduleForSchool } from './enredoLifecycleService';
 import { LogisticsService, SchoolLogisticsReport } from './logisticsService';
 import { CarnavalSorteio, SorteioSlot, CarnavalQuesitosDrawState } from '../types/sorteio';
 import { SorteioEngine } from './sorteioEngine';
@@ -1598,7 +1599,6 @@ export class SimulationEngine {
 
       const cons = getSchoolConsolidatedStats(s);
 
-      let nextEnredo = s.currentEnredo;
       let updatedPastTitles = s.pastEnredoTitles ? [...s.pastEnredoTitles] : [];
       let updatedEnredoHistory = s.enredoHistory ? [...s.enredoHistory] : [];
 
@@ -1617,26 +1617,22 @@ export class SimulationEngine {
         }
       }
 
-      // 2) Define o enredo da próxima temporada (currentYear + 1) apenas para escolas ativas
+      // 2) Novo ciclo de enredo para a próxima temporada (currentYear + 1):
+      // Todas as escolas ativas começam sem enredo definido para o próximo Carnaval e recebem
+      // cronograma escalonado de 1º de março a 31 de julho (regra do Samba Manager).
+      // O enredo da temporada encerrada já foi preservado acima em pastEnredoTitles e enredoHistory.
+      const nextEnredo: Enredo | undefined = undefined;
+      let nextLifecycle = undefined;
+
       if (!isInactive) {
         suspensionReason = undefined;
-        const isNewlyFounded = newSchoolNames.includes(s.name);
-        const existingDebutTitle = s.currentEnredo?.title;
-        if (
-          isNewlyFounded &&
-          s.currentEnredo &&
-          existingDebutTitle &&
-          !existingDebutTitle.includes('SAMPLE') &&
-          !usedEnredoTitlesThisSeason.has(existingDebutTitle)
-        ) {
-          nextEnredo = s.currentEnredo;
-        } else {
-          const schoolWithPast = { ...s, pastEnredoTitles: updatedPastTitles, enredoHistory: updatedEnredoHistory };
-          nextEnredo = EnredoService.generateUniqueEnredoForSchool(schoolWithPast, currentYear + 1, usedEnredoTitlesThisSeason);
-        }
-        usedEnredoTitlesThisSeason.add(nextEnredo.title);
-      } else {
-        nextEnredo = undefined;
+        nextLifecycle = {
+          seasonYear: currentYear + 1,
+          stage: 'sem_enredo' as const,
+          schedule: createStaggeredScheduleForSchool(s.id, currentYear + 1),
+          synopsisApproved: false,
+          announcementNewsPublished: false
+        };
       }
 
       return {
@@ -1663,11 +1659,13 @@ export class SimulationEngine {
         barracaoProgress: 70,
         technicalParadeDone: false,
         currentEnredo: nextEnredo,
-        enredo: nextEnredo?.title,
-        tituloEnredo: nextEnredo?.title,
-        temaEnredo: nextEnredo?.themeType,
-        sinopseEnredo: nextEnredo?.synopsis,
-        complexidadeEnredo: nextEnredo ? ((nextEnredo as any).complexity || 'Média') : undefined,
+        enredoLifecycle: nextLifecycle,
+        customParadeScript: undefined,
+        enredo: undefined,
+        tituloEnredo: undefined,
+        temaEnredo: undefined,
+        sinopseEnredo: undefined,
+        complexidadeEnredo: undefined,
         pastEnredoTitles: updatedPastTitles,
         enredoHistory: updatedEnredoHistory,
         attributes: {

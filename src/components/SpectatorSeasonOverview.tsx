@@ -12,6 +12,12 @@ import {
   isSchoolInactiveOrExtinct
 } from '../utils/schoolSortingUtils';
 import {
+  formatDateBR,
+  getEnredoStageLabel,
+  getSchoolEnredoStage,
+  isEnredoAnnounced
+} from '../services/enredoLifecycleService';
+import {
   Calendar,
   Clock,
   Sparkles,
@@ -115,7 +121,7 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
         const q = searchQuery.toLowerCase();
         const name = school.name.toLowerCase();
         const short = school.shortName.toLowerCase();
-        const enredo = (school.currentEnredo?.title || '').toLowerCase();
+        const enredo = isEnredoAnnounced(school) ? (school.currentEnredo?.title || '').toLowerCase() : '';
         const carnavalesco = (school.staff?.carnavalesco?.name || '').toLowerCase();
         const neighborhood = (school.neighborhood || '').toLowerCase();
         return (
@@ -137,7 +143,7 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
   const avgRehearsal = activeSchools.length > 0
     ? Math.round(activeSchools.reduce((acc, s) => acc + (s.rehearsalLevel || 50), 0) / activeSchools.length)
     : 70;
-  const totalEnredos = activeSchools.filter((s) => s.currentEnredo && !s.currentEnredo.title.includes('SAMPLE')).length;
+  const totalEnredos = activeSchools.filter((s) => isEnredoAnnounced(s)).length;
 
   const getDivisionBadgeColor = (div: DivisionId | string, isInactive?: boolean) => {
     if (isInactive) return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
@@ -456,7 +462,9 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
           const cleanName = cleanSchoolName(school);
           const isInactive = isSchoolInactiveOrExtinct(school);
           const lastRankInfo = getSchoolLastCarnavalRank(school, history);
-          const enredo = school.currentEnredo;
+          const announced = isEnredoAnnounced(school);
+          const enredoStage = getSchoolEnredoStage(school);
+          const enredo = announced ? school.currentEnredo : undefined;
           const carnavalesco = school.staff?.carnavalesco?.name || 'Comissão Artística';
           const mestreBateria = school.staff?.mestreBateria?.name || 'Mestre de Bateria';
           const interprete = school.staff?.interprete?.name || 'Voz Oficial';
@@ -592,18 +600,43 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
                   </div>
                 ) : (
                   <>
-                    {/* Enredo da Escola */}
+                    {/* Enredo da Escola (exibe título/sinopse apenas após anúncio oficial) */}
                     <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="font-bold text-slate-400">Enredo Oficial:</span>
-                        <span className="font-bold text-amber-400">{enredo?.themeType || 'Cultural'}</span>
+                        <span className="font-bold text-slate-400">
+                          {announced ? 'Enredo Anunciado:' : 'Status do Enredo:'}
+                        </span>
+                        <span className={`font-bold ${announced ? 'text-emerald-400' : 'text-amber-400'}`}>
+                          {announced
+                            ? `${enredo?.themeType || 'Cultural'}${school.enredoLifecycle?.announcedAt ? ` • ${formatDateBR(school.enredoLifecycle.announcedAt)}` : ''}`
+                            : getEnredoStageLabel(enredoStage)}
+                        </span>
                       </div>
-                      <h4 className="text-xs font-black text-slate-200 line-clamp-1" title={enredo?.title}>
-                        {enredo?.title ? `"${enredo.title}"` : 'Enredo em definição pela diretoria'}
-                      </h4>
-                      <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                        {enredo?.synopsis || 'Pesquisa temática e artística em elaboração pela comissão de carnaval.'}
-                      </p>
+                      {announced && enredo?.title ? (
+                        <>
+                          <h4 className="text-xs font-black text-slate-200 line-clamp-1" title={enredo.title}>
+                            "{enredo.title}"
+                          </h4>
+                          <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                            {enredo.synopsis || 'Sinopse oficial divulgada pela diretoria e comissão de carnaval.'}
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <h4 className="text-xs font-bold text-slate-400 italic">
+                            {enredoStage === 'definido_nao_anunciado'
+                              ? 'Projeto definido internamente — aguardando anúncio oficial'
+                              : enredoStage === 'em_desenvolvimento'
+                              ? 'Comissão definindo título e sinopse do próximo Carnaval'
+                              : enredoStage === 'em_pesquisa'
+                              ? 'Departamento cultural reunindo ideias e referências'
+                              : 'Sem enredo definido para o próximo Carnaval'}
+                          </h4>
+                          <p className="text-[11px] text-slate-500 leading-relaxed">
+                            Título, sinopse e roteiro só ficam visíveis publicamente após o anúncio oficial.
+                          </p>
+                        </>
+                      )}
                     </div>
 
                     {/* Métricas da Agremiação */}
@@ -643,13 +676,13 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
                 )}
               </div>
 
-              {/* Botão de abrir o Livro Abre-Alas / Roteiro da Escola */}
+              {/* Botão de abrir o Livro Abre-Alas / Roteiro da Escola (somente após anúncio oficial) */}
               <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
                 {isInactive ? (
                   <div className="w-full px-3 py-2 rounded-xl bg-slate-950/60 text-slate-500 text-xs font-semibold text-center border border-slate-800/80">
                     Sem enredo na temporada • Reativação disponível na Superliga
                   </div>
-                ) : (
+                ) : announced ? (
                   <button
                     onClick={() => setInspectingSchool(school)}
                     className="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-700 cursor-pointer"
@@ -657,6 +690,11 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
                     <BookOpen className="w-3.5 h-3.5 text-amber-400" />
                     <span>Ver Roteiro Oficial (Livro Abre-Alas)</span>
                   </button>
+                ) : (
+                  <div className="w-full px-3 py-2 rounded-xl bg-slate-950/70 text-slate-500 text-xs font-semibold text-center border border-slate-800 flex items-center justify-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Roteiro indisponível até o anúncio do enredo</span>
+                  </div>
                 )}
               </div>
             </div>
@@ -684,6 +722,7 @@ export const SpectatorSeasonOverview: React.FC<SpectatorSeasonOverviewProps> = (
         <RoteiroDesfileModal
           school={inspectingSchool}
           division={inspectingSchool.division}
+          isOwnerSchool={false}
           onClose={() => setInspectingSchool(null)}
         />
       )}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { School, SchoolAttributes, Enredo } from '../types/carnaval';
-import { EnredoService } from '../services/enredoService';
+import { createStaggeredScheduleForSchool } from '../services/enredoLifecycleService';
 import { EnredoCreatorModal } from './EnredoCreatorModal';
 import { ParadeScript, ParadeScriptService } from '../services/paradeScriptService';
 import {
@@ -675,8 +675,8 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
       technicalParadeDone: false
     };
 
-    // Utiliza o enredo autoral criado pelo jogador ou gera um inédito caso não tenha criado
-    const finalEnredo = customEnredo || EnredoService.generateUniqueEnredoForSchool(dummySchool, currentYear);
+    // Se o jogador criou um enredo autoral, inicia em "definido_nao_anunciado" para ele decidir quando anunciar;
+    // caso contrário, inicia sem enredo definido, seguindo o ciclo padrão da temporada.
     const completeCustomSchool: School = {
       ...dummySchool,
       federation: 'SUPERLIGA',
@@ -685,12 +685,31 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
       inactiveReason: undefined,
       pastEnredoTitles: [],
       enredoHistory: [],
-      currentEnredo: finalEnredo,
-      enredo: finalEnredo.title,
-      tituloEnredo: finalEnredo.title,
-      temaEnredo: finalEnredo.themeType,
-      sinopseEnredo: finalEnredo.synopsis,
-      complexidadeEnredo: (finalEnredo as any).complexity || 'Média',
+      currentEnredo: customEnredo || undefined,
+      enredoLifecycle: customEnredo
+        ? {
+            seasonYear: currentYear,
+            stage: 'definido_nao_anunciado',
+            schedule: createStaggeredScheduleForSchool(dummySchool.id, currentYear),
+            synopsisApproved: true,
+            announcementNewsPublished: false
+          }
+        : {
+            seasonYear: currentYear,
+            stage: 'sem_enredo',
+            schedule: createStaggeredScheduleForSchool(dummySchool.id, currentYear),
+            synopsisApproved: false,
+            announcementNewsPublished: false
+          },
+      ...(customEnredo
+        ? {
+            enredo: customEnredo.title,
+            tituloEnredo: customEnredo.title,
+            temaEnredo: customEnredo.themeType,
+            sinopseEnredo: customEnredo.synopsis,
+            complexidadeEnredo: (customEnredo as any).complexity || 'Média'
+          }
+        : {}),
       customParadeScript: customParadeScript || undefined
     } as School;
 

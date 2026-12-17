@@ -1,18 +1,18 @@
-import { atribuirEnredosAleatorios } from './enredoService';
 import { ESCOLAS_INICIAIS } from '../data/carnavalData';
 import { DemonstrativoFinanceiroService } from './demonstrativoFinanceiroService';
+import { initializeFreshSeasonForAllSchools } from './enredoLifecycleService';
 import { School } from '../types/carnaval';
 
 // Ao inicializar o novo jogo:
-export function criarNovoJogo(escolaEscolhidaId: string) {
-  // Gera enredos aleatórios para todas as escolas desde o ano 1
-  const escolasComEnredoAleatorio = atribuirEnredosAleatorios(
-    ESCOLAS_INICIAIS,
-    escolaEscolhidaId // Apenas a escola do jogador pode iniciar vazia para ele escolher, ou remova para sortear todas
-  ) as School[];
+export function criarNovoJogo(_escolaEscolhidaId: string) {
+  // Todas as escolas ativas iniciam o ano 1 sem enredo definido para o próximo Carnaval
+  const escolasSemEnredo = initializeFreshSeasonForAllSchools(
+    ESCOLAS_INICIAIS as School[],
+    2027
+  );
 
   const escolasComOrcamentoIgualitario = DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(
-    escolasComEnredoAleatorio,
+    escolasSemEnredo,
     2027
   );
 
@@ -23,15 +23,16 @@ export function criarNovoJogo(escolaEscolhidaId: string) {
 }
 
 export function iniciarNovaTemporada(estadoAtual: any) {
-  // Sorteia novos enredos para as IAs para a temporada seguinte
-  const escolasAtualizadas = atribuirEnredosAleatorios(
-    estadoAtual.escolas,
-    estadoAtual.jogadorEscolaId // Mantém a do jogador limpa para ele definir na tela de enredo
+  const proximoAno = (estadoAtual.ano || 2027) + 1;
+  // Todas as escolas ativas iniciam a próxima temporada sem enredo definido
+  const escolasAtualizadas = initializeFreshSeasonForAllSchools(
+    (estadoAtual.escolas || []) as School[],
+    proximoAno
   );
 
   return {
     ...estadoAtual,
-    ano: estadoAtual.ano + 1,
+    ano: proximoAno,
     faseTemporada: 'escolha_enredo',
     escolas: escolasAtualizadas
   };

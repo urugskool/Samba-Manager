@@ -31,6 +31,11 @@ import { SchoolCreationEditor } from './SchoolCreationEditor';
 import { CreateMirimSchoolParams, MirimSchool } from '../types/mirim';
 import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
 import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
+import {
+  getEnredoStageLabel,
+  getSchoolEnredoStage,
+  isEnredoAnnounced
+} from '../services/enredoLifecycleService';
 
 interface StartScreenViewProps {
   currentYear: number;
@@ -579,14 +584,27 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                       {/* Enredo Preview */}
                       <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1">
                         <div className="text-[10px] text-slate-400 uppercase font-semibold">
-                          Enredo Oficial Carnaval {currentYear}:
+                          Enredo para o Carnaval {currentYear}:
                         </div>
-                        <div className="text-xs font-bold text-amber-300">
-                          "{currentSchool.currentEnredo?.title || 'Enredo da Temporada'}"
-                        </div>
-                        <p className="text-[11px] text-slate-400 line-clamp-2">
-                          {currentSchool.currentEnredo?.synopsis}
-                        </p>
+                        {isEnredoAnnounced(currentSchool) && currentSchool.currentEnredo?.title ? (
+                          <>
+                            <div className="text-xs font-bold text-amber-300">
+                              "{currentSchool.currentEnredo.title}"
+                            </div>
+                            <p className="text-[11px] text-slate-400 line-clamp-2">
+                              {currentSchool.currentEnredo.synopsis}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <div className="text-xs font-bold text-slate-300">
+                              {getEnredoStageLabel(getSchoolEnredoStage(currentSchool))}
+                            </div>
+                            <p className="text-[11px] text-slate-400">
+                              Esta escola ainda não anunciou publicamente seu enredo para o Carnaval {currentYear}.
+                            </p>
+                          </>
+                        )}
                       </div>
 
                       {/* Palmarés / Titles stats */}

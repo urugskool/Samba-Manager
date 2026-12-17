@@ -40,8 +40,23 @@ import { StartScreenView } from './components/StartScreenView';
 import { DesfileCampeãsView } from './components/DesfileCampeãsView';
 import { SorteioOrdemView } from './components/SorteioOrdemView';
 import { SpectatorSeasonOverview } from './components/SpectatorSeasonOverview';
-import { EnredoService, atribuirEnredosAleatorios, gerarEnredoAleatorio } from './services/enredoService';
-import { criarNovoJogo, iniciarNovaTemporada } from './utils/novoJogo';
+import { criarNovoJogo } from './utils/novoJogo';
+import {
+  advanceEnredoLifecycleUpToDate,
+  announcePlayerEnredo,
+  enrollSchoolInActiveSeason,
+  EnredoAnnouncementEvent,
+  getEnredoStageLabel,
+  getMonthEndDateIso,
+  getMonthIndex,
+  getPrepYearForSeason,
+  getSchoolEnredoStage,
+  handleMidSeasonSchoolSwitch,
+  isEnredoAnnounced,
+  needsJuly31PlayerWarning,
+  normalizeSchoolEnredoLifecycle,
+  SEASON_MONTH_ORDER
+} from './services/enredoLifecycleService';
 import { CarnavalSorteio, ParadeDay, PARADE_DAYS_ORDER, CarnavalQuesitosDrawState } from './types/sorteio';
 import { SorteioEngine } from './services/sorteioEngine';
 import { SeasonMonthId } from './types/seasonCycle';
@@ -442,14 +457,13 @@ function sanitizeSchoolsData(
     };
   });
 
-  // Ensure active schools have randomized, unique procedural enredos
-  const usedTitlesThisSeason = new Set<string>();
-
+  // Normaliza o ciclo de enredos preservando saves legados e novos saves sem pré-gerar enredos antecipadamente
   return processedSchools.map((school) => {
     if (school.isInactive || (school as any).inactive) {
       return {
         ...school,
         currentEnredo: undefined,
+        enredoLifecycle: undefined,
         enredo: undefined,
         tituloEnredo: undefined,
         temaEnredo: undefined,
@@ -462,87 +476,46 @@ function sanitizeSchoolsData(
     const normalizedCustomScript = school.customParadeScript
       ? ParadeScriptService.normalizeParadeScript(school.customParadeScript)
       : undefined;
+
+    const baseSchool: School = {
+      ...school,
+      customParadeScript: normalizedCustomScript,
+      suspensionReason: undefined,
+      inactiveReason: undefined
+    };
+
     const hasPlayerCustomEnredo = Boolean(
       normalizedCustomScript ||
+      school.enredoLifecycle ||
       school.currentEnredo?.researchDossier ||
       (school.currentEnredo?.id && !school.currentEnredo.id.startsWith(`enr_${school.id}_`))
     );
     const canonical = getCanonical2026Enredo(school.id, school.name);
 
-    // Se for o ano de 2026 e houver enredo canônico oficial catalogado, não sobrescreve enredo/roteiro salvo pelo jogador
+    // Preserva enredo canônico histórico de 2026 somente quando o save está no ano de 2026 sem projeto próprio
     if (canonical && targetYear === 2026 && !hasPlayerCustomEnredo) {
-      usedTitlesThisSeason.add(canonical.title);
-      return {
-        ...school,
-        customParadeScript: normalizedCustomScript,
-        suspensionReason: undefined,
-        inactiveReason: undefined,
-        currentEnredo: {
-          id: `enr_${school.id}_2026`,
-          title: canonical.title,
-          synopsis: canonical.synopsis || school.currentEnredo?.synopsis || '',
-          themeType: canonical.themeType || school.currentEnredo?.themeType || 'Cultural',
-          qualityBoost: school.currentEnredo?.qualityBoost || 11,
-          cost: school.currentEnredo?.cost || 130000,
-          proponent: school.currentEnredo?.proponent || 'Carnavalesco',
-          researchDossier: school.currentEnredo?.researchDossier
+      return normalizeSchoolEnredoLifecycle(
+        {
+          ...baseSchool,
+          currentEnredo: {
+            id: `enr_${school.id}_2026`,
+            title: canonical.title,
+            synopsis: canonical.synopsis || school.currentEnredo?.synopsis || '',
+            themeType: canonical.themeType || school.currentEnredo?.themeType || 'Cultural',
+            qualityBoost: school.currentEnredo?.qualityBoost || 11,
+            cost: school.currentEnredo?.cost || 130000,
+            proponent: school.currentEnredo?.proponent || 'Carnavalesco',
+            researchDossier: school.currentEnredo?.researchDossier
+          }
         },
-        enredo: canonical.title,
-        tituloEnredo: canonical.title,
-        temaEnredo: canonical.themeType || 'Cultural',
-        sinopseEnredo: canonical.synopsis || '',
-        complexidadeEnredo: 'Média'
-      } as any;
+        targetYear,
+        { preserveValidWithoutLifecycleAsAnnounced: true }
+      );
     }
 
-    const currentTitle = school.currentEnredo?.title || (school as any).enredo || (school as any).tituloEnredo;
-
-    const isSampleOrDuplicate =
-      !currentTitle ||
-      currentTitle.includes('SAMPLE') ||
-      currentTitle.includes('O Império do Sol Nascente') ||
-      currentTitle.includes('Os Mistérios de Tutancâmon') ||
-      usedTitlesThisSeason.has(currentTitle);
-
-    if (!isSampleOrDuplicate && currentTitle) {
-      usedTitlesThisSeason.add(currentTitle);
-      const syncedCurrentEnredo = school.currentEnredo
-        ? { ...school.currentEnredo, title: currentTitle }
-        : {
-            id: `enr_${school.id}_${targetYear}`,
-            title: currentTitle,
-            themeType: ((school as any).temaEnredo || 'Cultural') as any,
-            synopsis: (school as any).sinopseEnredo || '',
-            cost: 120000,
-            qualityBoost: 10
-          };
-      return {
-        ...school,
-        customParadeScript: normalizedCustomScript,
-        suspensionReason: undefined,
-        inactiveReason: undefined,
-        currentEnredo: syncedCurrentEnredo,
-        enredo: syncedCurrentEnredo.title,
-        tituloEnredo: syncedCurrentEnredo.title,
-        temaEnredo: syncedCurrentEnredo.themeType,
-        sinopseEnredo: syncedCurrentEnredo.synopsis,
-        complexidadeEnredo: (syncedCurrentEnredo as any).complexity || 'Média'
-      } as any;
-    }
-
-    const freshEnredo = EnredoService.generateUniqueEnredoForSchool(school, targetYear, usedTitlesThisSeason);
-    usedTitlesThisSeason.add(freshEnredo.title);
-    return {
-      ...school,
-      suspensionReason: undefined,
-      inactiveReason: undefined,
-      currentEnredo: freshEnredo,
-      enredo: freshEnredo.title,
-      tituloEnredo: freshEnredo.title,
-      temaEnredo: freshEnredo.themeType,
-      sinopseEnredo: freshEnredo.synopsis,
-      complexidadeEnredo: (freshEnredo as any).complexity || 'Média'
-    } as any;
+    return normalizeSchoolEnredoLifecycle(baseSchool, targetYear, {
+      preserveValidWithoutLifecycleAsAnnounced: true
+    });
   });
 }
 
@@ -947,6 +920,11 @@ export default function App() {
   });
 
   const [isSeasonCycleModalOpen, setIsSeasonCycleModalOpen] = useState<boolean>(false);
+  const [pendingJuly31Advance, setPendingJuly31Advance] = useState<{
+    targetMonth: SeasonMonthId;
+    targetTab?: string;
+    isMultiStep: boolean;
+  } | null>(null);
 
   // Sistema de Imprensa Carioca e Notícias (Folia News / Voz da Passarela)
   const [isNewsModalOpen, setIsNewsModalOpen] = useState<boolean>(false);
@@ -1513,26 +1491,7 @@ export default function App() {
           }
         }
 
-        let uniqueEnredo: Enredo;
-        try {
-          uniqueEnredo = EnredoService.generateUniqueEnredoForSchool(
-            { ...s, isInactive: false, inactive: false, division: 'avaliacao' },
-            currentYear,
-            usedActiveTitles
-          );
-        } catch {
-          const fallback = gerarEnredoAleatorio();
-          uniqueEnredo = {
-            id: fallback.id,
-            title: fallback.titulo,
-            themeType: fallback.tema as any,
-            synopsis: fallback.sinopse,
-            cost: 100000,
-            qualityBoost: Math.round((fallback.potencialNota - 9.0) * 10)
-          };
-        }
-
-        return {
+        const reactivatedBase: School = {
           ...s,
           denomination: newDenomination,
           corporateName: newCorporateName,
@@ -1543,14 +1502,10 @@ export default function App() {
           division: 'avaliacao',
           inactiveYearsCount: 0,
           suspensionReason: undefined,
-          inactiveReason: undefined,
-          currentEnredo: uniqueEnredo,
-          enredo: uniqueEnredo.title,
-          tituloEnredo: uniqueEnredo.title,
-          temaEnredo: uniqueEnredo.themeType,
-          sinopseEnredo: uniqueEnredo.synopsis,
-          complexidadeEnredo: (uniqueEnredo as any).complexity || 'Média'
-        } as School;
+          inactiveReason: undefined
+        };
+
+        return enrollSchoolInActiveSeason(reactivatedBase, currentYear, currentSeasonMonth);
       });
     });
 
@@ -1587,11 +1542,11 @@ export default function App() {
     });
 
     if (wasBloco) {
-      showToast(`${schoolConvertedName} agora é oficialmente uma Escola de Samba (G.R.E.S.) e disputa o Grupo de Avaliação pela Superliga!`, 'success');
+      showToast(`${schoolConvertedName} agora é oficialmente uma Escola de Samba (G.R.E.S.) no Grupo de Avaliação e entrou no cronograma de definição de enredos da temporada!`, 'success');
     } else {
-      showToast('Agremiação reativada com sucesso! Agora disputa o Grupo de Avaliação pela Superliga com novo enredo.', 'success');
+      showToast('Agremiação reativada com sucesso! Agora disputa o Grupo de Avaliação pela Superliga e entrou no cronograma de enredos da temporada.', 'success');
     }
-  }, [schools, currentYear, showToast]);
+  }, [schools, currentYear, currentSeasonMonth, showToast]);
 
   const totalSchoolsCount = activeSchools.length;
   const isAllParadesCompleted = totalSchoolsCount > 0 && completedParadeSchoolIds.length >= totalSchoolsCount;
@@ -1646,13 +1601,10 @@ export default function App() {
     setSchools((prev) => prev.map((s) => (s.id === updatedSchool.id ? updatedSchool : s)));
   };
 
-  // Start from Title Screen
+  // Start from Title Screen (preserva estágio e trabalho das escolas em trocas no meio da temporada)
   const handleStartGame = (schoolId: string | null, name: string, customSchool?: School) => {
     if (customSchool) {
-      const debutEnredo =
-        customSchool.currentEnredo ||
-        EnredoService.generateUniqueEnredoForSchool(customSchool, currentYear);
-      const customWithComite: School = {
+      const customBase: School = {
         ...customSchool,
         isInactive: false,
         inactive: false,
@@ -1662,28 +1614,23 @@ export default function App() {
         federation: customSchool.federation || 'SUPERLIGA',
         pastEnredoTitles: customSchool.pastEnredoTitles || [],
         enredoHistory: customSchool.enredoHistory || [],
-        currentEnredo: debutEnredo,
-        enredo: debutEnredo.title,
-        tituloEnredo: debutEnredo.title,
-        temaEnredo: debutEnredo.themeType,
-        sinopseEnredo: debutEnredo.synopsis,
-        complexidadeEnredo: (debutEnredo as any).complexity || 'Média',
         budget: 0,
         comiteEconomico: DemonstrativoFinanceiroService.getOrInitEstadoComite(customSchool, currentYear)
-      } as School;
+      };
+
+      const enrolledCustom = enrollSchoolInActiveSeason(customBase, currentYear, currentSeasonMonth, {
+        keepExistingEnredoAsDraft: Boolean(customSchool.currentEnredo?.title)
+      });
 
       setSchools((prev) => {
-        const combined = [customWithComite, ...prev.filter((s) => s.id !== customSchool.id)];
-        const withEnredos = atribuirEnredosAleatorios(combined, customSchool.id, {
-          ano: currentYear,
-          preservarEnredoValido: true
-        }) as School[];
-        const withEqualitarianIfNeeded = withEnredos.some((s) => !s.isInactive && !s.inactive && !s.comiteEconomico?.receitasIniciaisCreditadasAno)
-          ? DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(withEnredos, currentYear)
-          : withEnredos;
-        return ThematicSponsorService.applyThematicSponsorsToAISchools(withEqualitarianIfNeeded, currentYear, customSchool.id);
+        const switchedPrev = handleMidSeasonSchoolSwitch(prev, userSchoolId, enrolledCustom.id, currentYear, currentSeasonMonth);
+        const combined = [enrolledCustom, ...switchedPrev.filter((s) => s.id !== enrolledCustom.id)];
+        const withEqualitarianIfNeeded = combined.some((s) => !s.isInactive && !s.inactive && !s.comiteEconomico?.receitasIniciaisCreditadasAno)
+          ? DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(combined, currentYear)
+          : combined;
+        return withEqualitarianIfNeeded;
       });
-      setUserSchoolId(customSchool.id);
+      setUserSchoolId(enrolledCustom.id);
       setIsSpectatorMode(false);
       setManagerName(name);
       setIsGameStarted(true);
@@ -1701,14 +1648,11 @@ export default function App() {
     }
 
     setSchools((prev) => {
-      const withEnredos = atribuirEnredosAleatorios(prev, schoolId || undefined, {
-        ano: currentYear,
-        preservarEnredoValido: true
-      }) as School[];
-      const withEqualitarianIfNeeded = withEnredos.some((s) => !s.isInactive && !s.inactive && !s.comiteEconomico?.receitasIniciaisCreditadasAno)
-        ? DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(withEnredos, currentYear)
-        : withEnredos;
-      return ThematicSponsorService.applyThematicSponsorsToAISchools(withEqualitarianIfNeeded, currentYear, schoolId);
+      const switched = handleMidSeasonSchoolSwitch(prev, userSchoolId, schoolId, currentYear, currentSeasonMonth);
+      const withEqualitarianIfNeeded = switched.some((s) => !s.isInactive && !s.inactive && !s.comiteEconomico?.receitasIniciaisCreditadasAno)
+        ? DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(switched, currentYear)
+        : switched;
+      return withEqualitarianIfNeeded;
     });
 
     setUserSchoolId(schoolId);
@@ -1720,7 +1664,7 @@ export default function App() {
     const chosen = schoolId ? schools.find((s) => s.id === schoolId) : null;
     showToast(
       chosen
-        ? `Bem-vindo ao comando da ${chosen.name}! Temporada do Carnaval ${currentYear} iniciada!`
+        ? `Bem-vindo ao comando da ${chosen.name}! Temporada do Carnaval ${currentYear} em andamento!`
         : `Modo Observador ativado! Supervisão geral do Carnaval ${currentYear} (LIESA, LIGA RJ e Superliga)!`,
       'success'
     );
@@ -1823,24 +1767,11 @@ export default function App() {
         userSchoolId
       );
 
-      // Inicia a nova temporada distribuindo novos enredos para as IAs
-      // e mantendo a do jogador limpa para ele definir na tela de enredo
-      const novaTemporadaEstado = iniciarNovaTemporada({
-        escolas: nextSeasonData.nextSchools,
-        jogadorEscolaId: userSchoolId || undefined,
-        ano: currentYear
-      });
-
-      const schoolsWithThematicSponsors = ThematicSponsorService.applyThematicSponsorsToAISchools(
-        novaTemporadaEstado.escolas as School[],
-        nextSeasonData.nextYear,
-        userSchoolId
-      );
-
-      // Virada anual das Escolas Mirins: verbas (Escola-Mãe / LIESA), novos enredos, talentos e regra dos 2 anos no Especial
+      // SimulationEngine.advanceToNextYear já preservou os enredos encerrados no histórico e
+      // reiniciou todas as escolas ativas em "sem_enredo" com cronograma escalonado de março a julho.
       const mirimTransition = MirimService.processSeasonTransition(
         mirimSchools,
-        schoolsWithThematicSponsors,
+        nextSeasonData.nextSchools,
         nextSeasonData.nextYear,
         especialWithoutMirimTracker
       );
@@ -1849,6 +1780,7 @@ export default function App() {
       setMirimSchools(mirimTransition.nextMirims);
       setEspecialWithoutMirimTracker(mirimTransition.nextEspecialWithoutMirimTracker);
       setCurrentYear(nextSeasonData.nextYear);
+      setNewsArticles(NewsService.loadNews(nextSeasonData.nextYear, mirimTransition.nextAdultSchools));
       setHistory(nextSeasonData.newHistory);
       setHasParadeResults(false);
       setCompletedParadeSchoolIds([]);
@@ -1984,226 +1916,332 @@ export default function App() {
     handleAdvanceYear
   ]);
 
-  // Avançar mês no Ciclo da Temporada (estritamente sequencial, sem pular etapas)
-  const handleAdvanceSeasonMonth = useCallback((targetMonth?: SeasonMonthId, targetTab?: string) => {
-    const expectedNext = SeasonCycleService.getNextMonth(currentSeasonMonth);
-    if (!expectedNext) {
-      showToast('Você já está em Fevereiro! Realize os Desfiles, Apuração e Desfile das Campeãs.', 'info');
-      return;
-    }
+  // Publica notícias deduplicadas (portal de notícias + feed rápido) para anúncios oficiais de enredo
+  const publishAnnouncementNews = useCallback(
+    (announcements: EnredoAnnouncementEvent[]) => {
+      if (announcements.length === 0) return;
 
-    if (targetMonth && targetMonth !== expectedNext) {
-      showToast('O calendário do Carnaval não permite pular etapas. Avance mês a mês para cumprir o ciclo da temporada.', 'warning');
-      return;
-    }
+      // Mantém ordem cronológica mais recente no topo para o feed
+      const orderedArticles = [...announcements]
+        .reverse()
+        .map((ev) => NewsService.createEnredoAnnouncementArticle(ev));
 
-    // Participação obrigatória no Sorteio das Ordens de Desfile (Julho)
-    const isSorteioDone = Boolean(
-      sorteio?.isCompleted ||
-      (sorteio?.divisions &&
-        sorteio.divisions.especial?.isCompleted &&
-        sorteio.divisions.ouro?.isCompleted &&
-        sorteio.divisions.prata?.isCompleted &&
-        sorteio.divisions.bronze?.isCompleted &&
-        sorteio.divisions.avaliacao?.isCompleted)
-    );
-
-    if (currentSeasonMonth === 'julho' && !isSorteioDone) {
-      if (targetMonth === 'agosto' || targetTab === 'ensaios' || targetTab === 'dashboard') {
-        const fullSorteio = SorteioEngine.generateCompleteSorteio(schools, history, currentYear, undefined, sorteio);
-        setSorteio(fullSorteio);
-      } else {
-        soundService.playBuzzer();
-        showToast(
-          'O Sorteio Oficial das Ordens de Desfile é obrigatório pelo regulamento e deve ser realizado em Julho antes de avançar para Agosto!',
-          'warning'
-        );
-        setActiveTab('sorteio');
-        return;
-      }
-    }
-
-    const nextId = expectedNext;
-    const nextPeriod = SeasonCycleService.getPeriod(nextId);
-
-    if (userSchool) {
-      const sim = SeasonCycleService.simulateMonthProgress(userSchool, currentSeasonMonth);
-      setSchools((prev) => prev.map((s) => (s.id === userSchool.id ? sim.updatedSchool : s)));
-      soundService.playLevelUp();
-      showToast(`${SeasonCycleService.getPeriod(currentSeasonMonth).name}: ${sim.summaryTitle}`, 'success');
-
-      const monthNews: NewsItem = {
-        id: `news_month_${nextId}_${Date.now()}`,
-        year: currentYear,
-        title: `${SeasonCycleService.getPeriod(currentSeasonMonth).name}: ${sim.summaryTitle}`,
-        body: sim.summaryDescription,
-        type: 'info',
-        date: SeasonCycleService.getPeriod(currentSeasonMonth).name
-      };
-      setNews((prev) => [monthNews, ...prev]);
-    } else {
-      // MODO OBSERVADOR: Simula organicamente o progresso de todas as 80+ agremiações
-      soundService.playLevelUp();
-      const currentPeriodInfo = SeasonCycleService.getPeriod(currentSeasonMonth);
-
-      setSchools((prev) =>
-        prev.map((s) => {
-          if (s.isInactive || (s as any).inactive) return s;
-
-          // Garante que cada escola tem um enredo autêntico sem duplicidades
-          let currentEnredo = s.currentEnredo;
-          if (!currentEnredo || currentEnredo.title.includes('SAMPLE') || currentEnredo.title.trim() === '') {
-            const canonical = currentYear === 2026 ? getCanonical2026Enredo(s.id, s.name) : undefined;
-            if (canonical) {
-              currentEnredo = {
-                id: `enr_${s.id}_2026`,
-                title: canonical.title,
-                synopsis: canonical.synopsis || '',
-                themeType: canonical.themeType || 'Cultural',
-                qualityBoost: 11,
-                cost: 130000,
-                proponent: 'Carnavalesco'
-              };
-            } else {
-              currentEnredo = EnredoService.generateUniqueEnredoForSchool(
-                s,
-                currentYear,
-                new Set<string>()
-              );
-            }
-          }
-
-          const sim = SeasonCycleService.simulateMonthProgress(s, currentSeasonMonth);
-          const organicVariation = Math.floor((Math.random() * 5) - 2);
-
-          return {
-            ...sim.updatedSchool,
-            currentEnredo,
-            barracaoProgress: Math.min(100, Math.max(10, (sim.updatedSchool.barracaoProgress || 50) + organicVariation)),
-            rehearsalLevel: Math.min(100, Math.max(10, (sim.updatedSchool.rehearsalLevel || 50) + organicVariation))
-          };
-        })
-      );
-
-      const spectatorNews: NewsItem = {
-        id: `news_spectator_${nextId}_${Date.now()}`,
-        year: currentYear,
-        title: `${currentPeriodInfo.name}: ${currentPeriodInfo.activityTitle}`,
-        body: `Acompanhamento oficial de todas as agremiações do Rio: ${currentPeriodInfo.description}`,
-        type: 'info',
-        date: currentPeriodInfo.name
-      };
-      setNews((prev) => [spectatorNews, ...prev]);
-
-      showToast(
-        `Ciclo avançado para ${nextPeriod.name}: ${nextPeriod.activityTitle}`,
-        'info'
-      );
-    }
-
-    setCurrentSeasonMonth(nextId);
-
-    // Gera notícias da imprensa carioca para o novo mês do ciclo
-    const newPressArticles = NewsService.generateMonthAdvanceNews(nextId, currentYear, schools, userSchool);
-    if (newPressArticles.length > 0) {
       setNewsArticles((prev) => {
-        const existingIds = new Set(prev.map((a) => a.id));
-        const filteredNew = newPressArticles.filter((a) => !existingIds.has(a.id));
-        const updated = [...filteredNew, ...prev];
-        NewsService.saveNews(currentYear, updated);
-        return updated;
+        const merged = NewsService.mergeUniqueArticles(prev, orderedArticles);
+        NewsService.saveNews(currentYear, merged);
+        return merged;
       });
+
+      const quickItems: NewsItem[] = [...announcements].reverse().map((ev) => ({
+        id: `news_item_enredo_${ev.seasonYear}_${ev.schoolId}`,
+        year: ev.seasonYear,
+        title: `Enredo Anunciado: ${ev.schoolShortName} — "${ev.enredo.title}"`,
+        body: ev.enredo.synopsis
+          ? `Divulgado em ${ev.dateBR}. ${ev.enredo.synopsis.slice(0, 220)}${ev.enredo.synopsis.length > 220 ? '...' : ''}`
+          : `Divulgado oficialmente em ${ev.dateBR} para o Carnaval ${ev.seasonYear}.`,
+        type: ev.isPlayerSchool ? 'success' : 'info',
+        date: ev.dateBR
+      }));
+
+      setNews((prev) => {
+        const existingIds = new Set(prev.map((n) => n.id));
+        const fresh = quickItems.filter((item) => !existingIds.has(item.id));
+        return [...fresh, ...prev];
+      });
+    },
+    [currentYear]
+  );
+
+  // Anúncio oficial explícito do enredo da escola do jogador
+  const handleAnnouncePlayerEnredo = useCallback((): boolean => {
+    if (!userSchool) return false;
+    const result = announcePlayerEnredo(userSchool, currentYear, currentSeasonMonth);
+    if (!result) {
+      showToast('Defina e aprove um enredo no Barracão antes de realizar o anúncio oficial.', 'warning');
+      return false;
     }
 
-    if (!userSchool) {
-      // No modo observador, abas exclusivas de dirigente nunca abrem telas em branco!
-      if (targetTab === 'sorteio' || targetTab === 'desfile' || targetTab === 'apuracao' || targetTab === 'campeas' || targetTab === 'glorias' || targetTab === 'tabela') {
-        setActiveTab(targetTab);
-      } else {
-        setActiveTab('dashboard');
-      }
-    } else {
-      if (targetTab) {
-        setActiveTab(targetTab);
-      } else if (activeTab === 'sorteio' && nextPeriod.focusTab) {
-        setActiveTab(nextPeriod.focusTab);
-      }
-    }
-  }, [currentSeasonMonth, userSchool, currentYear, showToast, sorteio, activeTab, schools]);
-
-  // Simulação rápida para o modo observador: avança todos os meses até Fevereiro (Desfiles)
-  const handleSimulateAllMonthsToCarnaval = useCallback(() => {
+    setSchools((prev) => prev.map((s) => (s.id === result.updatedSchool.id ? result.updatedSchool : s)));
+    publishAnnouncementNews([result.announcementEvent]);
     soundService.playLevelUp();
-
-    // 1. Se o sorteio de julho ainda não foi realizado, conclui oficialmente
-    const isSorteioDone = Boolean(
-      sorteio?.isCompleted ||
-      (sorteio?.divisions && SorteioEngine.SORTEIO_ORDER.every((d) => sorteio.divisions[d]?.isCompleted))
-    );
-    if (!isSorteioDone) {
-      const fullSorteio = SorteioEngine.generateCompleteSorteio(schools, history, currentYear, undefined, sorteio);
-      setSorteio(fullSorteio);
-    }
-
-    // 2. Prepara todas as escolas ativas com prontidão máxima de fevereiro
-    setSchools((prev) => {
-      const prepared = prev.map((s) => {
-        if (s.isInactive || (s as any).inactive) return s;
-        let schoolEnredo = s.currentEnredo;
-        if (!schoolEnredo || schoolEnredo.title.includes('SAMPLE') || schoolEnredo.title.trim() === '') {
-          const canonical = currentYear === 2026 ? getCanonical2026Enredo(s.id, s.name) : undefined;
-          if (canonical) {
-            schoolEnredo = {
-              id: `enr_${s.id}_2026`,
-              title: canonical.title,
-              synopsis: canonical.synopsis || '',
-              themeType: canonical.themeType || 'Cultural',
-              qualityBoost: 11,
-              cost: 130000,
-              proponent: 'Carnavalesco'
-            };
-          } else {
-            schoolEnredo = EnredoService.generateUniqueEnredoForSchool(
-              s,
-              currentYear,
-              new Set<string>()
-            );
-          }
-        }
-
-        const finalBarracao = Math.min(100, Math.max(90, 88 + Math.floor(Math.random() * 12)));
-        const finalRehearsal = Math.min(100, Math.max(88, 86 + Math.floor(Math.random() * 14)));
-
-        return {
-          ...s,
-          currentEnredo: schoolEnredo,
-          barracaoProgress: finalBarracao,
-          rehearsalLevel: finalRehearsal,
-          technicalParadeDone: true
-        };
-      });
-
-      return ThematicSponsorService.applyThematicSponsorsToAISchools(prepared, currentYear, userSchoolId);
-    });
-
-    setCurrentSeasonMonth('fevereiro');
-    setActiveTab('desfile');
-
-    const carnivalSimNews: NewsItem = {
-      id: `news_carnaval_sim_${Date.now()}`,
-      year: currentYear,
-      title: `Carnaval ${currentYear}: Preparação Concluída nas Passarelas!`,
-      body: `Todas as 80+ agremiações finalizaram seus projetos de barracão e ensaios técnicos. A Marquês de Sapucaí e a Intendente Magalhães estão prontas para os grandes desfiles oficiais!`,
-      type: 'success',
-      date: 'Fevereiro'
-    };
-    setNews((prev) => [carnivalSimNews, ...prev]);
-
     showToast(
-      'Ciclo da temporada simulado até Fevereiro! Todas as agremiações estão prontas na concentração!',
+      `Enredo "${result.announcementEvent.enredo.title}" anunciado oficialmente em ${result.announcementEvent.dateBR}! Notícia publicada no portal.`,
       'success'
     );
-  }, [schools, history, currentYear, sorteio, showToast]);
+    return true;
+  }, [userSchool, currentYear, currentSeasonMonth, publishAnnouncementNews, showToast]);
+
+  // Motor unificado de avanço cronológico (1 etapa ou múltiplas etapas de uma vez)
+  const executeAdvanceToMonth = useCallback(
+    (
+      destinationMonth: SeasonMonthId,
+      options?: { targetTab?: string; isMultiStep?: boolean; bypassJuly31Warning?: boolean; schoolsOverride?: School[] }
+    ) => {
+      const sourceSchools = options?.schoolsOverride || schools;
+      const activePlayerSchool = userSchoolId
+        ? sourceSchools.find((s) => s.id === userSchoolId) || null
+        : null;
+
+      const currentIdx = getMonthIndex(currentSeasonMonth);
+      const targetIdx = getMonthIndex(destinationMonth);
+      if (targetIdx <= currentIdx) {
+        showToast('A temporada já alcançou este período.', 'info');
+        return;
+      }
+
+      // Aviso obrigatório antes de cruzar 31/07 (regra do Samba Manager) quando o jogador ainda não anunciou
+      if (
+        !options?.bypassJuly31Warning &&
+        needsJuly31PlayerWarning(activePlayerSchool, currentSeasonMonth, destinationMonth)
+      ) {
+        setPendingJuly31Advance({
+          targetMonth: destinationMonth,
+          targetTab: options?.targetTab,
+          isMultiStep: Boolean(options?.isMultiStep)
+        });
+        return;
+      }
+
+      // Participação obrigatória no Sorteio das Ordens de Desfile (Julho) ao avançar para Agosto+
+      const isSorteioDone = Boolean(
+        sorteio?.isCompleted ||
+        (sorteio?.divisions &&
+          sorteio.divisions.especial?.isCompleted &&
+          sorteio.divisions.ouro?.isCompleted &&
+          sorteio.divisions.prata?.isCompleted &&
+          sorteio.divisions.bronze?.isCompleted &&
+          sorteio.divisions.avaliacao?.isCompleted)
+      );
+
+      if (currentIdx <= getMonthIndex('julho') && targetIdx > getMonthIndex('julho') && !isSorteioDone) {
+        const allowAutoSorteio =
+          Boolean(options?.isMultiStep) ||
+          destinationMonth === 'agosto' ||
+          options?.targetTab === 'ensaios' ||
+          options?.targetTab === 'dashboard';
+        if (allowAutoSorteio) {
+          const fullSorteio = SorteioEngine.generateCompleteSorteio(sourceSchools, history, currentYear, undefined, sorteio);
+          setSorteio(fullSorteio);
+        } else {
+          soundService.playBuzzer();
+          showToast(
+            'O Sorteio Oficial das Ordens de Desfile é obrigatório pelo regulamento e deve ser realizado em Julho antes de avançar para Agosto!',
+            'warning'
+          );
+          setActiveTab('sorteio');
+          return;
+        }
+      }
+
+      let runningSchools = sourceSchools;
+      const allAnnouncements: EnredoAnnouncementEvent[] = [];
+      let lastPlayerSummary: { title: string; description: string; monthName: string } | null = null;
+
+      // Processa cada mês percorrido em ordem estritamente cronológica
+      for (let mIdx = currentIdx; mIdx < targetIdx; mIdx++) {
+        const mId = SEASON_MONTH_ORDER[mIdx];
+        const endDateIso = getMonthEndDateIso(currentYear, mId);
+
+        // 1. Avança gradualmente os enredos das escolas administradas pelo jogo até o fim deste mês
+        const lifecycleRes = advanceEnredoLifecycleUpToDate(
+          runningSchools,
+          currentYear,
+          endDateIso,
+          userSchoolId
+        );
+        runningSchools = lifecycleRes.updatedSchools;
+        if (lifecycleRes.announcements.length > 0) {
+          allAnnouncements.push(...lifecycleRes.announcements);
+        }
+
+        // 2. Patrocínios temáticos apenas para escolas da IA que já anunciaram seu enredo
+        const hasNewlyAnnounced = lifecycleRes.announcements.length > 0;
+        if (hasNewlyAnnounced) {
+          const announcedOnlySet = new Set(
+            runningSchools.filter((s) => s.id !== userSchoolId && isEnredoAnnounced(s)).map((s) => s.id)
+          );
+          const withSponsors = ThematicSponsorService.applyThematicSponsorsToAISchools(
+            runningSchools.filter((s) => announcedOnlySet.has(s.id)),
+            currentYear,
+            userSchoolId
+          );
+          const sponsorMap = new Map(withSponsors.map((s) => [s.id, s]));
+          runningSchools = runningSchools.map((s) => sponsorMap.get(s.id) || s);
+        }
+
+        // 3. Evolução mensal de barracão, ensaios e finanças
+        if (activePlayerSchool) {
+          const currentPlayer = runningSchools.find((s) => s.id === activePlayerSchool.id);
+          if (currentPlayer) {
+            const sim = SeasonCycleService.simulateMonthProgress(currentPlayer, mId);
+            runningSchools = runningSchools.map((s) => (s.id === currentPlayer.id ? sim.updatedSchool : s));
+            lastPlayerSummary = {
+              title: sim.summaryTitle,
+              description: sim.summaryDescription,
+              monthName: SeasonCycleService.getPeriod(mId).name
+            };
+          }
+        } else {
+          runningSchools = runningSchools.map((s) => {
+            if (s.isInactive || (s as any).inactive) return s;
+            const sim = SeasonCycleService.simulateMonthProgress(s, mId);
+            const organicVariation = Math.floor(Math.random() * 5 - 2);
+            return {
+              ...sim.updatedSchool,
+              barracaoProgress: Math.min(100, Math.max(10, (sim.updatedSchool.barracaoProgress || 50) + organicVariation)),
+              rehearsalLevel: Math.min(100, Math.max(10, (sim.updatedSchool.rehearsalLevel || 50) + organicVariation))
+            };
+          });
+        }
+      }
+
+      // Se chegou em Fevereiro em modo observador ou simulação multi-etapa até Fevereiro, finaliza prontidão de pista das IAs
+      if (destinationMonth === 'fevereiro' && options?.isMultiStep) {
+        runningSchools = runningSchools.map((s) => {
+          if (s.isInactive || (s as any).inactive) return s;
+          if (userSchoolId && s.id === userSchoolId) return s;
+          return {
+            ...s,
+            barracaoProgress: Math.min(100, Math.max(88, s.barracaoProgress || 90)),
+            rehearsalLevel: Math.min(100, Math.max(86, s.rehearsalLevel || 88)),
+            technicalParadeDone: true
+          };
+        });
+      }
+
+      setSchools(runningSchools);
+      setCurrentSeasonMonth(destinationMonth);
+      soundService.playLevelUp();
+
+      // Publica os anúncios oficiais de enredo em ordem cronológica (uma única vez cada)
+      publishAnnouncementNews(allAnnouncements);
+
+      const destPeriod = SeasonCycleService.getPeriod(destinationMonth);
+      const updatedPlayerSchool = userSchoolId
+        ? runningSchools.find((s) => s.id === userSchoolId) || null
+        : null;
+
+      // Gera notícias editoriais da imprensa carioca para o novo mês (respeitando apenas enredos já anunciados)
+      const newPressArticles = NewsService.generateMonthAdvanceNews(
+        destinationMonth,
+        currentYear,
+        runningSchools,
+        updatedPlayerSchool
+      );
+      if (newPressArticles.length > 0) {
+        setNewsArticles((prev) => {
+          const merged = NewsService.mergeUniqueArticles(prev, newPressArticles);
+          NewsService.saveNews(currentYear, merged);
+          return merged;
+        });
+      }
+
+      const announcementNote =
+        allAnnouncements.length > 0
+          ? ` ${allAnnouncements.length} ${allAnnouncements.length === 1 ? 'escola anunciou' : 'escolas anunciaram'} enredo neste período.`
+          : '';
+
+      if (activePlayerSchool && lastPlayerSummary) {
+        const monthNews: NewsItem = {
+          id: `news_month_${destinationMonth}_${Date.now()}`,
+          year: currentYear,
+          title: `${lastPlayerSummary.monthName}: ${lastPlayerSummary.title}`,
+          body: `${lastPlayerSummary.description}${announcementNote}`,
+          type: 'info',
+          date: lastPlayerSummary.monthName
+        };
+        setNews((prev) => [monthNews, ...prev]);
+        showToast(
+          options?.isMultiStep
+            ? `Temporada avançada até ${destPeriod.name}!${announcementNote}`
+            : `${lastPlayerSummary.monthName}: ${lastPlayerSummary.title}.${announcementNote}`,
+          'success'
+        );
+      } else {
+        const spectatorNews: NewsItem = {
+          id: `news_spectator_${destinationMonth}_${Date.now()}`,
+          year: currentYear,
+          title: `${destPeriod.name}: ${destPeriod.activityTitle}`,
+          body: `Acompanhamento oficial das agremiações: ${destPeriod.description}${announcementNote}`,
+          type: destinationMonth === 'fevereiro' ? 'success' : 'info',
+          date: destPeriod.name
+        };
+        setNews((prev) => [spectatorNews, ...prev]);
+        showToast(
+          destinationMonth === 'fevereiro' && options?.isMultiStep
+            ? `Temporada simulada até Fevereiro!${announcementNote}`
+            : `Ciclo avançado para ${destPeriod.name}: ${destPeriod.activityTitle}.${announcementNote}`,
+          destinationMonth === 'fevereiro' ? 'success' : 'info'
+        );
+      }
+
+      if (!activePlayerSchool) {
+        if (destinationMonth === 'fevereiro' && options?.isMultiStep) {
+          setActiveTab('desfile');
+        } else if (
+          options?.targetTab === 'sorteio' ||
+          options?.targetTab === 'desfile' ||
+          options?.targetTab === 'apuracao' ||
+          options?.targetTab === 'campeas' ||
+          options?.targetTab === 'glorias' ||
+          options?.targetTab === 'tabela'
+        ) {
+          setActiveTab(options.targetTab);
+        } else {
+          setActiveTab('dashboard');
+        }
+      } else {
+        if (options?.targetTab) {
+          setActiveTab(options.targetTab);
+        } else if (activeTab === 'sorteio' && destPeriod.focusTab) {
+          setActiveTab(destPeriod.focusTab);
+        }
+      }
+    },
+    [
+      schools,
+      userSchoolId,
+      currentSeasonMonth,
+      sorteio,
+      history,
+      currentYear,
+      publishAnnouncementNews,
+      showToast,
+      activeTab
+    ]
+  );
+
+  // Avançar 1 mês no Ciclo da Temporada
+  const handleAdvanceSeasonMonth = useCallback(
+    (targetMonth?: SeasonMonthId, targetTab?: string) => {
+      const expectedNext = SeasonCycleService.getNextMonth(currentSeasonMonth);
+      if (!expectedNext) {
+        showToast('Você já está em Fevereiro! Realize os Desfiles, Apuração e Desfile das Campeãs.', 'info');
+        return;
+      }
+
+      if (targetMonth && targetMonth !== expectedNext) {
+        showToast('O calendário do Carnaval não permite pular etapas pelo botão mensal. Use a simulação de múltiplas etapas no Calendário se desejar avançar vários meses.', 'warning');
+        return;
+      }
+
+      executeAdvanceToMonth(expectedNext, { targetTab, isMultiStep: false });
+    },
+    [currentSeasonMonth, executeAdvanceToMonth, showToast]
+  );
+
+  // Simular várias etapas de uma vez até um mês alvo (processando cada etapa em ordem cronológica)
+  const handleSimulateToMonth = useCallback(
+    (targetMonth: SeasonMonthId) => {
+      executeAdvanceToMonth(targetMonth, { isMultiStep: true });
+    },
+    [executeAdvanceToMonth]
+  );
+
+  // Simulação rápida até Fevereiro (Desfiles) — respeita aviso de 31/07 quando o jogador controla uma escola
+  const handleSimulateAllMonthsToCarnaval = useCallback(() => {
+    executeAdvanceToMonth('fevereiro', { isMultiStep: true, targetTab: userSchoolId ? undefined : 'desfile' });
+  }, [executeAdvanceToMonth, userSchoolId]);
 
   // Manipuladores do sistema de Escolas Mirins
   const handleCreateMirimSchool = useCallback(
@@ -2454,6 +2492,7 @@ export default function App() {
             onAdvanceMonth={handleAdvanceSeasonMonth}
             onOpenNewsPortal={() => setIsNewsModalOpen(true)}
             onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
+            onAnnouncePlayerEnredo={handleAnnouncePlayerEnredo}
           />
         )}
 
@@ -2524,7 +2563,9 @@ export default function App() {
           <BarracaoView
             school={userSchool}
             currentYear={currentYear}
+            currentSeasonMonth={currentSeasonMonth}
             onUpdateSchool={handleUpdateSchool}
+            onAnnouncePlayerEnredo={handleAnnouncePlayerEnredo}
             onShowMessage={showToast}
           />
         )}
@@ -2808,11 +2849,104 @@ export default function App() {
         currentYear={currentYear}
         currentMonth={currentSeasonMonth}
         userSchool={userSchool}
+        schools={schools}
         onAdvanceMonth={handleAdvanceSeasonMonth}
+        onSimulateToMonth={handleSimulateToMonth}
         onNavigateTab={setActiveTab}
         isSorteioCompleted={isSorteioDone}
         onSimulateAllMonthsToCarnaval={handleSimulateAllMonthsToCarnaval}
       />
+
+      {/* Aviso de 31 de Julho (Regra do Samba Manager) quando o jogador ainda não anunciou seu enredo */}
+      {pendingJuly31Advance && userSchool && (
+        <div className="fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
+          <div className="bg-slate-900 border-2 border-amber-500/60 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-300">
+                  Regra do Calendário do Samba Manager • Prazo 31/07/{getPrepYearForSeason(currentYear)}
+                </span>
+                <h3 className="text-lg font-black text-white leading-tight">
+                  Seu enredo ainda não foi anunciado oficialmente
+                </h3>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <p>
+                A <strong className="text-white">{userSchool.shortName || userSchool.name}</strong> está atualmente na etapa{' '}
+                <strong className="text-amber-300">{getEnredoStageLabel(getSchoolEnredoStage(userSchool))}</strong>.
+              </p>
+              <p className="text-slate-400">
+                No calendário do Samba Manager, todas as escolas devem anunciar seus enredos entre 1º de março e 31 de julho. O jogo{' '}
+                <strong className="text-slate-200">nunca escolhe, substitui ou anuncia o seu enredo automaticamente</strong>.
+              </p>
+              {userSchool.currentEnredo?.title && (
+                <div className="mt-2 p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-200">
+                  Projeto interno pronto: <strong>"{userSchool.currentEnredo.title}"</strong>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              <button
+                onClick={() => {
+                  setPendingJuly31Advance(null);
+                  setIsSeasonCycleModalOpen(false);
+                  setActiveTab('barracao');
+                }}
+                className="w-full px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer transition shadow-lg shadow-amber-500/20"
+              >
+                Ir ao Barracão (Pesquisar, Concluir ou Anunciar Enredo)
+              </button>
+
+              {userSchool.currentEnredo?.title && (
+                <button
+                  onClick={() => {
+                    const req = pendingJuly31Advance;
+                    const res = announcePlayerEnredo(userSchool, currentYear, currentSeasonMonth);
+                    setPendingJuly31Advance(null);
+                    if (res) {
+                      const nextSchools = schools.map((s) =>
+                        s.id === res.updatedSchool.id ? res.updatedSchool : s
+                      );
+                      setSchools(nextSchools);
+                      publishAnnouncementNews([res.announcementEvent]);
+                      executeAdvanceToMonth(req.targetMonth, {
+                        targetTab: req.targetTab,
+                        isMultiStep: req.isMultiStep,
+                        bypassJuly31Warning: true,
+                        schoolsOverride: nextSchools
+                      });
+                    }
+                  }}
+                  className="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs cursor-pointer transition"
+                >
+                  Anunciar "{userSchool.currentEnredo.title}" Agora e Continuar
+                </button>
+              )}
+
+              <button
+                onClick={() => {
+                  const req = pendingJuly31Advance;
+                  setPendingJuly31Advance(null);
+                  executeAdvanceToMonth(req.targetMonth, {
+                    targetTab: req.targetTab,
+                    isMultiStep: req.isMultiStep,
+                    bypassJuly31Warning: true
+                  });
+                }}
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold text-xs cursor-pointer transition"
+              >
+                Avançar Mesmo Assim (Sem Anunciar Agora)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Global Ranking Oficial da LIESA Modal */}
       <LiesaRankingModal

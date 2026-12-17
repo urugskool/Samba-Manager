@@ -3,6 +3,7 @@ import { School } from '../types/carnaval';
 import { SeasonMonthId } from '../types/seasonCycle';
 import { TransferEvent } from '../types/professionals';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { EnredoAnnouncementEvent, isEnredoAnnounced } from './enredoLifecycleService';
 
 export class NewsService {
   private static STORAGE_KEY = 'samba_manager_folia_news_v1';
@@ -63,22 +64,31 @@ export class NewsService {
   public static saveNews(currentYear: number, newsList: NewsArticle[]): void {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
-        // Deduplica por ID antes de salvar
-        const seenIds = new Set<string>();
-        const deduped: NewsArticle[] = [];
-        newsList.forEach((art, idx) => {
-          let uniqueId = art.id;
-          if (!uniqueId || seenIds.has(uniqueId)) {
-            uniqueId = `${art.id || 'news'}_${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 6)}`;
-          }
-          seenIds.add(uniqueId);
-          deduped.push({ ...art, id: uniqueId });
-        });
+        const deduped = this.mergeUniqueArticles([], newsList);
         window.localStorage.setItem(`${this.STORAGE_KEY}_${currentYear}`, JSON.stringify(deduped));
       }
     } catch (e) {
       console.warn('Erro ao salvar notícias no storage:', e);
     }
+  }
+
+  /**
+   * Mescla listas de notícias evitando duplicação de artigos com o mesmo ID determinístico
+   * (especialmente anúncios oficiais de enredo).
+   */
+  public static mergeUniqueArticles(existing: NewsArticle[], incoming: NewsArticle[]): NewsArticle[] {
+    const seenIds = new Set<string>();
+    const merged: NewsArticle[] = [];
+    for (const art of [...incoming, ...existing]) {
+      if (!art) continue;
+      if (art.id && seenIds.has(art.id)) {
+        continue;
+      }
+      const finalId = art.id || `news_${Date.now()}_${merged.length}`;
+      seenIds.add(finalId);
+      merged.push(art.id === finalId ? art : { ...art, id: finalId });
+    }
+    return merged;
   }
 
   /**
@@ -209,8 +219,14 @@ export class NewsService {
     const articles: NewsArticle[] = [];
     const activeSchools = schools.filter((s) => !s.isInactive && !(s as any).inactive);
     const espSchools = activeSchools.filter((s) => s.division === 'especial');
+    const announcedSchools = activeSchools.filter((s) => isEnredoAnnounced(s));
     const randomEspSchool = espSchools[Math.floor(Math.random() * espSchools.length)] || activeSchools[0];
     const highlightedSchoolName = userSchool ? cleanSchoolName(userSchool) : cleanSchoolName(randomEspSchool);
+    const announcedHighlight =
+      announcedSchools.find((s) => s.division === 'especial') ||
+      announcedSchools[0] ||
+      null;
+    const announcedHighlightName = announcedHighlight ? cleanSchoolName(announcedHighlight) : null;
 
     const uid = () => `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
@@ -345,103 +361,119 @@ export class NewsService {
         ]
       });
     } else if (monthId === 'maio') {
-      // Lançamento de Enredos e Sinopses
-      articles.push({
-        id: `news_maio_${currentYear}_srzd_${uid()}`,
-        portal: 'Portal SRzd / Carnavalesco',
-        dataTemporada: 'Maio - Lançamento de Enredos e Sinopses',
-        manchete: `Manifesto Estético: ${highlightedSchoolName} apresenta sinopse densa e promete enredo arrebatador`,
-        subtitulo: `Pesquisa aprofundada aposta em narrativa histórica e alas com forte apelo cromático para seduzir a comissão julgadora.`,
-        corpo: `A ${highlightedSchoolName} entregou aos poetas da quadra o roteiro oficial do seu enredo para o próximo carnaval. A sinopse, elogiada pela crítica pela consistência lírica, estrutura a agremiação em setores bem delineados, abrindo espaço para soluções plásticas inovadoras de barracão e uma narrativa que emociona a comunidade da quadra ao Sambódromo.`,
-        categoria: 'ENREDO',
-        escolaEnvolvida: highlightedSchoolName,
-        impactoMoral: 7,
-        year: currentYear,
-        monthId: 'maio',
-        timestamp: new Date().toISOString(),
-        comentarios: [
-          {
-            autor: 'Carnavalesco Titular',
-            tipo: 'DIRETORIA',
-            texto: 'Esse enredo é uma declaração de amor à nossa história e às nossas raízes. Vamos transformar a Sapucaí num verdadeiro templo de cultura popular.'
-          },
-          {
-            autor: '@CompositorDeQuadra',
-            tipo: 'TORCEDOR',
-            texto: 'Sinopse maravilhosa! Caneta afinada no botequim, o samba nota 10 já começou a nascer no cavaquinho!'
-          },
-          {
-            autor: 'Milton Cunha',
-            tipo: 'ESPECIALISTA',
-            texto: 'Uma poesia de ouro, meu amor! Se a melodia respeitar a cadência do enredo, teremos um hino antológico para as próximas gerações!'
-          }
-        ]
-      });
+      // Panorama da temporada de enredos (sem vazar temas ainda não anunciados)
+      if (announcedHighlight && announcedHighlightName && announcedHighlight.currentEnredo) {
+        articles.push({
+          id: `news_maio_${currentYear}_srzd_${uid()}`,
+          portal: 'Portal SRzd / Carnavalesco',
+          dataTemporada: 'Maio - Temporada de Enredos e Sinopses',
+          manchete: `Repercussão nos barracões: "${announcedHighlight.currentEnredo.title}" da ${announcedHighlightName} movimenta compositores`,
+          subtitulo: `Com enredo já anunciado, a escola acelera os preparativos enquanto outras agremiações seguem em pesquisa e desenvolvimento.`,
+          corpo: `A ${announcedHighlightName}, que já anunciou oficialmente "${announcedHighlight.currentEnredo.title}" para o Carnaval ${currentYear}, vem colhendo boa repercussão entre os compositores e a crítica especializada. Nos bastidores das demais agremiações, comissões de carnaval e pesquisadores seguem trabalhando sob sigilo até os respectivos anúncios oficiais previstos até 31 de julho no calendário do Samba Manager.`,
+          categoria: 'ENREDO',
+          escolaEnvolvida: announcedHighlightName,
+          impactoMoral: 6,
+          year: currentYear,
+          monthId: 'maio',
+          timestamp: new Date().toISOString(),
+          comentarios: [
+            {
+              autor: 'Carnavalesco Titular',
+              tipo: 'DIRETORIA',
+              texto: 'Cada escola tem o seu tempo de pesquisa e desenvolvimento. Apresentar um projeto consistente faz toda a diferença na Avenida.'
+            },
+            {
+              autor: '@CompositorDeQuadra',
+              tipo: 'TORCEDOR',
+              texto: 'Com o enredo na praça já dá para ir afinando o samba na ponta do lápis!'
+            },
+            {
+              autor: 'Milton Cunha',
+              tipo: 'ESPECIALISTA',
+              texto: 'A temporada de anúncios está fervendo, meu amor! Aos poucos o mosaico do próximo Carnaval vai ganhando cor e poesia!'
+            }
+          ]
+        });
+      } else {
+        articles.push({
+          id: `news_maio_${currentYear}_srzd_${uid()}`,
+          portal: 'Portal SRzd / Carnavalesco',
+          dataTemporada: 'Maio - Bastidores e Pesquisas de Enredo',
+          manchete: `Sigilo nos barracões: Escolas avançam em pesquisas e preparam anúncios para o Carnaval ${currentYear}`,
+          subtitulo: `Comissões de carnaval e departamentos culturais intensificam estudos internos antes da divulgação pública dos temas.`,
+          corpo: `Os bastidores do Carnaval ${currentYear} seguem movimentados com reuniões de pesquisa, levantamento de referências históricas e elaboração de sinopses nas quadras e barracões. Pelo calendário do Samba Manager, os anúncios oficiais acontecem de forma escalonada até 31 de julho, mantendo o suspense entre torcedores e compositores.`,
+          categoria: 'ENREDO',
+          escolaEnvolvida: 'LIESA / Bastidores do Carnaval',
+          impactoMoral: 4,
+          year: currentYear,
+          monthId: 'maio',
+          timestamp: new Date().toISOString(),
+          comentarios: [
+            {
+              autor: '@FoliaNaRede',
+              tipo: 'TORCEDOR',
+              texto: 'A ansiedade está grande! Todo dia a gente atualiza o portal esperando o anúncio da nossa escola!'
+            },
+            {
+              autor: 'Aydano André Motta',
+              tipo: 'ESPECIALISTA',
+              texto: 'Planejar sem pressa evita remendos no barracão. Pesquisa bem feita em maio vira nota 10 em fevereiro.'
+            }
+          ]
+        });
+      }
     } else if (monthId === 'junho') {
-      // Disputas de Samba e Sinopses
-      articles.push({
-        id: `news_junho_${currentYear}_srzd_${uid()}`,
-        portal: 'Portal SRzd / Carnavalesco',
-        dataTemporada: 'Junho - Lançamento de Enredos e Sinopses',
-        manchete: `Tese de Doutorado na Pista: ${highlightedSchoolName} divulga sinopse densa e aposta em temática autoral`,
-        subtitulo: `Carnavalesco aposta em pesquisa histórica aprofundada, dividindo o enredo em cinco setores de forte apelo plástico.`,
-        corpo: `A ${highlightedSchoolName} entregou aos compositores a sinopse oficial do seu enredo para o próximo carnaval. Em um texto denso e poético de quase 15 páginas, o carnavalesco delineou a estrutura cenográfica da escola, prometendo alas de impacto cromático e alegorias com acabamento barroco. A comissão de carnaval alertou os poetas da quadra sobre a exigência de refrãos de fácil assimilação para que o canto da comunidade contagie a avenida.`,
-        categoria: 'ENREDO',
-        escolaEnvolvida: highlightedSchoolName,
-        impactoMoral: 7,
-        year: currentYear,
-        monthId: 'junho',
-        timestamp: new Date().toISOString(),
-        comentarios: [
-          {
-            autor: `Carnavalesco da ${highlightedSchoolName}`,
-            tipo: 'DIRETORIA',
-            texto: 'Não é um enredo de plástico, é um manifesto da nossa ancestralidade. Quem colocar a poesia verdadeira do povo na melodia vai levar o hino pra pista!'
-          },
-          {
-            autor: '@AlaDosCompositores',
-            tipo: 'TORCEDOR',
-            texto: 'Sinopse pesada e linda demais! A caneta dos poetas já tá fumegando aqui no botequim. Esse ano o samba do ano é nosso!'
-          },
-          {
-            autor: 'Milton Cunha',
-            tipo: 'ESPECIALISTA',
-            texto: 'Uma poesia refinada, meu amor! Se a ala de compositores acertar a métrica dos versos e evitar samba acelerado, teremos um clássico eterno na boca do povo!'
-          }
-        ]
-      });
-
-      articles.push({
-        id: `news_junho_${currentYear}_terreiro_${uid()}`,
-        portal: 'Voz do Terreiro',
-        dataTemporada: 'Junho - Raízes do Enredo',
-        manchete: `A força do chão da comunidade: Velha Guarda aprova temática e abençoa o próximo desfile`,
-        subtitulo: `Em feijoada lotada na quadra, baianas e baluartes celebram resgate das tradições populares da escola.`,
-        corpo: `O anúncio do tema do próximo carnaval foi celebrado com muita emoção no terreiro da ${highlightedSchoolName}. Baianas históricas, integrantes da Velha Guarda e jovens ritmistas uniram as mãos em oração para benzer a bandeira e pedir proteção aos orixás e padroeiros para o trabalho de barracão que se inicia.`,
-        categoria: 'ENREDO',
-        escolaEnvolvida: highlightedSchoolName,
-        impactoMoral: 8,
-        year: currentYear,
-        monthId: 'junho',
-        timestamp: new Date().toISOString(),
-        comentarios: [
-          {
-            autor: 'Baluarte da Velha Guarda',
-            tipo: 'DIRETORIA',
-            texto: 'A escola voltou a falar a língua da sua gente. Quando o morro se reconhece no que tá na bandeira, ninguém segura a nossa arrancada.'
-          },
-          {
-            autor: '@CriaDaComunidade',
-            tipo: 'TORCEDOR',
-            texto: 'Isso é Carnaval de verdade! Chega de enredo patrocinado sem alma. Esse ano a Sapucaí vai ver a força do nosso povo descer o morro!'
-          },
-          {
-            autor: 'Milton Cunha',
-            tipo: 'ESPECIALISTA',
-            texto: 'O chão da escola é soberano, meu bem! Quando a comunidade compra a ideia no coração, a comissão de frente e a bateria desfilam flutuando!'
-          }
-        ]
-      });
+      // Panorama de Junho (referenciando apenas escolas com enredo anunciado)
+      if (announcedHighlight && announcedHighlightName && announcedHighlight.currentEnredo) {
+        articles.push({
+          id: `news_junho_${currentYear}_srzd_${uid()}`,
+          portal: 'Portal SRzd / Carnavalesco',
+          dataTemporada: 'Junho - Enredos Anunciados e Bastidores',
+          manchete: `Reta decisiva de anúncios: "${announcedHighlight.currentEnredo.title}" inspira a comunidade da ${announcedHighlightName}`,
+          subtitulo: `Enquanto parte das escolas já divulgou seus projetos oficiais, outras guardam os títulos sob sigilo para julho.`,
+          corpo: `Com o calendário se aproximando do prazo de referência de 31 de julho do Samba Manager, os enredos já anunciados ganham força nas quadras. Na ${announcedHighlightName}, o tema "${announcedHighlight.currentEnredo.title}" já pauta as conversas entre compositores, diretoria e comunidade.`,
+          categoria: 'ENREDO',
+          escolaEnvolvida: announcedHighlightName,
+          impactoMoral: 6,
+          year: currentYear,
+          monthId: 'junho',
+          timestamp: new Date().toISOString(),
+          comentarios: [
+            {
+              autor: '@AlaDosCompositores',
+              tipo: 'TORCEDOR',
+              texto: 'Cada anúncio novo deixa a temporada ainda mais quente! A caneta dos poetas já está afiada.'
+            },
+            {
+              autor: 'Milton Cunha',
+              tipo: 'ESPECIALISTA',
+              texto: 'Junho é o mês em que o grande mosaico de histórias da Avenida começa a se revelar por inteiro!'
+            }
+          ]
+        });
+      } else {
+        articles.push({
+          id: `news_junho_${currentYear}_terreiro_${uid()}`,
+          portal: 'Voz do Terreiro',
+          dataTemporada: 'Junho - Expectativa nas Quadras',
+          manchete: `Expectativa nas quadras: Comunidades aguardam os anúncios oficiais até 31 de julho`,
+          subtitulo: `Departamentos culturais finalizam sinopses enquanto torcedores especulam os próximos temas da Avenida.`,
+          corpo: `Com o mês de junho em curso, cresce a expectativa nas quadras de todas as divisões pela divulgação oficial dos enredos do Carnaval ${currentYear}. As agremiações seguem seus cronogramas próprios de pesquisa e aprovação interna antes de tornar públicos títulos e sinopses.`,
+          categoria: 'ENREDO',
+          escolaEnvolvida: 'Comunidades do Samba',
+          impactoMoral: 5,
+          year: currentYear,
+          monthId: 'junho',
+          timestamp: new Date().toISOString(),
+          comentarios: [
+            {
+              autor: '@CriaDaComunidade',
+              tipo: 'TORCEDOR',
+              texto: 'Que venha um enredo com a cara do nosso chão!'
+            }
+          ]
+        });
+      }
     } else if (monthId === 'julho') {
       // Sorteio das Ordens de Desfile
       articles.push({
@@ -681,5 +713,62 @@ export class NewsService {
         ]
       }
     ];
+  }
+
+  /**
+   * Cria notícia oficial e deduplicada (ID determinístico por escola e temporada)
+   * quando uma agremiação anuncia publicamente o seu enredo.
+   * Contém: escola, título, data (DD/MM/YYYY) e resumo (quando disponível).
+   */
+  public static createEnredoAnnouncementArticle(event: EnredoAnnouncementEvent): NewsArticle {
+    const divisionLabel =
+      event.division === 'especial'
+        ? 'Grupo Especial'
+        : event.division === 'ouro'
+        ? 'Série Ouro'
+        : event.division === 'prata'
+        ? 'Série Prata'
+        : event.division === 'bronze'
+        ? 'Série Bronze'
+        : 'Grupo de Avaliação';
+
+    const cleanSummary = event.enredo.synopsis?.trim();
+    const themeLabel = event.enredo.themeType || 'Temática Cultural';
+    const sponsorNote = event.enredo.isSponsored && event.enredo.sponsorName
+      ? ` O projeto conta ainda com parceria oficial de ${event.enredo.sponsorName}.`
+      : '';
+
+    const corpo = cleanSummary
+      ? `Em anúncio oficial divulgado em ${event.dateBR}, a ${event.schoolName} (${divisionLabel}) confirmou o enredo "${event.enredo.title}" para o Carnaval ${event.seasonYear}.\n\nResumo do projeto (${themeLabel}): ${cleanSummary}${sponsorNote}`
+      : `Em anúncio oficial divulgado em ${event.dateBR}, a ${event.schoolName} (${divisionLabel}) revelou o título do seu enredo para o Carnaval ${event.seasonYear}: "${event.enredo.title}" (${themeLabel}).${sponsorNote} A agremiação agora direciona seus esforços para o roteiro de desfile e a produção de barracão.`;
+
+    return {
+      id: `news_enredo_anuncio_${event.seasonYear}_${event.schoolId}`,
+      portal: event.division === 'especial' || event.division === 'ouro'
+        ? 'Portal SRzd / Carnavalesco'
+        : 'Voz do Terreiro',
+      dataTemporada: `${event.dateBR} • Anúncio Oficial de Enredo`,
+      manchete: `${event.schoolShortName} anuncia enredo para ${event.seasonYear}: "${event.enredo.title}"`,
+      subtitulo: `${divisionLabel} • Divulgado em ${event.dateBR} • Categoria: ${themeLabel}`,
+      corpo,
+      categoria: 'ENREDO',
+      escolaEnvolvida: event.schoolName,
+      impactoMoral: event.isPlayerSchool ? 7 : 5,
+      year: event.seasonYear,
+      monthId: event.monthId,
+      timestamp: `${event.dateIso}T12:00:00.000Z`,
+      comentarios: [
+        {
+          autor: `Diretoria da ${event.schoolShortName}`,
+          tipo: 'DIRETORIA',
+          texto: `É com orgulho que tornamos público o nosso projeto "${event.enredo.title}" para o Carnaval ${event.seasonYear}. Agora é foco total no barracão e na quadra!`
+        },
+        {
+          autor: '@FoliaNaRede',
+          tipo: 'TORCEDOR',
+          texto: `Enredo oficial anunciado em ${event.dateBR}! Que venha um grande desfile da ${event.schoolShortName}!`
+        }
+      ]
+    };
   }
 }

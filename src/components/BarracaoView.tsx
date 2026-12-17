@@ -44,18 +44,33 @@ import {
   HISTORICAL_CULTURAL_BONUS_PERCENT,
   isHistoricalEnredoTheme
 } from '../services/thematicSponsorService';
+import { SeasonMonthId } from '../types/seasonCycle';
+import {
+  ENREDO_STAGE_ORDER,
+  formatDateBR,
+  getEnredoStageLabel,
+  getPlayerEnredoReminder,
+  getPrepYearForSeason,
+  getSchoolEnredoStage,
+  isEnredoAnnounced,
+  updatePlayerEnredoStage
+} from '../services/enredoLifecycleService';
 
 interface BarracaoViewProps {
   school: School;
   currentYear?: number;
+  currentSeasonMonth?: SeasonMonthId;
   onUpdateSchool: (updatedSchool: School) => void;
+  onAnnouncePlayerEnredo?: () => boolean;
   onShowMessage: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
 }
 
 export const BarracaoView: React.FC<BarracaoViewProps> = ({
   school,
   currentYear = 2027,
+  currentSeasonMonth = 'marco',
   onUpdateSchool,
+  onAnnouncePlayerEnredo,
   onShowMessage
 }) => {
   const [showRegulamentoModal, setShowRegulamentoModal] = useState<boolean>(false);
@@ -64,8 +79,23 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showLaboratorioModal, setShowLaboratorioModal] = useState<boolean>(false);
   const [showCostProjectionModal, setShowCostProjectionModal] = useState<boolean>(false);
 
+  const enredoStage = getSchoolEnredoStage(school);
+  const enredoAnnounced = isEnredoAnnounced(school);
+  const enredoReminder = getPlayerEnredoReminder(school, currentSeasonMonth, currentYear);
+
+  const handleSetInternalStage = (stage: 'em_pesquisa' | 'em_desenvolvimento') => {
+    const updated = updatePlayerEnredoStage(school, currentYear, currentSeasonMonth, stage);
+    onUpdateSchool(updated);
+    onShowMessage(
+      stage === 'em_pesquisa'
+        ? 'Pesquisa de enredo iniciada no barracão! Explore o Laboratório, o Criador de Enredo ou as propostas da comissão.'
+        : 'Enredo em desenvolvimento! Agora defina o título e aprove a sinopse antes de anunciar publicamente.',
+      'info'
+    );
+  };
+
   const handleSaveCustomEnredo = (newEnredo: Enredo, script: ParadeScript) => {
-    const updated: School = {
+    const baseUpdated: School = {
       ...school,
       currentEnredo: newEnredo,
       customParadeScript: script,
@@ -74,13 +104,20 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         enredo: Math.max(school.attributes.enredo, 96)
       }
     };
+    const updated = updatePlayerEnredoStage(
+      baseUpdated,
+      currentYear,
+      currentSeasonMonth,
+      'definido_nao_anunciado',
+      { enredo: newEnredo, synopsisApproved: true }
+    );
     ParadeScriptService.clearCache(school.id);
     ParadeScriptService.registerCustomScript(school.id, script);
     onUpdateSchool(updated);
     onShowMessage(
       script.status === 'confirmado'
-        ? `🎭 Enredo "${newEnredo.title}" salvo e roteiro confirmado no barracão! Todos os elementos aceitos estão disponíveis para planejamento.`
-        : `📝 Enredo "${newEnredo.title}" salvo com o roteiro em rascunho. Continue a revisão quando desejar antes de confirmar no barracão.`,
+        ? `🎭 Enredo "${newEnredo.title}" definido internamente e roteiro confirmado no barracão! Quando desejar torná-lo público, clique em "Anunciar Enredo Oficialmente".`
+        : `📝 Enredo "${newEnredo.title}" salvo internamente com roteiro em rascunho. Revise e clique em "Anunciar Enredo Oficialmente" quando estiver pronto.`,
       'success'
     );
   };
@@ -213,7 +250,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const handleSelectEnredo = (enredo: Enredo) => {
     if (enredo.isSponsored) {
       const sponsorContribution = enredo.sponsorValue || 0;
-      const updated: School = {
+      const baseUpdated: School = {
         ...school,
         budget: school.budget + sponsorContribution,
         currentEnredo: enredo,
@@ -222,11 +259,18 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           enredo: Math.min(99, school.attributes.enredo + Math.floor(enredo.qualityBoost / 2))
         }
       };
+      const updated = updatePlayerEnredoStage(
+        baseUpdated,
+        currentYear,
+        currentSeasonMonth,
+        'definido_nao_anunciado',
+        { enredo, synopsisApproved: true }
+      );
 
       onUpdateSchool(updated);
       ParadeScriptService.clearCache(school.id);
       onShowMessage(
-        `Contrato de patrocínio oficializado com ${enredo.sponsorName || 'patrocinador'}! Aporte de R$ ${sponsorContribution.toLocaleString('pt-BR')} creditado no caixa da agremiação! Enredo: "${enredo.title}".`,
+        `Contrato de patrocínio fechado com ${enredo.sponsorName || 'patrocinador'} (+R$ ${sponsorContribution.toLocaleString('pt-BR')})! Enredo "${enredo.title}" definido internamente — clique em "Anunciar Enredo Oficialmente" quando desejar divulgá-lo.`,
         'success'
       );
       return;
@@ -237,7 +281,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
       return;
     }
 
-    const updated: School = {
+    const baseUpdated: School = {
       ...school,
       budget: school.budget - enredo.cost,
       currentEnredo: enredo,
@@ -246,14 +290,24 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         enredo: Math.min(99, school.attributes.enredo + Math.floor(enredo.qualityBoost / 2))
       }
     };
+    const updated = updatePlayerEnredoStage(
+      baseUpdated,
+      currentYear,
+      currentSeasonMonth,
+      'definido_nao_anunciado',
+      { enredo, synopsisApproved: true }
+    );
 
     onUpdateSchool(updated);
     ParadeScriptService.clearCache(school.id);
-    onShowMessage(`Novo enredo autoral definido: "${enredo.title}"! O barracão iniciou os trabalhos de pesquisa!`, 'success');
+    onShowMessage(
+      `Enredo autoral "${enredo.title}" definido internamente com sinopse aprovada! Você já pode montar o roteiro de desfile e decidir quando anunciá-lo oficialmente.`,
+      'success'
+    );
   };
 
   const handleApplyThematicPreset = (presetEnredo: Enredo) => {
-    const updated: School = {
+    const baseUpdated: School = {
       ...school,
       currentEnredo: presetEnredo,
       attributes: {
@@ -261,11 +315,18 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         enredo: Math.max(school.attributes.enredo, 95)
       }
     };
+    const updated = updatePlayerEnredoStage(
+      baseUpdated,
+      currentYear,
+      currentSeasonMonth,
+      'definido_nao_anunciado',
+      { enredo: presetEnredo, synopsisApproved: true }
+    );
 
     onUpdateSchool(updated);
     ParadeScriptService.clearCache(school.id);
     onShowMessage(
-      `🎭 Tema homologado com sucesso! "${presetEnredo.title}". O enredo ditou todo o desfile (Comissão, Abre-Alas, Baianas, Bateria e Alas)!`,
+      `🎭 Tema "${presetEnredo.title}" aprovado internamente! Monte o roteiro de desfile e anuncie oficialmente quando desejar.`,
       'success'
     );
   };
@@ -274,7 +335,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
     const cost = labEnredo.cost || 0;
     const newBudget = school.budget >= cost ? school.budget - cost : school.budget;
 
-    const updated: School = {
+    const baseUpdated: School = {
       ...school,
       budget: newBudget,
       currentEnredo: labEnredo,
@@ -283,11 +344,18 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         enredo: Math.min(99, Math.max(school.attributes.enredo, 82) + Math.floor((labEnredo.qualityBoost || 10) / 2))
       }
     };
+    const updated = updatePlayerEnredoStage(
+      baseUpdated,
+      currentYear,
+      currentSeasonMonth,
+      'definido_nao_anunciado',
+      { enredo: labEnredo, synopsisApproved: true }
+    );
 
     onUpdateSchool(updated);
     ParadeScriptService.clearCache(school.id);
     onShowMessage(
-      `🧪 Sinopse do Laboratório oficializada com sucesso! "${labEnredo.title}" agora rege todo o barracão e o desfile da ${cleanSchoolName(school)}!`,
+      `🧪 Sinopse do Laboratório aprovada internamente: "${labEnredo.title}"! O roteiro já está liberado e o anúncio público aguarda sua confirmação.`,
       'success'
     );
   };
@@ -423,7 +491,13 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
             </button>
 
             <button
-              onClick={() => setShowRoteiroModal(true)}
+              onClick={() => {
+                if (!school.currentEnredo?.title) {
+                  onShowMessage('Defina e aprove a sinopse do enredo antes de gerar ou visualizar o roteiro de desfile.', 'warning');
+                  return;
+                }
+                setShowRoteiroModal(true);
+              }}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-amber-500/20 hover:from-amber-500/30 hover:to-amber-500/20 text-amber-300 font-bold text-xs flex items-center gap-2 border border-amber-500/40 transition shadow-lg cursor-pointer"
               title="Abrir o Livro Abre-Alas e o Roteiro Oficial do Desfile construído exclusivamente para este enredo"
             >
@@ -433,6 +507,105 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           </div>
         </div>
 
+        {/* Ciclo de Desenvolvimento & Anúncio do Enredo (Regra do Samba Manager: 1º de março a 31 de julho) */}
+        <div className="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                Ciclo do Enredo • Regra do Samba Manager (01/03 a 31/07/{getPrepYearForSeason(currentYear)})
+              </div>
+              <div className="text-xs text-slate-300 mt-0.5">
+                Etapa atual: <strong className="text-white">{getEnredoStageLabel(enredoStage)}</strong>
+                {enredoAnnounced && school.enredoLifecycle?.announcedAt && (
+                  <span className="text-emerald-400 ml-2">
+                    • Anunciado oficialmente em {formatDateBR(school.enredoLifecycle.announcedAt)}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {enredoStage === 'sem_enredo' && (
+                <button
+                  type="button"
+                  onClick={() => handleSetInternalStage('em_pesquisa')}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-[11px] font-bold cursor-pointer transition"
+                >
+                  Iniciar Pesquisa de Enredo
+                </button>
+              )}
+              {enredoStage === 'em_pesquisa' && (
+                <button
+                  type="button"
+                  onClick={() => handleSetInternalStage('em_desenvolvimento')}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-[11px] font-bold cursor-pointer transition"
+                >
+                  Avançar p/ Desenvolvimento
+                </button>
+              )}
+              {!enredoAnnounced && school.currentEnredo?.title && onAnnouncePlayerEnredo && (
+                <button
+                  type="button"
+                  onClick={() => onAnnouncePlayerEnredo()}
+                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer transition"
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Anunciar Enredo Oficialmente</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            {(
+              [
+                { id: 'sem_enredo', label: '1. Sem enredo' },
+                { id: 'em_pesquisa', label: '2. Em pesquisa' },
+                { id: 'em_desenvolvimento', label: '3. Desenvolvimento' },
+                { id: 'definido_nao_anunciado', label: '4. Definido (sigilo)' },
+                { id: 'anunciado', label: '5. Anunciado' }
+              ] as const
+            ).map((step) => {
+              const currentOrd = ENREDO_STAGE_ORDER[enredoStage];
+              const stepOrd = ENREDO_STAGE_ORDER[step.id];
+              const isDone = stepOrd < currentOrd || (step.id === 'anunciado' && enredoAnnounced);
+              const isActive = step.id === enredoStage && !enredoAnnounced;
+              return (
+                <div
+                  key={step.id}
+                  className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold border text-center ${
+                    isDone
+                      ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300'
+                      : isActive
+                      ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                      : 'bg-slate-900/70 border-slate-800 text-slate-500'
+                  }`}
+                >
+                  {step.label}
+                </div>
+              );
+            })}
+          </div>
+
+          {enredoReminder && (
+            <div
+              className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
+                enredoReminder.severity === 'urgent'
+                  ? 'bg-rose-950/40 border-rose-500/40 text-rose-200'
+                  : enredoReminder.severity === 'warning'
+                  ? 'bg-amber-950/40 border-amber-500/40 text-amber-200'
+                  : 'bg-slate-900/80 border-slate-700 text-slate-300'
+              }`}
+            >
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold">{enredoReminder.title}</div>
+                <p className="text-[11px] opacity-90 mt-0.5">{enredoReminder.message}</p>
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* Current Enredo Spotlight banner */}
         {school.currentEnredo && (
           <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -440,6 +613,15 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   Vertente: {school.currentEnredo.themeType}
+                </span>
+                <span
+                  className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                    enredoAnnounced
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                      : 'bg-slate-800 text-amber-300 border-amber-500/40'
+                  }`}
+                >
+                  {enredoAnnounced ? 'Anunciado Publicamente' : 'Projeto Interno • Ainda Não Anunciado'}
                 </span>
                 {school.currentEnredo.proponent?.includes('Laboratório') && (
                   <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 flex items-center gap-1">

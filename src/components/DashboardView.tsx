@@ -39,6 +39,13 @@ import { SeasonMonthId } from '../types/seasonCycle';
 import { SEASON_PERIODS, SeasonCycleService } from '../services/seasonCycleService';
 import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
 import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
+import {
+  formatDateBR,
+  getEnredoStageLabel,
+  getPlayerEnredoReminder,
+  getSchoolEnredoStage,
+  isEnredoAnnounced
+} from '../services/enredoLifecycleService';
 
 interface DashboardViewProps {
   school: School;
@@ -58,6 +65,7 @@ interface DashboardViewProps {
   onAdvanceMonth?: (targetMonth?: SeasonMonthId) => void;
   onOpenNewsPortal?: () => void;
   onOpenPavilhaoAtelie?: () => void;
+  onAnnouncePlayerEnredo?: () => boolean;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -77,7 +85,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenSeasonCycleModal,
   onAdvanceMonth,
   onOpenNewsPortal,
-  onOpenPavilhaoAtelie
+  onOpenPavilhaoAtelie,
+  onAnnouncePlayerEnredo
 }) => {
   const stats = getSchoolConsolidatedStats(school);
   const currentPeriod = SeasonCycleService.getPeriod(currentMonth);
@@ -612,22 +621,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Enredo Info */}
         <div className="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-2 flex-wrap">
             <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
               <Compass className="w-4 h-4" />
               <span>Enredo do Carnaval {currentYear}</span>
+              <span
+                className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border ${
+                  isEnredoAnnounced(school)
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                }`}
+              >
+                {getEnredoStageLabel(getSchoolEnredoStage(school))}
+              </span>
             </div>
             <button
               onClick={() => onNavigateTab('barracao')}
-              className="text-xs text-amber-400 hover:underline font-semibold"
+              className="text-xs text-amber-400 hover:underline font-semibold cursor-pointer"
             >
-              Trocar Enredo
+              {school.currentEnredo ? 'Gerenciar no Barracão' : 'Definir no Barracão'}
             </button>
           </div>
 
           {school.currentEnredo ? (
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   {school.currentEnredo.themeType}
                 </span>
@@ -638,25 +656,47 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <p className="text-xs text-slate-300 leading-relaxed">
                 {school.currentEnredo.synopsis}
               </p>
-              <div className="pt-2 flex items-center gap-4 text-xs text-slate-400">
-                <span>
-                  Bônus Estético: <strong className="text-emerald-400">+{school.currentEnredo.qualityBoost} pts</strong>
-                </span>
-                <span>
-                  Investimento de Produção: <strong className="text-white">R$ {school.currentEnredo.cost.toLocaleString('pt-BR')}</strong>
-                </span>
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span>
+                    Bônus Estético: <strong className="text-emerald-400">+{school.currentEnredo.qualityBoost} pts</strong>
+                  </span>
+                  <span>
+                    Investimento de Produção: <strong className="text-white">R$ {school.currentEnredo.cost.toLocaleString('pt-BR')}</strong>
+                  </span>
+                  {isEnredoAnnounced(school) && school.enredoLifecycle?.announcedAt && (
+                    <span className="text-emerald-400 font-semibold">
+                      Anunciado em {formatDateBR(school.enredoLifecycle.announcedAt)}
+                    </span>
+                  )}
+                </div>
+
+                {!isEnredoAnnounced(school) && onAnnouncePlayerEnredo && (
+                  <button
+                    type="button"
+                    onClick={() => onAnnouncePlayerEnredo()}
+                    className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer transition"
+                  >
+                    Anunciar Enredo Oficialmente
+                  </button>
+                )}
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center">
-              <p className="text-xs text-amber-300 font-semibold mb-2">
-                Nenhum enredo selecionado ainda para a escola!
+            <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center space-y-2">
+              <p className="text-xs text-amber-300 font-semibold">
+                {getPlayerEnredoReminder(school, currentMonth || 'marco', currentYear)?.title ||
+                  `Nenhum enredo definido ainda para o Carnaval ${currentYear}!`}
+              </p>
+              <p className="text-[11px] text-slate-300 max-w-xl mx-auto">
+                {getPlayerEnredoReminder(school, currentMonth || 'marco', currentYear)?.message ||
+                  'Pesquise, crie ou escolha seu enredo no Barracão e decida quando anunciá-lo oficialmente.'}
               </p>
               <button
                 onClick={() => onNavigateTab('barracao')}
-                className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs"
+                className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs cursor-pointer"
               >
-                Escolher Enredo no Barracão
+                Abrir Barracão (Pesquisar e Definir Enredo)
               </button>
             </div>
           )}

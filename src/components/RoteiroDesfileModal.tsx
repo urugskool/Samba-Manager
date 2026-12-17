@@ -3,6 +3,7 @@ import { School, DivisionId } from '../types/carnaval';
 import { ParadeScriptService, ParadeScriptElement, ParadeElementType } from '../services/paradeScriptService';
 import { getOriginBadgeStyle } from './ParadeScriptReviewEditor';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { getEnredoStageLabel, getSchoolEnredoStage, isEnredoAnnounced } from '../services/enredoLifecycleService';
 import {
   X,
   Scroll,
@@ -29,18 +30,43 @@ import {
 interface RoteiroDesfileModalProps {
   school: School;
   division?: DivisionId;
+  isOwnerSchool?: boolean;
   onClose: () => void;
 }
 
 export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
   school,
   division,
+  isOwnerSchool = true,
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'cortejo' | 'sinopse_setores' | 'bateria' | 'samba' | 'comissao_casais'>('cortejo');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'alegorias' | 'alas' | 'principais'>('all');
   const [selectedSector, setSelectedSector] = useState<number | 'all'>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
+
+  const canViewScript = isOwnerSchool || isEnredoAnnounced(school);
+  if (!canViewScript) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+        <div className="w-full max-w-md bg-slate-900 border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-4 text-center">
+          <div className="text-xs font-black uppercase tracking-wider text-amber-400">
+            Roteiro Indisponível Publicamente
+          </div>
+          <h3 className="text-lg font-black text-white">{cleanSchoolName(school)}</h3>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Esta agremiação encontra-se na etapa <strong>{getEnredoStageLabel(getSchoolEnredoStage(school))}</strong> e ainda não anunciou seu enredo. O roteiro de desfile só é divulgado ao público após o anúncio oficial.
+          </p>
+          <button
+            onClick={onClose}
+            className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const div = division || school.division;
   const script = ParadeScriptService.getOrGenerateParadeScript(school, div);

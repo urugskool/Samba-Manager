@@ -71,6 +71,33 @@ export interface Enredo {
   researchDossier?: any; // Dossiê de pesquisa opcional aprovado junto à sinopse (compatível com saves antigos)
 }
 
+export type EnredoLifecycleStage =
+  | 'sem_enredo'
+  | 'em_pesquisa'
+  | 'em_desenvolvimento'
+  | 'definido_nao_anunciado'
+  | 'anunciado';
+
+export interface EnredoScheduleDates {
+  researchDate: string;      // ISO YYYY-MM-DD
+  developmentDate: string;   // ISO YYYY-MM-DD
+  definitionDate: string;    // ISO YYYY-MM-DD
+  announcementDate: string;  // ISO YYYY-MM-DD
+}
+
+export interface SchoolEnredoLifecycle {
+  seasonYear: number;
+  stage: EnredoLifecycleStage;
+  schedule: EnredoScheduleDates;
+  synopsisApproved?: boolean;
+  researchStartedAt?: string;
+  developmentStartedAt?: string;
+  definedAt?: string;
+  announcedAt?: string;
+  announcementNewsPublished?: boolean;
+  migratedFromLegacySave?: boolean;
+}
+
 export interface ThematicSponsorOffer {
   id: string;
   name: string;
@@ -365,6 +392,7 @@ export interface School {
     direcaoCarnaval?: StaffMember;
   };
   currentEnredo?: Enredo;
+  enredoLifecycle?: SchoolEnredoLifecycle;
   customParadeScript?: any;
   pastEnredoTitles?: string[];
   enredoHistory?: { year: number; enredo: string }[];

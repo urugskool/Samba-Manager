@@ -43,6 +43,11 @@ import { ParadeScriptService } from '../services/paradeScriptService';
 import { LogisticsService } from '../services/logisticsService';
 import { CarnavalSorteio, SorteioSlot, ParadeDay, PARADE_DAYS_ORDER } from '../types/sorteio';
 import { SorteioEngine } from '../services/sorteioEngine';
+import {
+  getEnredoStageLabel,
+  getSchoolEnredoStage,
+  isEnredoPubliclyVisible
+} from '../services/enredoLifecycleService';
 import { Truck, GraduationCap } from 'lucide-react';
 import { MirimSchool } from '../types/mirim';
 
@@ -1788,13 +1793,23 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
 
                             {/* Enredo Info */}
                             <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 space-y-1">
-                              <div className="text-[10px] text-slate-400 uppercase font-semibold">Enredo Oficial</div>
-                              <div className="text-xs font-bold text-amber-300 truncate">
-                                "{sch.currentEnredo?.title || (sch as any).enredo || (sch as any).tituloEnredo || 'Enredo Consagrado'}"
+                              <div className="text-[10px] text-slate-400 uppercase font-semibold">
+                                {isEnredoPubliclyVisible(sch, userSchool?.id) ? 'Enredo Oficial' : 'Status do Enredo'}
                               </div>
-                              <div className="text-[10px] text-slate-400 line-clamp-2">
-                                {sch.currentEnredo?.synopsis || (sch as any).sinopseEnredo || ''}
-                              </div>
+                              {isEnredoPubliclyVisible(sch, userSchool?.id) ? (
+                                <>
+                                  <div className="text-xs font-bold text-amber-300 truncate">
+                                    "{sch.currentEnredo?.title || 'Enredo Oficial'}"
+                                  </div>
+                                  <div className="text-[10px] text-slate-400 line-clamp-2">
+                                    {sch.currentEnredo?.synopsis || ''}
+                                  </div>
+                                </>
+                              ) : (
+                                <div className="text-xs font-semibold text-slate-400 italic">
+                                  {getEnredoStageLabel(getSchoolEnredoStage(sch))} (ainda não anunciado)
+                                </div>
+                              )}
                             </div>
 
                             {/* Enredo Script, Pre-Parade Checklist & Logistics Action Buttons */}
@@ -2014,6 +2029,7 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
           school={scriptModalSchool}
           division={scriptModalSchool.division}
           slot={schoolSlotMap.get(scriptModalSchool.id)}
+          isOwnerSchool={scriptModalSchool.id === userSchool?.id}
           onClose={() => setScriptModalSchool(null)}
         />
       )}

@@ -17,6 +17,7 @@ import { SorteioQuesitosModal } from './SorteioQuesitosModal';
 import { CarnavalQuesitosDrawState, QuesitosDrawEntity, CarnavalSorteio } from '../types/sorteio';
 import { LEAGUES, PARADE_CONFIG } from '../config/paradeConfig';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { getEnredoStageLabel, getSchoolEnredoStage, isEnredoPubliclyVisible } from '../services/enredoLifecycleService';
 import confetti from 'canvas-confetti';
 import {
   Trophy,
@@ -1777,7 +1778,10 @@ export const ApuracaoView: React.FC<ApuracaoViewProps> = ({
                     </div>
 
                     <div className="text-[11px] text-slate-400 italic truncate">
-                      "{item.school.nickname}" • Enredo: {item.school.currentEnredo?.title || (item.school as any).enredo || (item.school as any).tituloEnredo || 'Enredo Oficial'}
+                      "{item.school.nickname}" • Enredo:{' '}
+                      {isEnredoPubliclyVisible(item.school, userSchool?.id)
+                        ? item.school.currentEnredo?.title || 'Enredo Oficial'
+                        : `${getEnredoStageLabel(getSchoolEnredoStage(item.school))} (não anunciado)`}
                     </div>
 
                     {/* Tiebreaker Note & Audit Button */}

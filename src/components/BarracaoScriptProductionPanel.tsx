@@ -23,6 +23,7 @@ import {
   BarracaoFieldSource
 } from '../services/paradeScriptService';
 import { ParadeScriptReviewEditor, getOriginBadgeStyle } from './ParadeScriptReviewEditor';
+import { isEnredoAnnounced } from '../services/enredoLifecycleService';
 
 interface BarracaoScriptProductionPanelProps {
   school: School;
@@ -200,6 +201,19 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
                 }`}
               >
                 {savedScript.status === 'confirmado' ? 'Confirmado no Barracão' : 'Rascunho Salvo'}
+              </span>
+            )}
+            {school.currentEnredo?.title && (
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                  isEnredoAnnounced(school)
+                    ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-500/30'
+                    : 'bg-slate-800 text-amber-300 border border-amber-500/30'
+                }`}
+              >
+                {isEnredoAnnounced(school)
+                  ? 'Roteiro Público (Enredo Anunciado)'
+                  : 'Uso Interno • Público após Anúncio'}
               </span>
             )}
           </div>

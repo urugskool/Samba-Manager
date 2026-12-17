@@ -29,13 +29,22 @@ import {
   X
 } from 'lucide-react';
 
+import {
+  getEnredoLifecycleSummary,
+  getMonthIndex,
+  getPlayerEnredoReminder,
+  getPrepYearForSeason
+} from '../services/enredoLifecycleService';
+
 interface TemporadaCycleModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentYear: number;
   currentMonth: SeasonMonthId;
   userSchool: School | null;
+  schools?: School[];
   onAdvanceMonth: (targetMonth?: SeasonMonthId, targetTab?: string) => void;
+  onSimulateToMonth?: (targetMonth: SeasonMonthId) => void;
   onNavigateTab: (tab: string) => void;
   isSorteioCompleted?: boolean;
   onSimulateAllMonthsToCarnaval?: () => void;
@@ -47,7 +56,9 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
   currentYear,
   currentMonth,
   userSchool,
+  schools = [],
   onAdvanceMonth,
+  onSimulateToMonth,
   onNavigateTab,
   isSorteioCompleted = false,
   onSimulateAllMonthsToCarnaval
@@ -55,6 +66,11 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
   const [selectedMonthId, setSelectedMonthId] = useState<SeasonMonthId>(currentMonth);
 
   if (!isOpen) return null;
+
+  const enredoSummary = getEnredoLifecycleSummary(schools);
+  const playerEnredoReminder = getPlayerEnredoReminder(userSchool, currentMonth, currentYear);
+  const canSimulateToJuly = getMonthIndex(currentMonth) < getMonthIndex('julho');
+  const canSimulateToFebruary = getMonthIndex(currentMonth) < getMonthIndex('fevereiro');
 
   const currentPeriod = SeasonCycleService.getPeriod(currentMonth);
   const viewingPeriod = SeasonCycleService.getPeriod(selectedMonthId);
@@ -193,6 +209,93 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
 
         {/* Modal Body */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-6">
+          {/* Painel de Anúncios Graduais de Enredo (01/03 a 31/07 — Regra do Samba Manager) */}
+          {schools.length > 0 && (
+            <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                    Janela de Enredos • 01/03 a 31/07/{getPrepYearForSeason(currentYear)} (Regra do Samba Manager)
+                  </span>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    As escolas desenvolvem e anunciam seus enredos gradualmente ao longo do cronograma.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {canSimulateToJuly && onSimulateToMonth && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSimulateToMonth('julho');
+                        setSelectedMonthId('julho');
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      <FastForward className="w-3.5 h-3.5" />
+                      <span>Simular até Julho</span>
+                    </button>
+                  )}
+                  {canSimulateToFebruary && (onSimulateToMonth || onSimulateAllMonthsToCarnaval) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onSimulateAllMonthsToCarnaval) {
+                          onSimulateAllMonthsToCarnaval();
+                        } else if (onSimulateToMonth) {
+                          onSimulateToMonth('fevereiro');
+                        }
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-400/40 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      <FastForward className="w-3.5 h-3.5" />
+                      <span>Simular até Fevereiro</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">Sem enredo</div>
+                  <div className="text-base font-black text-slate-300 font-mono">{enredoSummary.sem_enredo}</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-[10px] text-sky-400 uppercase font-bold">Em pesquisa</div>
+                  <div className="text-base font-black text-sky-300 font-mono">{enredoSummary.em_pesquisa}</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-[10px] text-indigo-400 uppercase font-bold">Desenvolvimento</div>
+                  <div className="text-base font-black text-indigo-300 font-mono">{enredoSummary.em_desenvolvimento}</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-[10px] text-amber-400 uppercase font-bold">Definido (sigilo)</div>
+                  <div className="text-base font-black text-amber-300 font-mono">{enredoSummary.definido_nao_anunciado}</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30">
+                  <div className="text-[10px] text-emerald-400 uppercase font-bold">Anunciados</div>
+                  <div className="text-base font-black text-emerald-300 font-mono">
+                    {enredoSummary.anunciado} / {enredoSummary.totalActive}
+                  </div>
+                </div>
+              </div>
+
+              {playerEnredoReminder && (
+                <div className="p-2.5 rounded-xl bg-amber-950/35 border border-amber-500/35 text-[11px] text-amber-200 flex items-center justify-between gap-2 flex-wrap">
+                  <span>
+                    <strong>{playerEnredoReminder.title}:</strong> {playerEnredoReminder.message}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleGoToTab('barracao')}
+                    className="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[10px] cursor-pointer shrink-0"
+                  >
+                    Ir ao Barracão
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* 12-Month Timeline Grid */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
