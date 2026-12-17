@@ -12,7 +12,8 @@ import {
   Info,
   UserCheck,
   Calendar,
-  DollarSign
+  DollarSign,
+  Calculator
 } from 'lucide-react';
 import { School } from '../types/carnaval';
 import {
@@ -27,6 +28,7 @@ interface BarracaoScriptProductionPanelProps {
   school: School;
   onUpdateSchool: (updatedSchool: School) => void;
   onOpenRoteiroModal: () => void;
+  onOpenCostProjection?: () => void;
   onShowMessage: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
 }
 
@@ -34,6 +36,7 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
   school,
   onUpdateSchool,
   onOpenRoteiroModal,
+  onOpenCostProjection,
   onShowMessage
 }) => {
   const [editorScript, setEditorScript] = useState<ParadeScript | null>(null);
@@ -223,11 +226,21 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
               <button
                 type="button"
                 onClick={onOpenRoteiroModal}
-                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Ver Livro Abre-Alas</span>
               </button>
+              {onOpenCostProjection && (
+                <button
+                  type="button"
+                  onClick={onOpenCostProjection}
+                  className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <Calculator className="w-3.5 h-3.5" />
+                  <span>Projeção Financeira</span>
+                </button>
+              )}
             </>
           ) : school.currentEnredo ? (
             <>

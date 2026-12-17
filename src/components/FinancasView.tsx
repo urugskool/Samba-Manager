@@ -41,12 +41,14 @@ import {
   Medal,
   BookOpen,
   Palette,
-  ArrowRight
+  ArrowRight,
+  Calculator
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { LogisticsService } from '../services/logisticsService';
 import { ParadeLogisticsModal } from './ParadeLogisticsModal';
+import { BarracaoCostProjectionModal } from './BarracaoCostProjectionModal';
 import {
   LigaFinancialService,
   CLASSIFICATION_PRIZE_TABLE,
@@ -175,6 +177,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
   const [showCriteriaDetail, setShowCriteriaDetail] = useState<boolean>(false);
   const [isLogisticsModalOpen, setIsLogisticsModalOpen] = useState<boolean>(false);
   const [showClassificationModal, setShowClassificationModal] = useState<boolean>(false);
+  const [isBarracaoProjectionOpen, setIsBarracaoProjectionOpen] = useState<boolean>(false);
   const [activeRepasseDivision, setActiveRepasseDivision] = useState<RepasseDivisionTab>(() => {
     if (['especial', 'ouro', 'prata', 'bronze', 'avaliacao'].includes(school.division)) {
       return school.division as RepasseDivisionTab;
@@ -820,20 +823,32 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
           </div>
         </div>
 
-        <div className={`px-5 py-3 rounded-xl border text-right ${
-          school.budget < 0
-            ? 'bg-rose-950/40 border-rose-500/40'
-            : 'bg-slate-950/60 border-slate-800'
-        }`}>
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">
-            {school.budget < 0 ? 'Saldo em Caixa (Negativo)' : 'Saldo Disponível em Caixa'}
-          </div>
-          <div
-            className={`text-2xl font-black font-mono tabular-nums ${
-              school.budget < 0 ? 'text-rose-400' : 'text-emerald-400'
-            }`}
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsBarracaoProjectionOpen(true)}
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer shadow-lg shadow-amber-500/20"
+            title="Abrir projeção detalhada de custos e gastos no barracão para o planejamento financeiro"
           >
-            {school.budget < 0 ? '-' : ''}R$ {Math.abs(Math.round(school.budget)).toLocaleString('pt-BR')}
+            <Calculator className="w-4 h-4 text-slate-950" />
+            <span>Projeção do Barracão</span>
+          </button>
+
+          <div className={`px-5 py-3 rounded-xl border text-right ${
+            school.budget < 0
+              ? 'bg-rose-950/40 border-rose-500/40'
+              : 'bg-slate-950/60 border-slate-800'
+          }`}>
+            <div className="text-[10px] text-slate-400 uppercase font-semibold">
+              {school.budget < 0 ? 'Saldo em Caixa (Negativo)' : 'Saldo Disponível em Caixa'}
+            </div>
+            <div
+              className={`text-2xl font-black font-mono tabular-nums ${
+                school.budget < 0 ? 'text-rose-400' : 'text-emerald-400'
+              }`}
+            >
+              {school.budget < 0 ? '-' : ''}R$ {Math.abs(Math.round(school.budget)).toLocaleString('pt-BR')}
+            </div>
           </div>
         </div>
       </div>
@@ -4286,6 +4301,17 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
           school={school}
           slot={userSlot}
           onClose={() => setIsLogisticsModalOpen(false)}
+        />
+      )}
+
+      {/* Modal Detalhado de Projeção de Custos e Gastos no Barracão */}
+      {isBarracaoProjectionOpen && (
+        <BarracaoCostProjectionModal
+          school={school}
+          currentYear={currentYear}
+          onClose={() => setIsBarracaoProjectionOpen(false)}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
         />
       )}
     </div>

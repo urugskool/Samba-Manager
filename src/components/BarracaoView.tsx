@@ -24,7 +24,8 @@ import {
   Building2,
   TrendingUp,
   Award,
-  FlaskConical
+  FlaskConical,
+  Calculator
 } from 'lucide-react';
 import {
   DIVISION_REGULATIONS,
@@ -36,6 +37,7 @@ import { RoteiroDesfileModal } from './RoteiroDesfileModal';
 import { EnredoCreatorModal } from './EnredoCreatorModal';
 import { LaboratorioEnredoModal } from './LaboratorioEnredoModal';
 import { BarracaoScriptProductionPanel } from './BarracaoScriptProductionPanel';
+import { BarracaoCostProjectionModal } from './BarracaoCostProjectionModal';
 import { ParadeScriptService, ParadeScript } from '../services/paradeScriptService';
 import { GestaoFinanceiraEscola, TipoBarracao } from '../types/financasFM';
 import {
@@ -60,6 +62,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showRoteiroModal, setShowRoteiroModal] = useState<boolean>(false);
   const [showEnredoCreatorModal, setShowEnredoCreatorModal] = useState<boolean>(false);
   const [showLaboratorioModal, setShowLaboratorioModal] = useState<boolean>(false);
+  const [showCostProjectionModal, setShowCostProjectionModal] = useState<boolean>(false);
 
   const handleSaveCustomEnredo = (newEnredo: Enredo, script: ParadeScript) => {
     const updated: School = {
@@ -331,16 +334,28 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-4 bg-slate-950/60 px-4 py-2 rounded-xl border border-slate-800">
-          <div>
-            <div className="text-[10px] text-slate-400 uppercase">Progresso Geral</div>
-            <div className="text-lg font-black text-amber-400">{school.barracaoProgress}% Concluído</div>
-          </div>
-          <div className="w-24 bg-slate-800 rounded-full h-2">
-            <div
-              className="bg-amber-400 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${school.barracaoProgress}%` }}
-            />
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setShowCostProjectionModal(true)}
+            className="min-h-[42px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer shadow-lg shadow-amber-500/20"
+            title="Abrir projeção detalhada de custos, gastos, cenários e fluxo mensal do barracão"
+          >
+            <Calculator className="w-4 h-4 text-slate-950" />
+            <span>Projeção de Custos</span>
+          </button>
+
+          <div className="flex items-center gap-4 bg-slate-950/60 px-4 py-2 rounded-xl border border-slate-800">
+            <div>
+              <div className="text-[10px] text-slate-400 uppercase">Progresso Geral</div>
+              <div className="text-lg font-black text-amber-400 font-mono tabular-nums">{school.barracaoProgress}% Concluído</div>
+            </div>
+            <div className="w-24 bg-slate-800 rounded-full h-2">
+              <div
+                className="bg-amber-400 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${school.barracaoProgress}%` }}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -584,6 +599,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         school={school}
         onUpdateSchool={onUpdateSchool}
         onOpenRoteiroModal={() => setShowRoteiroModal(true)}
+        onOpenCostProjection={() => setShowCostProjectionModal(true)}
         onShowMessage={onShowMessage}
       />
 
@@ -1029,6 +1045,17 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         school={school}
         onApplyEnredo={handleApplyLabEnredo}
       />
+
+      {/* Modal Detalhado de Projeção de Custos e Gastos no Barracão */}
+      {showCostProjectionModal && (
+        <BarracaoCostProjectionModal
+          school={school}
+          currentYear={currentYear}
+          onClose={() => setShowCostProjectionModal(false)}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
+        />
+      )}
     </div>
   );
 };
