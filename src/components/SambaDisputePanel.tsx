@@ -1,0 +1,878 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { School } from '../types/carnaval';
+import { SeasonMonthId } from '../types/seasonCycle';
+import {
+  SambaEntry,
+  SambaStageDecisionId
+} from '../types/sambaDispute';
+import { SambaDisputeService } from '../services/sambaDisputeService';
+import { NewsService } from '../services/newsService';
+import { NewsArticle } from '../types/news';
+import { soundService } from '../services/soundService';
+import { cleanSchoolName } from '../utils/schoolNameUtils';
+import {
+  Music,
+  Flame,
+  Users,
+  Coins,
+  Award,
+  Check,
+  Sparkles,
+  Newspaper,
+  BookOpen,
+  ArrowRight,
+  Mic2,
+  Heart,
+  Disc3,
+  CheckCircle2,
+  MessageSquareQuote
+} from 'lucide-react';
+
+interface SambaDisputePanelProps {
+  school: School;
+  currentYear: number;
+  currentSeasonMonth: SeasonMonthId;
+  onUpdateSchool: (updatedSchool: School) => void;
+  onPublishSambaNews?: (article: NewsArticle, shortNews?: { title: string; body: string }) => void;
+  onOpenNewsPortal?: () => void;
+  onNavigateToBarracao?: () => void;
+  onShowMessage: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
+}
+
+const STAGE_STEPS = [
+  { id: 'inscricoes', label: '1. Inscrições', countLabel: '6 sambas' },
+  { id: 'semifinal', label: '2. Semifinal', countLabel: '4 sambas' },
+  { id: 'final', label: '3. Grande Final', countLabel: '2 finalistas' },
+  { id: 'consagrado', label: '4. Hino Oficial', countLabel: 'Campeão' }
+] as const;
+
+export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
+  school,
+  currentYear,
+  currentSeasonMonth,
+  onUpdateSchool,
+  onPublishSambaNews,
+  onOpenNewsPortal,
+  onNavigateToBarracao,
+  onShowMessage
+}) => {
+  const dispute =
+    school.sambaDispute && school.sambaDispute.seasonYear === currentYear
+      ? school.sambaDispute
+      : undefined;
+
+  const schoolName = cleanSchoolName(school);
+  const enredoChanged = Boolean(
+    dispute && school.currentEnredo && dispute.enredoId !== school.currentEnredo.id && dispute.stage !== 'consagrado'
+  );
+
+  const stageDecisions = useMemo(() => {
+    if (!dispute || dispute.stage === 'consagrado') return [];
+    return SambaDisputeService.getDecisionsForStage(dispute.stage);
+  }, [dispute]);
+
+  const [selectedDecisionId, setSelectedDecisionId] = useState<SambaStageDecisionId>('jurados_tecnicos');
+  const [selectedEntryIds, setSelectedEntryIds] = useState<string[]>([]);
+
+  const activeEntries = useMemo(
+    () => (dispute ? dispute.entries.filter((e) => !e.eliminatedInStage) : []),
+    [dispute]
+  );
+
+  const eliminatedEntries = useMemo(
+    () => (dispute ? dispute.entries.filter((e) => Boolean(e.eliminatedInStage)) : []),
+    [dispute]
+  );
+
+  const targetSelectCount =
+    dispute?.stage === 'inscricoes' ? 4 : dispute?.stage === 'semifinal' ? 2 : 1;
+
+  // Sincroniza decisao padrao e selecao limpa ao mudar de etapa
+  useEffect(() => {
+    if (!dispute || dispute.stage === 'consagrado') return;
+    const opts = SambaDisputeService.getDecisionsForStage(dispute.stage);
+    if (opts.length > 0) {
+      setSelectedDecisionId(opts[0].id);
+    }
+    setSelectedEntryIds([]);
+  }, [dispute?.stage, dispute?.enredoId]);
+
+  const handleStartDispute = () => {
+    if (!school.currentEnredo) {
+      onShowMessage('Defina primeiro o enredo no Barracão antes de abrir as eliminatórias na quadra.', 'warning');
+      return;
+    }
+
+    const created = SambaDisputeService.createDispute(school, currentYear, currentSeasonMonth);
+    if (!created) return;
+
+    soundService.playSurdoBeat(true);
+    const updatedSchool: School = {
+      ...school,
+      sambaDispute: created
+    };
+    onUpdateSchool(updatedSchool);
+
+    if (onPublishSambaNews) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: 'abertura',
+        headline: created.lastHeadline || `${schoolName} abre eliminatórias de samba-enredo`,
+        body: `A ala dos compositores da ${schoolName} inscreveu seis obras concorrentes para o enredo "${school.currentEnredo.title}". As noites de eliminatórias prometem quadra lotada e forte participação da comunidade.`,
+        moraleImpact: 4,
+        enredoTitle: school.currentEnredo.title
+      });
+      onPublishSambaNews(article, {
+        title: article.manchete,
+        body: `Seis parcerias disputam o hino de "${school.currentEnredo.title}" na quadra da ${schoolName}.`
+      });
+    }
+
+    onShowMessage('Eliminatórias de Samba-Enredo abertas na quadra com 6 parcerias!', 'success');
+  };
+
+  const toggleEntrySelection = (entryId: string) => {
+    if (!dispute || dispute.stage === 'consagrado') return;
+    if (dispute.stage === 'final') {
+      setSelectedEntryIds([entryId]);
+      return;
+    }
+    setSelectedEntryIds((prev) => {
+      if (prev.includes(entryId)) {
+        return prev.filter((id) => id !== entryId);
+      }
+      if (prev.length >= targetSelectCount) {
+        return [...prev.slice(1), entryId];
+      }
+      return [...prev, entryId];
+    });
+  };
+
+  const handleApplyRecommendation = () => {
+    if (!dispute || dispute.stage === 'consagrado') return;
+    const recommended = SambaDisputeService.getRecommendedAdvanceIds(dispute, targetSelectCount);
+    setSelectedEntryIds(recommended);
+  };
+
+  const handleConfirmStage = () => {
+    if (!dispute || dispute.stage === 'consagrado') return;
+
+    const isJunction = dispute.stage === 'final' && selectedDecisionId === 'juncao_sambas';
+    const finalSelection =
+      isJunction && selectedEntryIds.length === 0 && activeEntries.length > 0
+        ? [activeEntries[0].id]
+        : selectedEntryIds;
+
+    if (!isJunction && finalSelection.length !== targetSelectCount) {
+      onShowMessage(
+        dispute.stage === 'final'
+          ? 'Escolha o samba vencedor da Grande Final (ou selecione a opção de Junção).'
+          : `Selecione exatamente ${targetSelectCount} sambas para avançar à próxima fase.`,
+        'warning'
+      );
+      return;
+    }
+
+    if (dispute.stage === 'inscricoes' || dispute.stage === 'semifinal') {
+      const stageBefore = dispute.stage;
+      const res = SambaDisputeService.resolveEliminationRound(
+        school,
+        dispute,
+        finalSelection,
+        selectedDecisionId
+      );
+      soundService.playSurdoBeat(true);
+      onUpdateSchool(res.updatedSchool);
+
+      if (onPublishSambaNews) {
+        const article = NewsService.createSambaDisputeArticle({
+          school: res.updatedSchool,
+          seasonYear: currentYear,
+          monthId: currentSeasonMonth,
+          stageKey: stageBefore === 'inscricoes' ? 'semifinal' : 'final',
+          headline: res.headline,
+          body: res.summaryBody,
+          moraleImpact: res.moraleDelta,
+          enredoTitle: dispute.enredoTitle
+        });
+        onPublishSambaNews(article, {
+          title: res.headline,
+          body: res.summaryBody
+        });
+      }
+
+      onShowMessage(
+        stageBefore === 'inscricoes'
+          ? `4 parcerias avançaram para a Semifinal! Bilheteria: +R$ ${res.revenueEarned.toLocaleString('pt-BR')}.`
+          : `Finalistas definidos com quadra lotada! Bilheteria: +R$ ${res.revenueEarned.toLocaleString('pt-BR')}.`,
+        'success'
+      );
+      return;
+    }
+
+    // Grande Final
+    const winnerId = finalSelection[0] || activeEntries[0]?.id;
+    const res = SambaDisputeService.crownChampion(
+      school,
+      dispute,
+      winnerId,
+      selectedDecisionId,
+      currentSeasonMonth
+    );
+
+    soundService.playLevelUp();
+    onUpdateSchool(res.updatedSchool);
+
+    if (onPublishSambaNews) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: res.updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: 'campeao',
+        headline: res.headline,
+        body: res.summaryBody,
+        moraleImpact: res.moraleDelta,
+        enredoTitle: dispute.enredoTitle,
+        refrain: res.updatedDispute.championRefrain,
+        isJunction: res.updatedDispute.isJunctionChampion
+      });
+      onPublishSambaNews(article, {
+        title: res.headline,
+        body: res.summaryBody
+      });
+    }
+
+    onShowMessage(
+      `Hino oficial consagrado! +R$ ${res.revenueEarned.toLocaleString('pt-BR')} na bilheteria e bônus garantidos para o desfile!`,
+      'success'
+    );
+  };
+
+  const handleRecordStudioTrack = () => {
+    const res = SambaDisputeService.recordOfficialTrack(school);
+    if (!res) {
+      onShowMessage('Orçamento insuficiente na tesouraria para a gravação oficial em estúdio.', 'warning');
+      return;
+    }
+    soundService.playLevelUp();
+    onUpdateSchool(res.updatedSchool);
+
+    if (onPublishSambaNews && res.updatedSchool.sambaDispute) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: res.updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: 'gravacao',
+        headline: res.headline,
+        body: `A ${schoolName} gravou a faixa oficial do samba-enredo para o álbum da Liga com participação do carro de som, bateria titular e coral da comunidade. O lançamento elevou a expectativa para os ensaios técnicos.`,
+        moraleImpact: 5,
+        enredoTitle: res.updatedSchool.sambaDispute.enredoTitle,
+        refrain: res.updatedSchool.sambaDispute.championRefrain
+      });
+      onPublishSambaNews(article, {
+        title: res.headline,
+        body: `Faixa oficial gravada! Bônus adicionais aplicados em Samba-Enredo, Harmonia e Bateria.`
+      });
+    }
+
+    onShowMessage(
+      `Faixa oficial gravada (R$ ${res.cost.toLocaleString('pt-BR')})! Bônus extras aplicados para o desfile.`,
+      'success'
+    );
+  };
+
+  // 1. Sem enredo definido
+  if (!school.currentEnredo) {
+    return (
+      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 text-center space-y-4">
+        <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+          <BookOpen className="w-6 h-6" />
+        </div>
+        <div className="space-y-1.5 max-w-lg mx-auto">
+          <h3 className="text-lg font-bold text-white">Sinopse do Enredo Necessária</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            A ala dos compositores precisa receber o enredo e a sinopse oficial antes de inscrever as obras na disputa de samba-enredo da quadra.
+          </p>
+        </div>
+        {onNavigateToBarracao && (
+          <button
+            type="button"
+            onClick={onNavigateToBarracao}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition cursor-pointer"
+          >
+            <span>Definir Enredo no Barracão</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  // 2. Enredo definido, mas disputa ainda não aberta (ou enredo trocado antes da consagração)
+  if (!dispute || enredoChanged) {
+    const isAgosto = currentSeasonMonth === 'agosto';
+    return (
+      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+              {isAgosto
+                ? 'Agosto · Período Oficial das Eliminatórias'
+                : 'Ala dos Compositores · Preparação do Hino Oficial'}
+            </div>
+            <h3 className="text-2xl font-extrabold text-white tracking-tight">
+              Disputa de Samba-Enredo · Carnaval {currentYear}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Convoque os compositores para a quadra <strong className="text-white">{school.quadraName || `da ${schoolName}`}</strong> e conduza 3 noites decisivas (Corte Inicial, Semifinal e Grande Final) para eleger o hino de <strong className="text-amber-300">"{school.currentEnredo.title}"</strong>.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleStartDispute}
+            className="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Music className="w-4 h-4" />
+            <span>{enredoChanged ? 'Reiniciar Disputa para Novo Enredo' : 'Abrir Eliminatórias na Quadra'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
+          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+            <div className="text-xs font-bold text-white flex items-center gap-2">
+              <Users className="w-4 h-4 text-amber-400" />
+              6 Parcerias Concorrentes
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Obras com perfis distintos (Raiz, Explosão, Poético, Técnico, Popular e Vanguarda) e refrãos ligados ao seu enredo.
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+            <div className="text-xs font-bold text-white flex items-center gap-2">
+              <Flame className="w-4 h-4 text-rose-400" />
+              Clima da Quadra &amp; Imprensa
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Cada noite gera manchetes no Folia News, bilheteria de quadra, reação da comunidade e impacto na moral.
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+            <div className="text-xs font-bold text-white flex items-center gap-2">
+              <Award className="w-4 h-4 text-emerald-400" />
+              Bônus Direto na Apuração
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              O samba campeão e suas escolhas nas etapas elevam diretamente Samba-Enredo, Harmonia, Bateria e Evolução.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const currentStageIndex = STAGE_STEPS.findIndex((s) => s.id === dispute.stage);
+  const isJunctionSelected = dispute.stage === 'final' && selectedDecisionId === 'juncao_sambas';
+
+  return (
+    <div className="space-y-6">
+      {/* Top Bar: Stage Stepper + Clima da Quadra Live Metrics */}
+      <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="space-y-1 min-w-0">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+              Disputa de Samba-Enredo · {school.quadraName || `Quadra da ${schoolName}`}
+            </div>
+            <h3 className="text-xl font-extrabold text-white truncate">
+              "{dispute.enredoTitle}"
+            </h3>
+          </div>
+
+          {/* Unboxed Tabular Metrics */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tabular-nums shrink-0">
+            <div className="flex items-center gap-1.5">
+              <Flame className="w-4 h-4 text-amber-400" />
+              <span className="text-slate-400">Clima:</span>
+              <strong className="text-white">{dispute.quadraAtmosphere}%</strong>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-sky-400" />
+              <span className="text-slate-400">Lotação:</span>
+              <strong className="text-white">{dispute.attendancePercent}%</strong>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Coins className="w-4 h-4 text-emerald-400" />
+              <span className="text-slate-400">Bilheteria:</span>
+              <strong className="text-emerald-400">
+                R$ {dispute.totalBoxOfficeRevenue.toLocaleString('pt-BR')}
+              </strong>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Heart className="w-4 h-4 text-rose-400" />
+              <span className="text-slate-400">Moral:</span>
+              <strong className="text-white">{school.fanBaseMorale}%</strong>
+            </div>
+          </div>
+        </div>
+
+        {/* 4-Step Progress Bar */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {STAGE_STEPS.map((step, idx) => {
+            const isDone = idx < currentStageIndex || dispute.stage === 'consagrado';
+            const isCurrent = idx === currentStageIndex && dispute.stage !== 'consagrado';
+            return (
+              <div
+                key={step.id}
+                className={`px-3 py-2.5 rounded-xl border text-xs transition ${
+                  isCurrent
+                    ? 'bg-amber-500/15 border-amber-400/70 text-white'
+                    : isDone
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                    : 'bg-slate-950/50 border-slate-800/80 text-slate-500'
+                }`}
+              >
+                <div className="flex items-center justify-between font-bold">
+                  <span>{step.label}</span>
+                  {isDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                </div>
+                <div className="text-[11px] opacity-80 mt-0.5">{step.countLabel}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main Content Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        {/* LEFT 2 COLS: Active Round OR Crowned Champion */}
+        <div className="lg:col-span-2 space-y-5">
+          {dispute.stage === 'consagrado' ? (
+            /* HINO OFICIAL CONSAGRADO */
+            <div className="bg-slate-900/95 border border-amber-500/40 rounded-2xl p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-800">
+                <div className="space-y-1">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Hino Oficial Consagrado · Carnaval {currentYear}</span>
+                  </div>
+                  <h4 className="text-2xl font-extrabold text-white">
+                    {dispute.championTitleLabel}
+                  </h4>
+                  <p className="text-xs text-slate-300">
+                    Compositores: <strong className="text-white">{dispute.championComposers}</strong>
+                  </p>
+                </div>
+
+                {!dispute.studioRecorded ? (
+                  <button
+                    type="button"
+                    onClick={handleRecordStudioTrack}
+                    className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Disc3 className="w-4 h-4" />
+                    <span>Gravar Faixa Oficial</span>
+                  </button>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 whitespace-nowrap shrink-0">
+                    <CheckCircle2 className="w-4 h-4" />
+                    Faixa Oficial Gravada
+                  </span>
+                )}
+              </div>
+
+              {dispute.championRefrain && (
+                <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <Mic2 className="w-3.5 h-3.5 text-amber-400" />
+                    Refrão Oficial na Passarela
+                  </div>
+                  <p className="text-sm sm:text-base font-semibold text-amber-100 italic leading-relaxed">
+                    {dispute.championRefrain}
+                  </p>
+                </div>
+              )}
+
+              {/* Active Parade Bonuses */}
+              {dispute.championBonuses && (
+                <div className="space-y-2.5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Impacto Ativo nas Notas do Desfile Oficial
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
+                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[11px] text-slate-400">Samba-Enredo</div>
+                      <div className="text-lg font-extrabold text-amber-400">
+                        +{dispute.championBonuses.sambaEnredo.toFixed(1)}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[11px] text-slate-400">Harmonia</div>
+                      <div className="text-lg font-extrabold text-emerald-400">
+                        +{dispute.championBonuses.harmonia.toFixed(1)}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[11px] text-slate-400">Bateria</div>
+                      <div className="text-lg font-extrabold text-sky-400">
+                        +{dispute.championBonuses.bateria.toFixed(1)}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                      <div className="text-[11px] text-slate-400">Evolução</div>
+                      <div className="text-lg font-extrabold text-purple-400">
+                        +{dispute.championBonuses.evolucao.toFixed(1)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Decisions Summary */}
+              {dispute.decisionsMade.length > 0 && (
+                <div className="pt-3 border-t border-slate-800 space-y-2">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    Trajetória das Eliminatórias
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+                    {dispute.decisionsMade.map((d, i) => (
+                      <span key={`${d.stage}-${i}`}>
+                        <strong className="text-amber-300">{i + 1}ª Noite:</strong> {d.decisionTitle}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* ETAPA ATIVA (INSCRICOES / SEMIFINAL / FINAL) */
+            <>
+              {/* Quick Decision Selector */}
+              <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3.5">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                    Passo 1 · Decisão da Noite na Quadra
+                  </div>
+                  <h4 className="text-base font-bold text-white mt-0.5">
+                    {dispute.stage === 'inscricoes'
+                      ? 'Como conduzir a noite do corte inicial?'
+                      : dispute.stage === 'semifinal'
+                      ? 'Qual será o foco da Semifinal na quadra?'
+                      : 'Qual formato de consagração adotar na Grande Final?'}
+                  </h4>
+                </div>
+
+                <div className={`grid grid-cols-1 ${stageDecisions.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3`}>
+                  {stageDecisions.map((opt) => {
+                    const isSelected = selectedDecisionId === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSelectedDecisionId(opt.id)}
+                        className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between gap-2 ${
+                          isSelected
+                            ? 'bg-amber-500/15 border-amber-400 text-white'
+                            : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-white leading-snug">{opt.title}</span>
+                            {isSelected && <Check className="w-4 h-4 text-amber-400 shrink-0" />}
+                          </div>
+                          <p className="text-[11px] text-slate-400 leading-relaxed">{opt.subtitle}</p>
+                        </div>
+                        <div className="text-[11px] font-semibold text-amber-300 pt-1 border-t border-slate-800/80">
+                          {opt.impactSummary}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Samba Selection Grid */}
+              <div className="space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                      Passo 2 ·{' '}
+                      {dispute.stage === 'inscricoes'
+                        ? `Escolha os 4 Semifinalistas (${selectedEntryIds.length}/4)`
+                        : dispute.stage === 'semifinal'
+                        ? `Escolha os 2 Finalistas (${selectedEntryIds.length}/2)`
+                        : isJunctionSelected
+                        ? 'Junção Selecionada: Os 2 Finalistas Serão Unidos'
+                        : 'Escolha o Samba-Enredo Campeão'}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {!isJunctionSelected && (
+                      <button
+                        type="button"
+                        onClick={handleApplyRecommendation}
+                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
+                      >
+                        Usar Indicação da Diretoria
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleConfirmStage}
+                      disabled={!isJunctionSelected && selectedEntryIds.length !== targetSelectCount}
+                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                        isJunctionSelected || selectedEntryIds.length === targetSelectCount
+                          ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer'
+                          : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                      }`}
+                    >
+                      <span>
+                        {dispute.stage === 'inscricoes'
+                          ? 'Confirmar Semifinalistas'
+                          : dispute.stage === 'semifinal'
+                          ? 'Definir Finalistas'
+                          : isJunctionSelected
+                          ? 'Consagrar Junção Oficial'
+                          : 'Consagrar Hino Oficial'}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {activeEntries.map((entry) => {
+                    const isPicked = isJunctionSelected || selectedEntryIds.includes(entry.id);
+                    return (
+                      <SambaCandidateCard
+                        key={entry.id}
+                        entry={entry}
+                        isSelected={isPicked}
+                        stage={dispute.stage as 'inscricoes' | 'semifinal' | 'final'}
+                        isJunctionMode={isJunctionSelected}
+                        onToggle={() => toggleEntrySelection(entry.id)}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Eliminated Partnerships Summary */}
+          {eliminatedEntries.length > 0 && (
+            <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-4 space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Parcerias Eliminadas nas Noites Anteriores ({eliminatedEntries.length})
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                {eliminatedEntries.map((entry) => (
+                  <div
+                    key={entry.id}
+                    className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800/70 text-slate-400"
+                  >
+                    <span className="truncate">
+                      <strong className="text-slate-300">Samba {entry.number}</strong> · {entry.composers.split(',')[0]}
+                    </span>
+                    <span className="text-[11px] text-slate-500 shrink-0 ml-2">
+                      {entry.eliminatedInStage === 'inscricoes'
+                        ? 'Corte Inicial'
+                        : entry.eliminatedInStage === 'semifinal'
+                        ? 'Semifinal'
+                        : 'Finalista'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* RIGHT 1 COL: Mural da Quadra & Folia News */}
+        <div className="space-y-4">
+          {/* Latest Folia News Box */}
+          {dispute.lastHeadline && (
+            <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                  <Newspaper className="w-3.5 h-3.5" />
+                  <span>Manchete · Folia News</span>
+                </div>
+                {onOpenNewsPortal && (
+                  <button
+                    type="button"
+                    onClick={onOpenNewsPortal}
+                    className="text-[11px] font-semibold text-amber-300 hover:text-amber-200 hover:underline cursor-pointer"
+                  >
+                    Abrir Jornal
+                  </button>
+                )}
+              </div>
+              <p className="text-sm font-bold text-white leading-snug">
+                {dispute.lastHeadline}
+              </p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                A cobertura completa das eliminatórias na quadra já foi publicada no portal Folia News com repercussão da diretoria e torcida.
+              </p>
+            </div>
+          )}
+
+          {/* Reações da Comunidade & Segmentos */}
+          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                <MessageSquareQuote className="w-4 h-4 text-amber-400" />
+                <span>Voz da Quadra &amp; Comunidade</span>
+              </div>
+              <span className="text-[11px] text-slate-500 tabular-nums">
+                {dispute.reactions.length} relatos
+              </span>
+            </div>
+
+            <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+              {dispute.reactions.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-3 rounded-xl bg-slate-950/75 border border-slate-800/80 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-bold text-amber-300 truncate">{item.author}</span>
+                    <span className="text-slate-500 shrink-0">{item.segment}</span>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">{item.text}</p>
+                  <div className="text-[10px] text-slate-500">{item.timestamp}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface SambaCandidateCardProps {
+  entry: SambaEntry;
+  isSelected: boolean;
+  stage: 'inscricoes' | 'semifinal' | 'final';
+  isJunctionMode: boolean;
+  onToggle: () => void;
+}
+
+const SambaCandidateCard: React.FC<SambaCandidateCardProps> = ({
+  entry,
+  isSelected,
+  stage,
+  isJunctionMode,
+  onToggle
+}) => {
+  return (
+    <div
+      onClick={isJunctionMode ? undefined : onToggle}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (!isJunctionMode && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onToggle();
+        }
+      }}
+      className={`rounded-2xl border p-4 transition flex flex-col justify-between gap-3.5 ${
+        isJunctionMode ? 'cursor-default' : 'cursor-pointer'
+      } ${
+        isSelected
+          ? 'bg-amber-500/10 border-amber-400/80'
+          : 'bg-slate-900/85 border-slate-800 hover:border-slate-700'
+      }`}
+    >
+      <div className="space-y-3">
+        {/* Card Header */}
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-extrabold text-amber-400 tabular-nums">
+                SAMBA {String(entry.number).padStart(2, '0')}
+              </span>
+              <span className="text-slate-600">·</span>
+              <span className="font-semibold text-slate-300">{entry.profileLabel}</span>
+            </div>
+            <div className="text-xs font-bold text-white mt-0.5 truncate" title={entry.composers}>
+              {entry.composers}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="text-right tabular-nums leading-tight">
+              <div className="text-sm font-extrabold text-white">{entry.overall}</div>
+              <div className="text-[10px] text-amber-300 flex items-center justify-end gap-0.5">
+                <Flame className="w-3 h-3" />
+                {entry.quadraHeat}%
+              </div>
+            </div>
+
+            <div
+              className={`w-6 h-6 rounded-lg border flex items-center justify-center transition ${
+                isSelected
+                  ? 'bg-amber-400 border-amber-400 text-slate-950'
+                  : 'bg-slate-950 border-slate-700 text-transparent'
+              }`}
+            >
+              <Check className="w-3.5 h-3.5" />
+            </div>
+          </div>
+        </div>
+
+        {/* Refrain */}
+        <p className="text-xs text-amber-100/90 italic leading-relaxed bg-slate-950/75 border border-slate-800/80 rounded-xl px-3 py-2">
+          {entry.refrain}
+        </p>
+
+        {/* 4 Clean Metric Bars */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] tabular-nums">
+          <MetricMiniBar label="Melodia" value={entry.melodia} colorClass="bg-amber-400" />
+          <MetricMiniBar label="Letra & Enredo" value={entry.letraEnredo} colorClass="bg-sky-400" />
+          <MetricMiniBar label="Pegada Quadra" value={entry.pegadaQuadra} colorClass="bg-rose-400" />
+          <MetricMiniBar label="Canto Comunidade" value={entry.cantoComunidade} colorClass="bg-emerald-400" />
+        </div>
+      </div>
+
+      {/* Footer: Community Quote + Action Status */}
+      <div className="pt-2.5 border-t border-slate-800/80 space-y-1.5">
+        <p className="text-[11px] text-slate-400 leading-snug">{entry.torcidaQuote}</p>
+        <div className="text-[11px] font-semibold">
+          {isJunctionMode ? (
+            <span className="text-amber-300">Integrado na Junção Oficial</span>
+          ) : isSelected ? (
+            <span className="text-amber-300">
+              {stage === 'final' ? 'Selecionado como Campeão' : 'Selecionado para Avançar'}
+            </span>
+          ) : (
+            <span className="text-slate-500">
+              {stage === 'final' ? 'Clique para escolher como Campeão' : 'Clique para selecionar'}
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const MetricMiniBar: React.FC<{ label: string; value: number; colorClass: string }> = ({
+  label,
+  value,
+  colorClass
+}) => (
+  <div className="space-y-1">
+    <div className="flex items-center justify-between text-slate-400">
+      <span>{label}</span>
+      <span className="font-bold text-slate-200">{value}</span>
+    </div>
+    <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+      <div className={`h-full rounded-full ${colorClass}`} style={{ width: `${value}%` }} />
+    </div>
+  </div>
+);

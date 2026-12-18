@@ -771,4 +771,101 @@ export class NewsService {
       ]
     };
   }
+
+  /**
+   * Cria notícia oficial no Folia News / Voz da Passarela para cada etapa das Eliminatórias de Samba-Enredo.
+   */
+  public static createSambaDisputeArticle(params: {
+    school: School;
+    seasonYear: number;
+    monthId: SeasonMonthId;
+    stageKey: 'abertura' | 'semifinal' | 'final' | 'campeao' | 'gravacao';
+    headline: string;
+    body: string;
+    moraleImpact: number;
+    enredoTitle: string;
+    refrain?: string;
+    isJunction?: boolean;
+  }): NewsArticle {
+    const schoolName = cleanSchoolName(params.school);
+    const monthLabelMap: Record<SeasonMonthId, string> = {
+      marco: 'Março',
+      abril: 'Abril',
+      maio: 'Maio',
+      junho: 'Junho',
+      julho: 'Julho',
+      agosto: 'Agosto',
+      setembro: 'Setembro',
+      outubro: 'Outubro',
+      novembro: 'Novembro',
+      dezembro: 'Dezembro',
+      janeiro: 'Janeiro',
+      fevereiro: 'Fevereiro'
+    };
+    const monthLabel = monthLabelMap[params.monthId] || 'Agosto';
+    const stageSubtitleMap = {
+      abertura: 'Eliminatórias na Quadra · Abertura da Safra',
+      semifinal: 'Eliminatórias na Quadra · Corte Inicial',
+      final: 'Eliminatórias na Quadra · Finalistas Definidos',
+      campeao: params.isJunction
+        ? 'Grande Final · Junção Histórica na Madrugada'
+        : 'Grande Final · Hino Oficial Consagrado',
+      gravacao: 'Álbum Oficial · Lançamento da Faixa'
+    };
+
+    const portal: NewsPortal =
+      params.stageKey === 'campeao'
+        ? 'G1 Carnaval'
+        : params.stageKey === 'final' || params.stageKey === 'gravacao'
+        ? 'Portal SRzd / Carnavalesco'
+        : 'Voz do Terreiro';
+
+    const fullBody = params.refrain
+      ? `${params.body}\n\nTrecho que levantou a quadra:\n${params.refrain}`
+      : params.body;
+
+    const comentarios: NewsComment[] = [
+      {
+        autor: `Diretoria da ${schoolName}`,
+        tipo: 'DIRETORIA',
+        texto:
+          params.stageKey === 'campeao'
+            ? `Nossa quadra viveu uma noite histórica! Agora toda a comunidade vai abraçar este hino rumo à avenida.`
+            : `As eliminatórias para "${params.enredoTitle}" mostram a força da nossa ala de compositores.`
+      },
+      {
+        autor: '@ArquibancadaDoSamba',
+        tipo: 'TORCEDOR',
+        texto:
+          params.stageKey === 'campeao'
+            ? `Que clima absurdo na quadra! Esse refrão já não sai da cabeça, vai levantar a arquibancada!`
+            : `Quadra fervendo em ${monthLabel}! A disputa deste ano na ${schoolName} está muito equilibrada.`
+      },
+      {
+        autor: 'Comentarista Musical',
+        tipo: 'ESPECIALISTA',
+        texto:
+          params.stageKey === 'campeao' && params.isJunction
+            ? `A junção é sempre uma aposta corajosa: ganhou explosão de refrão e tem potencial de gabaritar Harmonia se bem ensaiada.`
+            : `Obra com boa métrica para o carro de som e encaixe promissor com o andamento da bateria.`
+      }
+    ];
+
+    return {
+      id: `news_samba_${params.seasonYear}_${params.school.id}_${params.stageKey}`,
+      portal,
+      dataTemporada: `${monthLabel} ${params.seasonYear - 1} · Disputa de Samba`,
+      manchete: params.headline,
+      subtitulo: `${schoolName} · ${stageSubtitleMap[params.stageKey]}`,
+      corpo: fullBody,
+      categoria: 'BARRACAO',
+      escolaEnvolvida: schoolName,
+      escolaId: params.school.id,
+      impactoMoral: Math.max(-10, Math.min(10, params.moraleImpact)),
+      year: params.seasonYear,
+      monthId: params.monthId,
+      timestamp: new Date().toISOString(),
+      comentarios
+    };
+  }
 }

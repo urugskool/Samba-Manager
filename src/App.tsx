@@ -1982,6 +1982,30 @@ export default function App() {
     [currentYear]
   );
 
+  // Publica manchetes das Eliminatórias de Samba-Enredo no Folia News e no Jornal da Sapucaí
+  const handlePublishSambaNews = useCallback(
+    (article: NewsArticle, shortNews?: { title: string; body: string }) => {
+      setNewsArticles((prev) => {
+        const merged = NewsService.mergeUniqueArticles(prev, [article]);
+        NewsService.saveNews(currentYear, merged);
+        return merged;
+      });
+
+      const periodName = SeasonCycleService.getPeriod(currentSeasonMonth).name;
+      const quickItem: NewsItem = {
+        id: `news_item_${article.id}`,
+        year: currentYear,
+        title: shortNews?.title || article.manchete,
+        body: shortNews?.body || article.subtitulo,
+        type: 'success',
+        date: periodName
+      };
+
+      setNews((prev) => [quickItem, ...prev.filter((n) => n.id !== quickItem.id)]);
+    },
+    [currentYear, currentSeasonMonth]
+  );
+
   // Anúncio oficial explícito do enredo da escola do jogador
   const handleAnnouncePlayerEnredo = useCallback((): boolean => {
     if (!userSchool) return false;
@@ -2689,8 +2713,13 @@ export default function App() {
         {activeTab === 'ensaios' && userSchool && (
           <EnsaiosView
             school={userSchool}
+            currentYear={currentYear}
+            currentSeasonMonth={currentSeasonMonth}
             onUpdateSchool={handleUpdateSchool}
             onShowMessage={showToast}
+            onPublishSambaNews={handlePublishSambaNews}
+            onOpenNewsPortal={() => setActiveTab('imprensa')}
+            onNavigateToBarracao={() => setActiveTab('barracao')}
           />
         )}
 

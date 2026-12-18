@@ -667,6 +667,46 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </button>
                 )}
               </div>
+
+              {/* Samba-Enredo Status Strip */}
+              {(() => {
+                const dispute =
+                  school.sambaDispute && school.sambaDispute.seasonYear === currentYear
+                    ? school.sambaDispute
+                    : undefined;
+                const isCrowned = dispute?.stage === 'consagrado';
+                return (
+                  <div className="mt-2 p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="flex items-center gap-2 text-xs">
+                        <Music className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                        <span className="font-bold text-white">
+                          {isCrowned
+                            ? `Hino Oficial: ${dispute.championTitleLabel}`
+                            : dispute
+                            ? `Disputa de Samba-Enredo em andamento (${dispute.stage === 'inscricoes' ? 'Corte Inicial' : dispute.stage === 'semifinal' ? 'Semifinal' : 'Grande Final'})`
+                            : 'Disputa de Samba-Enredo na Quadra'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 truncate">
+                        {isCrowned && dispute?.championComposers
+                          ? `${dispute.championComposers} · Bônus ativo nas notas de pista`
+                          : dispute
+                          ? `Clima da quadra: ${dispute.quadraAtmosphere}% · Lotação: ${dispute.attendancePercent}%`
+                          : 'Reúna as 6 parcerias na quadra para eleger o samba oficial deste Carnaval.'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab('ensaios')}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5"
+                    >
+                      <span>{isCrowned ? 'Ver Hino na Quadra' : dispute ? 'Continuar Eliminatórias' : 'Abrir Disputa'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
           ) : (
             <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center space-y-2">

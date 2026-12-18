@@ -1,0 +1,106 @@
+import { SeasonMonthId } from './seasonCycle';
+
+export type SambaStyleProfile =
+  | 'raiz'
+  | 'explosao'
+  | 'poetico'
+  | 'tecnico'
+  | 'popular'
+  | 'vanguarda';
+
+export type SambaDisputeStage =
+  | 'inscricoes' // 6 concorrentes -> escolhe 4 semifinalistas (corta 2)
+  | 'semifinal'  // 4 semifinalistas -> escolhe 2 finalistas (corta 2)
+  | 'final'      // 2 finalistas -> consagra campeao (ou juncao)
+  | 'consagrado';
+
+export type SambaStageDecisionId =
+  | 'jurados_tecnicos'
+  | 'voto_comunidade'
+  | 'portas_abertas'
+  | 'teste_bateria'
+  | 'carro_de_som'
+  | 'festa_torcidas'
+  | 'consagracao_pura'
+  | 'juncao_sambas';
+
+export interface SambaStageDecisionOption {
+  id: SambaStageDecisionId;
+  stage: Exclude<SambaDisputeStage, 'consagrado'>;
+  title: string;
+  subtitle: string;
+  impactSummary: string;
+  revenueDelta: number;
+  moraleDelta: number;
+  quadraHeatDelta: number;
+  rehearsalDelta: number;
+  favoredAttribute: 'melodia' | 'letraEnredo' | 'pegadaQuadra' | 'cantoComunidade';
+  bonusModifiers: {
+    sambaEnredo: number;
+    harmonia: number;
+    bateria: number;
+    evolucao: number;
+  };
+}
+
+export interface SambaEntry {
+  id: string;
+  number: number; // 1 a 6
+  composers: string;
+  profile: SambaStyleProfile;
+  profileLabel: string;
+  refrain: string;
+  melodia: number;         // 65 - 99
+  letraEnredo: number;     // 65 - 99
+  pegadaQuadra: number;    // 65 - 99
+  cantoComunidade: number; // 65 - 99
+  overall: number;         // media ponderada
+  quadraHeat: number;      // 50 - 100 (termometro da quadra)
+  torcidaQuote: string;
+  eliminatedInStage?: 'inscricoes' | 'semifinal' | 'final';
+  isJunction?: boolean;
+}
+
+export interface QuadraReactionItem {
+  id: string;
+  stage: SambaDisputeStage;
+  author: string;
+  segment: 'Comunidade' | 'Bateria' | 'Velha Guarda' | 'Compositores' | 'Imprensa';
+  sentiment: 'euforia' | 'elogio' | 'debate' | 'cobranca';
+  text: string;
+  timestamp: string;
+}
+
+export interface SambaChampionBonuses {
+  sambaEnredo: number; // bonus efetivo direto no SimulationEngine (ex: +1.0 a +4.5)
+  harmonia: number;    // ex: +0.4 a +2.2
+  bateria: number;     // ex: +0.2 a +1.6
+  evolucao: number;    // ex: +0.2 a +1.6
+}
+
+export interface SambaEnredoDisputeState {
+  seasonYear: number;
+  enredoId: string;
+  enredoTitle: string;
+  stage: SambaDisputeStage;
+  entries: SambaEntry[];
+  decisionsMade: {
+    stage: Exclude<SambaDisputeStage, 'consagrado'>;
+    decisionId: SambaStageDecisionId;
+    decisionTitle: string;
+  }[];
+  quadraAtmosphere: number; // 0 - 100 (clima da quadra)
+  attendancePercent: number; // 45 - 100 (lotacao da quadra)
+  totalBoxOfficeRevenue: number;
+  reactions: QuadraReactionItem[];
+  championId?: string;
+  championTitleLabel?: string;
+  championComposers?: string;
+  championRefrain?: string;
+  isJunctionChampion?: boolean;
+  championBonuses?: SambaChampionBonuses;
+  studioRecorded?: boolean;
+  startedAtMonth?: SeasonMonthId;
+  completedAtMonth?: SeasonMonthId;
+  lastHeadline?: string;
+}

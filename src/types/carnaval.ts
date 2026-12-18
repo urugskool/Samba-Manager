@@ -409,6 +409,7 @@ export interface School {
   activeThematicSponsor?: ActiveThematicSponsor;
   comiteEconomico?: import('./financasFM').EstadoComiteEconomicoEscola;
   financas?: import('./financasFM').GestaoFinanceiraEscola;
+  sambaDispute?: import('./sambaDispute').SambaEnredoDisputeState;
 }
 
 export type JuradoScores = [number, number, number, number]; // 4 jurados

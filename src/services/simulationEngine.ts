@@ -81,6 +81,20 @@ export class SimulationEngine {
       modifier += (school.rehearsalLevel - 80) * 0.08;
     }
 
+    // Impacto da Disputa de Samba-Enredo consagrada na quadra
+    if (school.sambaDispute?.stage === 'consagrado' && school.sambaDispute.championBonuses) {
+      const sb = school.sambaDispute.championBonuses;
+      if (quesitoId === 'sambaEnredo') {
+        modifier += sb.sambaEnredo;
+      } else if (quesitoId === 'harmonia') {
+        modifier += sb.harmonia;
+      } else if (quesitoId === 'bateria') {
+        modifier += sb.bateria;
+      } else if (quesitoId === 'evolucao') {
+        modifier += sb.evolucao;
+      }
+    }
+
     // Impacto de Logística e Posição de Desfile
     if (slot) {
       const logistics = LogisticsService.calculateSchoolLogistics(school, slot);

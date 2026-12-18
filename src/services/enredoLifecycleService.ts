@@ -318,6 +318,7 @@ export function clearCurrentEnredoFields<T extends School>(school: T): T {
   delete cleaned.temaEnredo;
   delete cleaned.sinopseEnredo;
   delete cleaned.complexidadeEnredo;
+  delete cleaned.sambaDispute;
   return cleaned as T;
 }
 
