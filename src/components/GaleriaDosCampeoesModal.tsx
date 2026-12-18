@@ -48,6 +48,7 @@ interface GaleriaDosCampeoesModalProps {
   currentYear?: number;
   initialDivision?: GaleriaDivisionTab;
   onSelectSchool?: (schoolId: string) => void;
+  embedded?: boolean;
 }
 
 interface SchoolRankItem {
@@ -151,7 +152,8 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
   history = [],
   currentYear,
   initialDivision = 'especial',
-  onSelectSchool
+  onSelectSchool,
+  embedded = false
 }) => {
   const [selectedDivision, setSelectedDivision] = useState<GaleriaDivisionTab>(initialDivision);
   const [resultTab, setResultTab] = useState<GaleriaResultTab>('campeas');
@@ -159,13 +161,14 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
 
   // Update selectedDivision whenever modal is reopened with initialDivision
   useEffect(() => {
-    if (isOpen && initialDivision) {
+    if ((embedded || isOpen) && initialDivision) {
       setSelectedDivision(initialDivision);
     }
-  }, [isOpen, initialDivision]);
+  }, [embedded, isOpen, initialDivision]);
 
   // Handle ESC key to close
   useEffect(() => {
+    if (embedded) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -911,43 +914,55 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
 
   const topChampion = campeasRanking.length > 0 ? campeasRanking[0] : null;
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   const currentDivConfig = DIVISION_CONFIG[selectedDivision];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md overflow-hidden animate-in fade-in duration-200">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+    <div
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md overflow-hidden animate-in fade-in duration-200'
+      }
+    >
+      <div
+        className={
+          embedded
+            ? 'bg-slate-900/90 border border-slate-800 rounded-2xl w-full flex flex-col shadow-xl overflow-hidden'
+            : 'bg-slate-900 border border-slate-700/80 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden'
+        }
+      >
         {/* Header */}
         <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-slate-800 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/20 shrink-0">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 fill-amber-400" />
-              </div>
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0">
+              <Crown className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg sm:text-2xl font-black text-white tracking-wide">
-                  Galeria de Campeãs
-                </h2>
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                  Separado por Divisões
-                </span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span className="font-semibold text-amber-400">Palmarés por Divisão</span>
+                <span aria-hidden="true">·</span>
+                <span>Especial, Ouro, Prata, Bronze, Avaliação e Grupo E</span>
               </div>
+              <h2 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+                Galeria de Campeãs
+              </h2>
               <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1">
-                Palmarés oficial exclusivo por grupo: Campeãs e Vice-Campeãs de cada divisão do Carnaval Carioca
+                Campeãs e Vice-Campeãs oficiais de cada divisão do Carnaval Carioca
               </p>
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            className="p-2 sm:p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer shrink-0"
-            title="Fechar (ESC)"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {!embedded && (
+            <button
+              onClick={onClose}
+              className="p-2 sm:p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer shrink-0"
+              title="Fechar (ESC)"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
         {/* Division Selector (Abas dos Grupos) */}
@@ -1451,13 +1466,15 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition cursor-pointer text-xs"
-          >
-            Fechar Galeria
-          </button>
+          {!embedded && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full sm:w-auto px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition cursor-pointer text-xs"
+            >
+              Fechar Galeria
+            </button>
+          )}
         </div>
       </div>
     </div>

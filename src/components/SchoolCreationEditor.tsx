@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { School, SchoolAttributes, Enredo } from '../types/carnaval';
 import { createStaggeredScheduleForSchool } from '../services/enredoLifecycleService';
 import { EnredoCreatorModal } from './EnredoCreatorModal';
@@ -20,12 +20,25 @@ import {
   Shuffle,
   Grid,
   Layers,
-  Sparkle
+  Sparkle,
+  Upload,
+  Scissors,
+  Trash2,
+  RefreshCw,
+  Eye,
+  Image as ImageIcon,
+  AlertCircle
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { SchoolFlag, FlagPatternId, FlagEmblemStyle } from './SchoolFlag';
 import { CreateMirimSchoolParams, MirimDenomination, MirimSchool } from '../types/mirim';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import {
+  PavilhaoCraftStyle,
+  PAVILHAO_CRAFT_STYLES,
+  generateCraftedPavilhao,
+  readFileAsDataUrl
+} from '../services/pavilhaoBordadoService';
 
 interface SchoolCreationEditorProps {
   currentYear: number;
@@ -370,6 +383,24 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
   const [flagEmblemStyle, setFlagEmblemStyle] = useState<FlagEmblemStyle>('circulo');
   const [patternOpacity, setPatternOpacity] = useState<number>(0.55);
 
+  // Envio e Recriação de Pavilhão por Imagem (Padrão Artesanal/Bordado do Jogo)
+  const [pavilhaoMode, setPavilhaoMode] = useState<'geometric' | 'upload'>('geometric');
+  const [pavilhaoSourceImage, setPavilhaoSourceImage] = useState<string | null>(null);
+  const [pavilhaoOriginalPreview, setPavilhaoOriginalPreview] = useState<string | null>(null);
+  const [pavilhaoEmbroideredPreview, setPavilhaoEmbroideredPreview] = useState<string | null>(null);
+  const [pavilhaoCraftStyle, setPavilhaoCraftStyle] = useState<PavilhaoCraftStyle>('bordado_cetim');
+  const [pavilhaoFitMode, setPavilhaoFitMode] = useState<'contain' | 'cover'>('contain');
+  const [pavilhaoIntensity, setPavilhaoIntensity] = useState<number>(2);
+  const [pavilhaoGoldFringe, setPavilhaoGoldFringe] = useState<boolean>(true);
+  const [pavilhaoClothWave, setPavilhaoClothWave] = useState<boolean>(true);
+  const [pavilhaoGoldOutline, setPavilhaoGoldOutline] = useState<boolean>(true);
+  const [pavilhaoActiveView, setPavilhaoActiveView] = useState<'embroidered' | 'original'>('embroidered');
+  const [isCraftingPavilhao, setIsCraftingPavilhao] = useState<boolean>(false);
+  const [isDraggingPavilhao, setIsDraggingPavilhao] = useState<boolean>(false);
+  const [pavilhaoError, setPavilhaoError] = useState<string | null>(null);
+  const pavilhaoFileInputRef = useRef<HTMLInputElement | null>(null);
+  const pavilhaoCraftJobIdRef = useRef<number>(0);
+
   // Símbolo
   const [selectedSymbolCategory, setSelectedSymbolCategory] = useState<string>('Todos');
   const [selectedSymbol, setSelectedSymbol] = useState<SymbolPreset>(SYMBOL_PRESETS[1]); // Coroa
@@ -442,6 +473,140 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
   const filteredSymbols = selectedSymbolCategory === 'Todos'
     ? SYMBOL_PRESETS
     : SYMBOL_PRESETS.filter((s) => s.category === selectedSymbolCategory);
+
+  // Motor de Recriação do Pavilhão Enviado no Padrão Bordado/Artesanal do Jogo
+  const runCraftPavilhao = useCallback(
+    async (rawDataUrl: string) => {
+      const jobId = ++pavilhaoCraftJobIdRef.current;
+      setIsCraftingPavilhao(true);
+      setPavilhaoError(null);
+      try {
+        const result = await generateCraftedPavilhao(rawDataUrl, {
+          style: pavilhaoCraftStyle,
+          fitMode: pavilhaoFitMode,
+          intensity: pavilhaoIntensity,
+          goldFringe: pavilhaoGoldFringe,
+          clothWave: pavilhaoClothWave,
+          goldOutline: pavilhaoGoldOutline,
+          schoolPrimaryColor: primaryColor,
+          schoolSecondaryColor: secondaryColor,
+          schoolAccentColor: accentColor
+        });
+        if (pavilhaoCraftJobIdRef.current !== jobId) return;
+        setPavilhaoOriginalPreview(result.originalDataUrl);
+        setPavilhaoEmbroideredPreview(result.embroideredDataUrl);
+      } catch (err) {
+        if (pavilhaoCraftJobIdRef.current !== jobId) return;
+        console.error('[SchoolCreationEditor] Erro ao recriar pavilhão:', err);
+        setPavilhaoError(
+          'Não foi possível processar esta imagem. Tente um arquivo PNG, JPG, WebP ou SVG válido.'
+        );
+      } finally {
+        if (pavilhaoCraftJobIdRef.current === jobId) {
+          setIsCraftingPavilhao(false);
+        }
+      }
+    },
+    [
+      pavilhaoCraftStyle,
+      pavilhaoFitMode,
+      pavilhaoIntensity,
+      pavilhaoGoldFringe,
+      pavilhaoClothWave,
+      pavilhaoGoldOutline,
+      primaryColor,
+      secondaryColor,
+      accentColor
+    ]
+  );
+
+  // Recria automaticamente o pavilhão quando o jogador envia uma imagem ou altera estilo/acabamento/cores
+  useEffect(() => {
+    if (!pavilhaoSourceImage || creationCategory !== 'adulta') return;
+    const timer = window.setTimeout(() => {
+      runCraftPavilhao(pavilhaoSourceImage);
+    }, 90);
+    return () => window.clearTimeout(timer);
+  }, [pavilhaoSourceImage, creationCategory, runCraftPavilhao]);
+
+  const handleIncomingPavilhaoFile = useCallback(async (file: File) => {
+    setPavilhaoError(null);
+    if (!file.type.startsWith('image/')) {
+      setPavilhaoError('Por favor, selecione um arquivo de imagem válido (PNG, JPG, WebP ou SVG).');
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      setPavilhaoError('A imagem é muito grande (limite: 15 MB).');
+      return;
+    }
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      setPavilhaoMode('upload');
+      setPavilhaoSourceImage(dataUrl);
+    } catch (err) {
+      console.error(err);
+      setPavilhaoError('Erro ao carregar o arquivo de imagem selecionado.');
+    }
+  }, []);
+
+  // Permite colar a imagem do pavilhão com Ctrl+V quando o modo de envio estiver aberto
+  useEffect(() => {
+    if (creationCategory !== 'adulta' || pavilhaoMode !== 'upload') return;
+    const handlePaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            handleIncomingPavilhaoFile(file);
+            break;
+          }
+        }
+      }
+    };
+    window.addEventListener('paste', handlePaste);
+    return () => window.removeEventListener('paste', handlePaste);
+  }, [creationCategory, pavilhaoMode, handleIncomingPavilhaoFile]);
+
+  const handlePavilhaoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleIncomingPavilhaoFile(file);
+    }
+    e.target.value = '';
+  };
+
+  const handlePavilhaoDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingPavilhao(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      handleIncomingPavilhaoFile(file);
+    }
+  };
+
+  const handleRemoveUploadedPavilhao = () => {
+    pavilhaoCraftJobIdRef.current++;
+    setPavilhaoSourceImage(null);
+    setPavilhaoOriginalPreview(null);
+    setPavilhaoEmbroideredPreview(null);
+    setPavilhaoError(null);
+    setIsCraftingPavilhao(false);
+  };
+
+  const hasCustomUploadedPavilhao =
+    creationCategory === 'adulta' &&
+    pavilhaoMode === 'upload' &&
+    Boolean(pavilhaoEmbroideredPreview || pavilhaoOriginalPreview);
+
+  const activeCustomPavilhaoPreview = hasCustomUploadedPavilhao
+    ? pavilhaoActiveView === 'original'
+      ? pavilhaoOriginalPreview || pavilhaoEmbroideredPreview
+      : pavilhaoEmbroideredPreview || pavilhaoOriginalPreview
+    : null;
 
   // Sorteio / Criação Aleatória Divertida
   const handleRandomizeDesign = () => {
@@ -708,6 +873,17 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
             temaEnredo: customEnredo.themeType,
             sinopseEnredo: customEnredo.synopsis,
             complexidadeEnredo: (customEnredo as any).complexity || 'Média'
+          }
+        : {}),
+      ...(hasCustomUploadedPavilhao
+        ? {
+            customPavilhaoOriginal:
+              pavilhaoOriginalPreview || pavilhaoSourceImage || pavilhaoEmbroideredPreview || undefined,
+            customPavilhaoEmbroidered:
+              pavilhaoEmbroideredPreview || pavilhaoOriginalPreview || undefined,
+            customPavilhaoStyle: pavilhaoCraftStyle,
+            customPavilhaoActiveView: pavilhaoActiveView,
+            customPavilhaoUpdatedAt: new Date().toLocaleDateString('pt-BR')
           }
         : {}),
       customParadeScript: customParadeScript || undefined
@@ -1350,99 +1526,472 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
             </div>
           </div>
 
-          {/* Card 5: Estilização do Pavilhão (Traçados & Molduras) - NOVO */}
+          {/* Card 5: Estilização do Pavilhão (Traçados Geométricos ou Envio de Imagem no Padrão do Jogo) */}
           <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-amber-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-amber-400">
               <div className="flex items-center gap-2">
                 <Flag className="w-5 h-5" />
                 <h3 className="text-base font-black text-white uppercase tracking-wider">
-                  5. Geometria & Traçados do Pavilhão
+                  5. Pavilhão Oficial da Agremiação
                 </h3>
               </div>
               <span className="text-[11px] text-amber-400/90 font-bold">
-                14 Opções de Traçado
+                {creationCategory === 'adulta'
+                  ? pavilhaoMode === 'upload'
+                    ? 'Padrão Bordado do Jogo'
+                    : '14 Opções de Traçado'
+                  : '14 Opções de Traçado'}
               </span>
             </div>
 
-            {/* Traçados Geométricos */}
-            <div>
-              <label className="text-xs font-bold text-slate-300 block mb-2">
-                Padrão Geométrico do Pavilhão (Traçado dos Raios e Faixas):
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1">
-                {FLAG_PATTERNS.map((pt) => {
-                  const isSelected = flagPattern === pt.id;
-                  return (
-                    <button
-                      key={pt.id}
-                      type="button"
-                      onClick={() => setFlagPattern(pt.id)}
-                      className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between ${
-                        isSelected
-                          ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/40 text-white'
-                          : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+            {/* Alternância entre Traçado Geométrico e Envio de Imagem do Pavilhão (Escolas Adultas) */}
+            {creationCategory === 'adulta' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setPavilhaoMode('geometric')}
+                  className={`px-3.5 py-2.5 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-2 border ${
+                    pavilhaoMode === 'geometric'
+                      ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20'
+                      : 'bg-transparent text-slate-400 border-transparent hover:text-white hover:bg-slate-900'
+                  }`}
+                >
+                  <Flag className="w-4 h-4 shrink-0" />
+                  <span>Criar Traçado Geométrico</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPavilhaoMode('upload')}
+                  className={`px-3.5 py-2.5 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-2 border ${
+                    pavilhaoMode === 'upload'
+                      ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20'
+                      : 'bg-transparent text-slate-300 border-transparent hover:text-white hover:bg-slate-900'
+                  }`}
+                >
+                  <Scissors className="w-4 h-4 shrink-0" />
+                  <span>Enviar Imagem do Pavilhão</span>
+                  {pavilhaoEmbroideredPreview && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${
+                        pavilhaoMode === 'upload'
+                          ? 'bg-slate-950/20 text-slate-950'
+                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm shrink-0">{pt.iconName}</span>
-                        <strong className="text-xs font-bold truncate">{pt.label}</strong>
+                      Pronto
+                    </span>
+                  )}
+                </button>
+              </div>
+            )}
+
+            {creationCategory === 'adulta' && pavilhaoMode === 'upload' ? (
+              <div className="space-y-4">
+                <input
+                  ref={pavilhaoFileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePavilhaoFileChange}
+                  className="hidden"
+                />
+
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2.5 text-xs text-amber-100 leading-relaxed">
+                  <Scissors className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    Envie a imagem da bandeira/pavilhão da sua escola e o jogo{' '}
+                    <strong className="text-amber-300">recria automaticamente no mesmo padrão bordado artesanal</strong>{' '}
+                    usado nas demais escolas da competição (com franjas douradas, relevo de pontos e ondulação de tecido).
+                  </div>
+                </div>
+
+                {pavilhaoError && (
+                  <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                    <span>{pavilhaoError}</span>
+                  </div>
+                )}
+
+                {!pavilhaoSourceImage ? (
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDraggingPavilhao(true);
+                    }}
+                    onDragLeave={() => setIsDraggingPavilhao(false)}
+                    onDrop={handlePavilhaoDrop}
+                    onClick={() => pavilhaoFileInputRef.current?.click()}
+                    className={`rounded-2xl border-2 border-dashed p-7 sm:p-10 text-center transition cursor-pointer flex flex-col items-center justify-center gap-3 ${
+                      isDraggingPavilhao
+                        ? 'border-amber-400 bg-amber-500/10'
+                        : 'border-slate-700 bg-slate-950/70 hover:border-amber-400/70 hover:bg-slate-950'
+                    }`}
+                  >
+                    <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                      <Upload className="w-7 h-7" />
+                    </div>
+                    <div className="space-y-1 max-w-md">
+                      <div className="text-sm font-black text-white">
+                        Arraste a imagem do pavilhão da sua escola aqui
                       </div>
-                      <span className="text-[10px] text-slate-400 line-clamp-2 leading-tight">
-                        {pt.description}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Moldura do Brasão Central */}
-            <div className="pt-2 border-t border-slate-800">
-              <label className="text-xs font-bold text-slate-300 block mb-2">
-                Moldura do Brasão Central:
-              </label>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                {EMBLEM_OPTIONS.map((emb) => {
-                  const isSelected = flagEmblemStyle === emb.id;
-                  return (
-                    <button
-                      key={emb.id}
-                      type="button"
-                      onClick={() => setFlagEmblemStyle(emb.id)}
-                      className={`p-2 rounded-xl border text-center transition cursor-pointer ${
-                        isSelected
-                          ? 'bg-amber-500/20 border-amber-400 ring-1 ring-amber-400 text-white font-bold'
-                          : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 text-xs'
+                      <p className="text-xs text-slate-400">
+                        Clique para selecionar do computador/celular ou cole diretamente com{' '}
+                        <strong className="text-slate-200">Ctrl+V</strong>. O ateliê recria no padrão oficial 3:2 do jogo.
+                      </p>
+                    </div>
+                    <span className="px-4 py-2 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 text-xs font-bold inline-flex items-center gap-2">
+                      <ImageIcon className="w-4 h-4" />
+                      Selecionar Imagem (PNG, JPG, WebP, SVG)
+                    </span>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {/* Comparativo: Versão Recriada no Padrão do Jogo + Original */}
+                    <div
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDraggingPavilhao(true);
+                      }}
+                      onDragLeave={() => setIsDraggingPavilhao(false)}
+                      onDrop={handlePavilhaoDrop}
+                      className={`grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start rounded-2xl transition ${
+                        isDraggingPavilhao ? 'ring-2 ring-amber-400 p-2 bg-amber-500/10' : ''
                       }`}
                     >
-                      <div className="text-lg mb-0.5">{emb.icon}</div>
-                      <span className="text-[10px] block truncate">{emb.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                      <div className="md:col-span-8 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                            Recriado no Padrão do Jogo
+                          </span>
+                          {isCraftingPavilhao && (
+                            <span className="text-[11px] text-amber-300 flex items-center gap-1 font-semibold">
+                              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                              Bordando...
+                            </span>
+                          )}
+                        </div>
+                        <div className="relative aspect-[3/2] w-full rounded-xl overflow-hidden border-2 border-amber-400/60 bg-slate-950 shadow-xl">
+                          {pavilhaoEmbroideredPreview ? (
+                            <img
+                              src={pavilhaoEmbroideredPreview}
+                              alt="Pavilhão recriado no padrão bordado do jogo"
+                              referrerPolicy="no-referrer"
+                              className={`w-full h-full object-contain transition-opacity duration-200 ${
+                                isCraftingPavilhao ? 'opacity-60' : 'opacity-100'
+                              }`}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs gap-2">
+                              <RefreshCw className="w-4 h-4 animate-spin text-amber-400" />
+                              <span>Recriando pavilhão no padrão...</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
 
-            {/* Intensidade do Traçado */}
-            <div className="pt-2 border-t border-slate-800">
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-slate-300">
-                  Intensidade do Traçado:
-                </label>
-                <span className="text-xs font-mono text-amber-400 font-bold">
-                  {Math.round(patternOpacity * 100)}%
-                </span>
+                      <div className="md:col-span-4 space-y-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                          <Eye className="w-3.5 h-3.5" />
+                          Original Enviada
+                        </span>
+                        <div className="aspect-[3/2] w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+                          <img
+                            src={pavilhaoOriginalPreview || pavilhaoSourceImage}
+                            alt="Imagem original enviada do pavilhão"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+
+                        {/* Exibição ativa no jogo */}
+                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+                          <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                            Exibir no Jogo
+                          </span>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setPavilhaoActiveView('embroidered')}
+                              className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                                pavilhaoActiveView === 'embroidered'
+                                  ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                              }`}
+                            >
+                              Bordado
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setPavilhaoActiveView('original')}
+                              className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                                pavilhaoActiveView === 'original'
+                                  ? 'bg-blue-500/20 border-blue-400 text-blue-200'
+                                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                              }`}
+                            >
+                              Original
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => pavilhaoFileInputRef.current?.click()}
+                            className="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
+                          >
+                            <Upload className="w-3.5 h-3.5 text-amber-400" />
+                            <span>Trocar</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleRemoveUploadedPavilhao}
+                            className="py-1.5 px-2.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-[11px] font-bold text-rose-300 flex items-center justify-center gap-1 transition cursor-pointer"
+                            title="Remover imagem enviada"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Remover</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Seletor de Técnica de Bordado / Artesanato */}
+                    <div className="space-y-2 pt-2 border-t border-slate-800">
+                      <span className="text-xs font-bold text-slate-300 block">
+                        Técnica de Bordado & Artesanato:
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {PAVILHAO_CRAFT_STYLES.map((st) => {
+                          const active = pavilhaoCraftStyle === st.id;
+                          return (
+                            <button
+                              key={st.id}
+                              type="button"
+                              onClick={() => setPavilhaoCraftStyle(st.id)}
+                              className={`p-2.5 rounded-xl border text-left transition cursor-pointer space-y-0.5 ${
+                                active
+                                  ? 'bg-amber-500/15 border-amber-400 ring-1 ring-amber-400/40'
+                                  : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="text-xs font-black text-white">{st.name}</span>
+                                {active && <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
+                              </div>
+                              <span className="text-[10px] font-bold text-amber-300 block">
+                                {st.badge}
+                              </span>
+                              <p className="text-[10px] text-slate-400 leading-snug line-clamp-2">
+                                {st.description}
+                              </p>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Ajustes Finos do Ateliê */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                      <div className="space-y-1.5">
+                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                          Enquadramento (3:2)
+                        </span>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setPavilhaoFitMode('contain')}
+                            className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                              pavilhaoFitMode === 'contain'
+                                ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                : 'bg-slate-900 text-slate-300 border-slate-700'
+                            }`}
+                          >
+                            Inteira
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPavilhaoFitMode('cover')}
+                            className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                              pavilhaoFitMode === 'cover'
+                                ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                : 'bg-slate-900 text-slate-300 border-slate-700'
+                            }`}
+                          >
+                            Preencher
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                          Relevo do Ponto
+                        </span>
+                        <div className="grid grid-cols-3 gap-1">
+                          {[
+                            { val: 1, label: 'Sutil' },
+                            { val: 2, label: 'Clássico' },
+                            { val: 3, label: 'Alto' }
+                          ].map((lvl) => (
+                            <button
+                              key={lvl.val}
+                              type="button"
+                              onClick={() => setPavilhaoIntensity(lvl.val)}
+                              className={`py-1.5 px-1.5 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                                pavilhaoIntensity === lvl.val
+                                  ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                  : 'bg-slate-900 text-slate-300 border-slate-700'
+                              }`}
+                            >
+                              {lvl.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                          Acabamentos
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setPavilhaoGoldFringe((v) => !v)}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                              pavilhaoGoldFringe
+                                ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                                : 'bg-slate-900 border-slate-700 text-slate-400'
+                            }`}
+                          >
+                            Franjas
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPavilhaoClothWave((v) => !v)}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                              pavilhaoClothWave
+                                ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                                : 'bg-slate-900 border-slate-700 text-slate-400'
+                            }`}
+                          >
+                            Ondas
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPavilhaoGoldOutline((v) => !v)}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                              pavilhaoGoldOutline
+                                ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                                : 'bg-slate-900 border-slate-700 text-slate-400'
+                            }`}
+                          >
+                            Fio Ouro
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-              <input
-                type="range"
-                min={0.2}
-                max={1.0}
-                step={0.05}
-                value={patternOpacity}
-                onChange={(e) => setPatternOpacity(parseFloat(e.target.value))}
-                className="w-full accent-amber-500 cursor-pointer"
-              />
-            </div>
+            ) : (
+              <>
+                {creationCategory === 'adulta' && pavilhaoEmbroideredPreview && (
+                  <div className="p-3 rounded-xl bg-slate-950/80 border border-amber-500/30 flex items-center justify-between gap-2 text-xs text-slate-300">
+                    <span>
+                      Você tem uma imagem de pavilhão carregada. Para usá-la na fundação, mantenha a aba{' '}
+                      <strong className="text-amber-300">Enviar Imagem do Pavilhão</strong> selecionada.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPavilhaoMode('upload')}
+                      className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-bold text-[11px] shrink-0 cursor-pointer hover:bg-amber-500/30 transition"
+                    >
+                      Usar Imagem
+                    </button>
+                  </div>
+                )}
+
+                {/* Traçados Geométricos */}
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-2">
+                    Padrão Geométrico do Pavilhão (Traçado dos Raios e Faixas):
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1">
+                    {FLAG_PATTERNS.map((pt) => {
+                      const isSelected = flagPattern === pt.id;
+                      return (
+                        <button
+                          key={pt.id}
+                          type="button"
+                          onClick={() => setFlagPattern(pt.id)}
+                          className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between ${
+                            isSelected
+                              ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/40 text-white'
+                              : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <span className="text-sm shrink-0">{pt.iconName}</span>
+                            <strong className="text-xs font-bold truncate">{pt.label}</strong>
+                          </div>
+                          <span className="text-[10px] text-slate-400 line-clamp-2 leading-tight">
+                            {pt.description}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Moldura do Brasão Central */}
+                <div className="pt-2 border-t border-slate-800">
+                  <label className="text-xs font-bold text-slate-300 block mb-2">
+                    Moldura do Brasão Central:
+                  </label>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    {EMBLEM_OPTIONS.map((emb) => {
+                      const isSelected = flagEmblemStyle === emb.id;
+                      return (
+                        <button
+                          key={emb.id}
+                          type="button"
+                          onClick={() => setFlagEmblemStyle(emb.id)}
+                          className={`p-2 rounded-xl border text-center transition cursor-pointer ${
+                            isSelected
+                              ? 'bg-amber-500/20 border-amber-400 ring-1 ring-amber-400 text-white font-bold'
+                              : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 text-xs'
+                          }`}
+                        >
+                          <div className="text-lg mb-0.5">{emb.icon}</div>
+                          <span className="text-[10px] block truncate">{emb.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Intensidade do Traçado */}
+                <div className="pt-2 border-t border-slate-800">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-bold text-slate-300">
+                      Intensidade do Traçado:
+                    </label>
+                    <span className="text-xs font-mono text-amber-400 font-bold">
+                      {Math.round(patternOpacity * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.2}
+                    max={1.0}
+                    step={0.05}
+                    value={patternOpacity}
+                    onChange={(e) => setPatternOpacity(parseFloat(e.target.value))}
+                    className="w-full accent-amber-500 cursor-pointer"
+                  />
+                </div>
+              </>
+            )}
           </div>
 
           {/* Card 6: Símbolo Oficial do Brasão (Expandido e com Categorias) */}
@@ -1716,29 +2265,71 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
               </span>
             </div>
 
-            {/* Pavilhão Renderizado com Suporte a 14 Traçados e Molduras */}
+            {/* Pavilhão Renderizado (Imagem Recriada no Padrão do Jogo ou Traçado Geométrico) */}
             <div className="space-y-2">
-              <SchoolFlag
-                config={{
-                  primaryColor,
-                  secondaryColor,
-                  accentColor,
-                  pattern: flagPattern,
-                  emblemStyle: flagEmblemStyle,
-                  symbolEmoji: effectiveEmoji,
-                  symbolLabel: selectedSymbol.label,
-                  abbreviation: abbreviation || 'SAMBA',
-                  foundationYear,
-                  schoolName: name || 'Sua Escola',
-                  denomination,
-                  showBanner: true,
-                  patternOpacity
-                }}
-              />
-              <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
-                <span>Traçado: <strong>{FLAG_PATTERNS.find((p) => p.id === flagPattern)?.label}</strong></span>
-                <span>Moldura: <strong>{EMBLEM_OPTIONS.find((e) => e.id === flagEmblemStyle)?.label}</strong></span>
-              </div>
+              {activeCustomPavilhaoPreview ? (
+                <>
+                  <div className="relative aspect-[3/2] w-full rounded-2xl overflow-hidden border-2 border-amber-400/60 bg-slate-950 shadow-2xl shadow-amber-500/15">
+                    <img
+                      src={activeCustomPavilhaoPreview}
+                      alt={`Pavilhão de ${name || 'Sua Escola'}`}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-contain block transition-opacity duration-200 ${
+                        isCraftingPavilhao ? 'opacity-60' : 'opacity-100'
+                      }`}
+                    />
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-black uppercase tracking-wider text-amber-300 border border-amber-400/40 backdrop-blur-sm">
+                      {pavilhaoActiveView === 'original' ? 'Original' : 'Bordado • Padrão do Jogo'}
+                    </span>
+                    {isCraftingPavilhao && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[1px]">
+                        <span className="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                          Recriando pavilhão...
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                    <span>
+                      Acabamento:{' '}
+                      <strong className="text-amber-300">
+                        {PAVILHAO_CRAFT_STYLES.find((s) => s.id === pavilhaoCraftStyle)?.name}
+                      </strong>
+                    </span>
+                    <span>
+                      Exibição:{' '}
+                      <strong className="text-white">
+                        {pavilhaoActiveView === 'original' ? 'Original' : 'Bordado'}
+                      </strong>
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <SchoolFlag
+                    config={{
+                      primaryColor,
+                      secondaryColor,
+                      accentColor,
+                      pattern: flagPattern,
+                      emblemStyle: flagEmblemStyle,
+                      symbolEmoji: effectiveEmoji,
+                      symbolLabel: selectedSymbol.label,
+                      abbreviation: abbreviation || 'SAMBA',
+                      foundationYear,
+                      schoolName: name || 'Sua Escola',
+                      denomination,
+                      showBanner: true,
+                      patternOpacity
+                    }}
+                  />
+                  <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                    <span>Traçado: <strong>{FLAG_PATTERNS.find((p) => p.id === flagPattern)?.label}</strong></span>
+                    <span>Moldura: <strong>{EMBLEM_OPTIONS.find((e) => e.id === flagEmblemStyle)?.label}</strong></span>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Informações Resumidas do Perfil */}
@@ -1802,15 +2393,25 @@ export const SchoolCreationEditor: React.FC<SchoolCreationEditorProps> = ({
             <div className="space-y-3 pt-2">
               <button
                 type="submit"
-                className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm sm:text-base transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+                disabled={isCraftingPavilhao}
+                className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 disabled:opacity-60 disabled:cursor-wait text-slate-950 font-black text-sm sm:text-base transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
               >
-                <Sparkles className="w-5 h-5 text-slate-950" />
-                <span>
-                  {creationCategory === 'mirim'
-                    ? `Oficializar Escola Mirim na LIESA (${currentYear})`
-                    : `Fundar Escola e Iniciar Carnaval ${currentYear}`}
-                </span>
-                <ChevronRight className="w-5 h-5 text-slate-950" />
+                {isCraftingPavilhao ? (
+                  <>
+                    <RefreshCw className="w-5 h-5 text-slate-950 animate-spin" />
+                    <span>Recriando Pavilhão no Padrão...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-5 h-5 text-slate-950" />
+                    <span>
+                      {creationCategory === 'mirim'
+                        ? `Oficializar Escola Mirim na LIESA (${currentYear})`
+                        : `Fundar Escola e Iniciar Carnaval ${currentYear}`}
+                    </span>
+                    <ChevronRight className="w-5 h-5 text-slate-950" />
+                  </>
+                )}
               </button>
 
               {onCancel && (

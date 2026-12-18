@@ -35,6 +35,7 @@ interface PavilhaoAtelieModalProps {
   initialSchoolId?: string | null;
   onSaveSchoolPavilhao: (record: StoredPavilhaoRecord) => Promise<void> | void;
   onRemoveSchoolPavilhao: (schoolId: string) => Promise<void> | void;
+  embedded?: boolean;
 }
 
 type DivisionFilter = 'todas' | DivisionId | 'inativas' | 'com_pavilhao';
@@ -56,8 +57,10 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
   schools,
   initialSchoolId,
   onSaveSchoolPavilhao,
-  onRemoveSchoolPavilhao
+  onRemoveSchoolPavilhao,
+  embedded = false
 }) => {
+  const isActive = embedded || isOpen;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>('');
@@ -84,7 +87,7 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
 
   // Selecionar escola inicial ao abrir
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isActive) return;
     setErrorMsg(null);
     setSavedFeedback(null);
     setConfirmRemove(false);
@@ -93,7 +96,7 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
     } else if (!selectedSchoolId && schools.length > 0) {
       setSelectedSchoolId(schools[0].id);
     }
-  }, [isOpen, initialSchoolId, schools]);
+  }, [isActive, initialSchoolId, schools]);
 
   const selectedSchool = useMemo(
     () => schools.find((s) => s.id === selectedSchoolId) || schools[0] || null,
@@ -102,7 +105,7 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
 
   // Carregar pavilhão existente ao trocar de escola
   useEffect(() => {
-    if (!isOpen || !selectedSchool) return;
+    if (!isActive || !selectedSchool) return;
     setErrorMsg(null);
     setSavedFeedback(null);
     setConfirmRemove(false);
@@ -233,7 +236,7 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
 
   // Suporte a colar imagem da área de transferência (Ctrl+V / Cmd+V)
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isActive) return;
     const handlePaste = (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
       if (!items) return;
@@ -250,7 +253,7 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
     };
     window.addEventListener('paste', handlePaste);
     return () => window.removeEventListener('paste', handlePaste);
-  }, [isOpen, handleIncomingFile]);
+  }, [isActive, handleIncomingFile]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -344,49 +347,65 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
       });
   }, [schools, searchTerm, divisionFilter]);
 
-  if (!isOpen || !selectedSchool) return null;
+  if (!isActive || !selectedSchool) return null;
 
   const hasExistingSaved = Boolean(
     selectedSchool.customPavilhaoEmbroidered || selectedSchool.customPavilhaoOriginal
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-6xl bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+    <div
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn'
+      }
+    >
+      <div
+        className={
+          embedded
+            ? 'relative w-full bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col min-h-[72vh]'
+            : 'relative w-full max-w-6xl bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]'
+        }
+      >
         {/* Header */}
         <div
           className="px-4 sm:px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0"
           style={{
-            background: `linear-gradient(135deg, ${selectedSchool.colors.primary || '#b45309'}38 0%, rgba(15,23,42,0.97) 75%)`
+            background: `linear-gradient(135deg, ${selectedSchool.colors.primary || '#b45309'}30 0%, rgba(15,23,42,0.97) 75%)`
           }}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0">
               <Scissors className="w-5 h-5 text-amber-300" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-base sm:text-xl font-black text-white tracking-tight truncate">
-                  Ateliê de Pavilhões Bordados
-                </h2>
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              <div className="flex items-center gap-2 text-xs text-slate-400">
+                <span className="font-semibold text-amber-300">Ateliê Oficial</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">
                   {craftedCount} {craftedCount === 1 ? 'pavilhão salvo' : 'pavilhões salvos'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-300 hidden sm:block">
-                Envie a imagem da bandeira de qualquer escola e o ateliê cria automaticamente a versão estilo bordado e artesanato.
+              <h2 className="text-base sm:text-xl font-extrabold text-white tracking-tight truncate">
+                Ateliê de Pavilhões Bordados
+              </h2>
+              <p className="text-[11px] text-slate-400 hidden sm:block">
+                Envie a imagem da bandeira de qualquer escola para recriar automaticamente no padrão bordado e artesanal do jogo.
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer shrink-0"
-            title="Fechar Ateliê"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {!embedded && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer shrink-0"
+              title="Fechar Ateliê"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
         {/* Body: Sidebar de Escolas + Área de Bordado */}
@@ -897,13 +916,15 @@ export const PavilhaoAtelieModal: React.FC<PavilhaoAtelieModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold transition cursor-pointer"
-            >
-              Fechar
-            </button>
+            {!embedded && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold transition cursor-pointer"
+              >
+                Fechar
+              </button>
+            )}
             <button
               type="button"
               onClick={handleSave}

@@ -44,6 +44,7 @@ interface LiesaRankingModalProps {
   userSchool?: School | null;
   onSelectSchool?: (schoolId: string) => void;
   initialTab?: 'quinquennio' | 'historico';
+  embedded?: boolean;
 }
 
 export const LiesaRankingModal: React.FC<LiesaRankingModalProps> = ({
@@ -54,7 +55,8 @@ export const LiesaRankingModal: React.FC<LiesaRankingModalProps> = ({
   currentYear,
   userSchool,
   onSelectSchool,
-  initialTab = 'quinquennio'
+  initialTab = 'quinquennio',
+  embedded = false
 }) => {
   const [rankingMode, setRankingMode] = useState<'quinquennio' | 'historico'>(initialTab);
   const [searchQuery, setSearchQuery] = useState('');
@@ -109,7 +111,7 @@ export const LiesaRankingModal: React.FC<LiesaRankingModalProps> = ({
     return base;
   }, [historicalLiesaData, searchQuery, sortHistoricoBy]);
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   const toggleExpand = (schoolId: string) => {
     setExpandedSchoolId((prev) => (prev === schoolId ? null : schoolId));
@@ -159,24 +161,33 @@ export const LiesaRankingModal: React.FC<LiesaRankingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative">
+    <div
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn'
+      }
+    >
+      <div
+        className={
+          embedded
+            ? 'bg-slate-900/90 border border-slate-800 rounded-2xl w-full flex flex-col shadow-xl overflow-hidden relative'
+            : 'bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative'
+        }
+      >
         {/* Top Header */}
         <div className="p-5 sm:p-6 border-b border-slate-800 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-500/50 flex items-center justify-center text-amber-400 shrink-0 shadow-lg shadow-amber-500/10">
-              <Crown className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+              <Crown className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                  LIESA OFICIAL
-                </span>
-                <span className="text-xs text-slate-400">
-                  Liga Independente das Escolas de Samba do Rio de Janeiro
-                </span>
+              <div className="flex items-center gap-2 text-xs text-slate-400">
+                <span className="font-semibold text-amber-400">LIESA Oficial</span>
+                <span aria-hidden="true">·</span>
+                <span>Liga Independente das Escolas de Samba do Rio de Janeiro</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-0.5 flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-0.5 flex items-center gap-2">
                 Ranking da LIESA
               </h2>
             </div>
@@ -191,13 +202,15 @@ export const LiesaRankingModal: React.FC<LiesaRankingModalProps> = ({
               <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
               <span>Regulamento</span>
             </button>
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
-              title="Fechar"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            {!embedded && (
+              <button
+                onClick={onClose}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
+                title="Fechar"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
           </div>
         </div>
 

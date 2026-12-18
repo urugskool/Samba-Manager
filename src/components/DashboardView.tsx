@@ -107,44 +107,37 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm ${
-                  school.division === 'especial'
-                    ? 'bg-amber-400 text-slate-950 ring-2 ring-amber-300'
-                    : school.division === 'ouro'
-                    ? 'bg-blue-500 text-white ring-2 ring-blue-400'
-                    : school.division === 'prata'
-                    ? 'bg-slate-300 text-slate-950 ring-2 ring-slate-200'
-                    : school.division === 'bronze'
-                    ? 'bg-amber-700 text-amber-100 ring-2 ring-amber-500'
-                    : 'bg-emerald-600 text-white ring-2 ring-emerald-400'
-                }`}
-              >
+          <div className="space-y-3">
+            {/* Clean Unboxed Metadata Line */}
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-200/90">
+              <span className="font-bold uppercase tracking-wider text-amber-300">
                 {school.division === 'especial'
-                  ? '🌟 Grupo Especial'
+                  ? 'Grupo Especial'
                   : school.division === 'ouro'
-                  ? '✨ Série Ouro'
+                  ? 'Série Ouro'
                   : school.division === 'prata'
-                  ? '🥈 Série Prata'
+                  ? 'Série Prata'
                   : school.division === 'bronze'
-                  ? '🥉 Série Bronze'
-                  : '🟢 Grupo de Avaliação'}
+                  ? 'Série Bronze'
+                  : 'Grupo de Avaliação'}
               </span>
-              <span className="text-xs text-slate-300 bg-slate-900/60 px-2.5 py-0.5 rounded-full border border-slate-700">
-                Fundada em {school.foundationYear} • {school.neighborhood} {school.cityState ? `(${school.cityState})` : ''}
+              <span className="text-white/35">·</span>
+              <span className="tabular-nums">
+                Fundada em {school.foundationYear} · {school.neighborhood}
+                {school.cityState ? ` (${school.cityState})` : ''}
               </span>
-              <span className="text-xs font-bold text-amber-300 bg-amber-950/70 px-2.5 py-0.5 rounded-full border border-amber-500/40">
-                {getSchoolDenomination(school)} • {getSchoolCorporateName(school)}
+              <span className="text-white/35 hidden sm:inline">·</span>
+              <span className="text-slate-300 hidden sm:inline">
+                {getSchoolDenomination(school)} · {getSchoolCorporateName(school)}
               </span>
+              <span className="text-white/35">·</span>
               <button
                 type="button"
                 onClick={() => onNavigateTab('financas')}
-                className="text-xs font-bold text-emerald-300 bg-emerald-950/70 hover:bg-emerald-900/80 px-2.5 py-0.5 rounded-full border border-emerald-500/40 cursor-pointer transition flex items-center gap-1"
+                className="font-semibold text-emerald-300 hover:text-emerald-200 underline-offset-4 hover:underline cursor-pointer transition tabular-nums"
                 title="Clique para gerenciar e reformar a quadra na Tesouraria"
               >
-                <span>🏛️ {school.quadraName || 'Quadra Social'} (Nível {school.quadraLevel || 1})</span>
+                {school.quadraName || 'Quadra Social'} (Nível {school.quadraLevel || 1})
               </button>
             </div>
 
@@ -159,18 +152,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 />
               )}
               <div className="space-y-1">
-                <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
-                  <span>{cleanSchoolName(school)}</span>
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  {cleanSchoolName(school)}
                 </h1>
 
-                <p className="text-sm font-semibold text-amber-200/90 italic flex items-center gap-2 flex-wrap">
-                  <span>"{school.nickname}"</span> •{' '}
+                <p className="text-sm font-medium text-amber-200/90 flex items-center gap-2 flex-wrap">
+                  <span className="italic">"{school.nickname}"</span>
+                  <span className="text-white/30">·</span>
                   <span className="inline-flex items-center gap-1.5">
                     {school.customSymbolPhoto && (
                       <img
                         src={school.customSymbolPhoto}
                         alt={school.symbol}
-                        className="w-5 h-5 rounded-full object-cover border border-amber-400/80 shadow-sm"
+                        className="w-5 h-5 rounded-full object-cover border border-amber-400/70"
                         title="Foto oficial registrada via câmera"
                       />
                     )}
@@ -182,57 +176,52 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenPavilhaoAtelie}
-                    className="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/45 hover:bg-black/65 text-amber-300 border border-amber-400/40 text-[11px] font-bold transition cursor-pointer"
+                    className="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/40 hover:bg-black/60 text-amber-300 border border-white/15 text-[11px] font-semibold transition cursor-pointer"
                   >
                     <Scissors className="w-3.5 h-3.5 text-amber-400" />
                     <span>
                       {getActiveSchoolPavilhaoImage(school)
                         ? 'Editar Pavilhão Bordado'
-                        : 'Enviar & Bordar Pavilhão da Escola'}
+                        : 'Enviar & Bordar Pavilhão'}
                     </span>
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-200">
-              <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                <Trophy className="w-4 h-4 text-amber-400 flex-shrink-0" />
+            {/* Clean Trophy Summary Row */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-slate-200 tabular-nums">
+              <span className="inline-flex items-center gap-1.5">
+                <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span>
-                  <strong>{stats.totalEspecialTitles}</strong> Título{stats.totalEspecialTitles === 1 ? '' : 's'} ({stats.totalEspecialVices} Vices) Especial
+                  <strong className="text-white">{stats.totalEspecialTitles}</strong> Especial ({stats.totalEspecialVices} vices)
                 </span>
-              </div>
-              <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                <Award className="w-4 h-4 text-blue-400 flex-shrink-0" />
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span>
-                  <strong>{stats.totalOuroTitles}</strong> Título{stats.totalOuroTitles === 1 ? '' : 's'} ({stats.totalOuroVices} Vices) Ouro
+                  <strong className="text-white">{stats.totalOuroTitles}</strong> Ouro ({stats.totalOuroVices} vices)
                 </span>
-              </div>
+              </span>
               {stats.totalPrataTitles > 0 && (
-                <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Award className="w-4 h-4 text-slate-300 flex-shrink-0" />
-                  <span>
-                    <strong>{stats.totalPrataTitles}</strong> Título{stats.totalPrataTitles === 1 ? '' : 's'} ({stats.totalPrataVices} Vices) Prata
-                  </span>
-                </div>
+                <span>
+                  <strong className="text-white">{stats.totalPrataTitles}</strong> Prata
+                </span>
               )}
               {stats.totalBronzeTitles > 0 && (
-                <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Award className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                  <span>
-                    <strong>{stats.totalBronzeTitles}</strong> Título{stats.totalBronzeTitles === 1 ? '' : 's'} ({stats.totalBronzeVices} Vices) Bronze
-                  </span>
-                </div>
+                <span>
+                  <strong className="text-white">{stats.totalBronzeTitles}</strong> Bronze
+                </span>
               )}
-              <div className="flex items-center gap-1.5 bg-amber-500/15 px-3 py-1.5 rounded-lg border border-amber-500/30 text-amber-300 font-bold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Total: {stats.grandTotalTitles} Título{stats.grandTotalTitles === 1 ? '' : 's'} • {stats.grandTotalConquests} Conquistas</span>
-              </div>
+              <span className="text-amber-300 font-semibold">
+                Total: {stats.grandTotalTitles} título{stats.grandTotalTitles === 1 ? '' : 's'} · {stats.grandTotalConquests} conquistas
+              </span>
               <button
+                type="button"
                 onClick={() => onNavigateTab('glorias')}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold transition text-xs"
+                className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-semibold underline-offset-4 hover:underline transition cursor-pointer"
               >
-                <span>Sala de Glórias & Conquistas</span>
+                <span>Sala de Glórias</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -265,13 +254,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {currentMonthIdx >= 4 ? (
                   <button
                     onClick={() => onNavigateTab('sorteio')}
-                    className={`px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl font-black text-xs sm:text-sm transition shadow flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`px-4 sm:px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer ${
                       !isSorteioCompleted
-                        ? 'bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 text-slate-950 shadow-lg shadow-amber-500/30 ring-2 ring-amber-400 animate-pulse'
+                        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
                         : 'bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-slate-700'
                     }`}
                   >
-                    <Dices className="w-4 h-4 text-slate-950 sm:text-inherit" />
+                    <Dices className="w-4 h-4 shrink-0" />
                     <span>{!isSorteioCompleted ? 'Definir Ordem de Desfile (Pendente)' : 'Ordem de Desfile'}</span>
                   </button>
                 ) : (
@@ -316,13 +305,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <>
                 <button
                   onClick={() => onNavigateTab('sorteio')}
-                  className={`px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl font-black text-xs sm:text-sm transition shadow flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`px-4 sm:px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer ${
                     !isSorteioCompleted
-                      ? 'bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 text-slate-950 shadow-lg shadow-amber-500/30 ring-2 ring-amber-400 animate-pulse'
+                      ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
                       : 'bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-slate-700'
                   }`}
                 >
-                  <Dices className="w-4 h-4 text-slate-950 sm:text-inherit" />
+                  <Dices className="w-4 h-4 shrink-0" />
                   <span>{!isSorteioCompleted ? 'Definir Ordem de Desfile (Pendente)' : 'Ordem de Desfile'}</span>
                 </button>
 
@@ -334,11 +323,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       onNavigateTab('desfile');
                     }
                   }}
-                  className={`px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-black text-xs sm:text-sm transition shadow-lg flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`px-4 sm:px-6 py-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer ${
                     !isSorteioCompleted
                       ? 'bg-slate-950/80 hover:bg-slate-900 text-slate-500 border border-slate-800'
                       : !allParadesCompleted
-                      ? 'bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 hover:from-amber-300 hover:to-amber-500 shadow-amber-500/25 ring-2 ring-amber-400/40 animate-pulse'
+                      ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
                       : 'bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-500/40'
                   }`}
                 >
@@ -396,50 +385,47 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* Ciclo Completo da Temporada (Passagem do Tempo de Março a Fevereiro) */}
-      <div className="bg-slate-900/95 border-2 border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-amber-400" />
-              <h3 className="text-base sm:text-lg font-black text-white">
-                Ciclo Completo da Temporada • Carnaval {currentYear}
+              <Calendar className="w-4 h-4 text-amber-400" />
+              <h3 className="text-base sm:text-lg font-bold text-white">
+                Ciclo da Temporada · Carnaval {currentYear}
               </h3>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Simulação cronológica oficial mês a mês: da avaliação pós-carnaval até a apoteose das Campeãs.
+              Cronograma mensal oficial da avaliação pós-carnaval até o Desfile das Campeãs.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              Mês Atual: <strong>{currentPeriod.name}</strong> ({currentMonthIdx + 1} de 12)
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-xs font-medium text-slate-300 tabular-nums">
+              Mês atual: <strong className="text-amber-300">{currentPeriod.name}</strong> ({currentMonthIdx + 1}/12)
             </span>
 
             {onOpenSeasonCycleModal && (
               <button
                 onClick={onOpenSeasonCycleModal}
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer"
               >
-                <Clock className="w-3.5 h-3.5" />
-                <span>Ver Calendário Completo</span>
+                <Clock className="w-3.5 h-3.5 text-amber-400" />
+                <span>Calendário Completo</span>
               </button>
             )}
           </div>
         </div>
 
         {/* Current Active Period Card */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-950 to-slate-950 border border-amber-500/40 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
-          <div className="space-y-1.5 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">
-                Atividade em Andamento • {currentPeriod.name}
-              </span>
-              <span className="text-xs text-slate-400 font-mono">
-                {currentPeriod.phaseCategory.toUpperCase()}
-              </span>
+        <div className="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
+              <span className="text-amber-400">Em andamento · {currentPeriod.name}</span>
+              <span className="text-slate-600">·</span>
+              <span className="text-slate-400">{currentPeriod.phaseCategory}</span>
             </div>
 
-            <h4 className="text-lg sm:text-xl font-black text-white">
+            <h4 className="text-lg font-bold text-white">
               {currentPeriod.activityTitle}
             </h4>
 
@@ -448,10 +434,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
             <button
               onClick={() => onNavigateTab(currentPeriod.focusTab)}
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>Acessar {currentPeriod.name === 'fevereiro' ? 'Desfiles' : 'Atividade'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -460,17 +446,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {onAdvanceMonth && nextPeriod && (
               <button
                 onClick={() => onAdvanceMonth()}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-lg transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Zap className="w-3.5 h-3.5 fill-slate-950" />
-                <span>Simular & Avançar p/ {nextPeriod.name}</span>
+                <span>Avançar para {nextPeriod.name}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
         </div>
 
-        {/* 12 Months Horizontal Scroll / Grid */}
+        {/* 12 Months Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 pt-1">
           {SEASON_PERIODS.map((period, idx) => {
             const isCompleted = idx < currentMonthIdx;
@@ -482,17 +468,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => {
                   if (onOpenSeasonCycleModal) onOpenSeasonCycleModal();
                 }}
-                className={`p-3 rounded-2xl border transition text-left cursor-pointer flex flex-col justify-between min-h-[90px] ${
+                className={`p-3 rounded-xl border transition text-left cursor-pointer flex flex-col justify-between min-h-[84px] ${
                   isCurrent
-                    ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/40 shadow-lg shadow-amber-500/10'
+                    ? 'bg-amber-500/15 border-amber-400/70'
                     : isCompleted
-                    ? 'bg-slate-950/70 border-emerald-500/30 hover:border-emerald-500/60'
-                    : 'bg-slate-950/40 border-slate-800 hover:border-slate-700 opacity-60'
+                    ? 'bg-slate-950/70 border-emerald-500/25 hover:border-emerald-500/50'
+                    : 'bg-slate-950/40 border-slate-800/80 hover:border-slate-700 opacity-70'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px]">
                   <span
-                    className={`font-black uppercase ${
+                    className={`font-bold uppercase tracking-wide ${
                       isCurrent
                         ? 'text-amber-300'
                         : isCompleted
@@ -505,23 +491,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   {isCompleted ? (
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   ) : isCurrent ? (
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
                   ) : (
                     <Lock className="w-3 h-3 text-slate-600 shrink-0" />
                   )}
                 </div>
 
-                <div className="text-[11px] font-bold text-white line-clamp-2 my-1 leading-snug">
+                <div className="text-[11px] font-semibold text-white line-clamp-2 my-1 leading-snug">
                   {period.activityTitle}
                 </div>
 
-                <div className="text-[9px] font-mono">
+                <div className="text-[10px] font-medium">
                   {isCompleted ? (
-                    <span className="text-emerald-400">✓ Concluído</span>
+                    <span className="text-emerald-400">Concluído</span>
                   ) : isCurrent ? (
-                    <span className="text-amber-300 font-bold">⚡ Atual</span>
+                    <span className="text-amber-300">Mês atual</span>
                   ) : (
-                    <span className="text-slate-500">⏳ Previsto</span>
+                    <span className="text-slate-500">Previsto</span>
                   )}
                 </div>
               </div>

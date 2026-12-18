@@ -65,6 +65,9 @@ import { TemporadaCycleModal } from './components/TemporadaCycleModal';
 import { LiesaRankingModal } from './components/LiesaRankingModal';
 import { NoticiasPortalModal } from './components/NoticiasPortalModal';
 import { HistoricoTransferenciasModal } from './components/HistoricoTransferenciasModal';
+import { CarnavaisPassadosModal } from './components/CarnavaisPassadosModal';
+import { GaleriaDosCampeoesModal } from './components/GaleriaDosCampeoesModal';
+import { CarnavalescosRankingModal } from './components/CarnavalescosRankingModal';
 import { NewsService } from './services/newsService';
 import { NewsArticle } from './types/news';
 import { TransferMarketService } from './services/transferMarketService';
@@ -628,11 +631,10 @@ export default function App() {
   });
 
   const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [gloriasSelectedSchoolId, setGloriasSelectedSchoolId] = useState<string | null>(null);
   const [voiceEnabled, setVoiceEnabled] = useState<boolean>(true);
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(true);
   const [isNewGameModalOpen, setIsNewGameModalOpen] = useState<boolean>(false);
-  const [isLiesaModalOpen, setIsLiesaModalOpen] = useState<boolean>(false);
-  const [isTransferHistoryModalOpen, setIsTransferHistoryModalOpen] = useState<boolean>(false);
   const [isSaveModalOpen, setIsSaveModalOpen] = useState<boolean>(false);
 
   // Parade Scores & Apuração persistent states
@@ -927,7 +929,6 @@ export default function App() {
   } | null>(null);
 
   // Sistema de Imprensa Carioca e Notícias (Folia News / Voz da Passarela)
-  const [isNewsModalOpen, setIsNewsModalOpen] = useState<boolean>(false);
   const [newsArticles, setNewsArticles] = useState<NewsArticle[]>(() => {
     return NewsService.loadNews(currentYear, schools);
   });
@@ -1001,10 +1002,22 @@ export default function App() {
     };
   }, []);
 
-  const handleOpenPavilhaoAtelie = useCallback((schoolId?: string | null) => {
-    setPavilhaoModalSchoolId(schoolId || userSchoolId || null);
-    setIsPavilhaoModalOpen(true);
-  }, [userSchoolId]);
+  const handleOpenPavilhaoAtelie = useCallback(
+    (schoolId?: string | null) => {
+      setPavilhaoModalSchoolId(schoolId || userSchoolId || null);
+      if (isGameStarted) {
+        setActiveTab('pavilhoes');
+      } else {
+        setIsPavilhaoModalOpen(true);
+      }
+    },
+    [userSchoolId, isGameStarted]
+  );
+
+  const handleOpenSchoolInGlorias = useCallback((schoolId: string) => {
+    setGloriasSelectedSchoolId(schoolId);
+    setActiveTab('glorias');
+  }, []);
 
   const handleSaveSchoolPavilhao = useCallback(
     async (record: StoredPavilhaoRecord) => {
@@ -1621,6 +1634,23 @@ export default function App() {
       const enrolledCustom = enrollSchoolInActiveSeason(customBase, currentYear, currentSeasonMonth, {
         keepExistingEnredoAsDraft: Boolean(customSchool.currentEnredo?.title)
       });
+
+      // Persiste o pavilhão personalizado/bordado da escola recém-criada no IndexedDB dedicado
+      if (enrolledCustom.customPavilhaoEmbroidered || enrolledCustom.customPavilhaoOriginal) {
+        const pavilhaoRecord: StoredPavilhaoRecord = {
+          schoolId: enrolledCustom.id,
+          originalDataUrl:
+            enrolledCustom.customPavilhaoOriginal || enrolledCustom.customPavilhaoEmbroidered!,
+          embroideredDataUrl:
+            enrolledCustom.customPavilhaoEmbroidered || enrolledCustom.customPavilhaoOriginal!,
+          style: enrolledCustom.customPavilhaoStyle || 'bordado_cetim',
+          activeView: enrolledCustom.customPavilhaoActiveView || 'embroidered',
+          updatedAt: enrolledCustom.customPavilhaoUpdatedAt || new Date().toLocaleDateString('pt-BR')
+        };
+        pavilhaoStorageService.savePavilhao(pavilhaoRecord).catch((err) => {
+          console.warn('[PavilhaoStorage] Falha ao persistir pavilhão da escola criada:', err);
+        });
+      }
 
       setSchools((prev) => {
         const switchedPrev = handleMidSeasonSchoolSwitch(prev, userSchoolId, enrolledCustom.id, currentYear, currentSeasonMonth);
@@ -2464,9 +2494,9 @@ export default function App() {
         currentMonth={currentSeasonMonth}
         onOpenSeasonCycleModal={() => setIsSeasonCycleModalOpen(true)}
         onBlockedTabClick={(reason) => showToast(reason, 'warning')}
-        onOpenLiesaRanking={() => setIsLiesaModalOpen(true)}
-        onOpenNewsPortal={() => setIsNewsModalOpen(true)}
-        onOpenTransferHistory={() => setIsTransferHistoryModalOpen(true)}
+        onOpenLiesaRanking={() => setActiveTab('ranking_liesa')}
+        onOpenNewsPortal={() => setActiveTab('imprensa')}
+        onOpenTransferHistory={() => setActiveTab('historico_transferencias')}
         onOpenSaveModal={() => setIsSaveModalOpen(true)}
         onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchoolId)}
       />
@@ -2490,7 +2520,7 @@ export default function App() {
             currentMonth={currentSeasonMonth}
             onOpenSeasonCycleModal={() => setIsSeasonCycleModalOpen(true)}
             onAdvanceMonth={handleAdvanceSeasonMonth}
-            onOpenNewsPortal={() => setIsNewsModalOpen(true)}
+            onOpenNewsPortal={() => setActiveTab('imprensa')}
             onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
             onAnnouncePlayerEnredo={handleAnnouncePlayerEnredo}
           />
@@ -2556,6 +2586,92 @@ export default function App() {
             userSchool={userSchool}
             currentYear={currentYear}
             history={history}
+            initialSchoolId={gloriasSelectedSchoolId}
+          />
+        )}
+
+        {activeTab === 'carnavais_passados' && (
+          <CarnavaisPassadosModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('glorias')}
+            schools={schools}
+            inGameHistory={history}
+            currentYear={currentYear}
+            userSchool={userSchool}
+            onSelectSchool={handleOpenSchoolInGlorias}
+          />
+        )}
+
+        {activeTab === 'ranking_liesa' && (
+          <LiesaRankingModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('glorias')}
+            schools={schools}
+            inGameHistory={history}
+            currentYear={currentYear}
+            userSchool={userSchool}
+            onSelectSchool={handleOpenSchoolInGlorias}
+          />
+        )}
+
+        {activeTab === 'galeria_campeas' && (
+          <GaleriaDosCampeoesModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('glorias')}
+            schools={schools}
+            history={history}
+            currentYear={currentYear}
+            initialDivision="especial"
+            onSelectSchool={handleOpenSchoolInGlorias}
+          />
+        )}
+
+        {activeTab === 'ranking_carnavalescos' && (
+          <CarnavalescosRankingModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('glorias')}
+            schools={schools}
+            inGameHistory={history}
+            currentYear={currentYear}
+            onSelectSchool={handleOpenSchoolInGlorias}
+          />
+        )}
+
+        {activeTab === 'imprensa' && (
+          <NoticiasPortalModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('dashboard')}
+            articles={newsArticles}
+            currentYear={currentYear}
+            onOpenSchoolProfile={handleOpenSchoolInGlorias}
+          />
+        )}
+
+        {activeTab === 'historico_transferencias' && (
+          <HistoricoTransferenciasModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab(userSchool ? 'equipe' : 'tabela')}
+            allSchools={schools}
+            inGameTransfers={TransferMarketService.getTransferHistory()}
+            currentYear={currentYear}
+          />
+        )}
+
+        {activeTab === 'pavilhoes' && (
+          <PavilhaoAtelieModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('tabela')}
+            schools={schools}
+            initialSchoolId={pavilhaoModalSchoolId || userSchoolId}
+            onSaveSchoolPavilhao={handleSaveSchoolPavilhao}
+            onRemoveSchoolPavilhao={handleRemoveSchoolPavilhao}
           />
         )}
 
@@ -2585,8 +2701,8 @@ export default function App() {
             onUpdateSchool={handleUpdateSchool}
             onUpdateAllSchools={setSchools}
             onShowMessage={showToast}
-            onOpenNewsPortal={() => setIsNewsModalOpen(true)}
-            onOpenTransferHistory={() => setIsTransferHistoryModalOpen(true)}
+            onOpenNewsPortal={() => setActiveTab('imprensa')}
+            onOpenTransferHistory={() => setActiveTab('historico_transferencias')}
             onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
             currentYear={currentYear}
             currentSeasonMonth={currentSeasonMonth}
@@ -2798,7 +2914,7 @@ export default function App() {
             userSchool={userSchool}
             history={history}
             onReactivateSchool={handleReactivateSchool}
-            onOpenLiesaRanking={() => setIsLiesaModalOpen(true)}
+            onOpenLiesaRanking={() => setActiveTab('ranking_liesa')}
             onOpenPavilhaoAtelie={handleOpenPavilhaoAtelie}
           />
         )}
@@ -2948,39 +3064,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Global Ranking Oficial da LIESA Modal */}
-      <LiesaRankingModal
-        isOpen={isLiesaModalOpen}
-        onClose={() => setIsLiesaModalOpen(false)}
-        schools={schools}
-        inGameHistory={history}
-        currentYear={currentYear}
-        userSchool={userSchool}
-        onSelectSchool={(schoolId) => {
-          setActiveTab('glorias');
-        }}
-      />
-
-      {/* Portal Oficial de Notícias Voz da Passarela / Folia News */}
-      <NoticiasPortalModal
-        isOpen={isNewsModalOpen}
-        onClose={() => setIsNewsModalOpen(false)}
-        articles={newsArticles}
-        currentYear={currentYear}
-        onOpenSchoolProfile={(schoolId) => {
-          setActiveTab('glorias');
-        }}
-      />
-
-      {/* Central Oficial do Histórico de Transferências (1976 a 2026+) */}
-      <HistoricoTransferenciasModal
-        isOpen={isTransferHistoryModalOpen}
-        onClose={() => setIsTransferHistoryModalOpen(false)}
-        allSchools={schools}
-        inGameTransfers={TransferMarketService.getTransferHistory()}
-        currentYear={currentYear}
-      />
-
       {/* Gerenciador de Saves Dexie.js (IndexedDB + Slots + JSON Import/Export) */}
       <SaveGameModal
         isOpen={isSaveModalOpen}
@@ -2988,16 +3071,6 @@ export default function App() {
         currentGameState={currentGameState}
         currentMetadata={currentSaveMetadata}
         onLoadGame={handleLoadGameFromSave}
-      />
-
-      {/* Ateliê de Pavilhões Bordados (Todas as Escolas) */}
-      <PavilhaoAtelieModal
-        isOpen={isPavilhaoModalOpen}
-        onClose={() => setIsPavilhaoModalOpen(false)}
-        schools={schools}
-        initialSchoolId={pavilhaoModalSchoolId}
-        onSaveSchoolPavilhao={handleSaveSchoolPavilhao}
-        onRemoveSchoolPavilhao={handleRemoveSchoolPavilhao}
       />
     </div>
   );

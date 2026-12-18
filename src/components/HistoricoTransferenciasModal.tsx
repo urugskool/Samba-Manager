@@ -41,6 +41,7 @@ interface HistoricoTransferenciasModalProps {
   allSchools?: School[];
   inGameTransfers?: TransferEvent[];
   currentYear?: number;
+  embedded?: boolean;
 }
 
 const ROLE_LABELS: Record<ProfessionalRole | 'all', string> = {
@@ -115,7 +116,8 @@ export const HistoricoTransferenciasModal: React.FC<HistoricoTransferenciasModal
   onClose,
   allSchools = [],
   inGameTransfers = [],
-  currentYear = 2026
+  currentYear = 2026,
+  embedded = false
 }) => {
   const [activeTab, setActiveTab] = useState<'timeline' | 'trajetorias' | 'escolas'>('timeline');
   const [selectedRole, setSelectedRole] = useState<ProfessionalRole | 'all'>('all');
@@ -241,39 +243,53 @@ export const HistoricoTransferenciasModal: React.FC<HistoricoTransferenciasModal
     return trajectories.find((t) => t.professionalName === selectedTrajectoryName) || null;
   }, [selectedTrajectoryName, trajectories]);
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden">
+    <div
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn'
+      }
+    >
+      <div
+        className={
+          embedded
+            ? 'relative w-full flex flex-col rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl overflow-hidden'
+            : 'relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden'
+        }
+      >
         {/* Header Principal */}
         <div className="px-5 py-4 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border-b border-slate-800 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black shrink-0">
               <ArrowLeftRight className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg sm:text-xl font-black text-white tracking-wide truncate">
-                  Histórico de Transferências
-                </h2>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                  Mercado da Folia • 1976 a {currentYear}
-                </span>
+              <div className="flex items-center gap-2 text-xs text-slate-400 flex-wrap">
+                <span className="font-semibold text-amber-400">Mercado da Folia</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">1976 a {currentYear}</span>
               </div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">
+                Histórico de Transferências
+              </h2>
               <p className="text-xs text-slate-400 truncate">
                 Dança das cadeiras, chegadas triunfantes, quebras contratuais e títulos nas temporadas passadas
               </p>
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition shrink-0 cursor-pointer"
-            title="Fechar Modal"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {!embedded && (
+            <button
+              onClick={onClose}
+              className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition shrink-0 cursor-pointer"
+              title="Fechar Modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
         {/* Banner de KPIs Rápidos */}
@@ -955,19 +971,18 @@ export const HistoricoTransferenciasModal: React.FC<HistoricoTransferenciasModal
           )}
         </div>
 
-        {/* Rodapé do Modal */}
+        {/* Rodapé */}
         <div className="px-5 py-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-4 text-xs text-slate-400 shrink-0">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            <span>Dados sincronizados com o histórico oficial LIESA e simulações do jogo.</span>
-          </div>
+          <span>Dados sincronizados com o histórico oficial LIESA e simulações do jogo.</span>
 
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold border border-slate-700 transition cursor-pointer"
-          >
-            Fechar Janela
-          </button>
+          {!embedded && (
+            <button
+              onClick={onClose}
+              className="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold border border-slate-700 transition cursor-pointer"
+            >
+              Fechar Janela
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -91,6 +91,7 @@ interface CarnavaisPassadosModalProps {
   userSchool?: School | null;
   onSelectSchool?: (schoolId: string) => void;
   initialTab?: 'carnavais_passados' | 'participacoes' | 'nomenclatura';
+  embedded?: boolean;
 }
 
 const PARTICIPATIONS_GROUP_CONFIGS: { id: ParticipationsDivisionId; label: string; short: string; badge: string }[] = [
@@ -110,7 +111,8 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
   currentYear,
   userSchool,
   onSelectSchool,
-  initialTab = 'carnavais_passados'
+  initialTab = 'carnavais_passados',
+  embedded = false
 }) => {
   const [activeTab, setActiveTab] = useState<'carnavais_passados' | 'participacoes' | 'nomenclatura'>(initialTab);
   const [pastDivision, setPastDivision] = useState<'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupo_e'>('especial');
@@ -502,7 +504,7 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
     return getGrupoEChampionCarnavalescosByYear(currentPastGrupoECarnaval.year);
   }, [currentPastGrupoECarnaval]);
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   const toggleExpand = (schoolId: string) => {
     setExpandedSchoolId((prev) => (prev === schoolId ? null : schoolId));
@@ -576,38 +578,51 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative">
+    <div
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn'
+      }
+    >
+      <div
+        className={
+          embedded
+            ? 'bg-slate-900/90 border border-slate-800 rounded-2xl w-full flex flex-col shadow-xl overflow-hidden relative'
+            : 'bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative'
+        }
+      >
         {/* Top Header */}
         <div className="p-5 sm:p-6 border-b border-slate-800 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-500/50 flex items-center justify-center text-amber-400 shrink-0 shadow-lg shadow-amber-500/10">
-              <Calendar className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+              <Calendar className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                  MEMÓRIA DO SAMBA
-                </span>
-                <span className="text-xs text-slate-400">
+              <div className="flex items-center gap-2 text-xs text-slate-400">
+                <span className="font-semibold text-amber-400">Memória do Samba</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">
                   Resultados Oficiais & Participações na Elite (1932 a {latestPastYear})
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-0.5 flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-0.5 flex items-center gap-2">
                 Carnavais Passados
               </h2>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-center">
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
-              title="Fechar"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+          {!embedded && (
+            <div className="flex items-center gap-2 self-end sm:self-center">
+              <button
+                onClick={onClose}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
+                title="Fechar"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Tab Switcher & Search Bar */}

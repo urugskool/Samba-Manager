@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { School, DivisionId, YearHistory } from '../types/carnaval';
 import { getSchoolConsolidatedStats, INITIAL_HISTORY } from '../data/carnavalData';
 import {
@@ -28,10 +28,6 @@ import {
   BookOpen
 } from 'lucide-react';
 import { getSchoolHistoricalEnredosList } from '../data/historicalEnredosData';
-import { LiesaRankingModal } from './LiesaRankingModal';
-import { CarnavaisPassadosModal } from './CarnavaisPassadosModal';
-import { GaleriaDosCampeoesModal, GaleriaDivisionTab } from './GaleriaDosCampeoesModal';
-import { CarnavalescosRankingModal } from './CarnavalescosRankingModal';
 import {
   getTopDivisionDisplayLabel,
   getChampionCarnavalescosByYear,
@@ -52,13 +48,15 @@ interface GloriasViewProps {
   userSchool: School | null;
   currentYear: number;
   history?: YearHistory[];
+  initialSchoolId?: string | null;
 }
 
 export const GloriasView: React.FC<GloriasViewProps> = ({
   schools,
   userSchool,
   currentYear,
-  history
+  history,
+  initialSchoolId
 }) => {
   const lastHistory = (history && history.length > 0 ? history[0] : null) || INITIAL_HISTORY[0];
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -70,11 +68,6 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
   const [divisionFilter, setDivisionFilter] = useState<'all' | DivisionId | 'inativas'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [tableDivisionFilter, setTableDivisionFilter] = useState<'all' | DivisionId | 'inativas'>('all');
-  const [isCarnavaisPassadosModalOpen, setIsCarnavaisPassadosModalOpen] = useState(false);
-  const [isLiesaModalOpen, setIsLiesaModalOpen] = useState(false);
-  const [isGaleriaModalOpen, setIsGaleriaModalOpen] = useState(false);
-  const [isCarnavalescosModalOpen, setIsCarnavalescosModalOpen] = useState(false);
-  const [galeriaDivision, setGaleriaDivision] = useState<GaleriaDivisionTab>('especial');
 
   const espCount = useMemo(() => schools.filter((s) => s.division === 'especial' && isSchoolActive(s)).length, [schools]);
   const ouroCount = useMemo(() => schools.filter((s) => s.division === 'ouro' && isSchoolActive(s)).length, [schools]);
@@ -208,10 +201,16 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
     });
   }, [schools, lastHistory]);
 
-  // Selected school (defaults to #1 ranking: Portela)
+  // Selected school (defaults to initialSchoolId or #1 ranking: Portela)
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>(() => {
-    return rankedSchools[0]?.school.id || 'portela';
+    return initialSchoolId || rankedSchools[0]?.school.id || 'portela';
   });
+
+  useEffect(() => {
+    if (initialSchoolId && rankedSchools.some((r) => r.school.id === initialSchoolId)) {
+      setSelectedSchoolId(initialSchoolId);
+    }
+  }, [initialSchoolId, rankedSchools]);
 
   const selectedEntry = useMemo(() => {
     return rankedSchools.find((r) => r.school.id === selectedSchoolId) || rankedSchools[0];
@@ -331,78 +330,32 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
 
   return (
     <div className="space-y-6 pb-16 animate-fadeIn">
-      {/* Dynamic Header */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              👑 SALA DE GLÓRIAS & HONRAS DO SAMBA
-            </span>
-            <span className="text-xs text-slate-400 font-medium">Palmarés Oficial do Carnaval</span>
+      {/* Clean Page Header (Acervos & Rankings now live directly in the Memória bar above) */}
+      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+            Sala de Glórias · Palmarés Oficial do Carnaval
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white mt-1">
-            Galeria de Títulos & Glórias
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Galeria de Títulos &amp; Glórias
           </h2>
-          <p className="text-xs text-slate-400 max-w-2xl mt-0.5">
-            Palmarés oficial do Carnaval Carioca: resultados históricos, participações na elite, rankings oficiais e galeria de campeãs.
+          <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
+            Consulte a sala de troféus, histórico de títulos, vices e enredos marcantes de cada escola de samba.
           </p>
         </div>
 
-        {/* 3 Botões Principais: Carnavais Passados, Ranking LIESA e Galeria de Campeãs (+ Minha Escola) */}
-        <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
-          {/* 1. Carnavais Passados (com participações no grupo especial e nomenclatura dentro) */}
-          <button
-            onClick={() => setIsCarnavaisPassadosModalOpen(true)}
-            className="px-4 py-2.5 bg-gradient-to-r from-amber-500/20 to-amber-600/20 hover:from-amber-500/30 hover:to-amber-600/30 text-amber-300 hover:text-white border border-amber-500/40 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-md cursor-pointer active:scale-95"
-            title="Abrir Carnavais Passados (Resultados 1932 a 2026+, Participações por Grupo e Nomenclatura/Organização)"
-          >
-            <Calendar className="w-4 h-4 text-amber-400" />
-            <span>Carnavais Passados</span>
-          </button>
-
-          {/* 2. Ranking LIESA (com Ranking Histórico dentro) */}
-          <button
-            onClick={() => setIsLiesaModalOpen(true)}
-            className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95"
-            title="Abrir o Ranking da LIESA (Últimos 5 Carnavais & Ranking Histórico Geral)"
-          >
-            <Crown className="w-4 h-4 text-slate-950 fill-slate-950" />
-            <span>Ranking LIESA</span>
-          </button>
-
-          {/* 3. Galeria de Campeãs (botão único) */}
-          <button
-            onClick={() => {
-              setGaleriaDivision('especial');
-              setIsGaleriaModalOpen(true);
-            }}
-            className="px-4 py-2.5 bg-gradient-to-r from-purple-500/20 to-purple-600/20 hover:from-purple-500/30 hover:to-purple-600/30 text-purple-300 hover:text-white border border-purple-500/40 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-md cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-            title="Abrir a Galeria de Campeãs (Por Divisões: Especial, Ouro, Prata, Bronze, Avaliação e Grupo E)"
-          >
-            <Trophy className="w-4 h-4 text-purple-400" />
-            <span>Galeria de Campeãs</span>
-          </button>
-
-          {/* 4. Ranking de Carnavalescos Campeões */}
-          <button
-            onClick={() => setIsCarnavalescosModalOpen(true)}
-            className="px-4 py-2.5 bg-gradient-to-r from-indigo-500/20 to-purple-600/20 hover:from-indigo-500/30 hover:to-purple-600/30 text-indigo-200 hover:text-white border border-indigo-400/40 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-md cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-            title="Abrir Ranking Histórico de Carnavalescos Campeões (1ª à 5ª Divisões • 1932–Presente)"
-          >
-            <Palette className="w-4 h-4 text-indigo-300" />
-            <span>Ranking Carnavalescos</span>
-          </button>
-
-          {userSchool && (
+        {userSchool && (
+          <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
             <button
+              type="button"
               onClick={() => handleSelectSchool(userSchool.id)}
-              className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold rounded-xl text-xs transition flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
-              <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
               <span>Minha Escola ({userSchool.shortName || cleanSchoolName(userSchool)})</span>
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Navegador Dinâmico de Escolas (Clean & Intuitivo) */}
@@ -1494,49 +1447,6 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
           </table>
         </div>
       </div>
-
-      {/* 1. Modal dos Carnavais Passados (Resultados 1932 a 2026+ & Participações no Grupo Especial dentro) */}
-      <CarnavaisPassadosModal
-        isOpen={isCarnavaisPassadosModalOpen}
-        onClose={() => setIsCarnavaisPassadosModalOpen(false)}
-        schools={schools}
-        inGameHistory={history}
-        currentYear={currentYear}
-        userSchool={userSchool}
-        onSelectSchool={handleSelectSchool}
-      />
-
-      {/* 2. Modal do Ranking Oficial da LIESA (com Ranking Histórico dentro) */}
-      <LiesaRankingModal
-        isOpen={isLiesaModalOpen}
-        onClose={() => setIsLiesaModalOpen(false)}
-        schools={schools}
-        inGameHistory={history}
-        currentYear={currentYear}
-        userSchool={userSchool}
-        onSelectSchool={handleSelectSchool}
-      />
-
-      {/* 3. Modal da Galeria de Campeãs de Todas as Divisões e Grupos */}
-      <GaleriaDosCampeoesModal
-        isOpen={isGaleriaModalOpen}
-        onClose={() => setIsGaleriaModalOpen(false)}
-        schools={schools}
-        history={history}
-        currentYear={currentYear}
-        initialDivision={galeriaDivision}
-        onSelectSchool={handleSelectSchool}
-      />
-
-      {/* 4. Modal do Ranking de Carnavalescos Campeões & Nomenclatura Histórica */}
-      <CarnavalescosRankingModal
-        isOpen={isCarnavalescosModalOpen}
-        onClose={() => setIsCarnavalescosModalOpen(false)}
-        schools={schools}
-        inGameHistory={history}
-        currentYear={currentYear}
-        onSelectSchool={handleSelectSchool}
-      />
     </div>
   );
 };

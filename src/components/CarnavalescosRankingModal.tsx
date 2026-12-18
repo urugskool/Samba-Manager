@@ -27,6 +27,7 @@ interface CarnavalescosRankingModalProps {
   inGameHistory?: YearHistory[];
   currentYear?: number;
   onSelectSchool?: (schoolId: string) => void;
+  embedded?: boolean;
 }
 
 type CategoryFilter = 'individual' | 'all' | 'institutional';
@@ -38,7 +39,8 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
   schools,
   inGameHistory = [],
   currentYear = 2027,
-  onSelectSchool
+  onSelectSchool,
+  embedded = false
 }) => {
   const [divisionScope, setDivisionScope] = useState<CarnavalescosRankingScope>('especial');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('individual');
@@ -47,7 +49,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (embedded || !isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -55,7 +57,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [embedded, isOpen, onClose]);
 
   const latestCompletedYear = useMemo(
     () => getLatestCompletedCarnavalYear(inGameHistory, currentYear),
@@ -146,7 +148,7 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
     return posMap;
   }, [filteredAndSortedEntries, sortMode]);
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   const resetFilters = () => {
     setCategoryFilter('individual');
@@ -168,54 +170,64 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
       schools.find((s) => s.id === schoolId) ||
       schools.find((s) => cleanSchoolName(s).toLowerCase() === schoolName.toLowerCase());
     if (match) {
-      onClose();
+      if (!embedded) onClose();
       onSelectSchool(match.id);
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-2 sm:p-4"
-      onClick={onClose}
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-2 sm:p-4'
+      }
+      onClick={embedded ? undefined : onClose}
     >
       <div
-        className="w-full max-w-6xl max-h-[92vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+        className={
+          embedded
+            ? 'w-full bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl flex flex-col overflow-hidden'
+            : 'w-full max-w-6xl max-h-[92vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden'
+        }
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-4 shrink-0">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-purple-300">
-              <Palette className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-              <span>
+            <div className="flex items-center gap-2 text-xs text-slate-400">
+              <Palette className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="tabular-nums">
                 {divisionScope === 'especial'
-                  ? `Palmarés da 1ª Divisão • 1932–${latestCompletedYear}`
+                  ? `Palmarés da 1ª Divisão · 1932–${latestCompletedYear}`
                   : divisionScope === 'ouro'
-                  ? `Palmarés da 2ª Divisão (Série Ouro) • 1952–${latestCompletedYear}`
+                  ? `Palmarés da 2ª Divisão (Série Ouro) · 1952–${latestCompletedYear}`
                   : divisionScope === 'prata'
-                  ? `Palmarés da 3ª Divisão (Série Prata) • 1960–${latestCompletedYear}`
+                  ? `Palmarés da 3ª Divisão (Série Prata) · 1960–${latestCompletedYear}`
                   : divisionScope === 'bronze'
-                  ? `Palmarés da 4ª Divisão (Série Bronze) • 1979–${latestCompletedYear}`
+                  ? `Palmarés da 4ª Divisão (Série Bronze) · 1979–${latestCompletedYear}`
                   : divisionScope === 'avaliacao'
-                  ? `Palmarés da 5ª Divisão (Grupo de Avaliação) • 1989–${latestCompletedYear}`
+                  ? `Palmarés da 5ª Divisão (Grupo de Avaliação) · 1989–${latestCompletedYear}`
                   : divisionScope === 'grupo_e'
-                  ? 'Palmarés da 6ª Divisão (Grupo E • Inativo) • 1996–2019'
-                  : `Palmarés Unificado (1ª à 6ª Divisões) • 1932–${latestCompletedYear}`}
+                  ? 'Palmarés da 6ª Divisão (Grupo E · Inativo) · 1996–2019'
+                  : `Palmarés Unificado (1ª à 6ª Divisões) · 1932–${latestCompletedYear}`}
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-black text-white mt-0.5 truncate">
+            <h2 className="text-lg sm:text-xl font-extrabold text-white mt-0.5 truncate">
               Ranking Histórico de Carnavalescos Campeões
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar Ranking de Carnavalescos"
-            className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          {!embedded && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar Ranking de Carnavalescos"
+              className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         {/* KPI Summary Strip + Division Switcher */}
@@ -764,13 +776,15 @@ export const CarnavalescosRankingModal: React.FC<CarnavalescosRankingModalProps>
           <span className="text-[11px]">
             Acervo histórico 1932–2026 integrado às temporadas simuladas a partir de 2027.
           </span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Fechar Ranking
-          </button>
+          {!embedded && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Fechar Ranking
+            </button>
+          )}
         </div>
       </div>
     </div>

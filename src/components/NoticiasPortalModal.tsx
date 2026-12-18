@@ -26,6 +26,7 @@ interface NoticiasPortalModalProps {
   articles: NewsArticle[];
   currentYear: number;
   onOpenSchoolProfile?: (schoolId: string) => void;
+  embedded?: boolean;
 }
 
 export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
@@ -33,7 +34,8 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
   onClose,
   articles,
   currentYear,
-  onOpenSchoolProfile
+  onOpenSchoolProfile,
+  embedded = false
 }) => {
   const [selectedPortal, setSelectedPortal] = useState<NewsPortal | 'todos'>('todos');
   const [selectedCategory, setSelectedCategory] = useState<NewsCategory | 'todas'>('todas');
@@ -84,44 +86,58 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
     setTimeout(() => setCopiedJson(false), 2500);
   };
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn">
-      <div className="relative w-full max-w-6xl max-h-[92vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div
+      className={
+        embedded
+          ? 'w-full pb-12 animate-fadeIn'
+          : 'fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn'
+      }
+    >
+      <div
+        className={
+          embedded
+            ? 'relative w-full bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl flex flex-col overflow-hidden'
+            : 'relative w-full max-w-6xl max-h-[92vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden'
+        }
+      >
         {/* Top Header */}
-        <div className="p-5 sm:p-6 border-b border-slate-800 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-5 sm:p-6 border-b border-slate-800 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 shadow-inner">
-              <Radio className="w-6 h-6 animate-pulse" />
+            <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+              <Radio className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-amber-400">
-                  TEMPORADA {currentYear}
+              <div className="flex items-center gap-2 text-xs text-slate-400">
+                <span className="font-mono font-semibold text-amber-400 tabular-nums">
+                  Temporada {currentYear}
                 </span>
-                <span className="text-slate-500">·</span>
-                <span className="text-xs text-slate-400">Imprensa Oficial do Samba</span>
+                <span aria-hidden="true">·</span>
+                <span>Imprensa Oficial do Samba</span>
               </div>
-              <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
                 <span>Voz da Passarela</span>
-                <span className="text-amber-400 font-light">/ Folia News</span>
+                <span className="text-amber-400 font-normal">/ Folia News</span>
               </h2>
               <p className="text-xs text-slate-400 max-w-xl">
-                Cobertura jornalística ao vivo: bastidores, dança das cadeiras, notas de apuração e comentários de torcida.
+                Cobertura jornalística da temporada: bastidores, dança das cadeiras, anúncios de enredo, notas de apuração e repercussão.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-end md:self-auto">
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
-              title="Fechar Portal de Notícias"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+          {!embedded && (
+            <div className="flex items-center gap-2 self-end md:self-auto">
+              <button
+                onClick={onClose}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
+                title="Fechar Portal de Notícias"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Portais Filter Segmented Bar */}
