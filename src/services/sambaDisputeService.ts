@@ -6,11 +6,14 @@ import {
   SambaDisputeStage,
   SambaEnredoDisputeState,
   SambaEntry,
+  SambaLyricSection,
   SambaStageDecisionId,
   SambaStageDecisionOption,
   SambaStyleProfile
 } from '../types/sambaDispute';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { EnredoArtisticInterpreter } from './enredoArtisticInterpreter';
+import { ParadeScriptService } from './paradeScriptService';
 
 const COMPOSER_FIRST_NAMES = [
   'Zé', 'Jorge', 'Cláudio', 'Toninho', 'Moacyr', 'Beto', 'Dudu', 'Arlindo', 'Marquinhos', 'Paulinho',
@@ -195,53 +198,16 @@ function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Math.round(val)));
 }
 
-function extractThemeSnippet(enredo: Enredo): string {
-  const cleanTitle = enredo.title.replace(/["'“”]/g, '').trim();
-  const words = cleanTitle.split(/\s+/).filter((w) => w.length > 2);
-  if (words.length <= 4) return cleanTitle;
-  return words.slice(0, 4).join(' ');
-}
-
-function buildRefrain(
-  school: School,
-  enredo: Enredo,
-  profile: SambaStyleProfile,
-  index: number
-): string {
-  const schoolShort = cleanSchoolName(school);
-  const snippet = extractThemeSnippet(enredo);
-  const symbol = school.symbol || 'pavilhão';
-  const neighborhood = school.neighborhood || 'terreiro';
-
-  const templates: Record<SambaStyleProfile, string[]> = {
-    raiz: [
-      `"Bate no peito, ${schoolShort}, chegou a hora! / ${snippet} ecoa na nossa história / Com o ${symbol} abençoando a passarela!"`,
-      `"Abre a roda que o samba é de raiz / Em ${neighborhood} o povo canta feliz / ${snippet} no coração da ${schoolShort}!"`
-    ],
-    explosao: [
-      `"Explode, Sapucaí! É a ${schoolShort} passando! / ${snippet} no batuque que vai arrepiando / Segura o chão que a minha escola chegou!"`,
-      `"Ôôô, levanta a bandeira, faz o chão tremer! / ${snippet} faz o povo enlouquecer / A ${schoolShort} veio pra vencer!"`
-    ],
-    poetico: [
-      `"Num verso bordado de luz e esplendor / ${snippet} renasce em forma de amor / Gira o ${symbol} no céu da avenida!"`,
-      `"Pinta a aquarela do sonho imortal / ${snippet} reluz no meu Carnaval / Poesia que eterniza a ${schoolShort}!"`
-    ],
-    tecnico: [
-      `"Da primeira alegoria até a apoteose final / ${snippet} se revela em cortejo triunfal / É a ${schoolShort} contando a verdade na avenida!"`,
-      `"Cada verso é um retrato da nossa missão / ${snippet} pulsando em cada coração / Orgulho de ${neighborhood}, força e tradição!"`
-    ],
-    popular: [
-      `"Canta forte, minha comunidade, solta a voz! / ${snippet} hoje brilha por todos nós / ${schoolShort}, meu grande amor, eu vou contigo!"`,
-      `"Vem na palma da mão, ninguém fica parado! / ${snippet} já conquistou o povão / A ${schoolShort} vai incendiar o Sambódromo!"`
-    ],
-    vanguarda: [
-      `"Vira o tempo, quebra o silêncio no tambor! / ${snippet} em novo ritmo, novo clamor / A ${schoolShort} reinventa a passarela!"`,
-      `"No compasso da bossa que faz arrepiar / ${snippet} chega pra revolucionar / O ${symbol} brilha forte no meu cantar!"`
-    ]
-  };
-
-  const options = templates[profile];
-  return options[index % options.length];
+function getSectorsForComposition(school: School): { sectorNumber: number; title: string }[] {
+  try {
+    const script = ParadeScriptService.getOrGenerateParadeScript(school);
+    if (script && Array.isArray(script.setores) && script.setores.length > 0) {
+      return script.setores.map((s) => ({ sectorNumber: s.sectorNumber, title: s.title }));
+    }
+  } catch {
+    // fallback silencioso usando o interpretador artistico
+  }
+  return [];
 }
 
 function getDivisionRevenueMultiplier(division: School['division']): number {
@@ -266,6 +232,98 @@ export class SambaDisputeService {
 
   public static getDecisionById(id: SambaStageDecisionId): SambaStageDecisionOption | undefined {
     return STAGE_DECISIONS.find((d) => d.id === id);
+  }
+
+  /**
+   * Garante compatibilidade com saves anteriores que só tinham o refrão salvo:
+   * gera sob demanda a letra completa em 5 partes sem alterar notas nem estado da disputa.
+   */
+  public static ensureEntryFullLyrics(entry: SambaEntry, school: School): {
+    sections: SambaLyricSection[];
+    fullLyrics: string;
+    melodicDirection: string;
+    enredoConnectionNote: string;
+  } {
+    if (entry.sections && entry.sections.length > 0 && entry.fullLyrics) {
+      return {
+        sections: entry.sections,
+        fullLyrics: entry.fullLyrics,
+        melodicDirection: entry.melodicDirection || '',
+        enredoConnectionNote: entry.enredoConnectionNote || ''
+      };
+    }
+
+    const enredo: Enredo = school.currentEnredo || {
+      id: 'fallback_enredo',
+      title: school.sambaDispute?.enredoTitle || 'O Canto Sagrado da Passarela',
+      themeType: 'Cultural',
+      synopsis: 'Narrativa oficial da agremiação na Marquês de Sapucaí.',
+      qualityBoost: 10,
+      cost: 120000
+    };
+    const sectors = getSectorsForComposition(school);
+    const composed = EnredoArtisticInterpreter.composeFullSambaEnredo(
+      school,
+      enredo,
+      entry.profile,
+      Math.max(0, entry.number - 1),
+      sectors
+    );
+
+    return {
+      sections: composed.sections,
+      fullLyrics: composed.fullLyrics,
+      melodicDirection: composed.melodicDirection,
+      enredoConnectionNote: composed.enredoConnectionNote
+    };
+  }
+
+  /**
+   * Hidrata as seções completas do hino oficial consagrado (inclusive em saves antigos).
+   */
+  public static ensureChampionFullLyrics(
+    dispute: SambaEnredoDisputeState,
+    school: School
+  ): {
+    sections: SambaLyricSection[];
+    fullLyrics: string;
+    melodicDirection: string;
+  } {
+    if (dispute.championSections && dispute.championSections.length > 0 && dispute.championFullLyrics) {
+      return {
+        sections: dispute.championSections,
+        fullLyrics: dispute.championFullLyrics,
+        melodicDirection: dispute.championMelodicDirection || ''
+      };
+    }
+
+    const winner = dispute.entries.find((e) => e.id === dispute.championId) || dispute.entries[0];
+    if (!winner) {
+      return { sections: [], fullLyrics: dispute.championRefrain || '', melodicDirection: '' };
+    }
+
+    const winnerFull = this.ensureEntryFullLyrics(winner, school);
+    if (dispute.isJunctionChampion) {
+      const partner = dispute.entries.find((e) => e.isJunction && e.id !== winner.id);
+      if (partner) {
+        const partnerFull = this.ensureEntryFullLyrics(partner, school);
+        const merged = EnredoArtisticInterpreter.mergeJunctionSamba(
+          { number: winner.number, composers: winner.composers, sections: winnerFull.sections, melodicDirection: winnerFull.melodicDirection },
+          { number: partner.number, composers: partner.composers, sections: partnerFull.sections, melodicDirection: partnerFull.melodicDirection }
+        );
+        return {
+          sections: merged.sections,
+          fullLyrics: merged.fullLyrics,
+          melodicDirection: merged.melodicDirection
+        };
+      }
+    }
+
+    return {
+      sections: winnerFull.sections,
+      fullLyrics: winnerFull.fullLyrics,
+      melodicDirection: winnerFull.melodicDirection
+    };
   }
 
   /**
@@ -298,6 +356,7 @@ export class SambaDisputeService {
         (enredo.qualityBoost || 8) * 0.65
     );
 
+    const sectors = getSectorsForComposition(school);
     const usedPairs = new Set<string>();
     const entries: SambaEntry[] = profiles.map((profile, idx) => {
       const meta = PROFILE_META[profile];
@@ -334,13 +393,26 @@ export class SambaDisputeService {
         96
       );
 
+      // Compõe o samba-enredo INTEIRO (5 seções: Abertura, 1ª Parte, Refrão do Meio, 2ª Parte, Refrão Principal)
+      const composed = EnredoArtisticInterpreter.composeFullSambaEnredo(
+        school,
+        enredo,
+        profile,
+        idx,
+        sectors
+      );
+
       return {
         id: `samba_${seasonYear}_${idx + 1}`,
         number: idx + 1,
         composers: composerLabel,
         profile,
         profileLabel: meta.label,
-        refrain: buildRefrain(school, enredo, profile, idx),
+        refrain: composed.refrain,
+        sections: composed.sections,
+        fullLyrics: composed.fullLyrics,
+        melodicDirection: composed.melodicDirection,
+        enredoConnectionNote: composed.enredoConnectionNote,
         melodia,
         letraEnredo,
         pegadaQuadra,
@@ -668,6 +740,35 @@ export class SambaDisputeService {
       ? `Em uma decisão histórica na madrugada de quadra lotada, a diretoria da ${schoolName} optou pela junção das obras de ${chosen.composers} e ${runnerUp.composers} para defender "${dispute.enredoTitle}" no Carnaval ${dispute.seasonYear}. A aposta uniu melodia e explosão de refrão, movimentando as redes e a imprensa especializada.`
       : `Sob fogos e quadra completamente tomada pela comunidade, a ${schoolName} consagrou o Samba ${chosen.number}, assinado por ${chosen.composers}, como hino oficial de "${dispute.enredoTitle}" para o Carnaval ${dispute.seasonYear}. A obra no estilo ${chosen.profileLabel} arrancou aplausos da bateria e promete forte impacto nos quesitos Samba-Enredo e Harmonia.`;
 
+    // Consolida a letra completa do campeão (ou junção real entre os dois finalistas)
+    const chosenFull = this.ensureEntryFullLyrics(chosen, school);
+    let championSections: SambaLyricSection[] = chosenFull.sections;
+    let championFullLyrics: string = chosenFull.fullLyrics;
+    let championRefrain: string = chosen.refrain;
+    let championMelodicDirection: string = chosenFull.melodicDirection;
+
+    if (isJunction && runnerUp) {
+      const runnerFull = this.ensureEntryFullLyrics(runnerUp, school);
+      const merged = EnredoArtisticInterpreter.mergeJunctionSamba(
+        {
+          number: chosen.number,
+          composers: chosen.composers,
+          sections: chosenFull.sections,
+          melodicDirection: chosenFull.melodicDirection
+        },
+        {
+          number: runnerUp.number,
+          composers: runnerUp.composers,
+          sections: runnerFull.sections,
+          melodicDirection: runnerFull.melodicDirection
+        }
+      );
+      championSections = merged.sections;
+      championFullLyrics = merged.fullLyrics;
+      championRefrain = merged.refrain || chosen.refrain;
+      championMelodicDirection = merged.melodicDirection;
+    }
+
     const updatedDispute: SambaEnredoDisputeState = {
       ...dispute,
       stage: 'consagrado',
@@ -683,12 +784,18 @@ export class SambaDisputeService {
       championId: chosen.id,
       championTitleLabel,
       championComposers,
-      championRefrain: chosen.refrain,
+      championRefrain,
+      championSections,
+      championFullLyrics,
+      championMelodicDirection,
       isJunctionChampion: isJunction,
       championBonuses: bonuses,
       completedAtMonth: currentMonth,
       lastHeadline: headline
     };
+
+    // Invalida o cache do Livro Abre-Alas para que o roteiro oficial reflita imediatamente o samba campeão
+    ParadeScriptService.clearCache(school.id);
 
     const updatedSchool: School = {
       ...school,

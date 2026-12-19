@@ -420,25 +420,117 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                             {el.name}
                           </h4>
 
-                          {/* Defesa do Enredo */}
-                          <div className="text-xs text-slate-300 leading-relaxed font-sans bg-slate-900/60 p-3 rounded-xl border border-slate-800/70">
-                            <span className="text-[10px] font-bold text-amber-400 uppercase block mb-0.5">
-                              Defesa do Quesito Enredo & Concepção Dramática:
-                            </span>
-                            {el.defesaEnredo || el.description}
+                          {/* Defesa do Enredo e Significado Simbólico */}
+                          <div className="text-xs text-slate-300 leading-relaxed font-sans bg-slate-900/60 p-3 rounded-xl border border-slate-800/70 space-y-1.5">
+                            <div>
+                              <span className="text-[10px] font-bold text-amber-400 uppercase block mb-0.5">
+                                Significado &amp; Defesa Artística no Enredo
+                              </span>
+                              {el.defesaEnredo || el.description}
+                            </div>
+                            {el.detalhesPlasticos?.significadoSimbolico &&
+                              el.detalhesPlasticos.significadoSimbolico !== el.defesaEnredo && (
+                                <p className="text-[11px] text-slate-400 border-t border-slate-800/70 pt-1.5">
+                                  <strong className="text-slate-300">Simbolismo:</strong>{' '}
+                                  {el.detalhesPlasticos.significadoSimbolico}
+                                </p>
+                              )}
                           </div>
 
-                          {/* Detalhes Plásticos e Indumentária */}
-                          {el.costumeDetails && (
-                            <div className="text-[11px] text-amber-200/90 pt-1 font-serif italic border-l-2 border-amber-500/40 pl-2.5">
-                              <strong>👗 Indumentária & Concepção Plástica:</strong> {el.costumeDetails}
+                          {/* Detalhamento Plástico Completo: Alegorias/Tripés vs Fantasias/Segmentos */}
+                          {el.isAllegoryOrTripod ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px]">
+                              {el.detalhesPlasticos?.esculturas && (
+                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
+                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
+                                    Esculturas &amp; Formas
+                                  </span>
+                                  {el.detalhesPlasticos.esculturas}
+                                </div>
+                              )}
+                              {el.detalhesPlasticos?.chassiOuModulos && (
+                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
+                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
+                                    Arquitetura Cênica &amp; Chassi
+                                  </span>
+                                  {el.detalhesPlasticos.chassiOuModulos}
+                                </div>
+                              )}
+                              {el.detalhesPlasticos?.aderecos && (
+                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
+                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
+                                    Adereços &amp; Acabamentos
+                                  </span>
+                                  {el.detalhesPlasticos.aderecos}
+                                </div>
+                              )}
+                              {el.detalhesPlasticos?.iluminacaoEEfeitos && (
+                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
+                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
+                                    Iluminação &amp; Efeitos Cênicos
+                                  </span>
+                                  {el.detalhesPlasticos.iluminacaoEEfeitos}
+                                </div>
+                              )}
+                              {!el.detalhesPlasticos?.esculturas && el.costumeDetails && (
+                                <div className="md:col-span-2 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-amber-200/90 leading-relaxed">
+                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
+                                    Concepção Plástica &amp; Cenografia
+                                  </span>
+                                  {el.costumeDetails}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            (el.detalhesPlasticos?.estruturaFantasia || el.costumeDetails) && (
+                              <div className="text-[11px] text-amber-100/90 bg-slate-950/75 p-2.5 rounded-lg border border-slate-800/90 border-l-2 border-l-amber-500/60 space-y-1 leading-relaxed">
+                                <span className="text-[10px] font-bold uppercase text-amber-400 block">
+                                  Composição da Fantasia &amp; Adereços
+                                </span>
+                                <p>{el.costumeDetails || el.detalhesPlasticos?.estruturaFantasia}</p>
+                                {el.detalhesPlasticos?.iluminacaoEEfeitos && (
+                                  <p className="text-slate-300 pt-1 border-t border-slate-800/70">
+                                    <strong className="text-amber-300">Efeitos Cênicos:</strong>{' '}
+                                    {el.detalhesPlasticos.iluminacaoEEfeitos}
+                                  </p>
+                                )}
+                              </div>
+                            )
+                          )}
+
+                          {/* Destaques e Composições (Alegorias, Tripés e Guardiões dos Casais) */}
+                          {el.detalhesPlasticos?.destaquesComposicoes && (
+                            <div className="text-[11px] text-slate-300 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 leading-relaxed">
+                              <strong className="text-amber-400">
+                                {el.isAllegoryOrTripod ? 'Destaques & Composições de Chassi:' : 'Guardiões & Composições:'}
+                              </strong>{' '}
+                              {el.detalhesPlasticos.destaquesComposicoes}
                             </div>
                           )}
 
-                          {/* Destaques e Composições para Alegorias */}
-                          {el.detalhesPlasticos?.destaquesComposicoes && (
-                            <div className="text-[11px] text-slate-300 pt-1 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800">
-                              <strong className="text-amber-400">🏛️ Destaques & Composições de Chassi:</strong> {el.detalhesPlasticos.destaquesComposicoes}
+                          {/* Paleta Cromática e Materiais */}
+                          {((el.detalhesPlasticos?.paletaCores && el.detalhesPlasticos.paletaCores.length > 0) ||
+                            (el.suggestedMaterials && el.suggestedMaterials.length > 0)) && (
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[11px] text-slate-400">
+                              {el.detalhesPlasticos?.paletaCores && el.detalhesPlasticos.paletaCores.length > 0 && (
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-slate-500 font-semibold">Paleta:</span>
+                                  {el.detalhesPlasticos.paletaCores.slice(0, 5).map((hex, cIdx) => (
+                                    <span
+                                      key={`${hex}-${cIdx}`}
+                                      className="w-3.5 h-3.5 rounded-full border border-white/20 inline-block"
+                                      style={{ backgroundColor: hex }}
+                                      title={hex}
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                              {el.suggestedMaterials && el.suggestedMaterials.length > 0 && (
+                                <span>
+                                  <strong className="text-slate-300">Materiais:</strong>{' '}
+                                  {el.suggestedMaterials.join(', ')}
+                                </span>
+                              )}
                             </div>
                           )}
                         </div>

@@ -43,6 +43,15 @@ export interface SambaStageDecisionOption {
   };
 }
 
+export interface SambaLyricSection {
+  label: string;
+  kind: 'abertura' | 'primeira_parte' | 'refrao_meio' | 'segunda_parte' | 'refrao_principal';
+  lines: string[];
+  isBis?: boolean;
+  /** Em caso de junção, identifica qual parceria originou a estrofe */
+  sourceLabel?: string;
+}
+
 export interface SambaEntry {
   id: string;
   number: number; // 1 a 6
@@ -50,6 +59,14 @@ export interface SambaEntry {
   profile: SambaStyleProfile;
   profileLabel: string;
   refrain: string;
+  /** Letra completa estruturada em estrofes e refrãos (abertura, 1ª parte, refrão do meio, 2ª parte, refrão principal) */
+  sections?: SambaLyricSection[];
+  /** Letra completa em texto plano formatado */
+  fullLyrics?: string;
+  /** Leitura melódica / andamento e tom da obra */
+  melodicDirection?: string;
+  /** Como a parceria traduziu artisticamente o enredo */
+  enredoConnectionNote?: string;
   melodia: number;         // 65 - 99
   letraEnredo: number;     // 65 - 99
   pegadaQuadra: number;    // 65 - 99
@@ -97,6 +114,9 @@ export interface SambaEnredoDisputeState {
   championTitleLabel?: string;
   championComposers?: string;
   championRefrain?: string;
+  championSections?: SambaLyricSection[];
+  championFullLyrics?: string;
+  championMelodicDirection?: string;
   isJunctionChampion?: boolean;
   championBonuses?: SambaChampionBonuses;
   studioRecorded?: boolean;

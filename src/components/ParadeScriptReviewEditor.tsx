@@ -961,11 +961,46 @@ export const ParadeScriptReviewEditor: React.FC<ParadeScriptReviewEditorProps> =
                   {!isEditing ? (
                     <div className="space-y-1.5 text-xs text-slate-300">
                       <p className="leading-relaxed">{el.description || el.defesaEnredo || 'Sem descrição narrativa.'}</p>
-                      {el.costumeDetails && (
-                        <p className="text-[11px] text-slate-400">
-                          <strong className="text-slate-300">{isFloat ? 'Conceito visual / cenografia:' : 'Fantasia / visual:'}</strong>{' '}
-                          {el.visualConcept && isFloat ? el.visualConcept : el.costumeDetails}
-                        </p>
+                      {isFloat && (el.detalhesPlasticos?.esculturas || el.detalhesPlasticos?.chassiOuModulos || el.detalhesPlasticos?.aderecos || el.detalhesPlasticos?.iluminacaoEEfeitos) ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 text-[11px] text-slate-300">
+                          {el.detalhesPlasticos?.esculturas && (
+                            <div className="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                              <strong className="text-amber-300 block">Esculturas:</strong>
+                              {el.detalhesPlasticos.esculturas}
+                            </div>
+                          )}
+                          {el.detalhesPlasticos?.chassiOuModulos && (
+                            <div className="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                              <strong className="text-amber-300 block">Arquitetura &amp; Chassi:</strong>
+                              {el.detalhesPlasticos.chassiOuModulos}
+                            </div>
+                          )}
+                          {el.detalhesPlasticos?.aderecos && (
+                            <div className="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                              <strong className="text-amber-300 block">Adereços &amp; Acabamentos:</strong>
+                              {el.detalhesPlasticos.aderecos}
+                            </div>
+                          )}
+                          {el.detalhesPlasticos?.iluminacaoEEfeitos && (
+                            <div className="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                              <strong className="text-amber-300 block">Iluminação &amp; Efeitos:</strong>
+                              {el.detalhesPlasticos.iluminacaoEEfeitos}
+                            </div>
+                          )}
+                          {el.detalhesPlasticos?.destaquesComposicoes && (
+                            <div className="md:col-span-2 p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                              <strong className="text-amber-300">Destaques &amp; Composições:</strong>{' '}
+                              {el.detalhesPlasticos.destaquesComposicoes}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        el.costumeDetails && (
+                          <p className="text-[11px] text-slate-400">
+                            <strong className="text-slate-300">{isFloat ? 'Conceito visual / cenografia:' : 'Composição da fantasia:'}</strong>{' '}
+                            {el.visualConcept && isFloat ? el.visualConcept : el.costumeDetails}
+                          </p>
+                        )
                       )}
                       {el.type === 'comissao_frente' && (el.choreographyIdea || (el.characters && el.characters.length > 0)) && (
                         <div className="text-[11px] text-slate-400 space-y-0.5">

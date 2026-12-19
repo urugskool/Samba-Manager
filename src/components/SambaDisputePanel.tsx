@@ -25,7 +25,10 @@ import {
   Heart,
   Disc3,
   CheckCircle2,
-  MessageSquareQuote
+  MessageSquareQuote,
+  ChevronDown,
+  ChevronUp,
+  ScrollText
 } from 'lucide-react';
 
 interface SambaDisputePanelProps {
@@ -347,7 +350,7 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
               6 Parcerias Concorrentes
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Obras com perfis distintos (Raiz, Explosão, Poético, Técnico, Popular e Vanguarda) e refrãos ligados ao seu enredo.
+              Obras completas (abertura, 1ª parte, refrão do meio, 2ª parte e refrão de cabeça) em 6 perfis musicais distintos ligados ao seu enredo.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
@@ -482,17 +485,73 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                 )}
               </div>
 
-              {dispute.championRefrain && (
-                <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                    <Mic2 className="w-3.5 h-3.5 text-amber-400" />
-                    Refrão Oficial na Passarela
+              {/* Letra Completa do Hino Oficial Consagrado */}
+              {(() => {
+                const champFull = SambaDisputeService.ensureChampionFullLyrics(dispute, school);
+                return (
+                  <div className="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                        <Mic2 className="w-3.5 h-3.5" />
+                        <span>Letra Completa do Hino Oficial na Passarela</span>
+                      </div>
+                      {dispute.isJunctionChampion && (
+                        <span className="text-[11px] font-semibold text-amber-300">
+                          Junção Oficial de Finalistas
+                        </span>
+                      )}
+                    </div>
+
+                    {champFull.sections.length > 0 ? (
+                      <div className="space-y-3.5">
+                        {champFull.sections.map((sec, sIdx) => {
+                          const isRefrain = sec.kind === 'refrao_principal' || sec.kind === 'refrao_meio';
+                          return (
+                            <div
+                              key={`${sec.kind}-${sIdx}`}
+                              className={`space-y-1 ${
+                                isRefrain
+                                  ? 'pl-3 border-l-2 border-amber-400/80 bg-amber-500/5 py-2 pr-3 rounded-r-lg'
+                                  : 'pl-3 border-l border-slate-800'
+                              }`}
+                            >
+                              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between gap-2">
+                                <span className={isRefrain ? 'text-amber-300' : 'text-slate-400'}>
+                                  {sec.label}
+                                </span>
+                                {sec.isBis && (
+                                  <span className="text-[10px] font-bold text-amber-400">BIS</span>
+                                )}
+                              </div>
+                              <div
+                                className={`text-xs sm:text-sm leading-relaxed space-y-0.5 ${
+                                  isRefrain ? 'font-bold text-amber-100' : 'text-slate-200'
+                                }`}
+                              >
+                                {sec.lines.map((line, lIdx) => (
+                                  <p key={lIdx}>{line}</p>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      dispute.championRefrain && (
+                        <p className="text-sm sm:text-base font-semibold text-amber-100 italic leading-relaxed">
+                          {dispute.championRefrain}
+                        </p>
+                      )
+                    )}
+
+                    {champFull.melodicDirection && (
+                      <div className="pt-2.5 border-t border-slate-800/80 text-xs text-slate-400 leading-relaxed">
+                        <strong className="text-slate-200">Condução Melódica:</strong> {champFull.melodicDirection}
+                      </div>
+                    )}
                   </div>
-                  <p className="text-sm sm:text-base font-semibold text-amber-100 italic leading-relaxed">
-                    {dispute.championRefrain}
-                  </p>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Active Parade Bonuses */}
               {dispute.championBonuses && (
@@ -650,6 +709,7 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                     return (
                       <SambaCandidateCard
                         key={entry.id}
+                        school={school}
                         entry={entry}
                         isSelected={isPicked}
                         stage={dispute.stage as 'inscricoes' | 'semifinal' | 'final'}
@@ -756,6 +816,7 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
 };
 
 interface SambaCandidateCardProps {
+  school: School;
   entry: SambaEntry;
   isSelected: boolean;
   stage: 'inscricoes' | 'semifinal' | 'final';
@@ -764,12 +825,20 @@ interface SambaCandidateCardProps {
 }
 
 const SambaCandidateCard: React.FC<SambaCandidateCardProps> = ({
+  school,
   entry,
   isSelected,
   stage,
   isJunctionMode,
   onToggle
 }) => {
+  const [showFullLyrics, setShowFullLyrics] = useState(false);
+
+  const hydratedLyrics = useMemo(
+    () => SambaDisputeService.ensureEntryFullLyrics(entry, school),
+    [entry, school]
+  );
+
   return (
     <div
       onClick={isJunctionMode ? undefined : onToggle}
@@ -826,10 +895,85 @@ const SambaCandidateCard: React.FC<SambaCandidateCardProps> = ({
           </div>
         </div>
 
-        {/* Refrain */}
-        <p className="text-xs text-amber-100/90 italic leading-relaxed bg-slate-950/75 border border-slate-800/80 rounded-xl px-3 py-2">
-          {entry.refrain}
-        </p>
+        {/* Refrão Principal Preview + Leitura do Enredo */}
+        <div className="bg-slate-950/75 border border-slate-800/80 rounded-xl p-3 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+              Refrão de Cabeça
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowFullLyrics((prev) => !prev);
+              }}
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition cursor-pointer"
+            >
+              <ScrollText className="w-3.5 h-3.5" />
+              <span>{showFullLyrics ? 'Ocultar Letra' : 'Ler Samba Completo'}</span>
+              {showFullLyrics ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+
+          <p className="text-xs text-amber-100/95 italic leading-relaxed">
+            {entry.refrain}
+          </p>
+
+          {hydratedLyrics.enredoConnectionNote && !showFullLyrics && (
+            <p className="text-[11px] text-slate-400 leading-snug pt-1 border-t border-slate-800/70">
+              {hydratedLyrics.enredoConnectionNote}
+            </p>
+          )}
+
+          {/* Letra Completa Expansível (5 Seções) */}
+          {showFullLyrics && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="pt-2.5 mt-2 border-t border-slate-800 space-y-3 max-h-80 overflow-y-auto pr-1 cursor-text"
+            >
+              {hydratedLyrics.sections.map((sec, sIdx) => {
+                const isRefrain = sec.kind === 'refrao_principal' || sec.kind === 'refrao_meio';
+                return (
+                  <div
+                    key={`${entry.id}-${sec.kind}-${sIdx}`}
+                    className={`space-y-0.5 ${
+                      isRefrain
+                        ? 'pl-2.5 border-l-2 border-amber-400/80 bg-amber-500/5 py-1.5 pr-2 rounded-r-md'
+                        : 'pl-2.5 border-l border-slate-800'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold uppercase tracking-wider flex items-center justify-between gap-2">
+                      <span className={isRefrain ? 'text-amber-300' : 'text-slate-500'}>
+                        {sec.label}
+                      </span>
+                      {sec.isBis && <span className="text-amber-400">BIS</span>}
+                    </div>
+                    <div
+                      className={`text-[11px] leading-relaxed ${
+                        isRefrain ? 'font-semibold text-amber-100' : 'text-slate-200'
+                      }`}
+                    >
+                      {sec.lines.map((line, lIdx) => (
+                        <p key={lIdx}>{line}</p>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {hydratedLyrics.melodicDirection && (
+                <div className="pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
+                  <strong className="text-slate-300">Melodia &amp; Andamento:</strong>{' '}
+                  {hydratedLyrics.melodicDirection}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* 4 Clean Metric Bars */}
         <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] tabular-nums">
