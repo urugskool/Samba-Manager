@@ -56,8 +56,11 @@ import {
   updatePlayerEnredoStage
 } from '../services/enredoLifecycleService';
 
+import { LabExecutiveReport } from '../services/laboratorioEnredoService';
+
 interface BarracaoViewProps {
   school: School;
+  allSchools?: School[];
   currentYear?: number;
   currentSeasonMonth?: SeasonMonthId;
   onUpdateSchool: (updatedSchool: School) => void;
@@ -67,6 +70,7 @@ interface BarracaoViewProps {
 
 export const BarracaoView: React.FC<BarracaoViewProps> = ({
   school,
+  allSchools = [],
   currentYear = 2027,
   currentSeasonMonth = 'marco',
   onUpdateSchool,
@@ -331,7 +335,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
     );
   };
 
-  const handleApplyLabEnredo = (labEnredo: Enredo) => {
+  const handleApplyLabEnredo = (labEnredo: Enredo, report?: LabExecutiveReport) => {
     const cost = labEnredo.cost || 0;
     const newBudget = school.budget >= cost ? school.budget - cost : school.budget;
 
@@ -339,9 +343,16 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
       ...school,
       budget: newBudget,
       currentEnredo: labEnredo,
+      customParadeScript: undefined,
       attributes: {
         ...school.attributes,
-        enredo: Math.min(99, Math.max(school.attributes.enredo, 82) + Math.floor((labEnredo.qualityBoost || 10) / 2))
+        enredo: Math.min(
+          99,
+          Math.max(
+            school.attributes.enredo,
+            Math.round(school.attributes.enredo + Math.max(1, (labEnredo.labScoreImpact?.enredo || 1)))
+          )
+        )
       }
     };
     const updated = updatePlayerEnredoStage(
@@ -352,10 +363,17 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
       { enredo: labEnredo, synopsisApproved: true }
     );
 
-    onUpdateSchool(updated);
     ParadeScriptService.clearCache(school.id);
+    onUpdateSchool(updated);
+
+    const categoryLabel = labEnredo.labClassification?.primaryCategory || labEnredo.themeType;
+    const deltaLabel =
+      report && report.totalScoreDelta !== 0
+        ? ` (${report.totalScoreDelta > 0 ? '+' : ''}${report.totalScoreDelta.toFixed(1)} pts projetados)`
+        : '';
+
     onShowMessage(
-      `🧪 Sinopse do Laboratório aprovada internamente: "${labEnredo.title}"! O roteiro já está liberado e o anúncio público aguarda sua confirmação.`,
+      `Enredo "${labEnredo.title}" homologado como ${categoryLabel}${deltaLabel}. Roteiro Oficial, Disputa de Samba e Barracão atualizados.`,
       'success'
     );
   };
@@ -648,6 +666,23 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
               <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
                 {school.currentEnredo.synopsis}
               </p>
+              {school.currentEnredo.labClassification && (
+                <div className="pt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-300 border-t border-slate-800/70">
+                  <span>
+                    Classificação:{' '}
+                    <strong className="text-amber-300">
+                      {school.currentEnredo.labClassification.primaryCategory}
+                      {school.currentEnredo.labClassification.secondaryCategory
+                        ? ` / ${school.currentEnredo.labClassification.secondaryCategory}`
+                        : ''}
+                    </strong>{' '}
+                    ({school.currentEnredo.labClassification.confidence}%)
+                  </span>
+                  {school.currentEnredo.commercialTradeoff && (
+                    <span className="text-slate-400">{school.currentEnredo.commercialTradeoff}</span>
+                  )}
+                </div>
+              )}
               {(isHistoricalEnredoTheme(String(school.currentEnredo.themeType)) ||
                 school.activeThematicSponsor?.year === currentYear) && (
                 <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular-nums">
@@ -1220,13 +1255,15 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         />
       )}
 
-      {/* Laboratório de Enredo Modal (Gemini AI) */}
-      <LaboratorioEnredoModal
-        isOpen={showLaboratorioModal}
-        onClose={() => setShowLaboratorioModal(false)}
-        school={school}
-        onApplyEnredo={handleApplyLabEnredo}
-      />
+      {/* Laboratório Autoral de Enredos */}
+      {showLaboratorioModal && (
+        <LaboratorioEnredoModal
+          school={school}
+          allSchools={allSchools}
+          onClose={() => setShowLaboratorioModal(false)}
+          onApplyEnredo={handleApplyLabEnredo}
+        />
+      )}
 
       {/* Modal Detalhado de Projeção de Custos e Gastos no Barracão */}
       {showCostProjectionModal && (

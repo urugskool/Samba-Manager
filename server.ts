@@ -3,7 +3,7 @@ import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
 import path from 'path';
-import { generateProceduralLabEnredo } from './src/services/laboratorioEnredoService';
+import { classifyFinishedEnredo } from './src/services/laboratorioEnredoService';
 
 dotenv.config();
 
@@ -585,17 +585,18 @@ Retorne EXCLUSIVAMENTE um objeto JSON válido (sem tags markdown ou texto fora d
     }
   }
 
-  // Fallback procedural garantido
-  const fallback = generateProceduralLabEnredo({
-    themeType,
-    complexity,
-    tone,
-    customKeywords,
-    schoolName,
-    division,
-    colors
+  // Classificação pós-criação sem textos pré-programados
+  const classified = classifyFinishedEnredo({
+    themeIdea: String(customKeywords || ''),
+    title: String(req.body?.title || customKeywords || 'Enredo Autoral'),
+    synopsis: String(req.body?.synopsis || customKeywords || '')
   });
-  res.json(fallback);
+  res.json({
+    id: `enr_lab_${Date.now()}`,
+    themeType: classified.primaryCategory,
+    classification: classified,
+    generatedWithAI: false
+  });
 });
 
 // Inicialização do Vite middleware (dev) ou arquivos estáticos (prod)

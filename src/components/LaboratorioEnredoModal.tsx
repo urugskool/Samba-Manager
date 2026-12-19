@@ -1,587 +1,963 @@
-import React, { useState } from 'react';
-import { School, Enredo, EnredoThemeType } from '../types/carnaval';
+import React, { useMemo, useState } from 'react';
 import {
-  LAB_THEME_TYPES,
-  LAB_TONES,
-  LAB_COMPLEXITY_LEVELS,
-  LAB_INSPIRATION_PROMPTS,
-  LaboratorioEnredoResult,
-  generateLabEnredoWithGemini
+  Enredo,
+  EnredoLabDirection,
+  QuesitoId,
+  School
+} from '../types/carnaval';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BarChart3,
+  BookOpen,
+  CheckCircle2,
+  Compass,
+  Feather,
+  FlaskConical,
+  Hammer,
+  Music,
+  Palette,
+  RotateCcw,
+  ShieldCheck,
+  Sliders,
+  Sparkles,
+  TrendingDown,
+  TrendingUp,
+  X
+} from 'lucide-react';
+import {
+  buildApprovedLabEnredo,
+  buildLabExecutiveReport,
+  DEFAULT_LAB_DIRECTION,
+  evaluateAuthorialSynopsis,
+  getLabDirectionOptions,
+  LAB_MUSICAL_OPTIONS,
+  LAB_NARRATIVE_OPTIONS,
+  LAB_PLASTIC_OPTIONS,
+  LAB_STRUCTURAL_OPTIONS,
+  LabAuthorDraft,
+  LabExecutiveReport,
+  LabStyleOption
 } from '../services/laboratorioEnredoService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
-import { soundService } from '../services/soundService';
-import {
-  X,
-  FlaskConical,
-  Sparkles,
-  Wand2,
-  Sliders,
-  Layers,
-  ScrollText,
-  Palette,
-  CheckCircle2,
-  RefreshCw,
-  Coins,
-  Award,
-  ChevronRight,
-  Flame,
-  Info,
-  Edit3,
-  Bot,
-  Zap
-} from 'lucide-react';
 
 interface LaboratorioEnredoModalProps {
-  isOpen: boolean;
-  onClose: () => void;
   school: School;
-  onApplyEnredo: (enredo: Enredo) => void;
+  allSchools?: School[];
+  onClose: () => void;
+  onApplyEnredo: (enredo: Enredo, report?: LabExecutiveReport) => void;
 }
 
+type LabStep = 'autoria' | 'estilo' | 'relatorio';
+
+const QUESITO_SHORT_LABELS: Record<QuesitoId, string> = {
+  enredo: 'Enredo',
+  alegorias: 'Alegorias',
+  fantasias: 'Fantasias',
+  sambaEnredo: 'Samba',
+  harmonia: 'Harmonia',
+  bateria: 'Bateria',
+  evolucao: 'Evolução',
+  comissaoDeFrente: 'Comissão',
+  mestreSalaPortaBandeira: '1º Casal'
+};
+
+const formatSigned = (val: number, decimals = 1): string => {
+  if (Math.abs(val) < 0.001) return '0.0';
+  return `${val > 0 ? '+' : ''}${val.toFixed(decimals)}`;
+};
+
+const formatCurrencyBRL = (value: number): string =>
+  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+const DIVISION_LABELS: Record<School['division'], string> = {
+  especial: 'Grupo Especial',
+  ouro: 'Série Ouro',
+  prata: 'Série Prata',
+  bronze: 'Série Bronze',
+  avaliacao: 'Grupo de Avaliação'
+};
+
 export const LaboratorioEnredoModal: React.FC<LaboratorioEnredoModalProps> = ({
-  isOpen,
-  onClose,
   school,
+  allSchools = [],
+  onClose,
   onApplyEnredo
 }) => {
-  // Parameters state
-  const [selectedTheme, setSelectedTheme] = useState<string>('Afro-Brasileiro');
-  const [complexity, setComplexity] = useState<number>(3);
-  const [selectedTone, setSelectedTone] = useState<string>('Poético & Lírico');
-  const [keywords, setKeywords] = useState<string>('');
+  const existingLab = school.currentEnredo?.labDirection;
 
-  // Generation state
-  const [isGenerating, setIsGenerating] = useState<boolean>(false);
-  const [generationStep, setGenerationStep] = useState<string>('');
-  const [result, setResult] = useState<LaboratorioEnredoResult | null>(null);
+  const [step, setStep] = useState<LabStep>('autoria');
+  const [draft, setDraft] = useState<LabAuthorDraft>({
+    themeIdea: existingLab?.customThemeIdea || '',
+    title: existingLab ? school.currentEnredo?.title || '' : '',
+    synopsis: existingLab ? school.currentEnredo?.synopsis || '' : ''
+  });
+  const [direction, setDirection] = useState<EnredoLabDirection>(
+    existingLab
+      ? {
+          plasticLanguage: existingLab.plasticLanguage,
+          narrativeAxis: existingLab.narrativeAxis,
+          structuralAmbition: existingLab.structuralAmbition,
+          musicalDirection: existingLab.musicalDirection,
+          customThemeIdea: existingLab.customThemeIdea
+        }
+      : { ...DEFAULT_LAB_DIRECTION }
+  );
+  const [report, setReport] = useState<LabExecutiveReport | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
-  // Editable fields in result
-  const [editableTitle, setEditableTitle] = useState<string>('');
-  const [editableSubTitle, setEditableSubTitle] = useState<string>('');
-  const [editableSynopsis, setEditableSynopsis] = useState<string>('');
+  const liveMetrics = useMemo(() => evaluateAuthorialSynopsis(draft), [draft]);
 
-  // Tabs for result viewing
-  const [activeResultTab, setActiveResultTab] = useState<'sinopse' | 'setores' | 'visuais'>('sinopse');
+  const isDraftReady =
+    draft.themeIdea.trim().length >= 5 &&
+    draft.title.trim().length >= 4 &&
+    liveMetrics.wordCount >= 18;
 
-  if (!isOpen) return null;
-
-  const currentComplexityInfo =
-    LAB_COMPLEXITY_LEVELS.find((c) => c.level === complexity) || LAB_COMPLEXITY_LEVELS[2];
-
-  const handleGenerate = async () => {
-    setIsGenerating(true);
-    setGenerationStep('Iniciando o laboratório lírico...');
-    soundService.playClick();
-
-    const steps = [
-      'Consultando a cosmogonia e as matrizes do samba...',
-      'Invocando a inspiração poética e narrativa...',
-      'Estruturando a dramaturgia dos setores e alas...',
-      'Redigindo a sinopse oficial no padrão da LIESA...'
+  // Resumo numérico ao vivo apenas das escolhas de estilo (sem classificar o tema antecipadamente)
+  const styleNetPreview = useMemo(() => {
+    const { plastic, narrative, structural, musical } = getLabDirectionOptions(direction);
+    const merged: Partial<Record<QuesitoId, number>> = {};
+    const keys: QuesitoId[] = [
+      'enredo',
+      'alegorias',
+      'fantasias',
+      'sambaEnredo',
+      'harmonia',
+      'bateria',
+      'evolucao',
+      'comissaoDeFrente',
+      'mestreSalaPortaBandeira'
     ];
-
-    let stepIdx = 0;
-    const interval = setInterval(() => {
-      stepIdx++;
-      if (stepIdx < steps.length) {
-        setGenerationStep(steps[stepIdx]);
+    for (const k of keys) {
+      const sum =
+        (plastic.scoreModifiers[k] || 0) +
+        (narrative.scoreModifiers[k] || 0) +
+        (structural.scoreModifiers[k] || 0) +
+        (musical.scoreModifiers[k] || 0);
+      if (Math.abs(sum) >= 0.05) {
+        merged[k] = Math.round(sum * 10) / 10;
       }
-    }, 700);
-
-    try {
-      const generated = await generateLabEnredoWithGemini({
-        themeType: selectedTheme,
-        complexity,
-        tone: selectedTone,
-        customKeywords: keywords.trim(),
-        schoolName: cleanSchoolName(school),
-        division: school.division,
-        colors: [school.colors?.primary, school.colors?.secondary, school.colors?.accent].filter(Boolean) as string[]
-      });
-
-      clearInterval(interval);
-      setResult(generated);
-      setEditableTitle(generated.title);
-      setEditableSubTitle(generated.subTitle || '');
-      setEditableSynopsis(generated.synopsis);
-      setActiveResultTab('sinopse');
-      soundService.playSuccess();
-    } catch (err) {
-      clearInterval(interval);
-      console.error('Erro na geração:', err);
-    } finally {
-      setIsGenerating(false);
-      setGenerationStep('');
     }
+    const costPct = Math.round(
+      (plastic.costMultiplierDelta +
+        narrative.costMultiplierDelta +
+        structural.costMultiplierDelta +
+        musical.costMultiplierDelta) *
+        100
+    );
+    return { merged, costPct };
+  }, [direction]);
+
+  const handleGoToStyle = () => {
+    if (draft.themeIdea.trim().length < 5) {
+      setValidationError('Defina o tema ou ideia central do seu enredo antes de avançar.');
+      return;
+    }
+    if (draft.title.trim().length < 4) {
+      setValidationError('Escreva o título do enredo antes de definir o estilo de desfile.');
+      return;
+    }
+    if (liveMetrics.wordCount < 18) {
+      setValidationError('Escreva uma sinopse com pelo menos 18 palavras para que o jogo consiga classificar e projetar o desfile com precisão.');
+      return;
+    }
+    setValidationError(null);
+    setStep('estilo');
   };
 
-  const handleApply = () => {
-    if (!result) return;
+  const handleClassifyAndBuildReport = () => {
+    if (!isDraftReady) {
+      setValidationError('Complete o tema, o título e a sinopse (mínimo de 18 palavras) antes de gerar a classificação final.');
+      setStep('autoria');
+      return;
+    }
+    setValidationError(null);
+    const builtReport = buildLabExecutiveReport(school, draft, direction, allSchools);
+    setReport(builtReport);
+    setStep('relatorio');
+  };
 
-    soundService.playSuccess();
-    const finalEnredo: Enredo = {
-      id: result.id,
-      title: editableTitle.trim() || result.title,
-      themeType: (result.themeType as EnredoThemeType) || 'Cultural',
-      synopsis: editableSynopsis.trim() || result.synopsis,
-      qualityBoost: result.qualityBoost,
-      cost: result.cost,
-      proponent: 'Laboratório de Criação do Barracão',
-      isSponsored: false
-    };
-
-    onApplyEnredo(finalEnredo);
+  const handleApproveAndApply = () => {
+    const activeReport = report || buildLabExecutiveReport(school, draft, direction, allSchools);
+    const enredo = buildApprovedLabEnredo(school, draft, direction, activeReport);
+    onApplyEnredo(enredo, activeReport);
     onClose();
   };
 
+  const handleResetBlank = () => {
+    setDraft({ themeIdea: '', title: '', synopsis: '' });
+    setDirection({ ...DEFAULT_LAB_DIRECTION });
+    setReport(null);
+    setValidationError(null);
+    setStep('autoria');
+  };
+
+  const renderStyleCard = <T extends string>(
+    option: LabStyleOption<T>,
+    selected: boolean,
+    onSelect: () => void
+  ) => {
+    const modEntries = Object.entries(option.scoreModifiers) as [QuesitoId, number][];
+    const costPct = Math.round(option.costMultiplierDelta * 100);
+
+    return (
+      <button
+        key={option.id}
+        type="button"
+        onClick={onSelect}
+        className={`text-left p-3.5 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${
+          selected
+            ? 'bg-amber-500/12 border-amber-400 shadow-[0_0_0_1px_rgba(251,191,36,0.3)]'
+            : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'
+        }`}
+      >
+        <div>
+          <div className="flex items-start justify-between gap-2">
+            <span className={`text-sm font-bold leading-snug ${selected ? 'text-amber-300' : 'text-white'}`}>
+              {option.label}
+            </span>
+            {costPct !== 0 && (
+              <span
+                className={`text-[11px] font-bold tabular-nums shrink-0 ${
+                  costPct > 0 ? 'text-rose-300' : 'text-emerald-300'
+                }`}
+              >
+                {costPct > 0 ? `+${costPct}%` : `${costPct}%`} custo
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-slate-400 mt-1 leading-relaxed">{option.tagline}</p>
+        </div>
+
+        <div className="pt-2 border-t border-slate-800/80 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold tabular-nums">
+          {modEntries.map(([qId, delta]) => (
+            <span
+              key={qId}
+              className={delta > 0 ? 'text-emerald-400' : 'text-rose-400'}
+            >
+              {QUESITO_SHORT_LABELS[qId]} {formatSigned(delta)}
+            </span>
+          ))}
+        </div>
+      </button>
+    );
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4">
+      <div className="w-full max-w-5xl max-h-[93vh] bg-slate-900 border border-slate-700/90 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-purple-950/70 via-slate-900 to-indigo-950/70 border-b border-purple-500/20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-purple-500/20 border border-purple-500/40 text-purple-400 shadow-inner">
-              <FlaskConical className="w-6 h-6 animate-pulse" />
+        <div className="px-5 py-4 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0">
+              <FlaskConical className="w-5 h-5 text-amber-400" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-black text-white tracking-wide">
-                  Laboratório de Enredo
-                </h2>
-                <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-sm flex items-center gap-1">
-                  <Sparkles className="w-2.5 h-2.5" /> Criação Autoral
-                </span>
-              </div>
-              <p className="text-xs text-slate-400">
-                Ajuste os parâmetros narrativos e crie sinopses originais e sofisticadas para {cleanSchoolName(school)}
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-black text-white tracking-tight truncate">
+                Laboratório Autoral de Enredos — {cleanSchoolName(school)}
+              </h2>
+              <p className="text-xs text-slate-400 truncate">
+                Criação livre sob seu controle · Classificação automática apenas após concluir tema, título e sinopse
               </p>
             </div>
           </div>
 
+          <div className="flex items-center gap-2 shrink-0">
+            {(draft.themeIdea || draft.title || draft.synopsis) && (
+              <button
+                type="button"
+                onClick={handleResetBlank}
+                title="Limpar e começar em branco"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Limpar</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              aria-label="Fechar Laboratório"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Stepper Bar */}
+        <div className="px-5 py-2.5 bg-slate-900/95 border-b border-slate-800 flex items-center gap-2 sm:gap-4 text-xs">
           <button
-            onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/80 transition cursor-pointer"
+            type="button"
+            onClick={() => setStep('autoria')}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg font-bold transition-colors ${
+              step === 'autoria'
+                ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
+                : 'text-slate-400 hover:text-white'
+            }`}
           >
-            <X className="w-5 h-5" />
+            <span className="w-5 h-5 rounded-md bg-slate-800 flex items-center justify-center text-[11px] tabular-nums">
+              1
+            </span>
+            <span>Tema & Sinopse</span>
+          </button>
+
+          <ChevronSeparator />
+
+          <button
+            type="button"
+            onClick={() => {
+              if (isDraftReady) setStep('estilo');
+              else handleGoToStyle();
+            }}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg font-bold transition-colors ${
+              step === 'estilo'
+                ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
+                : isDraftReady
+                ? 'text-slate-300 hover:text-white'
+                : 'text-slate-600 cursor-not-allowed'
+            }`}
+          >
+            <span className="w-5 h-5 rounded-md bg-slate-800 flex items-center justify-center text-[11px] tabular-nums">
+              2
+            </span>
+            <span>Estilo & Impacto</span>
+          </button>
+
+          <ChevronSeparator />
+
+          <button
+            type="button"
+            onClick={() => {
+              if (isDraftReady) handleClassifyAndBuildReport();
+            }}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg font-bold transition-colors ${
+              step === 'relatorio'
+                ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                : isDraftReady
+                ? 'text-slate-300 hover:text-white'
+                : 'text-slate-600 cursor-not-allowed'
+            }`}
+          >
+            <span className="w-5 h-5 rounded-md bg-slate-800 flex items-center justify-center text-[11px] tabular-nums">
+              3
+            </span>
+            <span>Classificação & Rivais</span>
           </button>
         </div>
 
-        {/* Content Body: Two columns if result exists, or single parameter column */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {/* Parâmetros de Criação */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Coluna Esquerda: Controles de Parâmetros */}
-            <div className={`space-y-5 ${result ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
-              <div className="bg-slate-950/50 border border-slate-800/80 rounded-2xl p-5 space-y-5">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-amber-400">
-                    <Sliders className="w-4 h-4" />
-                    <span>Configuração dos Parâmetros</span>
-                  </div>
-                  <span className="text-[11px] text-slate-400">
-                    Sapucaí • Padrão Oficial LIESA
-                  </span>
-                </div>
+        {/* Validation Alert */}
+        {validationError && (
+          <div className="mx-5 mt-4 px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/35 text-rose-200 text-xs font-medium flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+            <span>{validationError}</span>
+          </div>
+        )}
 
-                {/* 1. Tipo de Tema */}
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                    <span>1. Vertente Temática</span>
-                    <span className="text-purple-400 text-[11px] font-bold">
-                      {selectedTheme}
-                    </span>
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1">
-                    {LAB_THEME_TYPES.map((theme) => {
-                      const isSelected = selectedTheme === theme.id;
-                      return (
-                        <button
-                          key={theme.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedTheme(theme.id);
-                            soundService.playClick();
-                          }}
-                          className={`p-2 rounded-xl text-left border transition text-xs flex flex-col gap-1 cursor-pointer ${
-                            isSelected
-                              ? 'bg-purple-950/60 border-purple-500 text-purple-200 shadow-md shadow-purple-500/20'
-                              : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-800/40'
-                          }`}
-                        >
-                          <div className="flex items-center gap-1.5 font-bold">
-                            <span>{theme.icon}</span>
-                            <span className="truncate">{theme.label}</span>
-                          </div>
-                          <span className="text-[10px] text-slate-400 line-clamp-1">
-                            {theme.description}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className={`text-[11px] font-mono ${selectedTheme === 'Histórico' ? 'text-emerald-400 font-bold' : 'text-slate-400'}`}>
-                    {selectedTheme === 'Histórico'
-                      ? 'Tema Histórico selecionado: +40% de bônus no orçamento de patrocínio cultural na Tesouraria.'
-                      : 'Vertente Histórico concede +40% de bônus no orçamento de patrocínio cultural.'}
+        {/* Main Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-5">
+          {/* STEP 1: CRIAÇÃO 100% LIVRE (SEM PRÉ-PROGRAMAÇÃO) */}
+          {step === 'autoria' && (
+            <div className="space-y-5 max-w-4xl mx-auto">
+              <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <Feather className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    <strong className="text-white">Tela limpa, controle total:</strong> escreva livremente o tema, o título e a sinopse sem categorias pré-fixadas. O jogo só classifica o enredo (Histórico, Religioso, Crítica Social, etc.) na etapa final.
                   </p>
                 </div>
-
-                {/* 2. Complexidade Narrativa */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
-                    <span className="flex items-center gap-1.5">
-                      <span>2. Complexidade Narrativa</span>
-                      <span className="text-[10px] text-slate-400">({complexity}/5)</span>
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-purple-500/20 text-purple-300 border border-purple-500/40">
-                      {currentComplexityInfo.label}
-                    </span>
-                  </div>
-
-                  {/* Level Slider / Selector */}
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {LAB_COMPLEXITY_LEVELS.map((comp) => {
-                      const isSelected = complexity === comp.level;
-                      return (
-                        <button
-                          key={comp.level}
-                          type="button"
-                          onClick={() => {
-                            setComplexity(comp.level);
-                            soundService.playClick();
-                          }}
-                          className={`py-2 px-1 rounded-xl text-center border font-bold text-xs transition cursor-pointer flex flex-col items-center gap-0.5 ${
-                            isSelected
-                              ? 'bg-gradient-to-b from-purple-600 to-indigo-700 border-purple-400 text-white shadow-lg shadow-purple-500/30'
-                              : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
-                          }`}
-                        >
-                          <span className="text-sm">Nível {comp.level}</span>
-                          <span className="text-[9px] font-medium opacity-80">{comp.badge}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="p-3 bg-slate-900/90 rounded-xl border border-slate-800 text-[11px] space-y-1.5">
-                    <p className="text-slate-300">{currentComplexityInfo.desc}</p>
-                    <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-800/80">
-                      <span className="text-amber-400 font-bold flex items-center gap-1">
-                        <Award className="w-3 h-3" />
-                        Bônus de Enredo: +{currentComplexityInfo.bonus} pts
-                      </span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
-                        <Coins className="w-3 h-3" />
-                        Custo Estimado: R$ {currentComplexityInfo.cost.toLocaleString('pt-BR')}
-                      </span>
-                    </div>
-                  </div>
+                <div className="shrink-0 text-right">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Status da Classificação
+                  </span>
+                  <span className="text-xs font-bold text-amber-300">
+                    Aguardando conclusão da obra
+                  </span>
                 </div>
+              </div>
 
-                {/* 3. Tom & Atmosfera */}
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-slate-300">
-                    3. Tom & Atmosfera Poética
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Tema / Ideia Central *
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {LAB_TONES.map((tone) => {
-                      const isSelected = selectedTone === tone.id;
-                      return (
-                        <button
-                          key={tone.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedTone(tone.id);
-                            soundService.playClick();
-                          }}
-                          className={`p-2.5 rounded-xl text-left border transition text-xs cursor-pointer ${
-                            isSelected
-                              ? 'bg-indigo-950/70 border-indigo-400 text-indigo-100 shadow-md shadow-indigo-500/20'
-                              : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:bg-slate-800/60'
-                          }`}
-                        >
-                          <div className="font-bold flex items-center gap-1.5">
-                            <Flame className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-400' : 'text-slate-500'}`} />
-                            <span>{tone.label}</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 mt-0.5 line-clamp-1">
-                            {tone.desc}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 4. Palavras-chave / Ideia Central */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
-                    <span>4. Motivo Central / Inspiração (Opcional)</span>
-                    <span className="text-[10px] text-slate-500">Ex: Personagem, mito ou verso</span>
-                  </div>
                   <input
                     type="text"
-                    value={keywords}
-                    onChange={(e) => setKeywords(e.target.value)}
-                    placeholder="Ex: Rezadeiras e folhas sagradas, Trem do Samba, Zumbi dos Palmares..."
-                    className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
+                    value={draft.themeIdea}
+                    onChange={(e) => {
+                      setDraft((prev) => ({ ...prev, themeIdea: e.target.value }));
+                      if (report) setReport(null);
+                    }}
+                    placeholder="Ex: A fé popular nas grandes procissões do Brasil..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-slate-600"
                   />
+                </div>
 
-                  {/* Chips rápidos de inspiração */}
-                  <div className="space-y-1">
-                    <div className="text-[10px] text-slate-400 font-medium">Sugestões de faísca criativa:</div>
-                    <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
-                      {LAB_INSPIRATION_PROMPTS.slice(0, 6).map((prompt, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => {
-                            setKeywords(prompt);
-                            soundService.playClick();
-                          }}
-                          className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-purple-950/50 hover:border-purple-500/50 border border-slate-800 text-[10px] text-slate-300 transition text-left cursor-pointer truncate max-w-xs"
-                          title={prompt}
-                        >
-                          ✨ {prompt}
-                        </button>
-                      ))}
-                    </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Título Oficial do Enredo *
+                  </label>
+                  <input
+                    type="text"
+                    value={draft.title}
+                    onChange={(e) => {
+                      setDraft((prev) => ({ ...prev, title: e.target.value }));
+                      if (report) setReport(null);
+                    }}
+                    placeholder="Escreva o título que vai para a avenida..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm font-semibold text-white placeholder:text-slate-600"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Sinopse do Enredo *
+                  </label>
+                  <div className="flex items-center gap-4 text-[11px] tabular-nums text-slate-400">
+                    <span>
+                      <strong className={liveMetrics.wordCount >= 18 ? 'text-emerald-400' : 'text-amber-300'}>
+                        {liveMetrics.wordCount}
+                      </strong>{' '}
+                      palavras
+                    </span>
+                    <span>
+                      <strong className="text-slate-200">{liveMetrics.paragraphCount}</strong> parágrafo(s)
+                    </span>
+                    <span>
+                      Solidez:{' '}
+                      <strong className="text-white">{liveMetrics.overallCraftScore}/100</strong>
+                    </span>
                   </div>
                 </div>
 
-                {/* Botão de Ação: Gerar Enredo */}
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={handleGenerate}
-                    disabled={isGenerating}
-                    className={`w-full py-3.5 px-4 rounded-2xl font-black text-sm flex items-center justify-center gap-2.5 shadow-xl transition cursor-pointer ${
-                      isGenerating
-                        ? 'bg-purple-800/60 text-purple-200 cursor-wait'
-                        : 'bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-500 hover:from-purple-500 hover:via-indigo-500 hover:to-amber-400 text-white shadow-purple-600/30 hover:scale-[1.01]'
-                    }`}
-                  >
-                    {isGenerating ? (
-                      <>
-                        <RefreshCw className="w-5 h-5 animate-spin text-purple-200" />
-                        <span>{generationStep || 'Processando sinopse...'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Wand2 className="w-5 h-5 text-amber-300" />
-                        <span>{result ? 'Regerar com Novos Parâmetros' : 'Gerar Sinopse no Laboratório'}</span>
-                      </>
-                    )}
-                  </button>
+                <textarea
+                  rows={10}
+                  value={draft.synopsis}
+                  onChange={(e) => {
+                    setDraft((prev) => ({ ...prev, synopsis: e.target.value }));
+                    if (report) setReport(null);
+                  }}
+                  placeholder="Desenvolva livremente o fio condutor do desfile: abertura, personagens ou símbolos centrais, desenvolvimento dos setores e grande clímax na Apoteose..."
+                  className="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-slate-100 leading-relaxed placeholder:text-slate-600 resize-y"
+                />
+
+                <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div className="px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                    <span className="text-slate-400">Coerência Tema ↔ Sinopse</span>
+                    <span className="font-bold text-white tabular-nums">{liveMetrics.coherenceScore}%</span>
+                  </div>
+                  <div className="px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                    <span className="text-slate-400">Profundidade Narrativa</span>
+                    <span className="font-bold text-white tabular-nums">{liveMetrics.depthScore}%</span>
+                  </div>
+                  <div className="px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                    <span className="text-slate-400">Avaliação Técnica</span>
+                    <span className="font-bold text-amber-300">{liveMetrics.verdictLabel}</span>
+                  </div>
                 </div>
               </div>
             </div>
+          )}
 
-            {/* Coluna Direita: Resultado / Sinopse Gerada */}
-            {result && (
-              <div className="lg:col-span-7 space-y-4 animate-fadeIn">
-                <div className="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
-                  {/* Topo do Resultado: Badges de Status */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
-                    <div className="flex items-center gap-2">
-                      {result.generatedWithAI ? (
-                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center gap-1.5 shadow-sm">
-                          <Bot className="w-3.5 h-3.5 text-purple-400" />
-                          <span>Geração Avançada de Sinopse</span>
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 shadow-sm">
-                          <Zap className="w-3.5 h-3.5 text-amber-400" />
-                          <span>Motor de Criação do Barracão</span>
-                        </span>
-                      )}
-
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
-                        {result.themeType}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3 text-xs">
-                      <span className="text-amber-400 font-bold flex items-center gap-1">
-                        <Award className="w-3.5 h-3.5" />
-                        +{result.qualityBoost} pts
-                      </span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
-                        <Coins className="w-3.5 h-3.5" />
-                        R$ {result.cost.toLocaleString('pt-BR')}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Título & Subtítulo Editáveis */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
-                      <span className="flex items-center gap-1 font-bold text-slate-300">
-                        <Edit3 className="w-3 h-3 text-amber-400" /> Título Oficial do Enredo
-                      </span>
-                      <span>Você pode editar diretamente</span>
-                    </div>
-                    <input
-                      type="text"
-                      value={editableTitle}
-                      onChange={(e) => setEditableTitle(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-base font-black text-amber-300 focus:outline-none focus:border-amber-400 transition"
-                      placeholder="Título Oficial do Enredo"
-                    />
-
-                    <input
-                      type="text"
-                      value={editableSubTitle}
-                      onChange={(e) => setEditableSubTitle(e.target.value)}
-                      className="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-1.5 text-xs text-slate-300 italic focus:outline-none focus:border-slate-600 transition"
-                      placeholder="Subtítulo ou epígrafe poética..."
-                    />
-                  </div>
-
-                  {/* Abas do Resultado */}
-                  <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveResultTab('sinopse')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                        activeResultTab === 'sinopse'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                      }`}
+          {/* STEP 2: DECISÕES RÁPIDAS DE ESTILO E IMPACTO REAL */}
+          {step === 'estilo' && (
+            <div className="space-y-6">
+              <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Obra em Direção Criativa
+                  </span>
+                  <h3 className="text-sm font-black text-white mt-0.5">"{draft.title.trim()}"</h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
+                  {Object.entries(styleNetPreview.merged).map(([qId, val]) => (
+                    <span
+                      key={qId}
+                      className={`font-bold ${(val || 0) > 0 ? 'text-emerald-400' : 'text-rose-400'}`}
                     >
-                      <ScrollText className="w-3.5 h-3.5" />
-                      <span>Sinopse Oficial</span>
-                    </button>
+                      {QUESITO_SHORT_LABELS[qId as QuesitoId]} {formatSigned(val || 0)}
+                    </span>
+                  ))}
+                  <span
+                    className={`font-bold pl-2 border-l border-slate-700 ${
+                      styleNetPreview.costPct > 0
+                        ? 'text-rose-300'
+                        : styleNetPreview.costPct < 0
+                        ? 'text-emerald-300'
+                        : 'text-slate-300'
+                    }`}
+                  >
+                    Barracão {styleNetPreview.costPct > 0 ? `+${styleNetPreview.costPct}%` : `${styleNetPreview.costPct}%`}
+                  </span>
+                </div>
+              </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setActiveResultTab('setores')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                        activeResultTab === 'setores'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                      }`}
-                    >
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>Setorização ({result.suggestedSectors.length} Setores)</span>
-                    </button>
+              {/* 1. Linguagem Plástica */}
+              <section className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-amber-400" />
+                  <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                    1. Linguagem Plástica do Barracão
+                  </h4>
+                  <span className="text-xs text-slate-400">· define estética das alegorias, fantasias e roteiro</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {LAB_PLASTIC_OPTIONS.map((opt) =>
+                    renderStyleCard(opt, direction.plasticLanguage === opt.id, () => {
+                      setDirection((prev) => ({ ...prev, plasticLanguage: opt.id }));
+                      setReport(null);
+                    })
+                  )}
+                </div>
+              </section>
 
-                    <button
-                      type="button"
-                      onClick={() => setActiveResultTab('visuais')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                        activeResultTab === 'visuais'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                      }`}
-                    >
-                      <Palette className="w-3.5 h-3.5" />
-                      <span>Destaques Plásticos</span>
-                    </button>
+              {/* 2. Eixo Narrativo */}
+              <section className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-amber-400" />
+                  <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                    2. Eixo de Condução Narrativa
+                  </h4>
+                  <span className="text-xs text-slate-400">· como a escola defende a história diante do júri</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {LAB_NARRATIVE_OPTIONS.map((opt) =>
+                    renderStyleCard(opt, direction.narrativeAxis === opt.id, () => {
+                      setDirection((prev) => ({ ...prev, narrativeAxis: opt.id }));
+                      setReport(null);
+                    })
+                  )}
+                </div>
+              </section>
+
+              {/* 3. Ambição Estrutural */}
+              <section className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-amber-400" />
+                  <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                    3. Ambição Estrutural & Orçamento
+                  </h4>
+                  <span className="text-xs text-slate-400">· equilíbrio entre grandiosidade visual, tempo de pista e caixa</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {LAB_STRUCTURAL_OPTIONS.map((opt) =>
+                    renderStyleCard(opt, direction.structuralAmbition === opt.id, () => {
+                      setDirection((prev) => ({ ...prev, structuralAmbition: opt.id }));
+                      setReport(null);
+                    })
+                  )}
+                </div>
+              </section>
+
+              {/* 4. Direção Musical */}
+              <section className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <Music className="w-4 h-4 text-amber-400" />
+                  <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                    4. Direção Musical para a Disputa de Samba
+                  </h4>
+                  <span className="text-xs text-slate-400">· orienta compositores, bateria e canto da quadra</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {LAB_MUSICAL_OPTIONS.map((opt) =>
+                    renderStyleCard(opt, direction.musicalDirection === opt.id, () => {
+                      setDirection((prev) => ({ ...prev, musicalDirection: opt.id }));
+                      setReport(null);
+                    })
+                  )}
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* STEP 3: CLASSIFICAÇÃO FINAL & RELATÓRIO ENXUTO (NOTAS & RIVAIS) */}
+          {step === 'relatorio' && report && (
+            <div className="space-y-5">
+              {/* Veredito da Classificação Automática Pós-Criação */}
+              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div className="lg:col-span-7 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Classificação Final da Obra
+                    </span>
+                    <span className="text-[11px] font-bold tabular-nums text-emerald-400">
+                      {report.classification.confidence}% de precisão
+                    </span>
                   </div>
-
-                  {/* Conteúdo da Aba Ativa */}
-                  <div className="min-h-[220px]">
-                    {activeResultTab === 'sinopse' && (
-                      <div className="space-y-2">
-                        <textarea
-                          rows={8}
-                          value={editableSynopsis}
-                          onChange={(e) => setEditableSynopsis(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-200 leading-relaxed font-serif focus:outline-none focus:border-amber-500/50 transition resize-y"
-                          placeholder="Texto completo da sinopse..."
-                        />
-                        <div className="flex items-center justify-between text-[10px] text-slate-500">
-                          <span>Linguagem lírica ajustada para os cadernos de jurados da Sapucaí</span>
-                          <span>{editableSynopsis.length} caracteres</span>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeResultTab === 'setores' && (
-                      <div className="space-y-2.5 max-h-[280px] overflow-y-auto pr-1">
-                        {result.suggestedSectors.map((sector) => (
-                          <div
-                            key={sector.sector}
-                            className="p-3 bg-slate-900/90 rounded-xl border border-slate-800 space-y-1"
-                          >
-                            <div className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                              <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[10px] font-black">
-                                {sector.sector}
-                              </span>
-                              <span>{sector.title}</span>
-                            </div>
-                            <p className="text-xs text-slate-300 leading-relaxed pl-6">
-                              {sector.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {activeResultTab === 'visuais' && (
-                      <div className="space-y-3">
-                        <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
-                          <div className="text-xs font-bold text-purple-400">
-                            🎭 Comissão de Frente
-                          </div>
-                          <p className="text-xs text-slate-300">
-                            {result.visualHighlights.comissaoDeFrente ||
-                              'Apresentação teatral coreografada com elemento cênico articulado.'}
-                          </p>
-                        </div>
-
-                        <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
-                          <div className="text-xs font-bold text-amber-400">
-                            👑 Carro Abre-Alas
-                          </div>
-                          <p className="text-xs text-slate-300">
-                            {result.visualHighlights.abreAlas ||
-                              'Alegoria monumental com o símbolo da agremiação e acabamento refinado.'}
-                          </p>
-                        </div>
-
-                        <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
-                          <div className="text-xs font-bold text-indigo-400">
-                            🥁 Bateria & Ritmo
-                          </div>
-                          <p className="text-xs text-slate-300">
-                            {result.visualHighlights.bateria ||
-                              'Indumentária temática rica com afinação acústica exemplar.'}
-                          </p>
-                        </div>
-                      </div>
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <h3 className="text-xl sm:text-2xl font-black text-amber-400 tracking-tight">
+                      {report.classification.primaryCategory}
+                    </h3>
+                    {report.classification.secondaryCategory && (
+                      <span className="text-sm font-bold text-slate-300">
+                        · vertente secundária: {report.classification.secondaryCategory}
+                      </span>
                     )}
                   </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {report.classification.classificationSummary}
+                  </p>
+                </div>
 
-                  {/* Justificativa dos Jurados */}
-                  {result.justificativa && (
-                    <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 text-[11px] text-slate-400 space-y-1">
-                      <div className="font-bold text-slate-300 flex items-center gap-1">
-                        <Info className="w-3 h-3 text-amber-400" />
-                        <span>Defesa Curatorial para a Cabine de Julgamento</span>
-                      </div>
-                      <p className="leading-relaxed">{result.justificativa}</p>
+                <div className="lg:col-span-5 space-y-2 lg:border-l lg:border-slate-800 lg:pl-4 text-xs">
+                  <div className="flex items-start gap-2">
+                    {report.originalityStatus.isUniqueInDivision ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    )}
+                    <span className={report.originalityStatus.isUniqueInDivision ? 'text-emerald-300' : 'text-amber-200'}>
+                      {report.originalityStatus.summary}
+                    </span>
+                  </div>
+
+                  {report.sponsorshipAlert && (
+                    <div className="flex items-start gap-2 text-emerald-300">
+                      <Award className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{report.sponsorshipAlert}</span>
                     </div>
                   )}
 
-                  {/* Ação de Homologação no Barracão */}
-                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-800">
-                    <div className="text-xs text-slate-400 text-center sm:text-left">
-                      Ao homologar, este enredo torna-se o tema oficial da agremiação no Barracão.
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleApply}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-slate-950" />
-                      <span>Homologar no Barracão</span>
-                    </button>
+                  <div className="text-[11px] text-slate-400 pt-1">
+                    Sinais detectados no texto:{' '}
+                    <span className="text-slate-200 font-medium">
+                      {report.classification.detectedSignals.join(' · ')}
+                    </span>
                   </div>
                 </div>
               </div>
+
+              {/* 4 KPIs Executivos */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Projeção Total (270 pts)
+                  </span>
+                  <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+                    <span className="text-xl font-black text-white">
+                      {report.projectedTotalScore.toFixed(1)}
+                    </span>
+                    <span
+                      className={`text-xs font-bold ${
+                        report.totalScoreDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                      }`}
+                    >
+                      {formatSigned(report.totalScoreDelta)} pts
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-slate-500">
+                    Base atual: {report.currentTotalScore.toFixed(1)}
+                  </span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Posição na Divisão
+                  </span>
+                  <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+                    <span className="text-xl font-black text-amber-400">
+                      #{report.playerMetrics.rankInDivision}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-400">
+                      de {report.playerMetrics.totalDivisionSchools} escolas
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-slate-500">
+                    Índice {report.playerMetrics.overallIndex.toFixed(1)} vs média {report.divisionAverage.overallIndex.toFixed(1)}
+                  </span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Custo no Barracão
+                  </span>
+                  <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+                    <span className="text-xl font-black text-white">
+                      {formatCurrencyBRL(report.estimatedCost)}
+                    </span>
+                  </div>
+                  <span
+                    className={`text-[11px] font-semibold tabular-nums ${
+                      report.budgetCoveragePct >= 100 ? 'text-emerald-400' : 'text-rose-400'
+                    }`}
+                  >
+                    Fator {report.costMultiplier.toFixed(2)}x · Caixa cobre {Math.min(report.budgetCoveragePct, 999)}%
+                  </span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Sinopse & Equipe
+                  </span>
+                  <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+                    <span className="text-xl font-black text-white">
+                      {report.synopsisMetrics.overallCraftScore}
+                      <span className="text-xs font-bold text-slate-400">/100</span>
+                    </span>
+                    <span className="text-xs font-bold text-emerald-400">
+                      +{report.qualityBoost} boost
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-slate-500">
+                    Sintonia Carnavalesco: {report.carnavalescoSynergy}%
+                  </span>
+                </div>
+              </div>
+
+              {/* Duas Tabelas Enxutas Lado a Lado: Notas por Quesito + Comparativo com Rivais */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                {/* Tabela 1: Impacto Real por Quesito */}
+                <div className="lg:col-span-6 rounded-xl bg-slate-950/75 border border-slate-800 overflow-hidden">
+                  <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <BarChart3 className="w-4 h-4 text-amber-400" />
+                      <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                        Impacto Projetado por Quesito
+                      </h4>
+                    </div>
+                    <span className="text-[11px] text-slate-400">Escala oficial 9,0–10,0</span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-800/80 text-slate-400 text-[11px] uppercase">
+                          <th className="text-left py-2 px-3 font-bold">Quesito</th>
+                          <th className="text-right py-2 px-2 font-bold">Base</th>
+                          <th className="text-right py-2 px-2 font-bold">Delta Lab</th>
+                          <th className="text-right py-2 px-3 font-bold">Nota Proj.</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/60 tabular-nums">
+                        {report.quesitoProjections.map((row) => (
+                          <tr key={row.quesitoId} className="hover:bg-slate-900/50">
+                            <td className="py-2 px-3 font-semibold text-slate-200">{row.label}</td>
+                            <td className="py-2 px-2 text-right text-slate-400">
+                              {row.currentNote.toFixed(1)}
+                            </td>
+                            <td
+                              className={`py-2 px-2 text-right font-bold ${
+                                row.labDelta > 0
+                                  ? 'text-emerald-400'
+                                  : row.labDelta < 0
+                                  ? 'text-rose-400'
+                                  : 'text-slate-500'
+                              }`}
+                            >
+                              {row.labDelta === 0 ? '—' : formatSigned(row.labDelta)}
+                            </td>
+                            <td className="py-2 px-3 text-right font-black text-white">
+                              {row.projectedNote.toFixed(1)}
+                              {row.noteDelta !== 0 && (
+                                <span
+                                  className={`ml-1 text-[10px] font-bold ${
+                                    row.noteDelta > 0 ? 'text-emerald-400' : 'text-rose-400'
+                                  }`}
+                                >
+                                  ({formatSigned(row.noteDelta)})
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Tabela 2: Comparativo Direto com Rivais da Divisão */}
+                <div className="lg:col-span-6 rounded-xl bg-slate-950/75 border border-slate-800 overflow-hidden flex flex-col">
+                  <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                      <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                        Comparativo — {DIVISION_LABELS[school.division]}
+                      </h4>
+                    </div>
+                    <span className="text-[11px] text-slate-400">Sua escola vs rivais</span>
+                  </div>
+
+                  <div className="overflow-x-auto flex-1">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-800/80 text-slate-400 text-[11px] uppercase">
+                          <th className="text-left py-2 px-3 font-bold">Escola</th>
+                          <th className="text-right py-2 px-2 font-bold">Enr.</th>
+                          <th className="text-right py-2 px-2 font-bold">Plást.</th>
+                          <th className="text-right py-2 px-2 font-bold">Chão</th>
+                          <th className="text-right py-2 px-3 font-bold">Dif.</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/60 tabular-nums">
+                        {report.rivalComparison.map((row) => (
+                          <tr
+                            key={row.schoolId}
+                            className={row.isPlayer ? 'bg-amber-500/10' : 'hover:bg-slate-900/50'}
+                          >
+                            <td className="py-2 px-3">
+                              <div className="font-bold text-white flex items-center gap-1.5">
+                                <span className="truncate max-w-[140px]">{row.schoolName}</span>
+                                {row.isPlayer && (
+                                  <span className="text-[10px] font-black uppercase text-amber-400">
+                                    Você
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[10px] text-slate-400 truncate max-w-[180px]">
+                                {row.announcedThemeType ? (
+                                  <span className={row.sameThemeClash ? 'text-amber-300 font-semibold' : ''}>
+                                    {row.announcedThemeType}
+                                    {row.sameThemeClash ? ' · choque' : ''}
+                                  </span>
+                                ) : (
+                                  'Enredo em sigilo'
+                                )}
+                              </div>
+                            </td>
+                            <td className="py-2 px-2 text-right text-slate-200 font-semibold">
+                              {row.enredoIndex.toFixed(1)}
+                            </td>
+                            <td className="py-2 px-2 text-right text-slate-200 font-semibold">
+                              {row.plasticaIndex.toFixed(1)}
+                            </td>
+                            <td className="py-2 px-2 text-right text-slate-200 font-semibold">
+                              {row.chaoIndex.toFixed(1)}
+                            </td>
+                            <td className="py-2 px-3 text-right font-black">
+                              {row.isPlayer ? (
+                                <span className="text-amber-300">{row.overallIndex.toFixed(1)}</span>
+                              ) : (
+                                <span
+                                  className={`inline-flex items-center gap-0.5 ${
+                                    row.deltaVsPlayer >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                                  }`}
+                                >
+                                  {row.deltaVsPlayer >= 0 ? (
+                                    <TrendingUp className="w-3 h-3" />
+                                  ) : (
+                                    <TrendingDown className="w-3 h-3" />
+                                  )}
+                                  {formatSigned(row.deltaVsPlayer)}
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+
+                        {/* Linha da Média da Divisão */}
+                        <tr className="bg-slate-900/80 border-t border-slate-700/80">
+                          <td className="py-2 px-3 font-bold text-slate-300">Média da Divisão</td>
+                          <td className="py-2 px-2 text-right text-slate-300 font-semibold">
+                            {report.divisionAverage.enredoIndex.toFixed(1)}
+                          </td>
+                          <td className="py-2 px-2 text-right text-slate-300 font-semibold">
+                            {report.divisionAverage.plasticaIndex.toFixed(1)}
+                          </td>
+                          <td className="py-2 px-2 text-right text-slate-300 font-semibold">
+                            {report.divisionAverage.chaoIndex.toFixed(1)}
+                          </td>
+                          <td
+                            className={`py-2 px-3 text-right font-black ${
+                              report.playerMetrics.overallIndex >= report.divisionAverage.overallIndex
+                                ? 'text-emerald-400'
+                                : 'text-rose-400'
+                            }`}
+                          >
+                            {formatSigned(
+                              report.playerMetrics.overallIndex - report.divisionAverage.overallIndex
+                            )}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Conexões com a Temporada */}
+                  <div className="px-4 py-3 border-t border-slate-800 bg-slate-950/90 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                    <div className="flex items-start gap-1.5 text-slate-300">
+                      <BookOpen className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>
+                        <strong className="text-white">Roteiro Oficial:</strong> regenerado no estilo escolhido
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-1.5 text-slate-300">
+                      <Music className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>
+                        <strong className="text-white">Samba-Enredo:</strong> quadra alinhada à direção musical
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-1.5 text-slate-300">
+                      <Hammer className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>
+                        <strong className="text-white">Barracão & Notas:</strong> impacto ativo na apuração
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Footer Actions */}
+        <div className="px-5 py-3.5 bg-slate-950/95 border-t border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            {step === 'autoria' ? (
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-bold transition-colors"
+              >
+                Cancelar
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setStep(step === 'relatorio' ? 'estilo' : 'autoria')}
+                className="px-4 py-2 rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                {step === 'relatorio' ? 'Ajustar Estilo' : 'Voltar ao Texto'}
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {step === 'autoria' && (
+              <button
+                type="button"
+                onClick={handleGoToStyle}
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-colors"
+              >
+                <span>Definir Estilo de Desfile</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+
+            {step === 'estilo' && (
+              <button
+                type="button"
+                onClick={handleClassifyAndBuildReport}
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-colors"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Classificar Obra e Gerar Relatório</span>
+              </button>
+            )}
+
+            {step === 'relatorio' && (
+              <button
+                type="button"
+                onClick={handleApproveAndApply}
+                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-colors shadow-lg shadow-emerald-500/20"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Homologar Enredo no Barracão</span>
+              </button>
             )}
           </div>
         </div>
@@ -589,3 +965,7 @@ export const LaboratorioEnredoModal: React.FC<LaboratorioEnredoModalProps> = ({
     </div>
   );
 };
+
+const ChevronSeparator: React.FC = () => (
+  <span className="text-slate-600 select-none font-bold">/</span>
+);

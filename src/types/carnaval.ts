@@ -39,6 +39,7 @@ export type EnredoThemeType =
   | 'Afro-brasileiro'
   | 'Afro-Brasileiro'
   | 'Histórico'
+  | 'Religioso'
   | 'Homenagem'
   | 'Crítica Social'
   | 'Folclore & Lendas'
@@ -53,6 +54,47 @@ export type EnredoThemeType =
   | 'Ciência & Tecnologia'
   | 'Surrealista'
   | (string & {});
+
+export type LabPlasticLanguageId =
+  | 'barroco_monumental'
+  | 'vanguarda_cenica'
+  | 'raiz_artesanal'
+  | 'popular_solar';
+
+export type LabNarrativeAxisId =
+  | 'fidelidade_documental'
+  | 'lirismo_poetico'
+  | 'manifesto_critico'
+  | 'rito_espetaculo';
+
+export type LabStructuralAmbitionId =
+  | 'enxuto_direto'
+  | 'equilibrado'
+  | 'epico_monumental';
+
+export type LabMusicalDirectionId =
+  | 'cadencia_terreiro'
+  | 'explosao_arquibancada'
+  | 'melodia_lirica'
+  | 'bossa_ousadia';
+
+export interface EnredoLabDirection {
+  plasticLanguage: LabPlasticLanguageId;
+  narrativeAxis: LabNarrativeAxisId;
+  structuralAmbition: LabStructuralAmbitionId;
+  musicalDirection: LabMusicalDirectionId;
+  customThemeIdea?: string;
+}
+
+export interface EnredoLabClassification {
+  primaryCategory: EnredoThemeType;
+  secondaryCategory?: EnredoThemeType;
+  confidence: number; // 0 - 100
+  detectedSignals: string[];
+  isHistoricalSponsorEligible: boolean;
+  classificationSummary: string;
+  classifiedAt: string;
+}
 
 export interface Enredo {
   id: string;
@@ -69,6 +111,10 @@ export interface Enredo {
   commercialTradeoff?: string; // Observações críticas / contrapartidas
   proponent?: string; // Quem propôs o enredo (ex: 'Carnavalesco', 'Conselho Deliberativo', 'Patrocinador')
   researchDossier?: any; // Dossiê de pesquisa opcional aprovado junto à sinopse (compatível com saves antigos)
+  labDirection?: EnredoLabDirection;
+  labClassification?: EnredoLabClassification;
+  labScoreImpact?: Partial<Record<QuesitoId, number>>;
+  labCostMultiplier?: number;
 }
 
 export type EnredoLifecycleStage =

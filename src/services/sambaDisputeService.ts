@@ -356,6 +356,17 @@ export class SambaDisputeService {
         (enredo.qualityBoost || 8) * 0.65
     );
 
+    const labMusicalTargetProfile: SambaStyleProfile | null =
+      enredo.labDirection?.musicalDirection === 'cadencia_terreiro'
+        ? 'raiz'
+        : enredo.labDirection?.musicalDirection === 'explosao_arquibancada'
+        ? 'explosao'
+        : enredo.labDirection?.musicalDirection === 'melodia_lirica'
+        ? 'poetico'
+        : enredo.labDirection?.musicalDirection === 'bossa_ousadia'
+        ? 'vanguarda'
+        : null;
+
     const sectors = getSectorsForComposition(school);
     const usedPairs = new Set<string>();
     const entries: SambaEntry[] = profiles.map((profile, idx) => {
@@ -378,17 +389,19 @@ export class SambaDisputeService {
       usedPairs.add(composerLabel);
 
       // Cria variacao realista entre os 6 concorrentes (alguns favoritos, alguns azarao)
+      const isLabAligned = labMusicalTargetProfile === profile;
+      const labBonus = isLabAligned ? 3.5 : 0;
       const tierVariance = (seededRand(seed, idx * 23 + 9) - 0.42) * 14;
-      const melodia = clamp((baseSkill + tierVariance + (r1 - 0.5) * 10) * meta.weights.melodia, 68, 98);
-      const letraEnredo = clamp((baseSkill + tierVariance + (r2 - 0.5) * 10) * meta.weights.letraEnredo, 68, 98);
-      const pegadaQuadra = clamp((baseSkill + tierVariance + (r3 - 0.5) * 10) * meta.weights.pegadaQuadra, 68, 98);
-      const cantoComunidade = clamp((baseSkill + tierVariance + (r4 - 0.5) * 10) * meta.weights.cantoComunidade, 68, 98);
+      const melodia = clamp((baseSkill + tierVariance + labBonus + (r1 - 0.5) * 10) * meta.weights.melodia, 68, 98);
+      const letraEnredo = clamp((baseSkill + tierVariance + (labBonus * 0.6) + (r2 - 0.5) * 10) * meta.weights.letraEnredo, 68, 98);
+      const pegadaQuadra = clamp((baseSkill + tierVariance + labBonus + (r3 - 0.5) * 10) * meta.weights.pegadaQuadra, 68, 98);
+      const cantoComunidade = clamp((baseSkill + tierVariance + (labBonus * 0.8) + (r4 - 0.5) * 10) * meta.weights.cantoComunidade, 68, 98);
 
       const overall = Math.round(
         melodia * 0.28 + letraEnredo * 0.26 + pegadaQuadra * 0.23 + cantoComunidade * 0.23
       );
       const quadraHeat = clamp(
-        (pegadaQuadra * 0.5 + cantoComunidade * 0.5) - 6 + (seededRand(seed, idx * 31) - 0.5) * 10,
+        (pegadaQuadra * 0.5 + cantoComunidade * 0.5) - 6 + (isLabAligned ? 4 : 0) + (seededRand(seed, idx * 31) - 0.5) * 10,
         58,
         96
       );
@@ -402,6 +415,10 @@ export class SambaDisputeService {
         sectors
       );
 
+      const connectionNote = isLabAligned
+        ? `${composed.enredoConnectionNote} Alinhado diretamente à direção musical definida no Laboratório de Enredos.`
+        : composed.enredoConnectionNote;
+
       return {
         id: `samba_${seasonYear}_${idx + 1}`,
         number: idx + 1,
@@ -412,7 +429,7 @@ export class SambaDisputeService {
         sections: composed.sections,
         fullLyrics: composed.fullLyrics,
         melodicDirection: composed.melodicDirection,
-        enredoConnectionNote: composed.enredoConnectionNote,
+        enredoConnectionNote: connectionNote,
         melodia,
         letraEnredo,
         pegadaQuadra,

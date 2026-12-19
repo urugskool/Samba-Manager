@@ -1,9 +1,11 @@
 import { Enredo, EnredoThemeType, School } from '../types/carnaval';
 import { SambaLyricSection, SambaStyleProfile } from '../types/sambaDispute';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { getLabDirectionOptions } from './laboratorioEnredoService';
 
 export type ThematicUniverse =
   | 'afro'
+  | 'religioso'
   | 'amazonia'
   | 'sertao'
   | 'historico'
@@ -60,6 +62,9 @@ export interface EnredoArtisticContext {
   paletteDescription: string;
   hasResearch: boolean;
   seed: number;
+  labPlasticDirective?: string;
+  labNarrativeDirective?: string;
+  labStructuralDirective?: string;
 }
 
 interface UniverseProfile {
@@ -259,6 +264,12 @@ function detectThematicUniverse(enredo: Enredo, dossier?: any): ThematicUniverse
     /orix[aá]|ogum|oxum|xang[oô]|ians[aã]|ox[oó]ssi|iemanj[aá]|oxalá|exu|candombl[eé]|umbanda|quilombo|palmares|zumbi|dandara|terreiro|iorub[aá]|ax[eé]|kalunga|batuque|baob[aá]/i.test(combined)
   ) {
     return 'afro';
+  }
+  if (
+    enredo.themeType === 'Religioso' ||
+    /religi[aã]o|religios[oa]|romaria|prociss[aã]o|c[ií]rio|catedral|bas[ií]lica|santu[aá]rio|milagre|padroeir[oa]|devo[cç][aã]o|sacro|sacra|evangelho|b[ií]blia|altar|liturgia|sincretismo/i.test(combined)
+  ) {
+    return 'religioso';
   }
   if (
     /amaz[oô]n|ind[ií]gen|paj[eé]|xam[aã]|floresta|sama[uú]ma|iara|curupira|icamiaba|yanomami|tupi|guarani|rio negro|solim[oõ]es|vit[oó]ria-r[eé]gia|mata atl[aâ]ntica|ecolog|pantanal/i.test(combined)
@@ -1633,6 +1644,123 @@ const UNIVERSE_PROFILES: Record<ThematicUniverse, UniverseProfile> = {
       climaxImage: 'faz o pavilhão brilhar em festa de paixão',
       celebrationCry: 'É cultura, é raiz, é o povo feliz na avenida'
     }
+  },
+  religioso: {
+    label: 'Sacro, Fé e Devoção Popular',
+    defaultFigures: ['Romeiros da Esperança', 'Arautos da Graça', 'Anjos Barrocos', 'Guardiões do Santuário', 'Peregrinos da Luz'],
+    defaultIconography: ['Vitrais Catedrais', 'Sinos de Bronze', 'Mantos Bordados a Ouro', 'Círios e Velas Votivas', 'Rosários e Fitas de Promessa', 'Altares de Talha Dourada'],
+    defaultPlaces: ['Santuário da Fé', 'Adro da Catedral', 'Caminho das Romarias', 'Altar Barroco', 'Ladeira das Procissões'],
+    defaultMotifs: ['O Chamado dos Sinos', 'A Procissão da Esperança', 'O Milagre e a Promessa', 'A Consagração da Luz'],
+    paletteHex: ['#F59E0B', '#F8FAFC', '#1D4ED8', '#7C3AED', '#B91C1C'],
+    paletteDescription: 'ouro de talha barroca, branco litúrgico, azul manto celestial, púrpura solene e vermelho votivo',
+    materialsPool: [
+      ['veludo brocado', 'filigrana dourada', 'renda guipir', 'acetato efeito vitral'],
+      ['linho branco bordado', 'fitas de cetim votivas', 'espelho ouro velho', 'cristais transparentes'],
+      ['organza plissada', 'folha de ouro sintética', 'pedraria âmbar', 'tule iluminado'],
+      ['damasco adamascado', 'plumas brancas ecológicas', 'passamanaria sacra', 'ferragem leve dourada']
+    ],
+    sectorArcs: [
+      {
+        titleTemplates: [(c) => `O Badalar dos Sinos: A Invocação de ${c.poeticSubjectShort}`, () => 'Nas Asas da Prece: O Portal do Sagrado'],
+        mood: 'Solenidade luminosa e silêncio reverente',
+        thesisBuilder: (c, fig, place, sym) =>
+          `Inaugura o cortejo no ${place}, evocando ${fig} e ${sym.toLowerCase()} para abrir os caminhos espirituais de ${c.coreSubject}.`
+      },
+      {
+        titleTemplates: [(c) => `Caminhos de Fé e Promessa em ${c.poeticSubjectShort}`, () => 'A Romaria do Povo e o Altar Vivo'],
+        mood: 'Devoção popular vibrante e calor humano',
+        thesisBuilder: (c, fig, place, sym) =>
+          `Retrata a caminhada dos devotos e ${fig} através de ${place}, onde ${sym.toLowerCase()} traduz a entrega e a esperança de ${c.coreSubject}.`
+      },
+      {
+        titleTemplates: [() => 'Milagres, Sincretismo e Luz nos Vitrais', (c) => `O Resplendor Sacro de ${c.poeticSubjectShort}`],
+        mood: 'Dramaturgia barroca de luz, sombra e transcendência',
+        thesisBuilder: (c, fig, place, sym) =>
+          `Aprofunda a dimensão mística de ${c.coreSubject}, cruzando a presença de ${fig} com o brilho de ${sym.toLowerCase()} em ${place}.`
+      },
+      {
+        titleTemplates: [() => 'O Cortejo das Bênçãos e das Fitas', (c) => `A Festa dos Devotos em ${c.poeticSubjectShort}`],
+        mood: 'Júbilo comunitário e celebração sincrética',
+        thesisBuilder: (c, fig, _place, sym) =>
+          `Transforma a oração em festa de rua, unindo ${fig} e ${sym.toLowerCase()} num abraço ecumênico e popular.`
+      },
+      {
+        titleTemplates: [(c) => `Amém, Axé e Glória: A Apoteose de ${c.poeticSubjectShort}`, () => 'Sob o Manto da Graça Eterna'],
+        mood: 'Apoteose radiante, emoção coletiva e comunhão',
+        thesisBuilder: (c, fig, _place, sym) =>
+          `Coroa o desfile de ${c.schoolName} num grande altar de fraternidade, consagrando ${fig} e ${sym.toLowerCase()} na luz eterna da avenida.`
+      }
+    ],
+    alaArchetypes: [
+      {
+        nameBuilder: (_c, fig) => `Peregrinos e ${fig}`,
+        meaningBuilder: (c, fig, sym) => `Representa os devotos que caminham em fé celebrando ${fig} e o sentido de ${sym.toLowerCase()} em ${c.coreSubject}.`,
+        headpiece: 'Resplendor solar leve em filigrana dourada com auréola vazada',
+        body: 'Túnica longa drapeada com escapulário bordado e capa fluida nas cores do setor',
+        backpack: 'Costeiro em formato de vitral gótico translúcido em acetato colorido',
+        handProp: 'Círio cenográfico iluminado ou estandarte votivo bordado',
+        fabrics: 'Linho trabalhado, brocado dourado, acetato vitral e renda guipir'
+      },
+      {
+        nameBuilder: (_c, _fig, sym) => `Guardadores de ${sym}`,
+        meaningBuilder: (c, _fig, sym, place) => `Traduz em figurino barroco o simbolismo de ${sym.toLowerCase()} nos adros e procissões de ${place}, coração de ${c.coreSubject}.`,
+        headpiece: 'Mitra ou diadema barroco estilizado com pedraria âmbar e pérolas',
+        body: 'Casaca ornamental com mangas bufantes e manto bordado em passamanaria',
+        backpack: 'Arco de talha barroca com anjos estilizados e fitas de promessa',
+        handProp: 'Turíbulo cenográfico dourado ou ramalhete de lírios artesanais',
+        fabrics: 'Veludo adamascado, cetim marfim, passamanaria ouro e pérolas acrílicas'
+      },
+      {
+        nameBuilder: (c) => `Fitas, Promessas e Graças de ${c.poeticSubjectShort}`,
+        meaningBuilder: (c) => `Celebra a religiosidade popular brasileira que colore ladeiras e transforma a fé de ${c.coreSubject} em alegria coletiva.`,
+        headpiece: 'Coroa festiva de flores brancas, fitas coloridas e pequenos espelhos',
+        body: 'Traje leve e festivo com saia ou colete de fitas em movimento contínuo',
+        backpack: 'Resplendor aberto de fitas votivas e estrelas douradas',
+        handProp: 'Terço cenográfico gigante ou bandeirinha de procissão',
+        fabrics: 'Cetim colorido, organza leve, lamê ouro e fitas de gorgurão'
+      }
+    ],
+    sculptureThemes: [
+      {
+        central: (_c, fig, sym) => `Escultura monumental barroca de ${fig} (8m) com manto esvoaçante dourado sob um pórtico de catedral coroado por ${sym.toLowerCase()}`,
+        laterals: (_c, sym, place) => `Anjos músicos, querubins esculpidos e nichos de altar evocando ${place} iluminados por ${sym.toLowerCase()}`,
+        architecture: 'Alegoria em 2 módulos inspirada em nave de catedral barroca, com arcos ogivais, escadaria litúrgica e balcões em talha dourada',
+        propsAndFinish: 'Folheamento dourado envelhecido, painéis de vitral translúcido em acrílico, incensários cenográficos e flores brancas gigantes',
+        lighting: 'Iluminação cênica quente em âmbar e branco lunar atravessando os vitrais, com feixes verticais simulando raios celestiais',
+        highlightsCast: (fig, sym) => `Destaque Central: A Luz de ${fig}; Semi-destaques: Querubins de ${sym}; 30 Composições: Cortejo dos Romeiros`
+      }
+    ],
+    comissaoCharacters: ['Anjos Anunciadores', 'Peregrinos da Fé', 'Guardiões do Vitral', 'A Chama da Esperança'],
+    comissaoProp: 'Tripé cenográfico em forma de Altar-Vitral articulado que se abre revelando raios dourados e nuvens cênicas',
+    comissaoChoreoTone: 'dança contemporânea solene e comovente alternando gestos de prece, elevação e cortejo luminoso',
+    baianasConcept: {
+      titlePrefix: 'Senhoras da Fé e das Águas de',
+      symbolism: 'Evocam o rito da lavagem das escadarias e o encontro ecumênico entre a devoção popular e a bênção das matriarcas do samba.',
+      skirtDetails: 'Saia armada monumental em branco litúrgico e renda richelieu com barrado em ouro barroco e fitas votivas',
+      headDetails: 'Torço solene de luxo adornado com lírios brancos, pérolas e resplendor dourado'
+    },
+    bateriaConcept: {
+      titlePrefix: 'Tambores da Graça e Sinos de',
+      costumeBody: 'Túnica cerimonial leve com escapulário bordado em ouro e cores do pavilhão, desenhada para mobilidade plena',
+      headgear: 'Diadema leve ou chapéu estilizado de cortejo festivo com emblema sacro',
+      percussionFlavor: 'cadência solene que alterna toques de procissão, repiques em forma de sino e explosões arrebatadoras no refrão'
+    },
+    passistasConcept: {
+      titlePrefix: 'Chamas Vivas e Júbilo de',
+      silhouette: 'Fantasias leves em branco, dourado e cores votivas com franjas brilhantes que celebram a alegria da fé na pista'
+    },
+    velhaGuardaConcept: {
+      titlePrefix: 'Baluartes da Bênção e Memória de',
+      tailoring: 'Ternos impecáveis em marfim e azul-celeste e vestidos de gala com broches dourados e lenços de seda'
+    },
+    sambaImagery: {
+      sacredCall: 'Bate o sino na ladeira, acende a vela da emoção',
+      rhythmWord: 'canto em oração',
+      emblemWord: 'fé e devoção',
+      journeyVerb: 'caminha em romaria na luz do altar',
+      climaxImage: 'faz o milagre florescer na avenida em comunhão',
+      celebrationCry: 'É fé, é luz, é bênção que abraça o meu pavilhão'
+    }
   }
 };
 
@@ -1695,6 +1823,8 @@ export class EnredoArtisticInterpreter {
 
     const paletteDescription = `${primaryColorName}, ${secondaryColorName} e ${profile.paletteDescription}`;
 
+    const labOptions = enredo.labDirection ? getLabDirectionOptions(enredo.labDirection) : null;
+
     return {
       universe,
       schoolName,
@@ -1712,7 +1842,10 @@ export class EnredoArtisticInterpreter {
       paletteHex,
       paletteDescription,
       hasResearch: Boolean(dossier && dossier.sourceType !== 'acervo_local'),
-      seed: hashString(`${school.id}_${enredo.id}_${enredo.title}`)
+      seed: hashString(`${school.id}_${enredo.id}_${enredo.title}`),
+      labPlasticDirective: labOptions?.plastic.scriptDirective,
+      labNarrativeDirective: labOptions?.narrative.scriptDirective,
+      labStructuralDirective: labOptions?.structural.scriptDirective
     };
   }
 
@@ -1738,13 +1871,17 @@ export class EnredoArtisticInterpreter {
       const poeticTitle = titleCasePt(titleFn(ctx));
       const thesis = arc.thesisBuilder(ctx, figure, place, symbol);
 
+      const labSuffix = ctx.labPlasticDirective
+        ? ` Direção criativa do barracão: ${ctx.labPlasticDirective}${ctx.labNarrativeDirective ? `, sob ${ctx.labNarrativeDirective}` : ''}.`
+        : '';
+
       return {
         sectorNumber: idx + 1,
         poeticTitle,
         fullTitle: `${idx + 1}º Setor — “${poeticTitle}”`,
         narrativeStage: idx === 0 ? 'abertura' : idx === numSectors - 1 ? 'encerramento' : 'desenvolvimento',
         curatorialThesis: thesis,
-        conceptualSummary: `${thesis} Estética guiada por ${arc.mood.toLowerCase()}, em harmonia de ${ctx.paletteDescription}.`,
+        conceptualSummary: `${thesis} Estética guiada por ${arc.mood.toLowerCase()}, em harmonia de ${ctx.paletteDescription}.${labSuffix}`,
         dominantMood: arc.mood,
         paletteNames: ctx.paletteDescription,
         paletteHex: ctx.paletteHex.slice(0, 4),
@@ -2085,9 +2222,13 @@ export class EnredoArtisticInterpreter {
           ? `Chassi monumental de fechamento com 3 níveis escalonados, arco triunfal traseiro e plataforma de honra para baluartes.`
           : sculp.architecture,
         esculturas: `Escultura Principal: ${centralSculp}. Conjunto Lateral e de Proa: ${lateralSculp}.`,
-        aderecos: sculp.propsAndFinish,
+        aderecos: ctx.labPlasticDirective
+          ? `${sculp.propsAndFinish} Acabamento alinhado à ${ctx.labPlasticDirective}.`
+          : sculp.propsAndFinish,
         iluminacaoEEfeitos: sculp.lighting,
-        elementosVisuais: `${sculp.propsAndFinish} Paleta predominante em ${sector.paletteNames}.`,
+        elementosVisuais: `${sculp.propsAndFinish} Paleta predominante em ${sector.paletteNames}.${
+          ctx.labStructuralDirective ? ` Concepção em ${ctx.labStructuralDirective}.` : ''
+        }`,
         destaquesComposicoes: highlightsCast,
         significadoSimbolico: `Materializa em grande escala o significado de "${sector.poeticTitle}", consolidando a leitura plástica de ${ctx.coreSubject} diante dos julgadores.`
       } as ArtisticPlasticDetails

@@ -2702,6 +2702,7 @@ export default function App() {
         {activeTab === 'barracao' && userSchool && (
           <BarracaoView
             school={userSchool}
+            allSchools={schools}
             currentYear={currentYear}
             currentSeasonMonth={currentSeasonMonth}
             onUpdateSchool={handleUpdateSchool}

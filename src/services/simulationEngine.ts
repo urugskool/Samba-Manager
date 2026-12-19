@@ -95,6 +95,14 @@ export class SimulationEngine {
       }
     }
 
+    // Impacto real das decisões de estilo e direção do Laboratório de Enredos
+    if (school.currentEnredo?.labScoreImpact) {
+      const labDelta = school.currentEnredo.labScoreImpact[quesitoId];
+      if (typeof labDelta === 'number' && !Number.isNaN(labDelta)) {
+        modifier += labDelta;
+      }
+    }
+
     // Impacto de Logística e Posição de Desfile
     if (slot) {
       const logistics = LogisticsService.calculateSchoolLogistics(school, slot);
