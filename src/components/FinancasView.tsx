@@ -70,6 +70,7 @@ import {
   isHistoricalEnredoTheme
 } from '../services/thematicSponsorService';
 import { DemonstrativoFinanceiro } from './DemonstrativoFinanceiro';
+import { BarracaoSponsorPanel } from './BarracaoSponsorPanel';
 
 export type RepasseDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao';
 
@@ -4057,6 +4058,14 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
             </div>
           </div>
         )}
+
+        {/* Cotas Extras de Patrocínio — Marcas Comerciais & Órgãos de Turismo */}
+        <BarracaoSponsorPanel
+          school={school}
+          currentYear={currentYear}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
+        />
 
         {/* Patrocinadores Temáticos Baseados no Tema do Enredo */}
         <div className="p-5 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-5">

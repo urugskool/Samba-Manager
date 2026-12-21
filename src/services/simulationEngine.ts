@@ -22,6 +22,7 @@ import { calcularTotalComPenalizacao } from './financasFMService';
 import { extractCarnavalescoNamesFromStaff } from './carnavalescosRankingService';
 import { DemonstrativoFinanceiroService } from './demonstrativoFinanceiroService';
 import { StaffContractEngine } from './staffContractEngine';
+import { BarracaoSponsorService } from './barracaoSponsorService';
 
 export { calcularTotalComPenalizacao };
 
@@ -109,6 +110,18 @@ export class SimulationEngine {
     const staffContractDelta = staffContractMods[quesitoId];
     if (typeof staffContractDelta === 'number' && !Number.isNaN(staffContractDelta)) {
       modifier += staffContractDelta;
+    }
+
+    // Impacto real das cotas extras de patrocínio negociadas para o Barracão (marcas & turismo)
+    if (school.barracaoSponsorQuotas && school.barracaoSponsorQuotas.length > 0) {
+      const sponsorSummary = BarracaoSponsorService.getSeasonSummary(school);
+      if (quesitoId === 'alegorias' && sponsorSummary.alegoriasQualityBonus > 0) {
+        modifier += sponsorSummary.alegoriasQualityBonus * 3.5;
+      } else if (quesitoId === 'fantasias' && sponsorSummary.fantasiasQualityBonus > 0) {
+        modifier += sponsorSummary.fantasiasQualityBonus * 3.5;
+      } else if (quesitoId === 'enredo' && sponsorSummary.totalEnredoCommercialPenalty < 0) {
+        modifier += sponsorSummary.totalEnredoCommercialPenalty * 4.0;
+      }
     }
 
     // Impacto de Logística e Posição de Desfile

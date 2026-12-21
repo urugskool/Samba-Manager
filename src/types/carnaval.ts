@@ -462,9 +462,47 @@ export interface School {
   communitySponsorClaimedYear?: number;
   thematicSponsorClaimedYear?: number;
   activeThematicSponsor?: ActiveThematicSponsor;
+  barracaoSponsorQuotas?: BarracaoSponsorQuotaContract[];
+  rejectedBarracaoSponsorIds?: BarracaoSponsorRejection[];
   comiteEconomico?: import('./financasFM').EstadoComiteEconomicoEscola;
   financas?: import('./financasFM').GestaoFinanceiraEscola;
   sambaDispute?: import('./sambaDispute').SambaEnredoDisputeState;
+}
+
+export type BarracaoSponsorCategory = 'marca' | 'turismo';
+export type BarracaoSponsorTargetArea = 'alegorias' | 'fantasias' | 'orcamento_geral';
+export type BarracaoNegotiationStanceId = 'aceitar_base' | 'contraproposta' | 'cota_premium';
+
+export interface BarracaoSponsorQuotaContract {
+  id: string;
+  proposalId: string;
+  sponsorName: string;
+  category: BarracaoSponsorCategory;
+  sector: string;
+  quotaTitle: string;
+  targetArea: BarracaoSponsorTargetArea;
+  baseAmount: number;
+  negotiatedAmount: number;
+  stance: BarracaoNegotiationStanceId;
+  barracaoProgressBonus: number;
+  attributeBonus?: {
+    field: 'alegorias' | 'fantasias';
+    amount: number;
+  };
+  moraleDelta: number;
+  enredoCommercialPenalty: number; // negative or 0, applied to Enredo judging
+  barracaoQualityBonus: number; // positive or 0, applied to Alegorias/Fantasias judging
+  deliverables: string;
+  synergyNote?: string;
+  year: number;
+  signedAt: string;
+}
+
+export interface BarracaoSponsorRejection {
+  year: number;
+  proposalId: string;
+  sponsorName: string;
+  stance: BarracaoNegotiationStanceId;
 }
 
 export type JuradoScores = [number, number, number, number]; // 4 jurados

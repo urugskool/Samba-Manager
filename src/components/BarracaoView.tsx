@@ -25,7 +25,8 @@ import {
   TrendingUp,
   Award,
   FlaskConical,
-  Calculator
+  Calculator,
+  Handshake
 } from 'lucide-react';
 import {
   DIVISION_REGULATIONS,
@@ -58,6 +59,8 @@ import {
 
 import { LabExecutiveReport } from '../services/laboratorioEnredoService';
 import { StaffContractEngine } from '../services/staffContractEngine';
+import { BarracaoSponsorService } from '../services/barracaoSponsorService';
+import { BarracaoSponsorModal } from './BarracaoSponsorPanel';
 
 interface BarracaoViewProps {
   school: School;
@@ -83,6 +86,9 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showEnredoCreatorModal, setShowEnredoCreatorModal] = useState<boolean>(false);
   const [showLaboratorioModal, setShowLaboratorioModal] = useState<boolean>(false);
   const [showCostProjectionModal, setShowCostProjectionModal] = useState<boolean>(false);
+  const [showSponsorQuotasModal, setShowSponsorQuotasModal] = useState<boolean>(false);
+
+  const sponsorQuotaSummary = BarracaoSponsorService.getSeasonSummary(school, currentYear);
 
   const enredoStage = getSchoolEnredoStage(school);
   const enredoAnnounced = isEnredoAnnounced(school);
@@ -448,6 +454,18 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setShowSponsorQuotasModal(true)}
+            className="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs flex items-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer font-mono tabular-nums"
+            title="Negociar cotas extras de patrocínio com marcas comerciais e órgãos de turismo para o barracão"
+          >
+            <Handshake className="w-4 h-4 text-emerald-400" />
+            <span>
+              Cotas de Patrocínio ({sponsorQuotaSummary.closedCount}/{sponsorQuotaSummary.maxQuotas})
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={() => setShowCostProjectionModal(true)}
@@ -1298,6 +1316,17 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           school={school}
           currentYear={currentYear}
           onClose={() => setShowCostProjectionModal(false)}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
+        />
+      )}
+
+      {/* Modal de Propostas de Patrocínio — Marcas & Órgãos de Turismo */}
+      {showSponsorQuotasModal && (
+        <BarracaoSponsorModal
+          school={school}
+          currentYear={currentYear}
+          onClose={() => setShowSponsorQuotasModal(false)}
           onUpdateSchool={onUpdateSchool}
           onShowMessage={onShowMessage}
         />
