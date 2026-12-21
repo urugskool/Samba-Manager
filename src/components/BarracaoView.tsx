@@ -57,6 +57,7 @@ import {
 } from '../services/enredoLifecycleService';
 
 import { LabExecutiveReport } from '../services/laboratorioEnredoService';
+import { StaffContractEngine } from '../services/staffContractEngine';
 
 interface BarracaoViewProps {
   school: School;
@@ -417,6 +418,32 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
             <p className="text-xs text-slate-400">
               Desenvolva as alegorias, o ateliê de fantasias e o enredo para conquistar nota 10 dos jurados.
             </p>
+            {(() => {
+              const carSnap = StaffContractEngine.getMemberContractSnapshot(school.staff.carnavalesco, currentYear);
+              const dirMember = StaffContractEngine.getStaffMember(school, 'direcaoCarnaval');
+              const dirSnap = StaffContractEngine.getMemberContractSnapshot(dirMember, currentYear);
+              const mods = StaffContractEngine.computeStaffContractModifiers(school, currentYear);
+              const barracaoAvg = Math.round(((mods.alegorias + mods.fantasias) / 2) * 10) / 10;
+              return (
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 tabular-nums">
+                  <span>
+                    Carnavalesco: <strong className="text-slate-200">{school.staff.carnavalesco.name}</strong> ({carSnap.chemistry}% entrosamento ·{' '}
+                    <span className={carSnap.contractStatus === 'renovado' ? 'text-emerald-400' : 'text-amber-300'}>
+                      {carSnap.contractStatus === 'renovado' ? `contrato ${currentYear} blindado` : 'renovação pendente'}
+                    </span>
+                    )
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Direção de Carnaval: <strong className="text-slate-200">{dirMember.name}</strong> ({dirSnap.chemistry}%)
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className={barracaoAvg >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'}>
+                    Barracão {barracaoAvg >= 0 ? `+${barracaoAvg.toFixed(1)}` : barracaoAvg.toFixed(1)} pts
+                  </span>
+                </div>
+              );
+            })()}
           </div>
         </div>
 

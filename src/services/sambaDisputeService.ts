@@ -14,6 +14,7 @@ import {
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { EnredoArtisticInterpreter } from './enredoArtisticInterpreter';
 import { ParadeScriptService } from './paradeScriptService';
+import { StaffContractEngine } from './staffContractEngine';
 
 const COMPOSER_FIRST_NAMES = [
   'Zé', 'Jorge', 'Cláudio', 'Toninho', 'Moacyr', 'Beto', 'Dudu', 'Arlindo', 'Marquinhos', 'Paulinho',
@@ -348,12 +349,14 @@ export class SambaDisputeService {
       'vanguarda'
     ];
 
+    const staffMods = StaffContractEngine.computeStaffContractModifiers(school, seasonYear);
     const baseSkill = Math.round(
       (school.attributes.sambaEnredo * 0.45 +
         school.attributes.harmonia * 0.25 +
         (school.staff.interprete?.rating || 82) * 0.3) *
         0.92 +
-        (enredo.qualityBoost || 8) * 0.65
+        (enredo.qualityBoost || 8) * 0.65 +
+        (staffMods.sambaEnredo + staffMods.bateria) * 1.4
     );
 
     const labMusicalTargetProfile: SambaStyleProfile | null =

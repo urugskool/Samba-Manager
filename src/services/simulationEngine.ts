@@ -21,6 +21,7 @@ import { RepassesFinanceirosService } from './repassesFinanceirosService';
 import { calcularTotalComPenalizacao } from './financasFMService';
 import { extractCarnavalescoNamesFromStaff } from './carnavalescosRankingService';
 import { DemonstrativoFinanceiroService } from './demonstrativoFinanceiroService';
+import { StaffContractEngine } from './staffContractEngine';
 
 export { calcularTotalComPenalizacao };
 
@@ -101,6 +102,13 @@ export class SimulationEngine {
       if (typeof labDelta === 'number' && !Number.isNaN(labDelta)) {
         modifier += labDelta;
       }
+    }
+
+    // Impacto real de contratos, entrosamento do elenco e Direção de Carnaval
+    const staffContractMods = StaffContractEngine.computeStaffContractModifiers(school);
+    const staffContractDelta = staffContractMods[quesitoId];
+    if (typeof staffContractDelta === 'number' && !Number.isNaN(staffContractDelta)) {
+      modifier += staffContractDelta;
     }
 
     // Impacto de Logística e Posição de Desfile

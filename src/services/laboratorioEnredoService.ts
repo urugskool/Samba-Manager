@@ -897,12 +897,21 @@ export function buildLabExecutiveReport(
   const craftEnredoBonus = round1(((synopsisMetrics.overallCraftScore - 68) / 30) * 1.1);
   const craftSambaBonus = round1(((synopsisMetrics.coherenceScore - 68) / 30) * 0.6);
 
-  // Sinergia com o carnavalesco atual
+  // Sinergia com o carnavalesco atual (rating + entrosamento + estabilidade contratual)
   const carnavalescoRating = school.staff.carnavalesco.rating || 82;
+  const carnavalescoChemistry = school.staff.carnavalesco.chemistry ?? 76;
+  const contractBonus =
+    school.staff.carnavalesco.contractStatus === 'renovado'
+      ? 4
+      : school.staff.carnavalesco.contractStatus === 'assediado_rival'
+      ? -6
+      : 0;
   const carnavalescoSynergy = Math.round(
     clamp(
       68 +
         (carnavalescoRating - 78) * 1.15 +
+        (carnavalescoChemistry - 76) * 0.35 +
+        contractBonus +
         (synopsisMetrics.overallCraftScore - 70) * 0.35 +
         (isUniqueInDivision ? 5 : -4),
       52,

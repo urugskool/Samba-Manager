@@ -1,52 +1,41 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { School, StaffMember } from '../types/carnaval';
 import {
   CarnavalProfessional,
+  HiringShowdownBrief,
+  MarketPostEventXRay,
+  NegotiationStanceId,
   ProfessionalRole,
-  ProfessionalStatus,
-  TransferEvent
+  RivalPoachingAlert
 } from '../types/professionals';
 import { TransferMarketService } from '../services/transferMarketService';
+import { StaffContractEngine } from '../services/staffContractEngine';
 import { SeasonMonthId } from '../types/seasonCycle';
 import {
-  Users,
-  UserPlus,
-  Star,
-  Award,
-  DollarSign,
-  Check,
-  ArrowRight,
-  Split,
-  Layers,
-  MapPin,
-  Newspaper,
-  Sparkles,
-  Zap,
-  Info,
-  Flame,
-  Briefcase,
-  Clock,
-  Lock,
-  Unlock,
   AlertTriangle,
-  History,
-  ShieldAlert,
-  ArrowLeftRight,
-  UserMinus,
-  CheckCircle2,
-  X,
-  Crown,
+  ArrowRight,
+  BarChart3,
   Camera,
-  Image as ImageIcon,
   Flag,
-  Scissors
+  History,
+  Lock,
+  Newspaper,
+  RefreshCw,
+  Scissors,
+  Search,
+  ShieldAlert,
+  Split,
+  Unlock,
+  UserMinus
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
-import { getUnifiedTransferHistory, HistoricalTransferItem } from '../data/historicalTransfersData';
+import { getUnifiedTransferHistory } from '../data/historicalTransfersData';
 import { CameraSymbolModal } from './CameraSymbolModal';
 import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
 import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
+import { StaffNegotiationModal } from './StaffNegotiationModal';
+import { NegotiationXRayModal } from './NegotiationXRayModal';
 
 interface EquipeViewProps {
   school: School;
@@ -61,6 +50,31 @@ interface EquipeViewProps {
   currentSeasonMonth?: SeasonMonthId;
 }
 
+const ROLE_CONFIG: {
+  key: ProfessionalRole;
+  label: string;
+  quesitos: string;
+  allowDupla: boolean;
+}[] = [
+  { key: 'carnavalesco', label: 'Carnavalesco', quesitos: 'Enredo, Fantasias, Alegorias', allowDupla: true },
+  { key: 'mestreBateria', label: 'Mestre de Bateria', quesitos: 'Bateria e Disputa de Samba', allowDupla: true },
+  { key: 'interprete', label: 'Intérprete Oficial', quesitos: 'Samba-Enredo e Harmonia', allowDupla: true },
+  { key: 'mestreSalaPortaBandeira', label: '1º Casal MS/PB', quesitos: 'Mestre-Sala e Porta-Bandeira', allowDupla: false },
+  { key: 'coreografo', label: 'Coreógrafo Comissão', quesitos: 'Comissão de Frente', allowDupla: false },
+  { key: 'harmonia', label: 'Direção de Harmonia', quesitos: 'Harmonia e Evolução', allowDupla: true },
+  { key: 'direcaoCarnaval', label: 'Direção de Carnaval', quesitos: 'Barracão, Pista e Logística', allowDupla: true }
+];
+
+const formatBRL = (value: number): string =>
+  value.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    maximumFractionDigits: 0
+  });
+
+const formatSigned = (val: number): string =>
+  Math.abs(val) < 0.001 ? '0.0' : `${val > 0 ? '+' : ''}${val.toFixed(1)}`;
+
 export const EquipeView: React.FC<EquipeViewProps> = ({
   school,
   allSchools = [],
@@ -73,188 +87,185 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
   currentYear = 2026,
   currentSeasonMonth = 'maio'
 }) => {
-  const [activeTab, setActiveTab] = useState<'mercado' | 'comissao' | 'historico'>('mercado');
+  const [activeTab, setActiveTab] = useState<'comissao' | 'mercado' | 'historico'>('comissao');
   const [selectedRoleFilter, setSelectedRoleFilter] = useState<string>('all');
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSimulatingMarket, setIsSimulatingMarket] = useState<boolean>(false);
-  const [selectedProfForModal, setSelectedProfForModal] = useState<CarnavalProfessional | null>(null);
   const [isCameraModalOpen, setIsCameraModalOpen] = useState<boolean>(false);
+  const [marketVersion, setMarketVersion] = useState<number>(0);
 
-  // Status da Janela de Transferências
-  const windowStatus = useMemo(() => {
-    return TransferMarketService.getWindowStatus(currentSeasonMonth);
-  }, [currentSeasonMonth]);
+  // Estados de Negociação Real e Relatório Pós-Evento (Raio-X)
+  const [activeHiringTarget, setActiveHiringTarget] = useState<{
+    professional: CarnavalProfessional;
+    mode: 'solo' | 'dupla';
+  } | null>(null);
+  const [activeRenewalAlert, setActiveRenewalAlert] = useState<RivalPoachingAlert | null>(null);
+  const [resolvedAlertIds, setResolvedAlertIds] = useState<string[]>([]);
+  const [activeXRay, setActiveXRay] = useState<MarketPostEventXRay | null>(null);
+  const [showSquadXRay, setShowSquadXRay] = useState<boolean>(false);
 
-  // Carrega base de profissionais atualizada
-  const professionals = useMemo(() => {
-    return TransferMarketService.getAllProfessionals(allSchools);
-  }, [allSchools]);
+  const windowStatus = useMemo(
+    () => TransferMarketService.getWindowStatus(currentSeasonMonth),
+    [currentSeasonMonth]
+  );
 
-  // Histórico de transferências do save
-  const transferHistory = useMemo(() => {
-    return TransferMarketService.getTransferHistory();
-  }, [professionals]);
+  const professionals = useMemo(
+    () => TransferMarketService.getAllProfessionals(allSchools),
+    [allSchools, marketVersion]
+  );
 
-  // Histórico unificado (1976 a 2026+ com marcos históricos)
-  const unifiedTransfers = useMemo(() => {
-    return getUnifiedTransferHistory(transferHistory);
-  }, [transferHistory]);
+  const transferHistory = useMemo(
+    () => TransferMarketService.getTransferHistory(),
+    [professionals, marketVersion]
+  );
 
-  const staffRoles = [
-    {
-      key: 'carnavalesco',
-      label: 'Carnavalesco',
-      member: school.staff.carnavalesco,
-      boostInfo: 'Enredo, Fantasias, Alegorias',
-      allowDupla: true,
-      description: 'Responsável pela concepção artística, pesquisa de enredo, maquetes e carros.'
-    },
-    {
-      key: 'mestreBateria',
-      label: 'Mestre de Bateria',
-      member: school.staff.mestreBateria,
-      boostInfo: 'Bateria & Ritmo',
-      allowDupla: true,
-      description: 'Comanda os ritmistas, cadência, afinação dos surdos e bossas/paradinhas.'
-    },
-    {
-      key: 'interprete',
-      label: 'Intérprete Oficial',
-      member: school.staff.interprete,
-      boostInfo: 'Samba-Enredo & Canto',
-      allowDupla: true,
-      description: 'Comanda o carro de som, puxa o samba e sustenta o canto da comunidade.'
-    },
-    {
-      key: 'mestreSalaPortaBandeira',
-      label: '1º Casal MS e PB',
-      member: school.staff.mestreSalaPortaBandeira,
-      boostInfo: 'Mestre-Sala e Porta-Bandeira',
-      allowDupla: false,
-      description: 'Conduz o pavilhão sagrado da escola com elegância, giro e harmonia.'
-    },
-    {
-      key: 'coreografo',
-      label: 'Coreógrafo Comissão',
-      member: school.staff.coreografo,
-      boostInfo: 'Comissão de Frente',
-      allowDupla: false,
-      description: 'Cria o impacto teatral e cênico na abertura do desfile perante os jurados.'
-    },
-    {
-      key: 'harmonia',
-      label: 'Direção de Harmonia',
-      member: school.staff.harmonia,
-      boostInfo: 'Evolução & Harmonia',
-      allowDupla: true,
-      description: 'Cronometra a pista, alinha alas e evita buracos ou correrias na Sapucaí.'
-    },
-    {
-      key: 'direcaoCarnaval',
-      label: 'Direção de Carnaval',
-      member: school.staff.direcaoCarnaval,
-      boostInfo: 'Planejamento Geral & Barracão',
-      allowDupla: true,
-      description: 'Coordena logística, montagem de barracão, cronograma e execução estratégica do desfile.'
-    }
-  ];
+  const unifiedTransfers = useMemo(
+    () => getUnifiedTransferHistory(transferHistory),
+    [transferHistory]
+  );
 
-  // Filtro de mercado
+  // Assédios reais de escolas rivais ativos nesta janela
+  const poachingAlerts = useMemo(() => {
+    const generated = StaffContractEngine.generateActivePoachingAlerts(
+      school,
+      currentYear,
+      currentSeasonMonth,
+      allSchools
+    );
+    return generated.filter((a) => !resolvedAlertIds.includes(a.id));
+  }, [school, currentYear, currentSeasonMonth, allSchools, resolvedAlertIds]);
+
+  // Raio-X consolidado da comissão atual vs rivais da divisão
+  const squadImpact = useMemo(
+    () => StaffContractEngine.buildStaffSeasonImpact(school, currentYear, allSchools, poachingAlerts),
+    [school, currentYear, allSchools, poachingAlerts]
+  );
+
+  const activeHiringBrief: HiringShowdownBrief | null = useMemo(() => {
+    if (!activeHiringTarget) return null;
+    return StaffContractEngine.buildHiringShowdown(
+      school,
+      activeHiringTarget.professional,
+      activeHiringTarget.mode,
+      currentYear,
+      allSchools
+    );
+  }, [activeHiringTarget, school, currentYear, allSchools]);
+
   const filteredProfessionals = useMemo(() => {
-    return professionals.filter((prof) => {
-      const matchRole = selectedRoleFilter === 'all' || prof.role === selectedRoleFilter;
-      const matchStatus =
-        selectedStatusFilter === 'all' ||
-        (selectedStatusFilter === 'free_agent' && prof.status === 'free_agent') ||
-        (selectedStatusFilter === 'outra_cidade' && prof.status === 'outra_cidade') ||
-        (selectedStatusFilter === 'destaque_acesso' && prof.status === 'destaque_acesso') ||
-        (selectedStatusFilter === 'em_escola' && prof.status === 'em_escola');
-      const q = searchQuery.toLowerCase().trim();
-      const matchQuery =
-        !q ||
-        prof.name.toLowerCase().includes(q) ||
-        prof.reputation.toLowerCase().includes(q) ||
-        prof.originCity.toLowerCase().includes(q) ||
-        (prof.currentSchoolName && prof.currentSchoolName.toLowerCase().includes(q));
-
-      return matchRole && matchStatus && matchQuery;
-    });
+    const q = searchQuery.toLowerCase().trim();
+    return professionals
+      .filter((prof) => {
+        const matchRole = selectedRoleFilter === 'all' || prof.role === selectedRoleFilter;
+        const matchStatus =
+          selectedStatusFilter === 'all' || prof.status === selectedStatusFilter;
+        const matchQuery =
+          !q ||
+          prof.name.toLowerCase().includes(q) ||
+          prof.reputation.toLowerCase().includes(q) ||
+          prof.originCity.toLowerCase().includes(q) ||
+          (prof.currentSchoolName && prof.currentSchoolName.toLowerCase().includes(q));
+        return matchRole && matchStatus && matchQuery;
+      })
+      .sort((a, b) => b.rating - a.rating);
   }, [professionals, selectedRoleFilter, selectedStatusFilter, searchQuery]);
 
-  // Contratação individual ou em dupla
-  const handleHire = (prof: CarnavalProfessional, mode: 'solo' | 'dupla') => {
+  const openHiringShowdown = (prof: CarnavalProfessional) => {
     if (!windowStatus.isOpen) {
       soundService.playBuzzer();
       onShowMessage(
-        'Janela de transferências fechada! Contratações e quebras contratuais só podem ser homologadas na pré-temporada (Março a Junho).',
+        'Janela fechada! Contratações e disputas contratuais acontecem na pré-temporada (Março a Junho).',
         'warning'
       );
       return;
     }
-
-    const signingBonus = prof.signingBonus || Math.floor(prof.salary * 0.4);
-    const buyoutClause =
-      prof.currentSchoolId && prof.currentSchoolId !== school.id && prof.status === 'em_escola'
-        ? prof.buyoutClause || Math.floor(prof.salary * 1.2)
-        : 0;
-
-    const totalCost = signingBonus + buyoutClause;
-
-    if (school.budget < totalCost) {
-      soundService.playBuzzer();
-      onShowMessage(
-        `Orçamento insuficiente! Você precisa de R$ ${totalCost.toLocaleString('pt-BR')} em caixa (${
-          buyoutClause > 0
-            ? `R$ ${buyoutClause.toLocaleString('pt-BR')} de multa rescisória para a ${prof.currentSchoolName} + R$ ${signingBonus.toLocaleString('pt-BR')} de luvas`
-            : `R$ ${signingBonus.toLocaleString('pt-BR')} de luvas`
-        }) para assinar com ${prof.name}.`,
-        'warning'
-      );
+    if (prof.currentSchoolId === school.id) {
+      onShowMessage(`${prof.name} já integra a comissão da ${cleanSchoolName(school)}.`, 'info');
       return;
     }
+    setActiveHiringTarget({ professional: prof, mode: 'solo' });
+  };
 
-    soundService.playGavel();
+  const handleConfirmHiring = (stance: NegotiationStanceId) => {
+    if (!activeHiringBrief) return;
 
-    const result = TransferMarketService.hireProfessional(
+    const result = StaffContractEngine.resolveHiringShowdown(
       school,
-      prof,
-      mode,
+      activeHiringBrief,
+      stance,
       currentYear,
       currentSeasonMonth,
       allSchools
     );
 
-    onUpdateSchool(result.updatedSchool);
+    setActiveHiringTarget(null);
+    setMarketVersion((v) => v + 1);
 
-    if (onUpdateAllSchools && allSchools.length > 0) {
-      const updatedAll = allSchools.map((s) => {
-        if (s.id === school.id) return result.updatedSchool;
-        if (result.previousSchoolUpdated && s.id === result.previousSchoolUpdated.id) {
-          return result.previousSchoolUpdated;
-        }
-        return s;
-      });
-      onUpdateAllSchools(updatedAll);
+    if (result.success) {
+      soundService.playGavel();
+      onUpdateSchool(result.updatedSchool);
+      if (onUpdateAllSchools && result.updatedAllSchools.length > 0) {
+        onUpdateAllSchools(result.updatedAllSchools);
+      }
+      onShowMessage(result.xray.headline, 'success');
+    } else {
+      soundService.playBuzzer();
+      if (onUpdateAllSchools && result.updatedAllSchools.length > 0) {
+        onUpdateAllSchools(result.updatedAllSchools);
+      }
+      onShowMessage(result.xray.headline, 'warning');
     }
 
-    setSelectedProfForModal(null);
-
-    const message =
-      buyoutClause > 0
-        ? `Transferência Bombástica! A ${cleanSchoolName(school)} pagou a multa rescisória de R$ ${buyoutClause.toLocaleString('pt-BR')} à ${prof.currentSchoolName} e anunciou ${prof.name} como ${prof.roleName}! Matéria publicada no Folia News.`
-        : mode === 'dupla'
-        ? `Parceria oficial firmada! ${prof.name} formará uma grande dupla no elenco da ${cleanSchoolName(school)}! Matéria publicada no Folia News.`
-        : `Contratação de peso! ${prof.name} assinou com a ${cleanSchoolName(school)} como ${prof.roleName}! Matéria publicada no Folia News.`;
-
-    onShowMessage(message, 'success');
+    setActiveXRay(result.xray);
   };
 
-  // Desfazer dupla para voo solo
-  const handleSplitDupla = (roleKey: keyof typeof school.staff) => {
+  const openRenewalForRole = (roleKey: ProfessionalRole) => {
+    const existingPoach = poachingAlerts.find((a) => a.roleKey === roleKey);
+    if (existingPoach) {
+      setActiveRenewalAlert(existingPoach);
+      return;
+    }
+    const proactive = StaffContractEngine.buildProactiveRenewalAlert(school, roleKey, currentYear);
+    setActiveRenewalAlert(proactive);
+  };
+
+  const handleConfirmRenewal = (stance: NegotiationStanceId) => {
+    if (!activeRenewalAlert) return;
+
+    const result = StaffContractEngine.resolveRenewalOrPoaching(
+      school,
+      activeRenewalAlert,
+      stance,
+      currentYear,
+      currentSeasonMonth,
+      allSchools
+    );
+
+    const resolvedId = activeRenewalAlert.id;
+    setActiveRenewalAlert(null);
+    setResolvedAlertIds((prev) => (prev.includes(resolvedId) ? prev : [...prev, resolvedId]));
+    setMarketVersion((v) => v + 1);
+
+    onUpdateSchool(result.updatedSchool);
+    if (onUpdateAllSchools && result.updatedAllSchools.length > 0) {
+      onUpdateAllSchools(result.updatedAllSchools);
+    }
+
+    if (result.retained) {
+      soundService.playLevelUp();
+      onShowMessage(result.xray.headline, 'success');
+    } else {
+      soundService.playBuzzer();
+      onShowMessage(result.xray.headline, 'alert');
+    }
+
+    setActiveXRay(result.xray);
+  };
+
+  const handleSplitDupla = (roleKey: ProfessionalRole) => {
     const member = school.staff[roleKey];
     if (!member || !member.isDupla) return;
-
     soundService.playGavel();
 
     const firstName = member.name.split('&')[0].trim();
@@ -265,86 +276,42 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
       partnerName: undefined,
       rating: Math.max(70, member.rating - 1)
     };
-
     const updatedSchool: School = {
       ...school,
-      staff: {
-        ...school.staff,
-        [roleKey]: updatedMember
-      }
+      staff: { ...school.staff, [roleKey]: updatedMember }
     };
-
     onUpdateSchool(updatedSchool);
-    onShowMessage(
-      `Parceria desfeita! ${firstName} assumirá projeto solo como ${member.roleName} da ${cleanSchoolName(school)}.`,
-      'info'
-    );
+    if (onUpdateAllSchools && allSchools.length > 0) {
+      onUpdateAllSchools(allSchools.map((s) => (s.id === school.id ? updatedSchool : s)));
+    }
+    onShowMessage(`Dupla desfeita: ${firstName} segue em carreira solo no cargo.`, 'info');
   };
 
-  // Rescindir contrato com membro atual
-  const handleReleaseMember = (roleKey: keyof typeof school.staff) => {
+  const handleReleaseMember = (roleKey: ProfessionalRole) => {
     if (!windowStatus.isOpen) {
       soundService.playBuzzer();
-      onShowMessage(
-        'Janela fechada! Rescisões contratuais devem ser feitas durante a janela de pré-temporada (Março a Junho).',
-        'warning'
-      );
+      onShowMessage('Rescisões contratuais só podem ser feitas com a janela aberta (Março a Junho).', 'warning');
       return;
     }
-
-    const member = school.staff[roleKey];
-    if (!member) return;
-
     soundService.playGavel();
-
-    const result = TransferMarketService.releaseMember(
-      school,
-      roleKey,
-      currentYear,
-      currentSeasonMonth
-    );
-
+    const result = TransferMarketService.releaseMember(school, roleKey, currentYear, currentSeasonMonth);
     onUpdateSchool(result.updatedSchool);
     if (onUpdateAllSchools && allSchools.length > 0) {
-      const updatedAll = allSchools.map((s) => (s.id === school.id ? result.updatedSchool : s));
-      onUpdateAllSchools(updatedAll);
+      onUpdateAllSchools(allSchools.map((s) => (s.id === school.id ? result.updatedSchool : s)));
     }
-
+    setMarketVersion((v) => v + 1);
     onShowMessage(
-      `Contrato rescindido com ${result.releasedProfessionalName}. O profissional agora é um Free Agent no mercado.`,
+      `Vínculo rescindido com ${result.releasedProfessionalName}. Profissional liberado no mercado.`,
       'info'
     );
   };
 
-  // Renovar contrato anual com membro da equipe
-  const handleRenewContract = (roleKey: keyof typeof school.staff) => {
-    const member = school.staff[roleKey];
-    if (!member) return;
-
-    soundService.playLevelUp();
-    const updatedSchool = TransferMarketService.renewStaffContract(school, roleKey);
-    onUpdateSchool(updatedSchool);
-    if (onUpdateAllSchools && allSchools.length > 0) {
-      const updatedAll = allSchools.map((s) => (s.id === school.id ? updatedSchool : s));
-      onUpdateAllSchools(updatedAll);
-    }
-    onShowMessage(
-      `Contrato anual renovado! ${member.name} firmou contrato de 1 ano para o projeto do Carnaval de ${currentYear}.`,
-      'success'
-    );
-  };
-
-  // Simular janela de transferências da liga (outras agremiações)
   const handleSimulateLeagueTransfers = () => {
     if (!windowStatus.isOpen) {
       soundService.playBuzzer();
-      onShowMessage(
-        'Janela fechada! As agremiações da Liga só negociam durante a pré-temporada (Março a Junho).',
-        'warning'
-      );
+      onShowMessage('Janela fechada! As rivais só movimentam o elenco de Março a Junho.', 'warning');
       return;
     }
-
     setIsSimulatingMarket(true);
     soundService.playLevelUp();
 
@@ -355,939 +322,690 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
         currentYear,
         currentSeasonMonth
       );
-
       if (onUpdateAllSchools && result.updatedSchools.length > 0) {
         onUpdateAllSchools(result.updatedSchools);
       }
-
+      setMarketVersion((v) => v + 1);
       setIsSimulatingMarket(false);
       onShowMessage(
-        `Mercado da Folia aquecido! ${result.generatedTransfers.length} grandes transferências foram concluídas entre agremiações da Liga com matérias no Folia News!`,
+        `${result.generatedTransfers.length} movimentações confirmadas entre escolas rivais com cobertura no Folia News.`,
         'success'
       );
-    }, 600);
+    }, 450);
   };
 
-  // Salvar foto capturada pela câmera como símbolo oficial da agremiação
   const handleSaveSymbolPhoto = (photoDataUrl: string) => {
     const updatedSchool: School = {
       ...school,
       customSymbolPhoto: photoDataUrl,
       customSymbolDate: new Date().toLocaleDateString('pt-BR')
     };
-
     onUpdateSchool(updatedSchool);
     if (onUpdateAllSchools && allSchools.length > 0) {
-      const updatedAll = allSchools.map((s) => (s.id === school.id ? updatedSchool : s));
-      onUpdateAllSchools(updatedAll);
+      onUpdateAllSchools(allSchools.map((s) => (s.id === school.id ? updatedSchool : s)));
     }
     soundService.playLevelUp();
-    onShowMessage(
-      `Foto registrada com sucesso! O novo símbolo oficial da ${cleanSchoolName(school)} foi definido no pavilhão.`,
-      'success'
-    );
+    onShowMessage(`Símbolo oficial da ${cleanSchoolName(school)} atualizado.`, 'success');
   };
 
-  // Restaurar símbolo estatutário original da agremiação
   const handleRemoveSymbolPhoto = () => {
     const updatedSchool: School = {
       ...school,
       customSymbolPhoto: undefined,
       customSymbolDate: undefined
     };
-
     onUpdateSchool(updatedSchool);
     if (onUpdateAllSchools && allSchools.length > 0) {
-      const updatedAll = allSchools.map((s) => (s.id === school.id ? updatedSchool : s));
-      onUpdateAllSchools(updatedAll);
+      onUpdateAllSchools(allSchools.map((s) => (s.id === school.id ? updatedSchool : s)));
     }
-    soundService.playLevelUp();
-    onShowMessage(
-      `Símbolo oficial restaurado para o padrão original do estatuto da agremiação.`,
-      'info'
-    );
+    onShowMessage('Símbolo oficial restaurado ao padrão original.', 'info');
   };
 
-  const totalPayroll = Object.values(school.staff).reduce((acc, m) => acc + m.salary, 0);
+  const activePavilhaoImg = getActiveSchoolPavilhaoImage(school);
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn">
-      {/* Transfer Window Status Banner */}
-      <div
-        className={`p-4 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all ${
-          windowStatus.isOpen
-            ? 'bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border-emerald-500/30'
-            : 'bg-gradient-to-r from-rose-950/40 via-slate-900 to-slate-900 border-rose-500/30'
-        }`}
-      >
-        <div className="flex items-center gap-3">
-          <div
-            className={`p-2.5 rounded-xl border flex items-center justify-center shrink-0 ${
-              windowStatus.isOpen
-                ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
-                : 'bg-rose-500/20 border-rose-500/40 text-rose-400'
-            }`}
-          >
-            {windowStatus.isOpen ? <Unlock className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
+    <div className="space-y-6 pb-12">
+      {/* Cabeçalho Executivo da Equipe & Janela */}
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span className={windowStatus.isOpen ? 'text-emerald-400 font-semibold inline-flex items-center gap-1' : 'text-rose-400 font-semibold inline-flex items-center gap-1'}>
+              {windowStatus.isOpen ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+              {windowStatus.isOpen ? 'Janela Aberta' : 'Janela Fechada'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{windowStatus.currentMonth}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">Carnaval {currentYear}</span>
           </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span
-                className={`text-[10px] uppercase font-black px-2 py-0.5 rounded ${
-                  windowStatus.isOpen
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                    : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-                }`}
-              >
-                {windowStatus.isOpen ? 'Janela Aberta' : 'Janela Fechada'}
-              </span>
-              <span className="text-xs text-slate-400">·</span>
-              <span className="text-xs font-bold text-white">{windowStatus.currentMonth}</span>
-            </div>
-            <p className="text-xs text-slate-300 mt-0.5">{windowStatus.deadlineName}</p>
-          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Elenco, Contratos e Mercado — {cleanSchoolName(school)}
+          </h2>
+          <p className="text-xs text-slate-400">
+            Dispute profissionais com escolas rivais, blinde contratos-chave e acompanhe o impacto real no Enredo, Samba, Barracão e Notas Finais.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto">
-          {windowStatus.isOpen ? (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-              <Clock className="w-3.5 h-3.5 animate-pulse" />
-              <span>Contratações Livres</span>
-            </div>
-          ) : (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">
-              <Lock className="w-3.5 h-3.5" />
-              <span>Elencos Trancados</span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Header */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-400">
-            <Users className="w-7 h-7" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-amber-400">
-                TEMPORADA {currentYear}
-              </span>
-              <span className="text-slate-500">·</span>
-              <span className="text-xs text-slate-400">Mercado de Transferências</span>
-            </div>
-            <h2 className="text-2xl font-black text-white">Mercado da Folia & Elenco Técnico</h2>
-            <p className="text-xs text-slate-400">
-              Contrate solo ou em duplas: carnavalescos, intérpretes, mestres e defensores do pavilhão para brigar pelo título.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-          {onOpenNewsPortal && (
-            <button
-              onClick={onOpenNewsPortal}
-              className="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-md"
-              title="Abrir o Portal de Notícias Voz da Passarela / Folia News"
-            >
-              <Newspaper className="w-4 h-4 text-amber-400" />
-              <span>Ver Folia News</span>
-            </button>
-          )}
-
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
-            onClick={handleSimulateLeagueTransfers}
-            disabled={isSimulatingMarket || !windowStatus.isOpen}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/20 disabled:opacity-40 disabled:cursor-not-allowed"
-            title={
-              windowStatus.isOpen
-                ? 'Simular contratações e movimentações de carnavalescos, mestres e intérpretes na Liga'
-                : 'Janela fechada no momento'
-            }
+            type="button"
+            onClick={() => setShowSquadXRay(true)}
+            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs flex items-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <Zap className={`w-4 h-4 ${isSimulatingMarket ? 'animate-spin' : ''}`} />
-            <span>{isSimulatingMarket ? 'Negociando na Liga...' : 'Agitar Mercado da Liga'}</span>
+            <BarChart3 className="w-4 h-4" />
+            <span>Raio-X do Elenco</span>
           </button>
-        </div>
-      </div>
-
-      {/* Orçamento e Resumo de Folha */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
-          <div>
-            <span className="text-[10px] text-slate-500 uppercase block font-bold">Orçamento em Caixa</span>
-            <span className="text-lg font-black text-emerald-400 font-mono">
-              R$ {school.budget.toLocaleString('pt-BR')}
-            </span>
-          </div>
-          <DollarSign className="w-6 h-6 text-emerald-500/40" />
-        </div>
-
-        <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
-          <div>
-            <span className="text-[10px] text-slate-500 uppercase block font-bold">Folha Salarial Anual da Equipe</span>
-            <span className="text-lg font-black text-white font-mono">
-              R$ {totalPayroll.toLocaleString('pt-BR')}
-            </span>
-          </div>
-          <Briefcase className="w-6 h-6 text-slate-500/40" />
-        </div>
-
-        <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
-          <div>
-            <span className="text-[10px] text-slate-500 uppercase block font-bold">Moral da Torcida</span>
-            <span className="text-lg font-black text-amber-400 font-mono">
-              {school.fanBaseMorale}%
-            </span>
-          </div>
-          <Flame className="w-6 h-6 text-amber-500/40" />
-        </div>
-      </div>
-
-      {/* SÍMBOLO OFICIAL & IDENTIDADE DO PAVILHÃO (COM CÂMERA) */}
-      <div
-        className="relative overflow-hidden rounded-2xl p-5 border shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all"
-        style={{
-          background: `linear-gradient(135deg, ${school.colors.primary || '#1e293b'}28 0%, #090d16 85%)`,
-          borderColor: school.customSymbolPhoto
-            ? school.colors.secondary || '#f59e0b'
-            : school.colors.border || '#334155'
-        }}
-      >
-        <div className="flex items-center gap-4">
-          {/* Avatar / Brasão do Símbolo */}
-          <div className="relative shrink-0">
-            {school.customSymbolPhoto ? (
-              <div className="relative group cursor-pointer" onClick={() => setIsCameraModalOpen(true)} title="Clique para atualizar a foto com a câmera">
-                <img
-                  src={school.customSymbolPhoto}
-                  alt={`Símbolo Oficial de ${cleanSchoolName(school)}`}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 shadow-2xl transition group-hover:scale-105"
-                  style={{
-                    borderColor: school.colors.secondary || school.colors.border || '#f59e0b',
-                    boxShadow: `0 0 20px ${school.colors.primary || '#3b82f6'}40`
-                  }}
-                />
-                <div className="absolute -bottom-1 -right-1 p-1 bg-amber-500 text-slate-950 rounded-full border-2 border-slate-900 shadow-md">
-                  <Camera className="w-3.5 h-3.5" />
-                </div>
-              </div>
-            ) : (
-              <div
-                onClick={() => setIsCameraModalOpen(true)}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex flex-col items-center justify-center border-2 border-dashed shadow-xl text-2xl sm:text-3xl cursor-pointer hover:border-amber-400 transition group relative overflow-hidden"
-                style={{
-                  backgroundColor: `${school.colors.primary || '#3b82f6'}20`,
-                  borderColor: school.colors.border || '#475569'
-                }}
-                title="Clique para tirar uma foto do símbolo com a câmera"
-              >
-                <span>{school.symbol.slice(0, 2) || '🦅'}</span>
-                <span className="text-[8px] font-black tracking-widest text-slate-400 uppercase mt-0.5 group-hover:text-amber-400">
-                  OFICIAL
-                </span>
-                <div className="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                  <Camera className="w-5 h-5 text-amber-300 drop-shadow" />
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Dados do Símbolo e Pavilhão */}
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-amber-400" />
-                Símbolo Oficial da Agremiação
-              </span>
-              {school.customSymbolPhoto ? (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                  <Check className="w-3 h-3" /> Foto Registrada via Câmera
-                </span>
-              ) : (
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
-                  Padrão Estatutário
-                </span>
-              )}
-            </div>
-
-            <h3 className="text-base sm:text-xl font-black text-white flex items-center gap-2">
-              <span>{school.symbol}</span>
-            </h3>
-
-            <p className="text-xs text-slate-300 max-w-xl">
-              {school.customSymbolPhoto
-                ? `Foto do pavilhão gravada com sucesso no registro oficial da agremiação${
-                    school.customSymbolDate ? ` em ${school.customSymbolDate}` : ''
-                  }. A imagem fica salva no estado da escola.`
-                : 'Defina a foto oficial do pavilhão ou brasão da sua escola tirando uma foto com a câmera do seu celular ou computador.'}
-            </p>
-          </div>
-        </div>
-
-        {/* Botões de Ação para o Símbolo e Pavilhão Bordado */}
-        <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto shrink-0">
-          {getActiveSchoolPavilhaoImage(school) && (
-            <SchoolPavilhaoBadge
-              school={school}
-              size="md"
-              showEmbroideredTag
-              onClick={onOpenPavilhaoAtelie}
-              title="Pavilhão Bordado da Escola — clique para abrir o Ateliê"
-            />
-          )}
-
-          {onOpenPavilhaoAtelie && (
-            <button
-              type="button"
-              onClick={onOpenPavilhaoAtelie}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-600/25 active:scale-95"
-              title="Enviar imagem do pavilhão e gerar versão bordado/artesanato"
-            >
-              <Scissors className="w-4 h-4" />
-              <span>
-                {getActiveSchoolPavilhaoImage(school) ? 'Editar Pavilhão Bordado' : 'Enviar Pavilhão Bordado'}
-              </span>
-            </button>
-          )}
 
           <button
             type="button"
-            onClick={() => setIsCameraModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-lg shadow-amber-500/25 active:scale-95"
-            title="Tirar foto com a câmera para definir como símbolo oficial"
+            disabled={!windowStatus.isOpen || isSimulatingMarket}
+            onClick={handleSimulateLeagueTransfers}
+            className={`px-4 py-2 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+              windowStatus.isOpen
+                ? 'border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-200'
+                : 'border-slate-800 bg-slate-950/40 text-slate-600 cursor-not-allowed'
+            }`}
           >
-            <Camera className="w-4 h-4 text-slate-950" />
-            <span>{school.customSymbolPhoto ? 'Alterar Foto com Câmera' : 'Tirar Foto com Câmera'}</span>
+            <RefreshCw className={`w-3.5 h-3.5 ${isSimulatingMarket ? 'animate-spin' : ''}`} />
+            <span>{isSimulatingMarket ? 'Simulando...' : 'Rodar Mercado da Liga'}</span>
           </button>
 
-          {school.customSymbolPhoto && (
+          {onOpenNewsPortal && (
             <button
               type="button"
-              onClick={() => {
-                if (confirm('Deseja restaurar o símbolo estatutário original da escola?')) {
-                  handleRemoveSymbolPhoto();
-                }
-              }}
-              className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold border border-slate-700 transition cursor-pointer"
-              title="Restaurar símbolo original do estatuto"
+              onClick={onOpenNewsPortal}
+              className="px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              Restaurar Padrão
+              <Newspaper className="w-3.5 h-3.5" />
+              <span>Folia News</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Navigation Sub-Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
-        <button
-          onClick={() => setActiveTab('mercado')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
-            activeTab === 'mercado'
-              ? 'bg-amber-400 text-slate-950 shadow-md font-black'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
-          }`}
-        >
-          <UserPlus className="w-4 h-4" />
-          <span>Mercado de Transferências</span>
-        </button>
+      {/* 4 KPIs Executivos da Comissão (Single-Elevation) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-400">Força da Comissão</div>
+          <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+            <span className="text-2xl font-bold text-white">{squadImpact.averageRating.toFixed(1)}</span>
+            <span className="text-xs text-amber-400 font-semibold">
+              #{squadImpact.staffRankInDivision}/{squadImpact.totalDivisionSchools} na divisão
+            </span>
+          </div>
+          <div className="text-xs text-slate-500 mt-1 tabular-nums">
+            Média das rivais: {squadImpact.divisionAverageRating.toFixed(1)}
+          </div>
+        </div>
 
-        <button
-          onClick={() => setActiveTab('comissao')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
-            activeTab === 'comissao'
-              ? 'bg-amber-400 text-slate-950 shadow-md font-black'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
-          }`}
-        >
-          <Star className="w-4 h-4" />
-          <span>Comissão Técnica Atual ({cleanSchoolName(school)})</span>
-        </button>
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-400">Contratos e Entrosamento</div>
+          <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+            <span className="text-2xl font-bold text-white">{squadImpact.averageChemistry}%</span>
+            <span className="text-xs text-slate-400">
+              {squadImpact.renewedCount}/7 blindados
+            </span>
+          </div>
+          <div className="text-xs mt-1 tabular-nums">
+            {squadImpact.poachedThreatCount > 0 ? (
+              <span className="text-rose-400 font-semibold">
+                {squadImpact.poachedThreatCount} assédio(s) rival ativo(s)
+              </span>
+            ) : (
+              <span className="text-slate-500">{squadImpact.pendingCount} renovação(ões) pendente(s)</span>
+            )}
+          </div>
+        </div>
 
-        <button
-          onClick={() => setActiveTab('historico')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
-            activeTab === 'historico'
-              ? 'bg-amber-400 text-slate-950 shadow-md font-black'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
-          }`}
-        >
-          <History className="w-4 h-4" />
-          <span>Histórico de Transferências ({transferHistory.length})</span>
-        </button>
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-400">Impacto nas Notas (270 pts)</div>
+          <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+            <span
+              className={`text-2xl font-bold ${
+                squadImpact.totalProjectedScoreDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
+              }`}
+            >
+              {formatSigned(squadImpact.totalProjectedScoreDelta)} pts
+            </span>
+          </div>
+          <div className="text-xs text-slate-500 mt-1 tabular-nums">
+            Enr {formatSigned(squadImpact.enredoModifier)} · Bar {formatSigned(squadImpact.barracaoModifier)} · Sam{' '}
+            {formatSigned(squadImpact.sambaModifier)}
+          </div>
+        </div>
+
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-400">Caixa vs Folha Anual</div>
+          <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+            <span className="text-2xl font-bold text-white">{formatBRL(school.budget)}</span>
+          </div>
+          <div className="text-xs text-slate-500 mt-1 tabular-nums">
+            Folha da comissão: {formatBRL(squadImpact.totalAnnualPayroll)}/ano
+          </div>
+        </div>
       </div>
 
-      {/* TAB 1: COMISSÃO TÉCNICA ATUAL */}
-      {activeTab === 'comissao' && (
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
-            <div>
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <Star className="w-5 h-5 text-amber-400" />
-                <span>Comissão Técnica & Ficha Oficial da {cleanSchoolName(school)}</span>
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Gerencie os contratos dos seus segmentos estratégicos. Todos os contratos valem por 1 ano de projeto.
-              </p>
+      {/* Alertas Críticos de Assédio Rival (Decisão Rápida com Risco Real) */}
+      {poachingAlerts.length > 0 && (
+        <div className="bg-slate-900 border border-rose-500/40 rounded-xl overflow-hidden">
+          <div className="px-5 py-3 bg-rose-950/30 border-b border-rose-500/25 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-rose-200">
+              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <span>Assédio de Escolas Rivais — Decisão Crítica Necessária ({poachingAlerts.length})</span>
             </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={() => setIsCameraModalOpen(true)}
-                className="text-xs text-amber-300 font-bold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-3 py-1 rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-sm"
-                title="Tirar foto com a câmera para definir como símbolo do pavilhão"
+            <span className="text-xs text-slate-400 hidden sm:inline">
+              Profissionais sem contrato blindado sofrem penalidade de clima até você responder
+            </span>
+          </div>
+
+          <div className="divide-y divide-slate-800">
+            {poachingAlerts.map((alert) => (
+              <div
+                key={alert.id}
+                className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <Camera className="w-3.5 h-3.5 text-amber-400" />
-                <span>{school.customSymbolPhoto ? 'Símbolo com Foto Oficial' : 'Tirar Foto do Símbolo'}</span>
-              </button>
-              <span className="text-xs text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-lg">
-                {staffRoles.filter((r) => Boolean(r.member)).length} de {staffRoles.length} segmentos preenchidos
-              </span>
-            </div>
-          </div>
-
-          {/* BANNER REGULAMENTAR DE CONTRATOS */}
-          <div className="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/30 flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-            <div className="text-xs space-y-1">
-              <span className="font-bold text-amber-300 block">
-                Regulamento Oficial de Contratos (LIESA & LigaRJ)
-              </span>
-              <p className="text-slate-300 leading-relaxed">
-                • <strong className="text-white">Exclusividade por Grupo:</strong> Nenhum profissional pode trabalhar ou exercer função em mais de uma agremiação na mesma divisão. É autorizada a atuação em escolas de grupos separados (ex: trabalhar no Grupo Especial e em uma da Série Ouro), assegurando estrita exclusividade de 1 agremiação por grupo.
-              </p>
-              <p className="text-slate-300 leading-relaxed">
-                • <strong className="text-white">Duração e Renovação Anual:</strong> Todos os contratos são refeitos no início de cada projeto de carnaval e possuem vigência de 1 ano, sendo necessário as agremiações contratarem ou renovarem seus profissionais a cada início de temporada.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {staffRoles.map((role) => {
-              const member: StaffMember = role.member || {
-                id: `placeholder_${role.key}`,
-                name: 'A definir',
-                role: role.key as any,
-                roleName: role.label,
-                rating: 80,
-                salary: 80000,
-                reputation: 'Cargo em aberto para contratação',
-                isDupla: false
-              };
-              const isDupla = member.isDupla || member.name.includes('&') || member.name.includes(' e ');
-
-              return (
-                <div
-                  key={role.key}
-                  className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col justify-between space-y-3"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
-                          {role.label}
-                        </span>
-                        {isDupla && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold uppercase">
-                            Parceria / Coletivo
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs font-black px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono">
-                        Nota {member.rating}
-                      </span>
-                    </div>
-
-                    <h4 className="text-base font-bold text-white leading-tight">
-                      {member.name}
-                    </h4>
-                    <p className="text-[11px] text-slate-400 italic">
-                      "{member.reputation}"
-                    </p>
-                    <p className="text-[10px] text-slate-500">
-                      Impacto: <strong className="text-slate-300">{role.boostInfo}</strong>
-                    </p>
-                    <p className="text-[10px] text-slate-400 leading-relaxed">
-                      {role.description}
-                    </p>
-
-                    <div className="pt-1 flex items-center justify-between text-[10px] text-slate-400 bg-slate-900/50 px-2 py-1 rounded border border-slate-800/80">
-                      <span>Vigência Contratual:</span>
-                      <strong className="text-emerald-400 font-mono">1 Ano (Temporada {currentYear})</strong>
-                    </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-white">
+                    {alert.memberName}{' '}
+                    <span className="text-xs font-normal text-slate-400">
+                      · {alert.roleLabel} · Nível {alert.memberRating}
+                    </span>
                   </div>
-
-                  <div className="pt-3 border-t border-slate-800/80 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-slate-400">
-                      <span>Salário Anual:</span>
-                      <span className="font-bold text-white font-mono">
-                        R$ {member.salary.toLocaleString('pt-BR')}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 pt-1 flex-wrap">
-                      <button
-                        onClick={() => handleRenewContract(role.key as keyof typeof school.staff)}
-                        className="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer"
-                        title="Renovar contrato para a temporada (vigência de 1 ano)"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Renovar (1 Ano)</span>
-                      </button>
-
-                      {isDupla && role.allowDupla && (
-                        <button
-                          onClick={() => handleSplitDupla(role.key as keyof typeof school.staff)}
-                          className="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer"
-                          title="Desfazer parceria para deixar o profissional em voo solo"
-                        >
-                          <Split className="w-3.5 h-3.5 text-amber-400" />
-                          <span>Solo</span>
-                        </button>
-                      )}
-
-                      <button
-                        onClick={() => handleReleaseMember(role.key as keyof typeof school.staff)}
-                        disabled={!windowStatus.isOpen}
-                        className="py-1.5 px-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                        title={
-                          windowStatus.isOpen
-                            ? 'Rescindir contrato amigavelmente com custo de 25% da folha'
-                            : 'Janela fechada'
-                        }
-                      >
-                        <UserMinus className="w-3.5 h-3.5" />
-                        <span>Rescindir</span>
-                      </button>
-                    </div>
-                  </div>
+                  <p className="text-xs text-slate-300 mt-0.5">{alert.urgencyNote}</p>
                 </div>
-              );
-            })}
+
+                <button
+                  type="button"
+                  onClick={() => setActiveRenewalAlert(alert)}
+                  className="px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <span>Responder Assédio</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       )}
 
-      {/* TAB 2: MERCADO DE TRANSFERÊNCIAS */}
-      {activeTab === 'mercado' && (
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-            <div>
-              <div className="flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-blue-400" />
-                <h3 className="text-lg font-bold text-white">
-                  Mercado da Folia • Contratações & Transferências
-                </h3>
+      {/* Barra de Abas */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+          <button
+            type="button"
+            onClick={() => setActiveTab('comissao')}
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+              activeTab === 'comissao'
+                ? 'bg-amber-500 text-slate-950'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Comissão e Contratos (7)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('mercado')}
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+              activeTab === 'mercado'
+                ? 'bg-amber-500 text-slate-950'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Mercado e Disputas ({professionals.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('historico')}
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+              activeTab === 'historico'
+                ? 'bg-amber-500 text-slate-950'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Histórico de Transferências
+          </button>
+        </div>
+
+        {activeTab === 'historico' && onOpenTransferHistory && (
+          <button
+            type="button"
+            onClick={onOpenTransferHistory}
+            className="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <History className="w-3.5 h-3.5" />
+            <span>Abrir Arquivo Completo (1976–{currentYear})</span>
+          </button>
+        )}
+      </div>
+
+      {/* ABA 1: COMISSÃO & CONTRATOS */}
+      {activeTab === 'comissao' && (
+        <div className="space-y-6">
+          <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400">
+                    <th className="text-left py-3 px-4 font-semibold">Cargo e Titular</th>
+                    <th className="text-right py-3 px-3 font-semibold">Nível</th>
+                    <th className="text-right py-3 px-3 font-semibold">Entros.</th>
+                    <th className="text-left py-3 px-3 font-semibold">Status Contratual</th>
+                    <th className="text-right py-3 px-3 font-semibold">Salário / Ano</th>
+                    <th className="text-right py-3 px-3 font-semibold">Impacto</th>
+                    <th className="text-right py-3 px-4 font-semibold">Ações</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80 tabular-nums">
+                  {ROLE_CONFIG.map((cfg) => {
+                    const member = StaffContractEngine.getStaffMember(school, cfg.key);
+                    const rowStats = squadImpact.roleBreakdown.find((r) => r.roleKey === cfg.key);
+                    const poach = poachingAlerts.find((a) => a.roleKey === cfg.key);
+                    const snap = StaffContractEngine.getMemberContractSnapshot(
+                      member,
+                      currentYear,
+                      Boolean(poach)
+                    );
+
+                    return (
+                      <tr key={cfg.key} className="hover:bg-slate-950/40">
+                        <td className="py-3.5 px-4">
+                          <div className="font-semibold text-white text-sm">{member.name}</div>
+                          <div className="text-slate-400 mt-0.5">
+                            {cfg.label} · {cfg.quesitos}
+                            {member.isDupla ? ' · Atuação em Dupla' : ''}
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-3 text-right">
+                          <div className="font-bold text-white text-sm">{member.rating}</div>
+                          {rowStats && (
+                            <div className="text-[11px] text-slate-500">
+                              div {rowStats.divisionAvgRoleRating.toFixed(1)}
+                            </div>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-3 text-right font-semibold text-slate-200">
+                          {snap.chemistry}%
+                        </td>
+                        <td className="py-3.5 px-3">
+                          <div
+                            className={`font-semibold ${
+                              snap.contractStatus === 'renovado'
+                                ? 'text-emerald-400'
+                                : snap.contractStatus === 'assediado_rival'
+                                ? 'text-rose-400'
+                                : 'text-amber-300'
+                            }`}
+                          >
+                            {snap.contractStatus === 'renovado'
+                              ? `Blindado ${currentYear}`
+                              : snap.contractStatus === 'assediado_rival'
+                              ? `Assédio: ${poach?.rivalSchoolName}`
+                              : 'Renovação Pendente'}
+                          </div>
+                          <div className="text-[11px] text-slate-500 truncate max-w-[190px]">
+                            {snap.performanceBonusClause}
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-3 text-right font-semibold text-slate-200">
+                          {formatBRL(member.salary)}
+                        </td>
+                        <td className="py-3.5 px-3 text-right font-semibold">
+                          <span
+                            className={
+                              (rowStats?.quesitoDelta || 0) > 0
+                                ? 'text-emerald-400'
+                                : (rowStats?.quesitoDelta || 0) < 0
+                                ? 'text-rose-400'
+                                : 'text-slate-400'
+                            }
+                          >
+                            {formatSigned(rowStats?.quesitoDelta || 0)}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right">
+                          <div className="inline-flex items-center justify-end gap-1.5">
+                            {snap.contractStatus !== 'renovado' && (
+                              <button
+                                type="button"
+                                onClick={() => openRenewalForRole(cfg.key)}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                                  poach
+                                    ? 'bg-rose-500 hover:bg-rose-400 text-slate-950'
+                                    : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                }`}
+                              >
+                                {poach ? 'Defender' : 'Renovar'}
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedRoleFilter(cfg.key);
+                                setActiveTab('mercado');
+                              }}
+                              className="px-2.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 text-xs font-medium transition-colors whitespace-nowrap"
+                            >
+                              Mercado
+                            </button>
+                            {member.isDupla && (
+                              <button
+                                type="button"
+                                title="Desfazer dupla para voo solo"
+                                onClick={() => handleSplitDupla(cfg.key)}
+                                className="p-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                              >
+                                <Split className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                            {windowStatus.isOpen && (
+                              <button
+                                type="button"
+                                title="Rescindir contrato"
+                                onClick={() => handleReleaseMember(cfg.key)}
+                                className="p-1.5 rounded-lg border border-slate-800 hover:border-rose-500/40 hover:text-rose-400 text-slate-500 transition-colors"
+                              >
+                                <UserMinus className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Identidade do Pavilhão e Símbolo Oficial (Preservado e Enxuto) */}
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <SchoolPavilhaoBadge school={school} size="md" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-white truncate">
+                  Pavilhão e Símbolo Oficial — {cleanSchoolName(school)}
+                </div>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {activePavilhaoImg
+                    ? 'Pavilhão personalizado ativo no jogo para o 1º Casal de Mestre-Sala e Porta-Bandeira.'
+                    : `Símbolo estatutário: ${school.symbol}. Personalize o pavilhão no Ateliê ou capture foto do símbolo.`}
+                </p>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Contrate profissionais livres ou pague multas rescisórias para tirar carnavalescos, intérpretes e mestres de escolas rivais.
-              </p>
             </div>
 
-            {/* Search Box */}
-            <div className="relative w-full md:w-72">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {onOpenPavilhaoAtelie && (
+                <button
+                  type="button"
+                  onClick={onOpenPavilhaoAtelie}
+                  className="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                >
+                  <Scissors className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Ateliê do Pavilhão</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsCameraModalOpen(true)}
+                className="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              >
+                <Camera className="w-3.5 h-3.5 text-amber-400" />
+                <span>Foto do Símbolo</span>
+              </button>
+              {school.customSymbolPhoto && (
+                <button
+                  type="button"
+                  onClick={handleRemoveSymbolPhoto}
+                  className="px-3 py-2 rounded-lg border border-slate-800 hover:text-rose-300 text-slate-400 text-xs font-medium whitespace-nowrap transition-colors"
+                >
+                  Restaurar Padrão
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ABA 2: MERCADO & DISPUTAS */}
+      {activeTab === 'mercado' && (
+        <div className="space-y-4">
+          {/* Filtros */}
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div className="md:col-span-5 relative">
+              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar por nome, reputação, cidade..."
-                className="w-full pl-3 pr-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                placeholder="Buscar profissional, escola ou cidade..."
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-950 border border-slate-800 focus:border-amber-400 focus:outline-none text-xs text-white placeholder:text-slate-500"
               />
             </div>
-          </div>
 
-          {/* Role Filters */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] uppercase font-bold text-slate-500 mr-1">Função:</span>
-            {[
-              { id: 'all', label: 'Todos os Cargos' },
-              { id: 'carnavalesco', label: 'Carnavalescos' },
-              { id: 'mestreBateria', label: 'Mestres de Bateria' },
-              { id: 'interprete', label: 'Intérpretes' },
-              { id: 'mestreSalaPortaBandeira', label: 'Casais MS & PB' },
-              { id: 'coreografo', label: 'Comissão de Frente' },
-              { id: 'harmonia', label: 'Direção de Harmonia' },
-              { id: 'direcaoCarnaval', label: 'Direção de Carnaval' }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setSelectedRoleFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  selectedRoleFilter === tab.id
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
-                }`}
+            <div className="md:col-span-4">
+              <select
+                value={selectedRoleFilter}
+                onChange={(e) => setSelectedRoleFilter(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 focus:border-amber-400 focus:outline-none text-xs text-slate-200"
               >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+                <option value="all">Todos os cargos</option>
+                {ROLE_CONFIG.map((r) => (
+                  <option key={r.key} value={r.key}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Origin / Status Filters */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] uppercase font-bold text-slate-500 mr-1">Situação:</span>
-            {[
-              { id: 'all', label: 'Todos os Status' },
-              { id: 'free_agent', label: 'Agentes Livres (Sem Clube)' },
-              { id: 'em_escola', label: 'Em Atividade (Com Multa Rescisória)' },
-              { id: 'outra_cidade', label: 'Outras Cidades (São Paulo / Sul)' },
-              { id: 'destaque_acesso', label: 'Destaques do Acesso' }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setSelectedStatusFilter(tab.id)}
-                className={`px-3 py-1 text-xs font-semibold rounded-md transition cursor-pointer ${
-                  selectedStatusFilter === tab.id
-                    ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+            <div className="md:col-span-3">
+              <select
+                value={selectedStatusFilter}
+                onChange={(e) => setSelectedStatusFilter(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 focus:border-amber-400 focus:outline-none text-xs text-slate-200"
               >
-                {tab.label}
-              </button>
-            ))}
+                <option value="all">Qualquer situação</option>
+                <option value="free_agent">Agentes Livres</option>
+                <option value="em_escola">Em Escola (Com Contrato)</option>
+                <option value="destaque_acesso">Destaques do Acesso</option>
+                <option value="outra_cidade">Outros Carnavais</option>
+              </select>
+            </div>
           </div>
 
-          {/* Professional Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-            {filteredProfessionals.length === 0 ? (
-              <div className="col-span-full p-8 text-center text-slate-500 bg-slate-950/40 rounded-xl border border-slate-800">
-                Nenhum profissional encontrado com os filtros selecionados.
-              </div>
-            ) : (
-              filteredProfessionals.map((prof) => {
-                const currentInSchool = Object.values(school.staff).find(
-                  (s) => s.name === prof.name || s.id === prof.id
-                );
-                const isEmployedInUserSchool = Boolean(currentInSchool);
+          {!windowStatus.isOpen && (
+            <div className="p-3.5 rounded-lg bg-slate-900 border border-amber-500/35 text-xs text-amber-200 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>
+                {windowStatus.deadlineName}. Você pode consultar o mercado agora e abrir disputas assim que a janela reabrir.
+              </span>
+            </div>
+          )}
 
-                const roleConfig = staffRoles.find((r) => r.key === prof.role);
-                const canFormDupla = Boolean(roleConfig?.allowDupla && prof.willingToFormDupla);
-                const signingBonus = prof.signingBonus || Math.floor(prof.salary * 0.4);
+          {/* Lista Executiva do Mercado */}
+          <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400">
+                    <th className="text-left py-3 px-4 font-semibold">Profissional e Histórico</th>
+                    <th className="text-left py-3 px-3 font-semibold">Cargo</th>
+                    <th className="text-right py-3 px-3 font-semibold">Nível</th>
+                    <th className="text-left py-3 px-3 font-semibold">Vínculo / Regra</th>
+                    <th className="text-right py-3 px-3 font-semibold">Pedido Anual</th>
+                    <th className="text-right py-3 px-4 font-semibold">Negociação</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80 tabular-nums">
+                  {filteredProfessionals.slice(0, 60).map((prof) => {
+                    const isMine = prof.currentSchoolId === school.id;
+                    const excl = TransferMarketService.checkExclusivityRule(prof, school, allSchools);
+                    const currentHolderRating = school.staff[prof.role]?.rating || 75;
+                    const ratingDiff = prof.rating - currentHolderRating;
 
-                const hasBuyout =
-                  prof.status === 'em_escola' &&
-                  prof.currentSchoolId &&
-                  prof.currentSchoolId !== school.id;
-                const buyoutClause = hasBuyout ? prof.buyoutClause || Math.floor(prof.salary * 1.2) : 0;
-                const totalCost = signingBonus + buyoutClause;
-                const canAfford = school.budget >= totalCost;
-
-                return (
-                  <div
-                    key={prof.id}
-                    className={`p-4 rounded-xl border flex flex-col justify-between transition space-y-3 ${
-                      isEmployedInUserSchool
-                        ? 'bg-emerald-500/10 border-emerald-500/30'
-                        : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
-                    }`}
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                            {prof.roleName}
-                          </span>
-
-                          {prof.status === 'free_agent' && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
-                              Livre no Mercado
-                            </span>
-                          )}
-                          {hasBuyout && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold flex items-center gap-0.5">
-                              <ShieldAlert className="w-2.5 h-2.5" /> Sob Contrato
-                            </span>
-                          )}
-                          {prof.status === 'outra_cidade' && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 font-bold flex items-center gap-0.5">
-                              <MapPin className="w-2.5 h-2.5" /> {prof.originCity}
-                            </span>
-                          )}
-                          {prof.status === 'destaque_acesso' && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
-                              Destaque Acesso
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="text-xs font-black text-amber-400 flex items-center gap-1 shrink-0 font-mono">
-                          <Star className="w-3.5 h-3.5 fill-amber-400" /> Nota {prof.rating}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h4 className="text-base font-bold text-white leading-tight">{prof.name}</h4>
-                        <p className="text-xs text-slate-400 italic">"{prof.reputation}"</p>
-                      </div>
-
-                      {prof.bio && (
-                        <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                          {prof.bio}
-                        </p>
-                      )}
-
-                      {prof.currentSchoolName && prof.status === 'em_escola' && (() => {
-                        const exclusivity = TransferMarketService.checkExclusivityRule(prof, school, allSchools);
-                        return (
-                          <div className="flex flex-col gap-1 text-[11px] text-slate-300 bg-slate-900/60 p-2 rounded border border-slate-800">
-                            <div className="flex items-center justify-between">
-                              <span className="text-slate-500">Agremiação Atual:</span>
-                              <strong className="text-amber-300">{prof.currentSchoolName}</strong>
-                            </div>
-                            {exclusivity.violatesSameGroup ? (
-                              <span className="text-[10px] text-amber-300 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-semibold">
-                                <AlertTriangle className="w-3 h-3 shrink-0" />
-                                Mesma Divisão: Rescisão obrigatória (exclusividade 1 por grupo)
-                              </span>
-                            ) : exclusivity.isDualGroupAllowed ? (
-                              <span className="text-[10px] text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-semibold">
-                                <Sparkles className="w-3 h-3 shrink-0" />
-                                Divisão Diferente: Dupla atuação autorizada pelas regras
-                              </span>
-                            ) : null}
+                    return (
+                      <tr key={prof.id} className="hover:bg-slate-950/40">
+                        <td className="py-3 px-4">
+                          <div className="font-semibold text-white text-sm">{prof.name}</div>
+                          <div className="text-slate-400 mt-0.5 truncate max-w-[280px]">
+                            {prof.originCity} · {prof.reputation}
                           </div>
-                        );
-                      })()}
-
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 bg-slate-900/40 px-2 py-1 rounded border border-slate-800/60">
-                        <span>Vigência Contratual:</span>
-                        <strong className="text-emerald-400 font-mono">1 Ano (Temporada {currentYear})</strong>
-                      </div>
-
-                      {prof.specialties && prof.specialties.length > 0 && (
-                        <div className="flex flex-wrap gap-1 pt-0.5">
-                          {prof.specialties.slice(0, 2).map((spec, i) => (
-                            <span
-                              key={i}
-                              className="text-[9px] px-1.5 py-0.5 bg-slate-900 rounded text-slate-400 border border-slate-800"
+                        </td>
+                        <td className="py-3 px-3 text-slate-300">{prof.roleName}</td>
+                        <td className="py-3 px-3 text-right">
+                          <div className="font-bold text-white text-sm">{prof.rating}</div>
+                          {!isMine && (
+                            <div
+                              className={`text-[11px] font-semibold ${
+                                ratingDiff > 0
+                                  ? 'text-emerald-400'
+                                  : ratingDiff < 0
+                                  ? 'text-rose-400'
+                                  : 'text-slate-500'
+                              }`}
                             >
-                              {spec}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-800/80 space-y-2">
-                      <div className="grid grid-cols-2 gap-2 text-xs">
-                        <div>
-                          <span className="text-[10px] text-slate-500 block">Salário Anual</span>
-                          <span className="font-bold text-white font-mono">
-                            R$ {prof.salary.toLocaleString('pt-BR')}
-                          </span>
-                        </div>
-                        <div className="text-right">
-                          <span className="text-[10px] text-slate-500 block">
-                            {hasBuyout ? 'Multa + Luvas' : 'Luvas de Assinatura'}
-                          </span>
-                          <span
-                            className={`font-bold font-mono ${
-                              canAfford ? 'text-amber-400' : 'text-rose-400'
-                            }`}
-                          >
-                            R$ {totalCost.toLocaleString('pt-BR')}
-                          </span>
-                        </div>
-                      </div>
-
-                      {hasBuyout && (
-                        <p className="text-[10px] text-rose-400/90 italic">
-                          * Inclui multa rescisória de R$ {buyoutClause.toLocaleString('pt-BR')} para quebrar o vínculo com a {prof.currentSchoolName}.
-                        </p>
-                      )}
-
-                      {isEmployedInUserSchool ? (
-                        <div className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold">
-                          <Check className="w-4 h-4" />
-                          <span>Contratado na Sua Escola</span>
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-2 pt-1">
-                          <button
-                            onClick={() => handleHire(prof, 'solo')}
-                            disabled={!canAfford || !windowStatus.isOpen}
-                            className={`flex-1 py-2 rounded-lg text-white font-bold text-xs transition cursor-pointer shadow-md disabled:opacity-40 disabled:cursor-not-allowed ${
-                              hasBuyout ? 'bg-amber-600 hover:bg-amber-500' : 'bg-blue-600 hover:bg-blue-500'
-                            }`}
-                            title={
-                              !windowStatus.isOpen
-                                ? 'Janela de transferências fechada no momento'
-                                : hasBuyout
-                                ? `Pagar multa e contratar ${prof.name}`
-                                : `Contratar ${prof.name} em voo solo`
-                            }
-                          >
-                            {hasBuyout ? 'Pagar Multa & Contratar' : 'Contratar Solo'}
-                          </button>
-
-                          {canFormDupla && (
+                              {ratingDiff > 0 ? `+${ratingDiff}` : ratingDiff} vs atual
+                            </div>
+                          )}
+                        </td>
+                        <td className="py-3 px-3">
+                          <div className="text-slate-200 font-medium">
+                            {isMine
+                              ? 'Na sua escola'
+                              : prof.status === 'free_agent'
+                              ? 'Agente Livre'
+                              : prof.currentSchoolName || prof.originCity}
+                          </div>
+                          <div className="text-[11px] text-slate-500">
+                            {isMine
+                              ? 'Contrato vigente'
+                              : excl.requiresBuyout
+                              ? `Exige multa (${formatBRL(prof.buyoutClause || Math.round(prof.salary * 1.2))})`
+                              : excl.isDualGroupAllowed
+                              ? 'Dupla atuação permitida'
+                              : prof.marketDemand === 'alta'
+                              ? 'Alta concorrência rival'
+                              : 'Negociação direta'}
+                          </div>
+                        </td>
+                        <td className="py-3 px-3 text-right">
+                          <div className="font-semibold text-white">{formatBRL(prof.salary)}</div>
+                          <div className="text-[11px] text-slate-500">
+                            Luvas ~{formatBRL(prof.signingBonus || Math.round(prof.salary * 0.35))}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 text-right">
+                          {isMine ? (
+                            <span className="text-xs text-slate-500 font-medium">Titular</span>
+                          ) : (
                             <button
-                              onClick={() => handleHire(prof, 'dupla')}
-                              disabled={!canAfford || !windowStatus.isOpen}
-                              className="py-2 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition cursor-pointer shadow-md flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
-                              title={`Formar dupla unindo ${prof.name} ao membro atual da escola`}
+                              type="button"
+                              disabled={!windowStatus.isOpen}
+                              onClick={() => openHiringShowdown(prof)}
+                              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                                windowStatus.isOpen
+                                  ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                              }`}
                             >
-                              <Layers className="w-3.5 h-3.5" />
-                              <span>Dupla</span>
+                              Disputar
                             </button>
                           )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })
-            )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {filteredProfessionals.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="py-8 text-center text-slate-400">
+                        Nenhum profissional encontrado com os filtros atuais.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
 
-      {/* TAB 3: HISTÓRICO DE TRANSFERÊNCIAS */}
+      {/* ABA 3: HISTÓRICO */}
       {activeTab === 'historico' && (
-        <div className="space-y-4">
-          {/* Hero Banner da Central de Transferências */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/40">
-                  <ArrowLeftRight className="w-4 h-4 text-blue-400" />
-                </span>
-                <h3 className="text-base sm:text-lg font-black text-white tracking-wide">
-                  Histórico de Transferências do Carnaval Carioca
-                </h3>
-              </div>
-              <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
-                Explore a dança das cadeiras de carnavalescos, mestres de bateria, intérpretes e casais de MS/PB desde 1976 até a temporada atual, com crônicas e títulos imediatos.
-              </p>
-            </div>
-
-            {onOpenTransferHistory && (
-              <button
-                onClick={onOpenTransferHistory}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 shrink-0 cursor-pointer transition"
-              >
-                <Sparkles className="w-4 h-4 text-slate-950" />
-                <span>Abrir Central Completa (Dossiês & Linha do Tempo)</span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
-              </button>
-            )}
-          </div>
-
-          {/* Container de Registros */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800 text-xs">
-              <div>
-                <h4 className="font-bold text-white flex items-center gap-2">
-                  <History className="w-4 h-4 text-amber-400" />
-                  <span>Movimentações Registradas ({unifiedTransfers.length})</span>
-                </h4>
-                <span className="text-[11px] text-slate-400">
-                  {transferHistory.length} movimentações no save • {unifiedTransfers.length - transferHistory.length} registros históricos oficiais
-                </span>
-              </div>
-
-              {onOpenTransferHistory && (
-                <button
-                  onClick={onOpenTransferHistory}
-                  className="text-amber-400 hover:text-amber-300 font-bold underline flex items-center gap-1 cursor-pointer"
-                >
-                  <span>Ver Linha do Tempo Filtrável</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-
-            <div className="space-y-3">
-              {unifiedTransfers.slice(0, 20).map((tr) => (
-                <div
-                  key={tr.id}
-                  className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:border-slate-700 transition"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/30 shrink-0">
-                      <ArrowLeftRight className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-white">{tr.professionalName}</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-amber-400 font-bold uppercase">
-                          {tr.roleName}
-                        </span>
-                        {tr.wonTitleInFirstYear && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black flex items-center gap-1">
-                            <Crown className="w-2.5 h-2.5" /> Campeão 1º Ano
-                          </span>
-                        )}
-                        {tr.isHistoricalMilestone && !tr.wonTitleInFirstYear && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-bold">
-                            Marco Histórico
-                          </span>
-                        )}
-                        {tr.mode === 'dupla' && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-bold">
-                            Formou Dupla
-                          </span>
-                        )}
-                        {tr.buyoutPaid && tr.buyoutPaid > 0 && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 font-bold">
-                            Multa Rescisória Paga
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-2 text-xs text-slate-400 mt-1 flex-wrap">
-                        <span>De:</span>
-                        <strong className="text-slate-300">
-                          {cleanSchoolName(tr.previousSchoolName) || 'Sem Clube (Free Agent)'}
-                        </strong>
-                        <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Para:</span>
-                        <strong className="text-emerald-400">{cleanSchoolName(tr.newSchoolName)}</strong>
-                      </div>
-
-                      {tr.notes && (
-                        <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 font-sans">
-                          {tr.notes}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="text-right shrink-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-800">
-                    <span className="text-[10px] font-mono font-bold text-amber-400 block">
-                      {tr.dateStr || `Temporada ${tr.year}`}
-                    </span>
-                    {tr.valueSalary && tr.valueSalary > 0 && (
-                      <span className="text-xs font-mono font-bold text-white">
-                        Salário R$ {tr.valueSalary.toLocaleString('pt-BR')}
-                      </span>
-                    )}
-                    {tr.buyoutPaid && tr.buyoutPaid > 0 && (
-                      <span className="text-[10px] font-mono text-rose-400 block">
-                        Multa: R$ {tr.buyoutPaid.toLocaleString('pt-BR')}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {unifiedTransfers.length > 20 && onOpenTransferHistory && (
-              <div className="pt-2 text-center">
-                <button
-                  onClick={onOpenTransferHistory}
-                  className="px-5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-amber-300 transition cursor-pointer"
-                >
-                  Ver todas as {unifiedTransfers.length} movimentações no Histórico Completo ➔
-                </button>
-              </div>
-            )}
+        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400">
+                  <th className="text-left py-3 px-4 font-semibold">Ano</th>
+                  <th className="text-left py-3 px-3 font-semibold">Profissional</th>
+                  <th className="text-left py-3 px-3 font-semibold">Cargo</th>
+                  <th className="text-left py-3 px-4 font-semibold">Movimentação</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80 tabular-nums">
+                {unifiedTransfers.slice(0, 40).map((item) => (
+                  <tr key={item.id} className="hover:bg-slate-950/40">
+                    <td className="py-2.5 px-4 font-semibold text-amber-400">{item.year}</td>
+                    <td className="py-2.5 px-3 font-semibold text-white">{item.professionalName}</td>
+                    <td className="py-2.5 px-3 text-slate-300">{item.roleName}</td>
+                    <td className="py-2.5 px-4 text-slate-300">
+                      <span className="text-slate-400">{item.previousSchoolName || 'Mercado Livre'}</span>
+                      <span className="mx-2 text-slate-600">→</span>
+                      <span className="text-white font-semibold">{item.newSchoolName}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
 
-      {/* Modal de Captura de Foto para o Símbolo Oficial da Agremiação */}
+      {/* Modal de Disputa / Renovação com Decisão Rápida e Risco Real */}
+      {(activeHiringBrief || activeRenewalAlert) && (
+        <StaffNegotiationModal
+          schoolBudget={school.budget}
+          hiringBrief={activeHiringBrief}
+          poachingAlert={activeRenewalAlert}
+          allowDuplaToggle={Boolean(
+            activeHiringTarget &&
+              ROLE_CONFIG.find((r) => r.key === activeHiringTarget.professional.role)?.allowDupla
+          )}
+          onChangeHiringMode={(mode) => {
+            if (!activeHiringTarget) return;
+            setActiveHiringTarget({ ...activeHiringTarget, mode });
+          }}
+          onConfirmHiring={handleConfirmHiring}
+          onConfirmRenewal={handleConfirmRenewal}
+          onClose={() => {
+            setActiveHiringTarget(null);
+            setActiveRenewalAlert(null);
+          }}
+        />
+      )}
+
+      {/* Modal de Relatório Pós-Evento / Raio-X Completo */}
+      {(activeXRay || showSquadXRay) && (
+        <NegotiationXRayModal
+          xray={activeXRay}
+          squadSummary={showSquadXRay ? squadImpact : null}
+          schoolName={cleanSchoolName(school)}
+          currentYear={currentYear}
+          onClose={() => {
+            setActiveXRay(null);
+            setShowSquadXRay(false);
+          }}
+          onSelectAlternative={(profId) => {
+            const target = professionals.find((p) => p.id === profId);
+            setActiveXRay(null);
+            if (target) {
+              setActiveTab('mercado');
+              openHiringShowdown(target);
+            }
+          }}
+        />
+      )}
+
+      {/* Modal da Câmera de Símbolo Oficial */}
       <CameraSymbolModal
         school={school}
         isOpen={isCameraModalOpen}

@@ -33,6 +33,15 @@ export interface StaffMember {
   partnerId?: string;
   originCity?: string;
   previousSchoolName?: string;
+  // Contratos reais, entrosamento e risco de assédio (compatível com saves antigos)
+  contractStatus?: 'ativo' | 'renovacao_pendente' | 'assediado_rival' | 'renovado';
+  contractSeasonYear?: number;
+  signingBonusPaid?: number;
+  buyoutClause?: number;
+  chemistry?: number; // 50 - 100 entrosamento com a escola
+  satisfaction?: number; // 40 - 100 estabilidade/clima contratual
+  performanceBonusClause?: string;
+  seasonsAtSchool?: number;
 }
 
 export type EnredoThemeType =
