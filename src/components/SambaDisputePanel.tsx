@@ -28,11 +28,16 @@ import {
   MessageSquareQuote,
   ChevronDown,
   ChevronUp,
-  ScrollText
+  ScrollText,
+  PenTool,
+  BarChart3
 } from 'lucide-react';
+import { CustomSambaComposerModal } from './CustomSambaComposerModal';
+import { AuthoredSambaXRayReport } from '../types/sambaDispute';
 
 interface SambaDisputePanelProps {
   school: School;
+  allSchools?: School[];
   currentYear: number;
   currentSeasonMonth: SeasonMonthId;
   onUpdateSchool: (updatedSchool: School) => void;
@@ -51,6 +56,7 @@ const STAGE_STEPS = [
 
 export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
   school,
+  allSchools = [],
   currentYear,
   currentSeasonMonth,
   onUpdateSchool,
@@ -76,6 +82,26 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
 
   const [selectedDecisionId, setSelectedDecisionId] = useState<SambaStageDecisionId>('jurados_tecnicos');
   const [selectedEntryIds, setSelectedEntryIds] = useState<string[]>([]);
+  const [showComposerModal, setShowComposerModal] = useState<boolean>(false);
+
+  const handleAuthoredSambaComplete = (
+    updatedSchool: School,
+    report: AuthoredSambaXRayReport
+  ) => {
+    soundService.playLevelUp();
+    onUpdateSchool(updatedSchool);
+    if (report.mode === 'encomenda_direta') {
+      onShowMessage(
+        `Samba autoral "${report.titleLabel}" oficializado! Impacto direto aplicado nas 4 notas musicais da avenida.`,
+        'success'
+      );
+    } else {
+      onShowMessage(
+        `Samba autoral "${report.titleLabel}" inscrito nas eliminatórias da quadra (Nota técnica ${report.ratings.overall})!`,
+        'success'
+      );
+    }
+  };
 
   const activeEntries = useMemo(
     () => (dispute ? dispute.entries.filter((e) => !e.eliminatedInStage) : []),
@@ -317,62 +343,86 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
   if (!dispute || enredoChanged) {
     const isAgosto = currentSeasonMonth === 'agosto';
     return (
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-              {isAgosto
-                ? 'Agosto · Período Oficial das Eliminatórias'
-                : 'Ala dos Compositores · Preparação do Hino Oficial'}
+      <>
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                {isAgosto
+                  ? 'Agosto · Período Oficial do Hino da Temporada'
+                  : 'Ala dos Compositores · Escolha ou Criação do Hino Oficial'}
+              </div>
+              <h3 className="text-2xl font-extrabold text-white tracking-tight">
+                Samba-Enredo · Carnaval {currentYear}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Escolha como definir o hino de <strong className="text-amber-300">"{school.currentEnredo.title}"</strong>: abra as eliminatórias tradicionais na quadra com 6 parcerias ou entre no Estúdio Autoral para compor seu próprio samba-enredo.
+              </p>
             </div>
-            <h3 className="text-2xl font-extrabold text-white tracking-tight">
-              Disputa de Samba-Enredo · Carnaval {currentYear}
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Convoque os compositores para a quadra <strong className="text-white">{school.quadraName || `da ${schoolName}`}</strong> e conduza 3 noites decisivas (Corte Inicial, Semifinal e Grande Final) para eleger o hino de <strong className="text-amber-300">"{school.currentEnredo.title}"</strong>.
-            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowComposerModal(true)}
+                className="px-5 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              >
+                <PenTool className="w-4 h-4" />
+                <span>Criar Samba Autoral</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleStartDispute}
+                className="px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              >
+                <Music className="w-4 h-4" />
+                <span>{enredoChanged ? 'Reiniciar Eliminatórias' : 'Abrir Eliminatórias na Quadra'}</span>
+              </button>
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleStartDispute}
-            className="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Music className="w-4 h-4" />
-            <span>{enredoChanged ? 'Reiniciar Disputa para Novo Enredo' : 'Abrir Eliminatórias na Quadra'}</span>
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
+            <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div className="text-xs font-bold text-white flex items-center gap-2">
+                <PenTool className="w-4 h-4 text-emerald-400" />
+                Composição Autoral + Risco Real
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Escreva a letra completa, faça 3 escolhas táticas de melodia/bateria com risco real e consagre direto ou dispute na quadra.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div className="text-xs font-bold text-white flex items-center gap-2">
+                <Users className="w-4 h-4 text-amber-400" />
+                Eliminatórias com 6 Parcerias
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Conduza Corte Inicial, Semifinal e Grande Final na quadra, podendo inclusive inscrever sua obra autoral contra as parcerias.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+              <div className="text-xs font-bold text-white flex items-center gap-2">
+                <Award className="w-4 h-4 text-sky-400" />
+                Raio-X Direto nas Notas da Avenida
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Compare seu samba com a média das rivais da divisão e veja o impacto real em Samba-Enredo, Harmonia, Bateria e Evolução.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-            <div className="text-xs font-bold text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-amber-400" />
-              6 Parcerias Concorrentes
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Obras completas (abertura, 1ª parte, refrão do meio, 2ª parte e refrão de cabeça) em 6 perfis musicais distintos ligados ao seu enredo.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-            <div className="text-xs font-bold text-white flex items-center gap-2">
-              <Flame className="w-4 h-4 text-rose-400" />
-              Clima da Quadra &amp; Imprensa
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Cada noite gera manchetes no Folia News, bilheteria de quadra, reação da comunidade e impacto na moral.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-            <div className="text-xs font-bold text-white flex items-center gap-2">
-              <Award className="w-4 h-4 text-emerald-400" />
-              Bônus Direto na Apuração
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              O samba campeão e suas escolhas nas etapas elevam diretamente Samba-Enredo, Harmonia, Bateria e Evolução.
-            </p>
-          </div>
-        </div>
-      </div>
+        {showComposerModal && (
+          <CustomSambaComposerModal
+            school={school}
+            allSchools={allSchools}
+            currentYear={currentYear}
+            currentSeasonMonth={currentSeasonMonth}
+            onComplete={handleAuthoredSambaComplete}
+            onClose={() => setShowComposerModal(false)}
+          />
+        )}
+      </>
     );
   }
 
@@ -393,8 +443,22 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
             </h3>
           </div>
 
-          {/* Unboxed Tabular Metrics */}
+          {/* Unboxed Tabular Metrics + Quick Composer Action during Inscricoes */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tabular-nums shrink-0">
+            {dispute.stage === 'inscricoes' && (
+              <button
+                type="button"
+                onClick={() => setShowComposerModal(true)}
+                className="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <PenTool className="w-3.5 h-3.5" />
+                <span>
+                  {dispute.entries.some((e) => e.isPlayerAuthored)
+                    ? 'Editar Samba Autoral'
+                    : 'Inscrever Samba Autoral'}
+                </span>
+              </button>
+            )}
             <div className="flex items-center gap-1.5">
               <Flame className="w-4 h-4 text-amber-400" />
               <span className="text-slate-400">Clima:</span>
@@ -559,31 +623,69 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Impacto Ativo nas Notas do Desfile Oficial
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Samba-Enredo</div>
-                      <div className="text-lg font-extrabold text-amber-400">
-                        +{dispute.championBonuses.sambaEnredo.toFixed(1)}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
+                    {(
+                      [
+                        { label: 'Samba-Enredo', val: dispute.championBonuses.sambaEnredo, posColor: 'text-amber-400' },
+                        { label: 'Harmonia', val: dispute.championBonuses.harmonia, posColor: 'text-emerald-400' },
+                        { label: 'Bateria', val: dispute.championBonuses.bateria, posColor: 'text-sky-400' },
+                        { label: 'Evolução', val: dispute.championBonuses.evolucao, posColor: 'text-purple-400' }
+                      ] as const
+                    ).map((item) => (
+                      <div key={item.label} className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                        <div className="text-[11px] font-sans text-slate-400">{item.label}</div>
+                        <div
+                          className={`text-lg font-extrabold ${
+                            item.val < 0 ? 'text-rose-400' : item.posColor
+                          }`}
+                        >
+                          {item.val >= 0 ? `+${item.val.toFixed(1)}` : item.val.toFixed(1)}
+                        </div>
                       </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Authored Samba Numeric X-Ray & Rival Comparison */}
+              {dispute.authoredXRayReport && (
+                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+                    <div className="flex items-center gap-2 text-xs font-bold text-white">
+                      <BarChart3 className="w-4 h-4 text-emerald-400" />
+                      <span>Raio-X do Samba Autoral · Comparativo com Rivais</span>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Harmonia</div>
-                      <div className="text-lg font-extrabold text-emerald-400">
-                        +{dispute.championBonuses.harmonia.toFixed(1)}
+                    <div className="text-[11px] font-mono tabular-nums text-slate-400">
+                      Nota Obra <strong className="text-white">{dispute.authoredXRayReport.ratings.overall}</strong> · Média Rivais{' '}
+                      <strong className="text-slate-200">{dispute.authoredXRayReport.rivalDivisionAvg.overall.toFixed(1)}</strong> · Aderência{' '}
+                      <strong className="text-emerald-400">{dispute.authoredXRayReport.lyricAlignmentPercent}%</strong>
+                    </div>
+                  </div>
+
+                  <div className="divide-y divide-slate-800/70 text-xs">
+                    {dispute.authoredXRayReport.rollResults.map((roll, idx) => (
+                      <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <div className="text-slate-300">
+                          <span className="text-slate-500 font-mono">{roll.axisLabel}</span> ·{' '}
+                          <strong className="text-white">{roll.choiceLabel}</strong>
+                        </div>
+                        <span
+                          className={`font-mono text-[11px] font-bold shrink-0 ${
+                            roll.outcome === 'acerto'
+                              ? 'text-emerald-400'
+                              : roll.outcome === 'falha'
+                              ? 'text-rose-400'
+                              : 'text-slate-400'
+                          }`}
+                        >
+                          {roll.outcome === 'acerto'
+                            ? 'Aposta Encaixou'
+                            : roll.outcome === 'falha'
+                            ? 'Risco Cobrou Preço'
+                            : 'Execução Segura'}
+                        </span>
                       </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Bateria</div>
-                      <div className="text-lg font-extrabold text-sky-400">
-                        +{dispute.championBonuses.bateria.toFixed(1)}
-                      </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Evolução</div>
-                      <div className="text-lg font-extrabold text-purple-400">
-                        +{dispute.championBonuses.evolucao.toFixed(1)}
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -811,6 +913,17 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
           </div>
         </div>
       </div>
+      {showComposerModal && (
+        <CustomSambaComposerModal
+          school={school}
+          allSchools={allSchools}
+          currentYear={currentYear}
+          currentSeasonMonth={currentSeasonMonth}
+          existingDispute={dispute}
+          onComplete={handleAuthoredSambaComplete}
+          onClose={() => setShowComposerModal(false)}
+        />
+      )}
     </div>
   );
 };

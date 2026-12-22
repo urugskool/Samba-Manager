@@ -2087,6 +2087,33 @@ export default function App() {
         }
       }
 
+      // Trava obrigatória do Samba-Enredo: não permite avançar Setembro (para Outubro ou além) sem hino oficial definido
+      if (
+        activePlayerSchool &&
+        SeasonCycleService.needsMandatorySambaBeforePassingSeptember(
+          activePlayerSchool,
+          currentYear,
+          destinationMonth
+        )
+      ) {
+        soundService.playBuzzer();
+        setIsSeasonCycleModalOpen(false);
+        if (!activePlayerSchool.currentEnredo) {
+          showToast(
+            'Não é possível avançar Setembro sem Samba-Enredo definido! Defina primeiro o Enredo no Barracão e depois escolha ou componha o Samba-Enredo.',
+            'warning'
+          );
+          setActiveTab('barracao');
+        } else {
+          showToast(
+            'A escolha do Samba-Enredo é obrigatória! Defina o hino oficial (nas eliminatórias ou no Estúdio Autoral) antes de avançar Setembro.',
+            'warning'
+          );
+          setActiveTab('ensaios');
+        }
+        return;
+      }
+
       let runningSchools = sourceSchools;
       const allAnnouncements: EnredoAnnouncementEvent[] = [];
       let lastPlayerSummary: { title: string; description: string; monthName: string } | null = null;
@@ -2205,11 +2232,16 @@ export default function App() {
           date: lastPlayerSummary.monthName
         };
         setNews((prev) => [monthNews, ...prev]);
+        const needsSambaReminderInSeptember =
+          destinationMonth === 'setembro' &&
+          !SeasonCycleService.hasOfficialSambaEnredo(updatedPlayerSchool, currentYear);
         showToast(
-          options?.isMultiStep
+          needsSambaReminderInSeptember
+            ? `Você entrou em Setembro sem Samba-Enredo oficial! Defina o hino nas eliminatórias ou no Estúdio Autoral antes de avançar para Outubro.`
+            : options?.isMultiStep
             ? `Temporada avançada até ${destPeriod.name}!${announcementNote}`
             : `${lastPlayerSummary.monthName}: ${lastPlayerSummary.title}.${announcementNote}`,
-          'success'
+          needsSambaReminderInSeptember ? 'warning' : 'success'
         );
       } else {
         const spectatorNews: NewsItem = {
@@ -2714,6 +2746,7 @@ export default function App() {
         {activeTab === 'ensaios' && userSchool && (
           <EnsaiosView
             school={userSchool}
+            allSchools={schools}
             currentYear={currentYear}
             currentSeasonMonth={currentSeasonMonth}
             onUpdateSchool={handleUpdateSchool}

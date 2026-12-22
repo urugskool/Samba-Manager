@@ -8,6 +8,7 @@ import { SambaDisputePanel } from './SambaDisputePanel';
 
 interface EnsaiosViewProps {
   school: School;
+  allSchools?: School[];
   currentYear: number;
   currentSeasonMonth: SeasonMonthId;
   onUpdateSchool: (updatedSchool: School) => void;
@@ -19,6 +20,7 @@ interface EnsaiosViewProps {
 
 export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
   school,
+  allSchools = [],
   currentYear,
   currentSeasonMonth,
   onUpdateSchool,
@@ -38,13 +40,17 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
       school.sambaDispute.stage === 'consagrado'
   );
 
-  // Em Agosto ou enquanto a disputa estiver aberta, abre direto na aba da Disputa de Samba-Enredo
+  // Em Agosto ou Setembro (enquanto não houver samba oficial) ou com disputa aberta, abre direto na aba de Samba-Enredo
   const [subView, setSubView] = useState<'disputa' | 'ensaios'>(() =>
-    currentSeasonMonth === 'agosto' || hasActiveDispute ? 'disputa' : 'ensaios'
+    currentSeasonMonth === 'agosto' ||
+    (currentSeasonMonth === 'setembro' && !hasCrownedSamba) ||
+    hasActiveDispute
+      ? 'disputa'
+      : 'ensaios'
   );
 
   useEffect(() => {
-    if (currentSeasonMonth === 'agosto' && !hasCrownedSamba) {
+    if ((currentSeasonMonth === 'agosto' || currentSeasonMonth === 'setembro') && !hasCrownedSamba) {
       setSubView('disputa');
     }
   }, [currentSeasonMonth, hasCrownedSamba]);
@@ -211,6 +217,7 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
       {subView === 'disputa' ? (
         <SambaDisputePanel
           school={school}
+          allSchools={allSchools}
           currentYear={currentYear}
           currentSeasonMonth={currentSeasonMonth}
           onUpdateSchool={onUpdateSchool}

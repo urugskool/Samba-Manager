@@ -76,6 +76,58 @@ export interface SambaEntry {
   torcidaQuote: string;
   eliminatedInStage?: 'inscricoes' | 'semifinal' | 'final';
   isJunction?: boolean;
+  isPlayerAuthored?: boolean;
+}
+
+export type AuthoredMelodyChoiceId = 'cadencia_classica' | 'melodia_ousada' | 'refrao_explosivo';
+export type AuthoredTempoChoiceId = 'andamento_equilibrado' | 'bossa_arrojada' | 'pegada_acelerada';
+export type AuthoredEnredoChoiceId = 'enredo_cirurgico' | 'poesia_livre' | 'compacto_direto';
+
+export interface AuthoredSambaDecisionSelections {
+  melody: AuthoredMelodyChoiceId;
+  tempo: AuthoredTempoChoiceId;
+  enredoApproach: AuthoredEnredoChoiceId;
+}
+
+export interface AuthoredRiskRollResult {
+  axisLabel: string;
+  choiceLabel: string;
+  riskPercent: number;
+  outcome: 'seguro' | 'acerto' | 'falha';
+  summary: string;
+  deltas: {
+    sambaEnredo: number;
+    harmonia: number;
+    bateria: number;
+    evolucao: number;
+  };
+}
+
+export interface AuthoredSambaXRayReport {
+  mode: 'encomenda_direta' | 'inscrito_eliminatorias';
+  titleLabel: string;
+  composers: string;
+  lyricAlignmentPercent: number; // 0 - 100
+  lyricCompletenessPercent: number; // 0 - 100
+  ratings: {
+    melodia: number;
+    letraEnredo: number;
+    pegadaQuadra: number;
+    cantoComunidade: number;
+    overall: number;
+  };
+  rivalDivisionAvg: {
+    sambaEnredo: number;
+    harmonia: number;
+    bateria: number;
+    evolucao: number;
+    overall: number;
+  };
+  quadraBenchmarkOverall: number;
+  finalBonuses: SambaChampionBonuses;
+  rollResults: AuthoredRiskRollResult[];
+  decisions: AuthoredSambaDecisionSelections;
+  createdAt: string;
 }
 
 export interface QuadraReactionItem {
@@ -118,6 +170,8 @@ export interface SambaEnredoDisputeState {
   championFullLyrics?: string;
   championMelodicDirection?: string;
   isJunctionChampion?: boolean;
+  isPlayerAuthoredChampion?: boolean;
+  authoredXRayReport?: AuthoredSambaXRayReport;
   championBonuses?: SambaChampionBonuses;
   studioRecorded?: boolean;
   startedAtMonth?: SeasonMonthId;

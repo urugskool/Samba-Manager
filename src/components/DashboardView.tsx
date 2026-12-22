@@ -444,17 +444,37 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </button>
 
             {onAdvanceMonth && nextPeriod && (
-              <button
-                onClick={() => onAdvanceMonth()}
-                className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-              >
-                <Zap className="w-3.5 h-3.5 fill-slate-950" />
-                <span>Avançar para {nextPeriod.name}</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
+              currentMonth === 'setembro' && !SeasonCycleService.hasOfficialSambaEnredo(school, currentYear) ? (
+                <button
+                  onClick={() => onNavigateTab(school.currentEnredo ? 'ensaios' : 'barracao')}
+                  className="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  title="Defina o Samba-Enredo oficial antes de avançar Setembro"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>{school.currentEnredo ? 'Definir Samba-Enredo (Obrigatório)' : 'Definir Enredo & Samba'}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <button
+                  onClick={() => onAdvanceMonth()}
+                  className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  <Zap className="w-3.5 h-3.5 fill-slate-950" />
+                  <span>Avançar para {nextPeriod.name}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              )
             )}
           </div>
         </div>
+
+        {currentMonth === 'setembro' && !SeasonCycleService.hasOfficialSambaEnredo(school, currentYear) && (
+          <div className="px-3.5 py-2.5 rounded-xl bg-rose-950/35 border border-rose-500/35 text-xs text-rose-200 flex items-center justify-between gap-3 flex-wrap">
+            <span>
+              <strong className="text-rose-100">Trava Obrigatória de Setembro:</strong> escolha o samba campeão nas eliminatórias ou componha um Samba Autoral antes de avançar para Outubro.
+            </span>
+          </div>
+        )}
 
         {/* 12 Months Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 pt-1">

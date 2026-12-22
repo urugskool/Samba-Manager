@@ -189,6 +189,39 @@ export class SeasonCycleService {
   }
 
   /**
+   * Verifica se a escola já possui um Samba-Enredo oficial definido/consagrado na temporada atual.
+   * Vale tanto para o samba vencedor das eliminatórias quanto para o Samba Autoral por encomenda direta.
+   */
+  public static hasOfficialSambaEnredo(
+    school: School | null | undefined,
+    currentYear: number
+  ): boolean {
+    if (!school) return true;
+    return Boolean(
+      school.sambaDispute &&
+        school.sambaDispute.seasonYear === currentYear &&
+        school.sambaDispute.stage === 'consagrado'
+    );
+  }
+
+  /**
+   * Regra obrigatória de passagem de tempo:
+   * Não permite avançar além de Setembro (Setembro -> Outubro ou salto multi-etapa após Setembro)
+   * sem um Samba-Enredo oficial definido para a temporada atual.
+   */
+  public static needsMandatorySambaBeforePassingSeptember(
+    school: School | null | undefined,
+    currentYear: number,
+    destinationMonth: SeasonMonthId
+  ): boolean {
+    if (!school) return false;
+    const setembroIdx = SEASON_PERIODS.findIndex((p) => p.id === 'setembro');
+    const destIdx = SEASON_PERIODS.findIndex((p) => p.id === destinationMonth);
+    if (destIdx <= setembroIdx) return false;
+    return !SeasonCycleService.hasOfficialSambaEnredo(school, currentYear);
+  }
+
+  /**
    * Valida se uma determinada aba/atividade está desbloqueada de acordo com o mês atual do ciclo
    */
   public static isTabUnlockedForMonth(tab: string, currentMonthId: SeasonMonthId): {

@@ -69,6 +69,10 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
 
   const enredoSummary = getEnredoLifecycleSummary(schools);
   const playerEnredoReminder = getPlayerEnredoReminder(userSchool, currentMonth, currentYear);
+  const hasOfficialSamba = SeasonCycleService.hasOfficialSambaEnredo(userSchool, currentYear);
+  const isBlockedByMissingSambaInSeptember = Boolean(
+    userSchool && currentMonth === 'setembro' && !hasOfficialSamba
+  );
   const canSimulateToJuly = getMonthIndex(currentMonth) < getMonthIndex('julho');
   const canSimulateToFebruary = getMonthIndex(currentMonth) < getMonthIndex('fevereiro');
 
@@ -112,6 +116,11 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
   };
 
   const handleSimulateCurrentMonth = () => {
+    if (isBlockedByMissingSambaInSeptember) {
+      onAdvanceMonth(nextMonthId || undefined, userSchool?.currentEnredo ? 'ensaios' : 'barracao');
+      onClose();
+      return;
+    }
     if (!userSchool) {
       onAdvanceMonth(nextMonthId || undefined, 'dashboard');
     } else {
@@ -290,6 +299,21 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
                     className="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[10px] cursor-pointer shrink-0"
                   >
                     Ir ao Barracão
+                  </button>
+                </div>
+              )}
+
+              {isBlockedByMissingSambaInSeptember && (
+                <div className="p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-[11px] text-rose-200 flex items-center justify-between gap-2 flex-wrap">
+                  <span>
+                    <strong>Samba-Enredo Obrigatório em Setembro:</strong> Não é possível avançar para Outubro sem um Samba-Enredo oficial definido (pelas eliminatórias ou pelo Estúdio Autoral).
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleGoToTab(userSchool?.currentEnredo ? 'ensaios' : 'barracao')}
+                    className="px-2.5 py-1 rounded-lg bg-rose-400 hover:bg-rose-300 text-slate-950 font-black text-[10px] cursor-pointer shrink-0"
+                  >
+                    {userSchool?.currentEnredo ? 'Escolher / Criar Samba' : 'Definir Enredo Primeiro'}
                   </button>
                 </div>
               )}
@@ -474,6 +498,18 @@ export const TemporadaCycleModal: React.FC<TemporadaCycleModalProps> = ({
                   >
                     <Dices className="w-4 h-4 text-slate-950" />
                     <span>Realizar Sorteio da Ordem (Obrigatório em Julho)</span>
+                  </button>
+                ) : isBlockedByMissingSambaInSeptember ? (
+                  <button
+                    onClick={() => handleGoToTab(userSchool?.currentEnredo ? 'ensaios' : 'barracao')}
+                    className="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 font-black text-xs shadow-lg transition flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Music className="w-4 h-4 text-slate-950" />
+                    <span>
+                      {userSchool?.currentEnredo
+                        ? 'Definir Samba-Enredo (Obrigatório em Setembro)'
+                        : 'Definir Enredo & Samba (Obrigatório)'}
+                    </span>
                   </button>
                 ) : (
                   viewingMonthIdx === currentMonthIdx && nextPeriod && (
