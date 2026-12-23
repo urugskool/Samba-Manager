@@ -779,7 +779,7 @@ export class NewsService {
     school: School;
     seasonYear: number;
     monthId: SeasonMonthId;
-    stageKey: 'abertura' | 'semifinal' | 'final' | 'campeao' | 'gravacao';
+    stageKey: 'abertura' | 'semifinal' | 'final' | 'campeao' | 'gravacao' | 'autoral' | 'alusivo';
     headline: string;
     body: string;
     moraleImpact: number;
@@ -810,18 +810,20 @@ export class NewsService {
       campeao: params.isJunction
         ? 'Grande Final · Junção Histórica na Madrugada'
         : 'Grande Final · Hino Oficial Consagrado',
-      gravacao: 'Álbum Oficial · Lançamento da Faixa'
+      gravacao: 'Álbum Oficial · Lançamento da Faixa',
+      autoral: 'Samba-Enredo Autoral · Bastidores da Safra',
+      alusivo: 'Alusivo de Concentração · Esquenta Oficial'
     };
 
     const portal: NewsPortal =
-      params.stageKey === 'campeao'
+      params.stageKey === 'campeao' || params.stageKey === 'autoral'
         ? 'G1 Carnaval'
         : params.stageKey === 'final' || params.stageKey === 'gravacao'
         ? 'Portal SRzd / Carnavalesco'
         : 'Voz do Terreiro';
 
     const fullBody = params.refrain
-      ? `${params.body}\n\nTrecho que levantou a quadra:\n${params.refrain}`
+      ? `${params.body}\n\nTrecho em destaque:\n${params.refrain}`
       : params.body;
 
     const comentarios: NewsComment[] = [
@@ -829,7 +831,11 @@ export class NewsService {
         autor: `Diretoria da ${schoolName}`,
         tipo: 'DIRETORIA',
         texto:
-          params.stageKey === 'campeao'
+          params.stageKey === 'alusivo'
+            ? `Nosso alusivo de concentração é a alma da escola antes do cronômetro soltar o samba-enredo!`
+            : params.stageKey === 'autoral'
+            ? `Assumimos o protagonismo criativo para entregar um samba-enredo com a cara exata do nosso projeto.`
+            : params.stageKey === 'campeao'
             ? `Nossa quadra viveu uma noite histórica! Agora toda a comunidade vai abraçar este hino rumo à avenida.`
             : `As eliminatórias para "${params.enredoTitle}" mostram a força da nossa ala de compositores.`
       },
@@ -837,24 +843,30 @@ export class NewsService {
         autor: '@ArquibancadaDoSamba',
         tipo: 'TORCEDOR',
         texto:
-          params.stageKey === 'campeao'
-            ? `Que clima absurdo na quadra! Esse refrão já não sai da cabeça, vai levantar a arquibancada!`
+          params.stageKey === 'alusivo'
+            ? `Esse esquenta na concentração vai arrepiar o Setor 1 inteiro antes mesmo de abrir o portão!`
+            : params.stageKey === 'campeao' || params.stageKey === 'autoral'
+            ? `Samba que narra o enredo sem enrolação! Já quero ouvir a bateria sustentando na avenida.`
             : `Quadra fervendo em ${monthLabel}! A disputa deste ano na ${schoolName} está muito equilibrada.`
       },
       {
         autor: 'Comentarista Musical',
         tipo: 'ESPECIALISTA',
         texto:
-          params.stageKey === 'campeao' && params.isJunction
+          params.stageKey === 'alusivo'
+            ? `Separar bem o alusivo do samba-enredo limpa a narrativa na pista e aquece o canto da comunidade na largada.`
+            : params.stageKey === 'campeao' && params.isJunction
             ? `A junção é sempre uma aposta corajosa: ganhou explosão de refrão e tem potencial de gabaritar Harmonia se bem ensaiada.`
             : `Obra com boa métrica para o carro de som e encaixe promissor com o andamento da bateria.`
       }
     ];
 
     return {
-      id: `news_samba_${params.seasonYear}_${params.school.id}_${params.stageKey}`,
+      id: `news_samba_${params.seasonYear}_${params.school.id}_${params.stageKey}_${Date.now()}`,
       portal,
-      dataTemporada: `${monthLabel} ${params.seasonYear - 1} · Disputa de Samba`,
+      dataTemporada: `${monthLabel} ${params.seasonYear - 1} · ${
+        params.stageKey === 'alusivo' ? 'Alusivo Oficial' : 'Samba-Enredo'
+      }`,
       manchete: params.headline,
       subtitulo: `${schoolName} · ${stageSubtitleMap[params.stageKey]}`,
       corpo: fullBody,

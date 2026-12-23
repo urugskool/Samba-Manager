@@ -97,6 +97,18 @@ export class SimulationEngine {
       }
     }
 
+    // Impacto do Alusivo / Esquenta de Concentração (composto separadamente do Samba-Enredo)
+    if (school.currentAlusivo?.paradeBonuses) {
+      const ab = school.currentAlusivo.paradeBonuses;
+      if (quesitoId === 'harmonia') {
+        modifier += ab.harmonia;
+      } else if (quesitoId === 'bateria') {
+        modifier += ab.bateria;
+      } else if (quesitoId === 'evolucao') {
+        modifier += ab.evolucao;
+      }
+    }
+
     // Impacto real das decisões de estilo e direção do Laboratório de Enredos
     if (school.currentEnredo?.labScoreImpact) {
       const labDelta = school.currentEnredo.labScoreImpact[quesitoId];

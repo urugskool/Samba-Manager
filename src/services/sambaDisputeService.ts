@@ -817,6 +817,27 @@ export class SambaDisputeService {
     // Invalida o cache do Livro Abre-Alas para que o roteiro oficial reflita imediatamente o samba campeão
     ParadeScriptService.clearCache(school.id);
 
+    const historyRecord = {
+      id: `samba_hist_${dispute.seasonYear}_${Date.now()}`,
+      seasonYear: dispute.seasonYear,
+      enredoTitle: dispute.enredoTitle,
+      titleLabel: championTitleLabel,
+      composers: championComposers,
+      lyrics: championFullLyrics || championRefrain,
+      origin: (isJunction
+        ? 'juncao'
+        : chosen.isPlayerAuthored
+        ? 'autoral'
+        : 'eliminatorias') as 'autoral' | 'eliminatorias' | 'juncao',
+      overallRating: chosen.overall,
+      bonuses,
+      recordedAt: new Date().toISOString()
+    };
+
+    const existingHistory = (school.sambaEnredoHistory || []).filter(
+      (h) => h.seasonYear !== dispute.seasonYear
+    );
+
     const updatedSchool: School = {
       ...school,
       budget: school.budget + revenueEarned,
@@ -827,7 +848,8 @@ export class SambaDisputeService {
         sambaEnredo: clamp(school.attributes.sambaEnredo + sambaAttrGain, 60, 99),
         harmonia: clamp(school.attributes.harmonia + harmoniaAttrGain, 60, 99)
       },
-      sambaDispute: updatedDispute
+      sambaDispute: updatedDispute,
+      sambaEnredoHistory: [historyRecord, ...existingHistory]
     };
 
     return {

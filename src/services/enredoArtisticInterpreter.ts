@@ -2685,6 +2685,9 @@ export class EnredoArtisticInterpreter {
       }
     }
 
+    // Samba-Enredo puro: remove o bloco de Alusivo (composto separadamente na concentração)
+    sections = sections.filter((sec) => sec.kind !== 'abertura');
+
     const fullLyrics = sections
       .map((sec) => `[${sec.label}]\n${sec.lines.join('\n')}`)
       .join('\n\n');
@@ -2753,18 +2756,12 @@ export class EnredoArtisticInterpreter {
     const findKind = (list: SambaLyricSection[], kind: SambaLyricSection['kind']) =>
       list.find((s) => s.kind === kind);
 
-    const abertura = findKind(primary.sections, 'abertura') || primary.sections[0];
-    const primeira = findKind(secondary.sections, 'primeira_parte') || secondary.sections[1] || primary.sections[1];
-    const refraoMeio = findKind(secondary.sections, 'refrao_meio') || secondary.sections[2] || primary.sections[2];
-    const segunda = findKind(primary.sections, 'segunda_parte') || primary.sections[3];
-    const refraoPrincipal = findKind(primary.sections, 'refrao_principal') || primary.sections[4];
+    const primeira = findKind(secondary.sections, 'primeira_parte') || secondary.sections[0] || primary.sections[0];
+    const refraoMeio = findKind(secondary.sections, 'refrao_meio') || secondary.sections[1] || primary.sections[1];
+    const segunda = findKind(primary.sections, 'segunda_parte') || primary.sections[2];
+    const refraoPrincipal = findKind(primary.sections, 'refrao_principal') || primary.sections[3];
 
     const mergedSections: SambaLyricSection[] = [
-      abertura && {
-        ...abertura,
-        label: `Abertura (Samba ${primary.number})`,
-        sourceLabel: `Samba ${primary.number}`
-      },
       primeira && {
         ...primeira,
         label: `Primeira Parte (Samba ${secondary.number})`,
@@ -2797,7 +2794,7 @@ export class EnredoArtisticInterpreter {
       ? `"${refraoPrincipal.lines.join(' / ')}"`
       : '';
 
-    const melodicDirection = `Junção oficial harmonizada pela direção musical: combina a 1ª parte e o refrão do meio do Samba ${secondary.number} com a abertura, a 2ª parte e o explosivo refrão de cabeça do Samba ${primary.number}, unificados no mesmo tom e andamento de avenida.`;
+    const melodicDirection = `Junção oficial harmonizada pela direção musical: combina a 1ª parte e o refrão do meio do Samba ${secondary.number} com a 2ª parte e o explosivo refrão de cabeça do Samba ${primary.number}, unificados no mesmo tom e andamento de avenida.`;
 
     return {
       sections: mergedSections,

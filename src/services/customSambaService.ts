@@ -1,4 +1,9 @@
-import { School } from '../types/carnaval';
+import {
+  AlusivoStanceId,
+  School,
+  SchoolAlusivoRecord,
+  SchoolSambaEnredoHistoryRecord
+} from '../types/carnaval';
 import { SeasonMonthId } from '../types/seasonCycle';
 import {
   AuthoredEnredoChoiceId,
@@ -21,12 +26,28 @@ import { cleanSchoolName } from '../utils/schoolNameUtils';
 export interface CustomSambaDraft {
   titleLabel: string;
   composers: string;
-  abertura: string;
-  primeiraParte: string;
-  refraoMeio: string;
-  segundaParte: string;
-  refraoPrincipal: string;
+  /** Composição livre apenas do Samba-Enredo narrando o enredo (sem alusivo) */
+  freeLyrics: string;
   decisions: AuthoredSambaDecisionSelections;
+}
+
+export interface CustomAlusivoDraft {
+  title: string;
+  composers: string;
+  lyrics: string;
+  stance: AlusivoStanceId;
+}
+
+export interface AlusivoStanceOption {
+  id: AlusivoStanceId;
+  label: string;
+  subtitle: string;
+  riskPercent: number;
+  safeDeltas: { harmonia: number; bateria: number; evolucao: number };
+  upsideDeltas: { harmonia: number; bateria: number; evolucao: number };
+  downsideDeltas: { harmonia: number; bateria: number; evolucao: number };
+  upsideText: string;
+  downsideText: string;
 }
 
 export interface AuthoredDecisionOption<T extends string> {
@@ -34,7 +55,7 @@ export interface AuthoredDecisionOption<T extends string> {
   axis: 'melody' | 'tempo' | 'enredoApproach';
   label: string;
   subtitle: string;
-  riskPercent: number; // 0 = safe
+  riskPercent: number;
   safeDeltas: SambaChampionBonuses;
   upsideDeltas: SambaChampionBonuses;
   downsideDeltas: SambaChampionBonuses;
@@ -50,10 +71,26 @@ export interface AuthoredDecisionOption<T extends string> {
   downsideText: string;
 }
 
+export interface RivalQuesitoComparisonRow {
+  quesitoId: 'sambaEnredo' | 'harmonia' | 'bateria' | 'evolucao' | 'total';
+  label: string;
+  schoolBase: number;
+  sambaDelta: number;
+  alusivoDelta: number;
+  schoolEffective: number;
+  rivalAvg: number;
+  diffVsAvg: number;
+  leaderName: string;
+  leaderScore: number;
+  diffVsLeader: number;
+  projectedRank: number;
+  totalSchools: number;
+}
+
 export interface CustomSambaEvaluation {
   lyricAlignmentPercent: number;
   lyricCompletenessPercent: number;
-  filledSectionsCount: number;
+  stanzaCount: number;
   totalLinesCount: number;
   ratings: {
     melodia: number;
@@ -69,6 +106,7 @@ export interface CustomSambaEvaluation {
     evolucao: number;
     overall: number;
   };
+  rivalComparisonRows: RivalQuesitoComparisonRow[];
   quadraBenchmarkOverall: number;
   projectedRange: {
     min: SambaChampionBonuses;
@@ -190,7 +228,7 @@ export const ENREDO_APPROACH_DECISIONS: AuthoredDecisionOption<AuthoredEnredoCho
     downsideDeltas: { sambaEnredo: 0.8, harmonia: 0.2, bateria: 0.1, evolucao: 0.1 },
     ratingMods: { melodia: 0, letraEnredo: 6, pegadaQuadra: -1, cantoComunidade: 0 },
     profileHint: 'tecnico',
-    melodicNote: 'Narrativa linear fiel aos setores do livro abre-alas',
+    melodicNote: 'Narrativa fiel aos setores do livro abre-alas',
     upsideText: '+0.8 Samba-Enredo garantido na avaliação de letra',
     downsideText: 'Sem risco de cobrança por lacuna na sinopse'
   },
@@ -223,6 +261,42 @@ export const ENREDO_APPROACH_DECISIONS: AuthoredDecisionOption<AuthoredEnredoCho
     melodicNote: 'Estrutura enxuta de rápida assimilação coral',
     upsideText: '+1.1 Harmonia · +0.8 Evolução com canto uníssono',
     downsideText: '20% risco: -0.6 Samba-Enredo por excesso de síntese'
+  }
+];
+
+export const ALUSIVO_STANCES: AlusivoStanceOption[] = [
+  {
+    id: 'esquenta_classico',
+    label: 'Esquenta Clássico da Velha Guarda (Seguro)',
+    subtitle: 'Exaltação tradicional ao pavilhão e aos baluartes na concentração antes do cronômetro.',
+    riskPercent: 0,
+    safeDeltas: { harmonia: 0.3, bateria: 0.2, evolucao: 0.2 },
+    upsideDeltas: { harmonia: 0.3, bateria: 0.2, evolucao: 0.2 },
+    downsideDeltas: { harmonia: 0.3, bateria: 0.2, evolucao: 0.2 },
+    upsideText: '+0.3 Harmonia · +0.2 Bateria · +0.2 Evolução garantidos',
+    downsideText: 'Zero risco na saída da concentração'
+  },
+  {
+    id: 'paradinha_concentracao',
+    label: 'Alusivo Apoteótico com Paradinha de Bateria',
+    subtitle: 'Bateria para o esquenta no grito de guerra para incendiar a pista antes da largada.',
+    riskPercent: 25,
+    safeDeltas: { harmonia: 0.2, bateria: 0.3, evolucao: 0.1 },
+    upsideDeltas: { harmonia: 0.6, bateria: 0.8, evolucao: 0.5 },
+    downsideDeltas: { harmonia: -0.4, bateria: 0.0, evolucao: -0.5 },
+    upsideText: '+0.8 Bateria · +0.6 Harmonia · +0.5 Evolução na explosão inicial',
+    downsideText: '25% risco: -0.5 Evolução · -0.4 Harmonia se atrasar a saída'
+  },
+  {
+    id: 'saudacao_arquibancada',
+    label: 'Saudação Livre de Arquibancada (Setor 1)',
+    subtitle: 'Canto provocador e arrebatador puxado pelo intérprete para ganhar o público logo na entrada.',
+    riskPercent: 22,
+    safeDeltas: { harmonia: 0.3, bateria: 0.1, evolucao: 0.2 },
+    upsideDeltas: { harmonia: 0.8, bateria: 0.2, evolucao: 0.6 },
+    downsideDeltas: { harmonia: -0.4, bateria: 0.0, evolucao: -0.2 },
+    upsideText: '+0.8 Harmonia · +0.6 Evolução · +0.2 Bateria com arquibancada em transe',
+    downsideText: '22% risco: -0.4 Harmonia · -0.2 Evolução por dispersão vocal'
   }
 ];
 
@@ -284,18 +358,14 @@ function findOption<T extends string>(
 
 export class CustomSambaService {
   /**
-   * Creates an empty editable draft so the player can compose from scratch.
+   * Creates an empty freeform Samba-Enredo draft (no rigid blocks, no alusivo).
    */
   public static createEmptyDraft(school: School): CustomSambaDraft {
     const schoolName = cleanSchoolName(school);
     return {
-      titleLabel: `Samba Autoral da ${schoolName}`,
-      composers: `Diretoria & Compositores da ${schoolName}`,
-      abertura: '',
-      primeiraParte: '',
-      refraoMeio: '',
-      segundaParte: '',
-      refraoPrincipal: '',
+      titleLabel: `Samba-Enredo Autoral da ${schoolName}`,
+      composers: `Composição Autoral · ${schoolName}`,
+      freeLyrics: '',
       decisions: {
         melody: 'cadencia_classica',
         tempo: 'andamento_equilibrado',
@@ -305,8 +375,8 @@ export class CustomSambaService {
   }
 
   /**
-   * Generates a complete poetic starting draft anchored in the school's Enredo & script,
-   * ready for the player to freely edit or rewrite line by line.
+   * Generates a pure Samba-Enredo starting draft (strictly narrating the Enredo, ZERO alusivo)
+   * formatted as freeform text so the player can edit or rewrite completely freely.
    */
   public static generateEnredoSeedDraft(
     school: School,
@@ -339,17 +409,16 @@ export class CustomSambaService {
       sectors
     );
 
-    const getSectionText = (kind: SambaLyricSection['kind']) =>
-      composition.sections.find((s) => s.kind === kind)?.lines.join('\n') || '';
+    // Pure Samba-Enredo stanzas (abertura/alusivo is already excluded)
+    const pureSections = composition.sections.filter((s) => s.kind !== 'abertura');
+    const freeLyrics = pureSections
+      .map((sec) => sec.lines.join('\n'))
+      .join('\n\n');
 
     return {
-      titleLabel: `Obra Autoral · ${enredo.title.slice(0, 36)}`,
+      titleLabel: `Samba Autoral · ${enredo.title.slice(0, 36)}`,
       composers: `Composição Autoral · ${schoolName}`,
-      abertura: getSectionText('abertura'),
-      primeiraParte: getSectionText('primeira_parte'),
-      refraoMeio: getSectionText('refrao_meio'),
-      segundaParte: getSectionText('segunda_parte'),
-      refraoPrincipal: getSectionText('refrao_principal'),
+      freeLyrics,
       decisions: currentDecisions || {
         melody: 'cadencia_classica',
         tempo: 'andamento_equilibrado',
@@ -359,54 +428,235 @@ export class CustomSambaService {
   }
 
   /**
-   * Converts the draft text fields into structured SambaLyricSections + formatted fullLyrics.
+   * Generates an independent Alusivo / Esquenta de Concentração draft celebrating the school itself.
    */
-  public static buildSectionsFromDraft(draft: CustomSambaDraft): {
-    sections: SambaLyricSection[];
-    fullLyrics: string;
-    refrain: string;
-  } {
-    const rawDefs: {
-      kind: SambaLyricSection['kind'];
-      label: string;
-      text: string;
-      isBis?: boolean;
-    }[] = [
-      { kind: 'abertura', label: 'Abertura / Alusivo', text: draft.abertura },
-      { kind: 'primeira_parte', label: '1ª Parte', text: draft.primeiraParte },
-      { kind: 'refrao_meio', label: 'Refrão do Meio', text: draft.refraoMeio, isBis: true },
-      { kind: 'segunda_parte', label: '2ª Parte', text: draft.segundaParte },
-      { kind: 'refrao_principal', label: 'Refrão Principal (Cabeça)', text: draft.refraoPrincipal, isBis: true }
-    ];
-
-    const sections: SambaLyricSection[] = rawDefs
-      .map((d) => ({
-        kind: d.kind,
-        label: d.label,
-        lines: splitCleanLines(d.text),
-        isBis: d.isBis
-      }))
-      .filter((s) => s.lines.length > 0);
-
-    const fullLyrics = sections
-      .map((s) => `[${s.label.toUpperCase()}${s.isBis ? ' (BIS)' : ''}]\n${s.lines.join('\n')}`)
-      .join('\n\n');
-
-    const mainRefrainLines = splitCleanLines(draft.refraoPrincipal);
-    const fallbackRefrain =
-      mainRefrainLines.length > 0
-        ? mainRefrainLines.slice(0, 2).join(' / ')
-        : sections[0]?.lines.slice(0, 2).join(' / ') || 'Meu pavilhão vai brilhar na avenida!';
+  public static generateAlusivoSeedDraft(school: School): CustomAlusivoDraft {
+    const schoolName = cleanSchoolName(school);
+    const neighborhood = school.neighborhood || 'minha comunidade';
+    const symbol = school.symbol || 'pavilhão';
 
     return {
-      sections,
-      fullLyrics,
-      refrain: `"${fallbackRefrain}"`
+      title: `Alusivo da ${schoolName}`,
+      composers: `Velha Guarda & Comunidade · ${schoolName}`,
+      lyrics: [
+        `Pede passagem, chegou a hora da emoção!`,
+        `De ${neighborhood} vem o grito do meu coração`,
+        `Com as nossas cores iluminando a passarela`,
+        `Bate forte o tambor, segura a bateria!`,
+        `Salve o nosso ${symbol}, salve a nossa tradição`,
+        `${schoolName.toUpperCase()} É RAIZ, É AMOR, É PAIXÃO!`
+      ].join('\n'),
+      stance: 'esquenta_classico'
     };
   }
 
   /**
-   * Computes musical benchmarks from division rivals so the X-Ray has real comparative context.
+   * Parses freeform Samba-Enredo lyrics into structured display sections without forcing an alusivo.
+   */
+  public static parseFreeLyricsToSections(freeLyrics: string): {
+    sections: SambaLyricSection[];
+    fullLyrics: string;
+    refrain: string;
+    stanzaCount: number;
+    totalLinesCount: number;
+  } {
+    const rawBlocks = freeLyrics
+      .split(/\n\s*\n/)
+      .map((block) => splitCleanLines(block))
+      .filter((lines) => lines.length > 0);
+
+    const totalLinesCount = rawBlocks.reduce((acc, b) => acc + b.length, 0);
+
+    if (rawBlocks.length === 0) {
+      return {
+        sections: [],
+        fullLyrics: '',
+        refrain: '',
+        stanzaCount: 0,
+        totalLinesCount: 0
+      };
+    }
+
+    const sections: SambaLyricSection[] = rawBlocks.map((lines, idx) => {
+      const isLast = idx === rawBlocks.length - 1;
+      const looksLikeRefrain =
+        lines.some((l) => /\(bis\)/i.test(l)) ||
+        (lines.length <= 5 &&
+          lines.filter((l) => l === l.toUpperCase() && /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(l)).length >=
+            Math.ceil(lines.length * 0.6));
+
+      let kind: SambaLyricSection['kind'] = 'primeira_parte';
+      let label = `Estrofe ${idx + 1}`;
+      let isBis = false;
+
+      if (rawBlocks.length === 1) {
+        kind = 'primeira_parte';
+        label = 'Samba-Enredo (Letra Livre)';
+      } else if (isLast && (looksLikeRefrain || rawBlocks.length >= 2)) {
+        kind = 'refrao_principal';
+        label = 'Refrão Principal';
+        isBis = true;
+      } else if (looksLikeRefrain && !isLast) {
+        kind = 'refrao_meio';
+        label = 'Refrão do Meio';
+        isBis = true;
+      } else if (idx === 0) {
+        kind = 'primeira_parte';
+        label = '1ª Parte';
+      } else {
+        kind = 'segunda_parte';
+        label = rawBlocks.length <= 4 ? '2ª Parte' : `Estrofe ${idx + 1}`;
+      }
+
+      return { kind, label, lines, isBis };
+    });
+
+    const fullLyrics = rawBlocks.map((b) => b.join('\n')).join('\n\n');
+
+    const refrainSection =
+      sections.find((s) => s.kind === 'refrao_principal') || sections[sections.length - 1];
+    const refrainSnippet = refrainSection.lines.slice(0, 2).join(' / ');
+
+    return {
+      sections,
+      fullLyrics,
+      refrain: `"${refrainSnippet}"`,
+      stanzaCount: rawBlocks.length,
+      totalLinesCount
+    };
+  }
+
+  /**
+   * Computes a detailed quesito-by-quesito comparison table against all active division rivals
+   * (Samba-Enredo, Harmonia, Bateria, Evolução, and Total Musical).
+   */
+  public static computeDetailedRivalComparison(
+    school: School,
+    allSchools: School[] = [],
+    sambaBonuses?: SambaChampionBonuses,
+    alusivoBonuses?: { harmonia: number; bateria: number; evolucao: number }
+  ): RivalQuesitoComparisonRow[] {
+    const activeDivisionSchools = allSchools.filter(
+      (s) => s.division === school.division && !s.isInactive && !s.inactive
+    );
+    const rivals = activeDivisionSchools.filter((s) => s.id !== school.id);
+
+    const sb = sambaBonuses || { sambaEnredo: 0, harmonia: 0, bateria: 0, evolucao: 0 };
+    const ab = alusivoBonuses || school.currentAlusivo?.paradeBonuses || {
+      harmonia: 0,
+      bateria: 0,
+      evolucao: 0
+    };
+
+    const defs: {
+      id: 'sambaEnredo' | 'harmonia' | 'bateria' | 'evolucao';
+      label: string;
+      sambaDelta: number;
+      alusivoDelta: number;
+    }[] = [
+      { id: 'sambaEnredo', label: 'Samba-Enredo', sambaDelta: sb.sambaEnredo, alusivoDelta: 0 },
+      { id: 'harmonia', label: 'Harmonia', sambaDelta: sb.harmonia, alusivoDelta: ab.harmonia },
+      { id: 'bateria', label: 'Bateria', sambaDelta: sb.bateria, alusivoDelta: ab.bateria },
+      { id: 'evolucao', label: 'Evolução', sambaDelta: sb.evolucao, alusivoDelta: ab.evolucao }
+    ];
+
+    const fallbackBase =
+      school.division === 'especial'
+        ? 88
+        : school.division === 'ouro'
+        ? 82
+        : school.division === 'prata'
+        ? 77
+        : 73;
+
+    const rows: RivalQuesitoComparisonRow[] = defs.map((def) => {
+      const schoolBase = school.attributes[def.id];
+      const schoolEffective = round1(schoolBase + def.sambaDelta + def.alusivoDelta);
+
+      const rivalScores = rivals.map((r) => ({
+        name: cleanSchoolName(r),
+        score: r.attributes[def.id]
+      }));
+
+      const rivalAvg =
+        rivalScores.length > 0
+          ? round1(rivalScores.reduce((acc, r) => acc + r.score, 0) / rivalScores.length)
+          : fallbackBase;
+
+      const sortedRivals = [...rivalScores].sort((a, b) => b.score - a.score);
+      const leader = sortedRivals[0] || { name: 'Líder da Divisão', score: fallbackBase + 4 };
+
+      const allEffective = [
+        schoolEffective,
+        ...rivalScores.map((r) => r.score)
+      ].sort((a, b) => b - a);
+      const projectedRank = allEffective.findIndex((val) => val <= schoolEffective) + 1;
+
+      return {
+        quesitoId: def.id,
+        label: def.label,
+        schoolBase,
+        sambaDelta: round1(def.sambaDelta),
+        alusivoDelta: round1(def.alusivoDelta),
+        schoolEffective,
+        rivalAvg,
+        diffVsAvg: round1(schoolEffective - rivalAvg),
+        leaderName: leader.name,
+        leaderScore: round1(leader.score),
+        diffVsLeader: round1(schoolEffective - leader.score),
+        projectedRank,
+        totalSchools: Math.max(1, rivals.length + 1)
+      };
+    });
+
+    // Total Musical consolidated row (average across the 4 musical quesitos)
+    const schoolBaseTotal = round1(rows.reduce((a, r) => a + r.schoolBase, 0) / 4);
+    const sambaDeltaTotal = round1(rows.reduce((a, r) => a + r.sambaDelta, 0) / 4);
+    const alusivoDeltaTotal = round1(rows.reduce((a, r) => a + r.alusivoDelta, 0) / 4);
+    const schoolEffTotal = round1(rows.reduce((a, r) => a + r.schoolEffective, 0) / 4);
+    const rivalAvgTotal = round1(rows.reduce((a, r) => a + r.rivalAvg, 0) / 4);
+
+    const rivalTotals = rivals
+      .map((r) => ({
+        name: cleanSchoolName(r),
+        score: round1(
+          (r.attributes.sambaEnredo +
+            r.attributes.harmonia +
+            r.attributes.bateria +
+            r.attributes.evolucao) /
+            4
+        )
+      }))
+      .sort((a, b) => b.score - a.score);
+
+    const topRivalTotal = rivalTotals[0] || {
+      name: 'Líder da Divisão',
+      score: round1(fallbackBase + 3.5)
+    };
+    const allTotals = [schoolEffTotal, ...rivalTotals.map((r) => r.score)].sort((a, b) => b - a);
+    const totalRank = allTotals.findIndex((val) => val <= schoolEffTotal) + 1;
+
+    rows.push({
+      quesitoId: 'total',
+      label: 'Média Musical (4 Quesitos)',
+      schoolBase: schoolBaseTotal,
+      sambaDelta: sambaDeltaTotal,
+      alusivoDelta: alusivoDeltaTotal,
+      schoolEffective: schoolEffTotal,
+      rivalAvg: rivalAvgTotal,
+      diffVsAvg: round1(schoolEffTotal - rivalAvgTotal),
+      leaderName: topRivalTotal.name,
+      leaderScore: topRivalTotal.score,
+      diffVsLeader: round1(schoolEffTotal - topRivalTotal.score),
+      projectedRank: totalRank,
+      totalSchools: Math.max(1, rivals.length + 1)
+    });
+
+    return rows;
+  }
+
+  /**
+   * Computes musical benchmarks from division rivals.
    */
   public static computeDivisionMusicalBenchmark(
     school: School,
@@ -418,43 +668,21 @@ export class CustomSambaService {
     evolucao: number;
     overall: number;
   } {
-    const rivals = allSchools.filter(
-      (s) => s.division === school.division && s.id !== school.id && !s.isInactive && !s.inactive
-    );
+    const rows = this.computeDetailedRivalComparison(school, allSchools);
+    const getAvg = (id: RivalQuesitoComparisonRow['quesitoId']) =>
+      rows.find((r) => r.quesitoId === id)?.rivalAvg ?? 82;
 
-    if (rivals.length === 0) {
-      const base =
-        school.division === 'especial'
-          ? 88
-          : school.division === 'ouro'
-          ? 82
-          : school.division === 'prata'
-          ? 77
-          : 73;
-      return {
-        sambaEnredo: base,
-        harmonia: base,
-        bateria: base + 1,
-        evolucao: base - 1,
-        overall: base
-      };
-    }
-
-    const avg = (getter: (s: School) => number) =>
-      Math.round((rivals.reduce((acc, s) => acc + getter(s), 0) / rivals.length) * 10) / 10;
-
-    const sambaEnredo = avg((s) => s.attributes.sambaEnredo);
-    const harmonia = avg((s) => s.attributes.harmonia);
-    const bateria = avg((s) => s.attributes.bateria);
-    const evolucao = avg((s) => s.attributes.evolucao);
-    const overall = Math.round(((sambaEnredo + harmonia + bateria + evolucao) / 4) * 10) / 10;
-
-    return { sambaEnredo, harmonia, bateria, evolucao, overall };
+    return {
+      sambaEnredo: getAvg('sambaEnredo'),
+      harmonia: getAvg('harmonia'),
+      bateria: getAvg('bateria'),
+      evolucao: getAvg('evolucao'),
+      overall: getAvg('total')
+    };
   }
 
   /**
-   * Real-time technical evaluation of the player's draft:
-   * analyzes lyric completeness, enredo keyword alignment, staff musical base, and 3 key decisions.
+   * Real-time technical evaluation of the player's freeform Samba-Enredo draft.
    */
   public static evaluateDraft(
     school: School,
@@ -466,26 +694,16 @@ export class CustomSambaService {
     const tempoOpt = findOption(TEMPO_DECISIONS, draft.decisions.tempo);
     const enredoOpt = findOption(ENREDO_APPROACH_DECISIONS, draft.decisions.enredoApproach);
 
-    const sectionTexts = [
-      draft.abertura,
-      draft.primeiraParte,
-      draft.refraoMeio,
-      draft.segundaParte,
-      draft.refraoPrincipal
-    ];
+    const parsed = this.parseFreeLyricsToSections(draft.freeLyrics);
+    const { stanzaCount, totalLinesCount } = parsed;
 
-    const lineCounts = sectionTexts.map((t) => splitCleanLines(t).length);
-    const filledSectionsCount = lineCounts.filter((c) => c > 0).length;
-    const totalLinesCount = lineCounts.reduce((acc, c) => acc + c, 0);
-
-    // Completeness: rewards having all 5 structural blocks + healthy verse length (14-24 lines ideal)
-    const sectionScore = (filledSectionsCount / 5) * 65;
-    const densityScore = Math.min(35, (totalLinesCount / 16) * 35);
-    const lyricCompletenessPercent = clamp(sectionScore + densityScore, 0, 100);
+    // Completeness for freeform Samba-Enredo: rewards healthy length (12-22 lines) and stanza flow
+    const lineScore = Math.min(72, (totalLinesCount / 14) * 72);
+    const stanzaScore = Math.min(28, (stanzaCount / 3) * 28);
+    const lyricCompletenessPercent = clamp(lineScore + stanzaScore, 0, 100);
 
     // Alignment with Enredo title, synopsis, and theme
-    const allLyricText = sectionTexts.join(' ');
-    const lyricWords = new Set(normalizeWords(allLyricText));
+    const lyricWords = new Set(normalizeWords(draft.freeLyrics));
     const enredoCorpus = [
       school.currentEnredo?.title || '',
       school.currentEnredo?.synopsis || '',
@@ -504,26 +722,25 @@ export class CustomSambaService {
       totalLinesCount === 0
         ? 0
         : enredoKeywords.length === 0
-        ? Math.min(82, 48 + totalLinesCount * 2)
+        ? Math.min(84, 50 + totalLinesCount * 2)
         : Math.min(
             100,
             Math.round(
               44 +
                 (matchedKeywords / Math.max(4, Math.min(12, enredoKeywords.length))) * 48 +
-                (filledSectionsCount >= 4 ? 8 : 0)
+                (totalLinesCount >= 10 ? 8 : 0)
             )
           );
 
     const lyricAlignmentPercent = clamp(baseAlignment, 0, 100);
 
-    // Base musical capability anchored on school's actual musical staff & attributes
     const interpreterRating = school.staff.interprete?.rating ?? 82;
     const mestreRating = school.staff.mestreBateria?.rating ?? 82;
     const harmoniaRating = school.staff.harmonia?.rating ?? 82;
     const carnavalescoRating = school.staff.carnavalesco?.rating ?? 82;
 
     const qualityFactor = (lyricCompletenessPercent * 0.55 + lyricAlignmentPercent * 0.45) / 100;
-    const lyricBonus = Math.round((qualityFactor - 0.65) * 20); // -13 to +7
+    const lyricBonus = Math.round((qualityFactor - 0.65) * 20);
 
     const melodia = clamp(
       school.attributes.sambaEnredo * 0.55 +
@@ -575,7 +792,6 @@ export class CustomSambaService {
       99
     );
 
-    // Base score impact from the written work quality alone (before creative decision rolls)
     const baseWorkBonus: SambaChampionBonuses = {
       sambaEnredo: round1(Math.max(0.2, (melodia + letraEnredo - 146) * 0.045)),
       harmonia: round1(Math.max(0.1, (cantoComunidade - 73) * 0.04)),
@@ -613,19 +829,23 @@ export class CustomSambaService {
       };
     });
 
-    // Probability that at least one risky creative decision misfires
     const allSafeProb = opts.reduce((acc, o) => acc * (1 - o.riskPercent / 100), 1);
     const combinedRiskPercent = Math.round((1 - allSafeProb) * 100);
 
+    const rivalComparisonRows = this.computeDetailedRivalComparison(
+      school,
+      allSchools,
+      expectedBonuses
+    );
     const rivalDivisionAvg = this.computeDivisionMusicalBenchmark(school, allSchools);
+
     const quadraBenchmarkOverall =
       existingDispute && existingDispute.entries.length > 0
-        ? Math.round(
-            (existingDispute.entries.reduce((acc, e) => acc + e.overall, 0) /
-              existingDispute.entries.length) *
-              10
-          ) / 10
-        : Math.round((rivalDivisionAvg.overall + 1.5) * 10) / 10;
+        ? round1(
+            existingDispute.entries.reduce((acc, e) => acc + e.overall, 0) /
+              existingDispute.entries.length
+          )
+        : round1(rivalDivisionAvg.overall + 1.5);
 
     const profile =
       melodyOpt.riskPercent > 0
@@ -637,19 +857,18 @@ export class CustomSambaService {
     const melodicDirection = `${melodyOpt.melodicNote} · ${tempoOpt.melodicNote} · ${enredoOpt.melodicNote}.`;
 
     let readinessIssue: string | undefined;
-    if (splitCleanLines(draft.refraoPrincipal).length === 0) {
-      readinessIssue = 'Escreva pelo menos o Refrão Principal para homologar seu samba.';
-    } else if (filledSectionsCount < 3 || totalLinesCount < 6) {
-      readinessIssue = 'Preencha pelo menos 3 blocos (6 versos no total) para validar a obra.';
+    if (totalLinesCount < 4) {
+      readinessIssue = 'Escreva pelo menos 4 versos narrando o enredo para validar seu Samba-Enredo.';
     }
 
     return {
       lyricAlignmentPercent,
       lyricCompletenessPercent,
-      filledSectionsCount,
+      stanzaCount,
       totalLinesCount,
       ratings: { melodia, letraEnredo, pegadaQuadra, cantoComunidade, overall },
       rivalDivisionAvg,
+      rivalComparisonRows,
       quadraBenchmarkOverall,
       projectedRange: {
         min: minBonuses,
@@ -664,9 +883,6 @@ export class CustomSambaService {
     };
   }
 
-  /**
-   * Resolves the 3 creative decisions (real dice rolls on risky options) and computes final parade-only bonuses.
-   */
   private static resolveDecisionRolls(
     evaluation: CustomSambaEvaluation,
     decisions: AuthoredSambaDecisionSelections
@@ -732,9 +948,8 @@ export class CustomSambaService {
   }
 
   /**
-   * PATH A — Encomenda Oficial Direta:
-   * Immediately crowns the player's authored Samba-Enredo as the official hymn for the season.
-   * Impacts ONLY official parade judge scores (Samba-Enredo, Harmonia, Bateria, Evolução) — zero budget/barracão changes!
+   * PATH A — Encomenda Oficial Direta (Samba-Enredo puro, sem alusivo).
+   * Atualiza o histórico da escola e gera dados para manchete no Folia News.
    */
   public static commitDirectAuthoredSamba(
     school: School,
@@ -745,8 +960,12 @@ export class CustomSambaService {
   ): {
     updatedSchool: School;
     report: AuthoredSambaXRayReport;
+    headline: string;
+    newsBody: string;
+    refrain: string;
   } {
     const enredo = school.currentEnredo!;
+    const schoolName = cleanSchoolName(school);
     const existingDispute =
       school.sambaDispute && school.sambaDispute.seasonYear === currentYear
         ? school.sambaDispute
@@ -754,34 +973,37 @@ export class CustomSambaService {
 
     const evaluation = this.evaluateDraft(school, draft, allSchools, existingDispute);
     const { finalBonuses, rollResults } = this.resolveDecisionRolls(evaluation, draft.decisions);
-    const { sections, fullLyrics, refrain } = this.buildSectionsFromDraft(draft);
+    const { sections, fullLyrics, refrain } = this.parseFreeLyricsToSections(draft.freeLyrics);
 
     const entryId = `samba_autoral_${currentYear}_${Date.now()}`;
+    const titleLabel = draft.titleLabel.trim() || `Samba Autoral · ${schoolName}`;
+    const composers = draft.composers.trim() || `Composição Autoral · ${schoolName}`;
+
     const authoredEntry: SambaEntry = {
       id: entryId,
       number: 1,
-      composers: draft.composers.trim() || `Composição Autoral · ${cleanSchoolName(school)}`,
+      composers,
       profile: evaluation.profile,
       profileLabel: evaluation.profileLabel,
       refrain,
       sections,
       fullLyrics,
       melodicDirection: evaluation.melodicDirection,
-      enredoConnectionNote: `Obra autoral encomendada diretamente para "${enredo.title}" (${evaluation.lyricAlignmentPercent}% aderência ao enredo).`,
+      enredoConnectionNote: `Samba-enredo autoral dedicado integralmente a "${enredo.title}" (${evaluation.lyricAlignmentPercent}% aderência ao enredo).`,
       melodia: evaluation.ratings.melodia,
       letraEnredo: evaluation.ratings.letraEnredo,
       pegadaQuadra: evaluation.ratings.pegadaQuadra,
       cantoComunidade: evaluation.ratings.cantoComunidade,
       overall: evaluation.ratings.overall,
       quadraHeat: clamp(evaluation.ratings.cantoComunidade, 65, 98),
-      torcidaQuote: 'Obra autoral oficializada pela presidência para defender o pavilhão na avenida.',
+      torcidaQuote: 'Samba-enredo autoral oficializado para defender o pavilhão na avenida.',
       isPlayerAuthored: true
     };
 
     const report: AuthoredSambaXRayReport = {
       mode: 'encomenda_direta',
-      titleLabel: draft.titleLabel.trim() || `Samba Autoral · ${cleanSchoolName(school)}`,
-      composers: authoredEntry.composers,
+      titleLabel,
+      composers,
       lyricAlignmentPercent: evaluation.lyricAlignmentPercent,
       lyricCompletenessPercent: evaluation.lyricCompletenessPercent,
       ratings: evaluation.ratings,
@@ -792,6 +1014,25 @@ export class CustomSambaService {
       decisions: draft.decisions,
       createdAt: new Date().toISOString()
     };
+
+    const failsCount = rollResults.filter((r) => r.outcome === 'falha').length;
+    const winsCount = rollResults.filter((r) => r.outcome === 'acerto').length;
+
+    const headline =
+      winsCount > 0 && failsCount === 0
+        ? `Aposta certeira! ${schoolName} surpreende e oficializa samba-enredo autoral aclamado pela crítica`
+        : failsCount > 0
+        ? `Samba autoral da ${schoolName} divide opiniões após escolhas arriscadas para "${enredo.title}"`
+        : `${schoolName} apresenta samba-enredo autoral fiel a "${enredo.title}" para o Carnaval ${currentYear}`;
+
+    const newsBody =
+      `A ${schoolName} oficializou "${titleLabel}", de ${composers}, como hino oficial de "${enredo.title}" no Carnaval ${currentYear}. ` +
+      `A obra alcançou nota técnica ${evaluation.ratings.overall} (${evaluation.lyricAlignmentPercent}% de aderência ao enredo) frente à média de ${evaluation.rivalDivisionAvg.overall.toFixed(1)} das rivais da divisão. ` +
+      (failsCount > 0
+        ? `Parte das escolhas ousadas de arranjo gerou debate entre especialistas e exigirá atenção redobrada na pista.`
+        : winsCount > 0
+        ? `As apostas ousadas de melodia e bateria encaixaram nos testes e colocam a agremiação entre os destaques musicais da temporada.`
+        : `A direção musical optou por condução segura, garantindo regularidade nos quesitos musicais diante dos jurados.`);
 
     const updatedDispute: SambaEnredoDisputeState = {
       seasonYear: currentYear,
@@ -805,8 +1046,8 @@ export class CustomSambaService {
       totalBoxOfficeRevenue: existingDispute?.totalBoxOfficeRevenue ?? 0,
       reactions: existingDispute?.reactions || [],
       championId: authoredEntry.id,
-      championTitleLabel: report.titleLabel,
-      championComposers: authoredEntry.composers,
+      championTitleLabel: titleLabel,
+      championComposers: composers,
       championRefrain: refrain,
       championSections: sections,
       championFullLyrics: fullLyrics,
@@ -817,24 +1058,39 @@ export class CustomSambaService {
       championBonuses: finalBonuses,
       startedAtMonth: existingDispute?.startedAtMonth || currentMonth,
       completedAtMonth: currentMonth,
-      lastHeadline: `${cleanSchoolName(school)} oficializa samba-enredo autoral para "${enredo.title}"`
+      lastHeadline: headline
     };
+
+    const historyRecord: SchoolSambaEnredoHistoryRecord = {
+      id: `samba_hist_${currentYear}_${Date.now()}`,
+      seasonYear: currentYear,
+      enredoTitle: enredo.title,
+      titleLabel,
+      composers,
+      lyrics: fullLyrics,
+      origin: 'autoral',
+      overallRating: evaluation.ratings.overall,
+      bonuses: finalBonuses,
+      recordedAt: new Date().toISOString()
+    };
+
+    const prevHistory = (school.sambaEnredoHistory || []).filter(
+      (h) => h.seasonYear !== currentYear
+    );
 
     ParadeScriptService.clearCache(school.id);
 
-    // Focus strictly on official parade judge scores (no budget, morale, or barracão side effects)
     const updatedSchool: School = {
       ...school,
-      sambaDispute: updatedDispute
+      sambaDispute: updatedDispute,
+      sambaEnredoHistory: [historyRecord, ...prevHistory]
     };
 
-    return { updatedSchool, report };
+    return { updatedSchool, report, headline, newsBody, refrain };
   }
 
   /**
-   * PATH B — Inscrever nas Eliminatórias da Quadra:
-   * Enters the player's authored Samba as Samba #7 alongside the 6 quadra partnerships in 'inscricoes'.
-   * Impacts ONLY official judge score ratings / dispute competition — zero budget/barracão changes!
+   * PATH B — Inscrever nas Eliminatórias da Quadra.
    */
   public static enrollAuthoredSambaInDispute(
     school: School,
@@ -845,6 +1101,9 @@ export class CustomSambaService {
   ): {
     updatedSchool: School;
     report: AuthoredSambaXRayReport;
+    headline: string;
+    newsBody: string;
+    refrain: string;
   } {
     let baseDispute =
       school.sambaDispute &&
@@ -858,15 +1117,14 @@ export class CustomSambaService {
       return this.commitDirectAuthoredSamba(school, draft, currentYear, currentMonth, allSchools);
     }
 
+    const schoolName = cleanSchoolName(school);
     const evaluation = this.evaluateDraft(school, draft, allSchools, baseDispute);
     const { finalBonuses, rollResults } = this.resolveDecisionRolls(evaluation, draft.decisions);
-    const { sections, fullLyrics, refrain } = this.buildSectionsFromDraft(draft);
+    const { sections, fullLyrics, refrain } = this.parseFreeLyricsToSections(draft.freeLyrics);
 
-    // Replace any previous player-authored entry in 'inscricoes' so editing is clean
     const otherEntries = baseDispute.entries.filter((e) => !e.isPlayerAuthored);
     const nextNumber = otherEntries.length + 1;
 
-    // Apply subtle roll adjustment to the entry's technical ratings so risky calls show up in the dispute comparison
     const rollShift = rollResults.reduce(
       (acc, r) => acc + (r.outcome === 'acerto' ? 2 : r.outcome === 'falha' ? -3 : 0),
       0
@@ -888,17 +1146,20 @@ export class CustomSambaService {
       99
     );
 
+    const titleLabel = draft.titleLabel.trim() || `Samba ${nextNumber} (Autoral)`;
+    const composers = `${draft.composers.trim() || 'Parceria Autoral'} (Autoral)`;
+
     const authoredEntry: SambaEntry = {
       id: `samba_autoral_inscrito_${currentYear}_${Date.now()}`,
       number: nextNumber,
-      composers: `${draft.composers.trim() || `Parceria Autoral`} (Autoral)`,
+      composers,
       profile: evaluation.profile,
       profileLabel: `${evaluation.profileLabel} · Autoral`,
       refrain,
       sections,
       fullLyrics,
       melodicDirection: evaluation.melodicDirection,
-      enredoConnectionNote: `Samba autoral inscrito na disputa (${evaluation.lyricAlignmentPercent}% aderência ao enredo).`,
+      enredoConnectionNote: `Samba-enredo autoral inscrito na disputa (${evaluation.lyricAlignmentPercent}% aderência ao enredo).`,
       melodia: adjustedRatings.melodia,
       letraEnredo: adjustedRatings.letraEnredo,
       pegadaQuadra: adjustedRatings.pegadaQuadra,
@@ -911,8 +1172,8 @@ export class CustomSambaService {
 
     const report: AuthoredSambaXRayReport = {
       mode: 'inscrito_eliminatorias',
-      titleLabel: draft.titleLabel.trim() || `Samba ${nextNumber} (Autoral)`,
-      composers: authoredEntry.composers,
+      titleLabel,
+      composers,
       lyricAlignmentPercent: evaluation.lyricAlignmentPercent,
       lyricCompletenessPercent: evaluation.lyricCompletenessPercent,
       ratings: adjustedRatings,
@@ -924,10 +1185,14 @@ export class CustomSambaService {
       createdAt: new Date().toISOString()
     };
 
+    const headline = `${schoolName} inscreve obra autoral como Samba ${nextNumber} nas eliminatórias de ${currentYear}`;
+    const newsBody = `As eliminatórias da ${schoolName} ganharam um tempero especial: o samba autoral "${titleLabel}" entrou oficialmente na disputa como Samba ${nextNumber} (nota técnica ${adjustedRatings.overall}) para enfrentar as demais parcerias da quadra.`;
+
     const updatedDispute: SambaEnredoDisputeState = {
       ...baseDispute,
       entries: [authoredEntry, ...otherEntries],
-      authoredXRayReport: report
+      authoredXRayReport: report,
+      lastHeadline: headline
     };
 
     const updatedSchool: School = {
@@ -935,6 +1200,84 @@ export class CustomSambaService {
       sambaDispute: updatedDispute
     };
 
-    return { updatedSchool, report };
+    return { updatedSchool, report, headline, newsBody, refrain };
+  }
+
+  /**
+   * SEPARATE SYSTEM — Compor e oficializar o Alusivo / Esquenta de Concentração.
+   * Totalmente separado do Samba-Enredo; salva no histórico da escola e gera manchete no Folia News.
+   */
+  public static commitAlusivo(
+    school: School,
+    draft: CustomAlusivoDraft,
+    currentYear: number
+  ): {
+    updatedSchool: School;
+    record: SchoolAlusivoRecord;
+    headline: string;
+    newsBody: string;
+  } {
+    const schoolName = cleanSchoolName(school);
+    const stanceOpt =
+      ALUSIVO_STANCES.find((s) => s.id === draft.stance) || ALUSIVO_STANCES[0];
+
+    let outcome: 'seguro' | 'acerto' | 'falha' = 'seguro';
+    let applied = stanceOpt.safeDeltas;
+    let outcomeSummary = stanceOpt.upsideText;
+
+    if (stanceOpt.riskPercent > 0) {
+      const roll = Math.random() * 100;
+      if (roll < stanceOpt.riskPercent) {
+        outcome = 'falha';
+        applied = stanceOpt.downsideDeltas;
+        outcomeSummary = `Risco cobrou preço na concentração (${stanceOpt.downsideText})`;
+      } else {
+        outcome = 'acerto';
+        applied = stanceOpt.upsideDeltas;
+        outcomeSummary = `Esquenta incendiou a concentração (${stanceOpt.upsideText})`;
+      }
+    }
+
+    const record: SchoolAlusivoRecord = {
+      id: `alusivo_${currentYear}_${Date.now()}`,
+      seasonYear: currentYear,
+      title: draft.title.trim() || `Alusivo da ${schoolName} (${currentYear})`,
+      composers: draft.composers.trim() || `Velha Guarda & Comunidade · ${schoolName}`,
+      lyrics: draft.lyrics.trim(),
+      stance: stanceOpt.id,
+      stanceLabel: stanceOpt.label,
+      riskPercent: stanceOpt.riskPercent,
+      outcome,
+      outcomeSummary,
+      paradeBonuses: {
+        harmonia: round1(applied.harmonia),
+        bateria: round1(applied.bateria),
+        evolucao: round1(applied.evolucao)
+      },
+      createdAt: new Date().toISOString()
+    };
+
+    const prevAlusivos = (school.alusivoHistory || []).filter(
+      (a) => a.seasonYear !== currentYear
+    );
+
+    const updatedSchool: School = {
+      ...school,
+      currentAlusivo: record,
+      alusivoHistory: [record, ...prevAlusivos]
+    };
+
+    const headline =
+      outcome === 'acerto'
+        ? `Arrepiou na concentração! Novo alusivo da ${schoolName} promete incendiar o Setor 1 em ${currentYear}`
+        : outcome === 'falha'
+        ? `Aposta de esquenta da ${schoolName} gera alerta na direção de harmonia antes do desfile`
+        : `${schoolName} apresenta novo alusivo de concentração separado do samba-enredo para ${currentYear}`;
+
+    const newsBody =
+      `A ${schoolName} definiu "${record.title}" como alusivo oficial de esquenta na concentração, separado do samba-enredo cronometrado. ` +
+      `A postura adotada foi "${stanceOpt.label}". ${outcomeSummary}.`;
+
+    return { updatedSchool, record, headline, newsBody };
   }
 }

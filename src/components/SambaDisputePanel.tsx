@@ -33,7 +33,11 @@ import {
   BarChart3
 } from 'lucide-react';
 import { CustomSambaComposerModal } from './CustomSambaComposerModal';
+import { AlusivoComposerModal } from './AlusivoComposerModal';
+import { SambaRivalComparisonTable } from './SambaRivalComparisonTable';
+import { CustomSambaService } from '../services/customSambaService';
 import { AuthoredSambaXRayReport } from '../types/sambaDispute';
+import { SchoolAlusivoRecord } from '../types/carnaval';
 
 interface SambaDisputePanelProps {
   school: School;
@@ -83,24 +87,92 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
   const [selectedDecisionId, setSelectedDecisionId] = useState<SambaStageDecisionId>('jurados_tecnicos');
   const [selectedEntryIds, setSelectedEntryIds] = useState<string[]>([]);
   const [showComposerModal, setShowComposerModal] = useState<boolean>(false);
+  const [showAlusivoModal, setShowAlusivoModal] = useState<boolean>(false);
+
+  const currentAlusivo =
+    school.currentAlusivo && school.currentAlusivo.seasonYear === currentYear
+      ? school.currentAlusivo
+      : undefined;
+
+  const crownedRivalRows = useMemo(() => {
+    if (!dispute || dispute.stage !== 'consagrado') return [];
+    return CustomSambaService.computeDetailedRivalComparison(
+      school,
+      allSchools,
+      dispute.championBonuses,
+      currentAlusivo?.paradeBonuses
+    );
+  }, [dispute, school, allSchools, currentAlusivo]);
 
   const handleAuthoredSambaComplete = (
     updatedSchool: School,
-    report: AuthoredSambaXRayReport
+    report: AuthoredSambaXRayReport,
+    newsPayload: { headline: string; newsBody: string; refrain: string }
   ) => {
     soundService.playLevelUp();
     onUpdateSchool(updatedSchool);
+
+    if (onPublishSambaNews) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: 'autoral',
+        headline: newsPayload.headline,
+        body: newsPayload.newsBody,
+        moraleImpact: 0,
+        enredoTitle: school.currentEnredo?.title || report.titleLabel,
+        refrain: newsPayload.refrain
+      });
+      onPublishSambaNews(article, {
+        title: newsPayload.headline,
+        body: newsPayload.newsBody
+      });
+    }
+
     if (report.mode === 'encomenda_direta') {
       onShowMessage(
-        `Samba autoral "${report.titleLabel}" oficializado! Impacto direto aplicado nas 4 notas musicais da avenida.`,
+        `Samba-enredo autoral "${report.titleLabel}" oficializado, registrado no histórico e publicado no Folia News!`,
         'success'
       );
     } else {
       onShowMessage(
-        `Samba autoral "${report.titleLabel}" inscrito nas eliminatórias da quadra (Nota técnica ${report.ratings.overall})!`,
+        `Samba-enredo autoral "${report.titleLabel}" inscrito nas eliminatórias e noticiado no Folia News!`,
         'success'
       );
     }
+  };
+
+  const handleAlusivoComplete = (
+    updatedSchool: School,
+    record: SchoolAlusivoRecord,
+    newsPayload: { headline: string; newsBody: string }
+  ) => {
+    soundService.playLevelUp();
+    onUpdateSchool(updatedSchool);
+
+    if (onPublishSambaNews) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: 'alusivo',
+        headline: newsPayload.headline,
+        body: newsPayload.newsBody,
+        moraleImpact: 0,
+        enredoTitle: school.currentEnredo?.title || 'Esquenta de Concentração',
+        refrain: record.lyrics.split(/\r?\n/).slice(0, 2).join(' / ')
+      });
+      onPublishSambaNews(article, {
+        title: newsPayload.headline,
+        body: newsPayload.newsBody
+      });
+    }
+
+    onShowMessage(
+      `Alusivo "${record.title}" oficializado separadamente do samba-enredo e salvo no histórico da escola!`,
+      'success'
+    );
   };
 
   const activeEntries = useMemo(
@@ -360,53 +432,81 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowComposerModal(true)}
-                className="px-5 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                className="px-4 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <PenTool className="w-4 h-4" />
-                <span>Criar Samba Autoral</span>
+                <span>Criar Samba-Enredo Livre</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowAlusivoModal(true)}
+                className="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              >
+                <Mic2 className="w-4 h-4" />
+                <span>{currentAlusivo ? 'Editar Alusivo' : 'Compor Alusivo'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleStartDispute}
-                className="px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                className="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <Music className="w-4 h-4" />
-                <span>{enredoChanged ? 'Reiniciar Eliminatórias' : 'Abrir Eliminatórias na Quadra'}</span>
+                <span>{enredoChanged ? 'Reiniciar Eliminatórias' : 'Abrir Eliminatórias'}</span>
               </button>
             </div>
           </div>
+
+          {currentAlusivo && (
+            <div className="p-4 rounded-xl bg-slate-950/75 border border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5 min-w-0">
+                <div className="text-[11px] font-mono text-sky-400 font-bold">
+                  Alusivo de Concentração {currentYear} · Separado do Samba-Enredo
+                </div>
+                <div className="text-sm font-black text-white truncate">{currentAlusivo.title}</div>
+                <div className="text-xs text-slate-400">{currentAlusivo.outcomeSummary}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAlusivoModal(true)}
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold shrink-0 cursor-pointer"
+              >
+                Ver / Editar Alusivo
+              </button>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
             <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
               <div className="text-xs font-bold text-white flex items-center gap-2">
                 <PenTool className="w-4 h-4 text-emerald-400" />
-                Composição Autoral + Risco Real
+                Samba-Enredo Livre (Sem Alusivo)
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Escreva a letra completa, faça 3 escolhas táticas de melodia/bateria com risco real e consagre direto ou dispute na quadra.
+                Escreva livremente apenas a narrativa do enredo, faça 3 decisões com risco real e oficialize ou dispute na quadra.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
               <div className="text-xs font-bold text-white flex items-center gap-2">
-                <Users className="w-4 h-4 text-amber-400" />
-                Eliminatórias com 6 Parcerias
+                <Mic2 className="w-4 h-4 text-sky-400" />
+                Alusivo de Concentração Separado
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Conduza Corte Inicial, Semifinal e Grande Final na quadra, podendo inclusive inscrever sua obra autoral contra as parcerias.
+                Componha à parte o esquenta da concentração exaltando a escola, com impacto próprio e registro no histórico.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
               <div className="text-xs font-bold text-white flex items-center gap-2">
-                <Award className="w-4 h-4 text-sky-400" />
-                Raio-X Direto nas Notas da Avenida
+                <Award className="w-4 h-4 text-amber-400" />
+                Tabela vs Rivais &amp; Folia News
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Compare seu samba com a média das rivais da divisão e veja o impacto real em Samba-Enredo, Harmonia, Bateria e Evolução.
+                Compare quesito a quesito contra a média e a líder da divisão, com repercussão nas manchetes e no acervo histórico.
               </p>
             </div>
           </div>
@@ -420,6 +520,16 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
             currentSeasonMonth={currentSeasonMonth}
             onComplete={handleAuthoredSambaComplete}
             onClose={() => setShowComposerModal(false)}
+          />
+        )}
+
+        {showAlusivoModal && (
+          <AlusivoComposerModal
+            school={school}
+            allSchools={allSchools}
+            currentYear={currentYear}
+            onComplete={handleAlusivoComplete}
+            onClose={() => setShowAlusivoModal(false)}
           />
         )}
       </>
@@ -443,13 +553,13 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
             </h3>
           </div>
 
-          {/* Unboxed Tabular Metrics + Quick Composer Action during Inscricoes */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tabular-nums shrink-0">
+          {/* Unboxed Tabular Metrics + Quick Composer & Alusivo Actions */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs tabular-nums shrink-0">
             {dispute.stage === 'inscricoes' && (
               <button
                 type="button"
                 onClick={() => setShowComposerModal(true)}
-                className="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
               >
                 <PenTool className="w-3.5 h-3.5" />
                 <span>
@@ -459,6 +569,14 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                 </span>
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setShowAlusivoModal(true)}
+              className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Mic2 className="w-3.5 h-3.5" />
+              <span>{currentAlusivo ? 'Editar Alusivo' : 'Compor Alusivo'}</span>
+            </button>
             <div className="flex items-center gap-1.5">
               <Flame className="w-4 h-4 text-amber-400" />
               <span className="text-slate-400">Clima:</span>
@@ -647,17 +765,61 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                 </div>
               )}
 
-              {/* Authored Samba Numeric X-Ray & Rival Comparison */}
+              {/* Detailed Quesito-by-Quesito Comparison Table vs Division Rivals */}
+              {crownedRivalRows.length > 0 && (
+                <SambaRivalComparisonTable
+                  rows={crownedRivalRows}
+                  title="Tabela Comparativa Quesito a Quesito vs Rivais da Divisão"
+                  subtitle="Comparação consolidada (Atributo Base + Samba-Enredo + Alusivo de Concentração)"
+                  compact
+                />
+              )}
+
+              {/* Separate Alusivo de Concentração Card */}
+              <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+                  <div className="flex items-center gap-2 text-xs font-bold text-sky-300">
+                    <Mic2 className="w-4 h-4 text-sky-400" />
+                    <span>Alusivo de Concentração (Separado do Samba-Enredo)</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAlusivoModal(true)}
+                    className="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    {currentAlusivo ? 'Editar Alusivo' : 'Compor Alusivo'}
+                  </button>
+                </div>
+
+                {currentAlusivo ? (
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <strong className="text-white">{currentAlusivo.title}</strong>
+                      <span className="font-mono text-[11px] text-slate-400">
+                        {currentAlusivo.composers} · {currentAlusivo.outcomeSummary}
+                      </span>
+                    </div>
+                    <pre className="whitespace-pre-wrap font-sans text-xs text-slate-300 leading-relaxed pl-3 border-l border-sky-500/40">
+                      {currentAlusivo.lyrics}
+                    </pre>
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-400">
+                    Nenhum alusivo de concentração composto para {currentYear}. O alusivo é cantado no esquenta antes de soltar o cronômetro do samba-enredo e pode gerar bônus extras em Harmonia, Bateria e Evolução.
+                  </p>
+                )}
+              </div>
+
+              {/* Authored Samba Numeric Risk Breakdown */}
               {dispute.authoredXRayReport && (
                 <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
                     <div className="flex items-center gap-2 text-xs font-bold text-white">
                       <BarChart3 className="w-4 h-4 text-emerald-400" />
-                      <span>Raio-X do Samba Autoral · Comparativo com Rivais</span>
+                      <span>Decisões de Risco do Samba Autoral</span>
                     </div>
                     <div className="text-[11px] font-mono tabular-nums text-slate-400">
-                      Nota Obra <strong className="text-white">{dispute.authoredXRayReport.ratings.overall}</strong> · Média Rivais{' '}
-                      <strong className="text-slate-200">{dispute.authoredXRayReport.rivalDivisionAvg.overall.toFixed(1)}</strong> · Aderência{' '}
+                      Nota Obra <strong className="text-white">{dispute.authoredXRayReport.ratings.overall}</strong> · Aderência{' '}
                       <strong className="text-emerald-400">{dispute.authoredXRayReport.lyricAlignmentPercent}%</strong>
                     </div>
                   </div>
@@ -922,6 +1084,16 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
           existingDispute={dispute}
           onComplete={handleAuthoredSambaComplete}
           onClose={() => setShowComposerModal(false)}
+        />
+      )}
+
+      {showAlusivoModal && (
+        <AlusivoComposerModal
+          school={school}
+          allSchools={allSchools}
+          currentYear={currentYear}
+          onComplete={handleAlusivoComplete}
+          onClose={() => setShowAlusivoModal(false)}
         />
       )}
     </div>

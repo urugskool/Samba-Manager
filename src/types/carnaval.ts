@@ -467,6 +467,48 @@ export interface School {
   comiteEconomico?: import('./financasFM').EstadoComiteEconomicoEscola;
   financas?: import('./financasFM').GestaoFinanceiraEscola;
   sambaDispute?: import('./sambaDispute').SambaEnredoDisputeState;
+  currentAlusivo?: SchoolAlusivoRecord;
+  alusivoHistory?: SchoolAlusivoRecord[];
+  sambaEnredoHistory?: SchoolSambaEnredoHistoryRecord[];
+}
+
+export type AlusivoStanceId = 'esquenta_classico' | 'paradinha_concentracao' | 'saudacao_arquibancada';
+
+export interface SchoolAlusivoRecord {
+  id: string;
+  seasonYear: number;
+  title: string;
+  composers: string;
+  lyrics: string;
+  stance: AlusivoStanceId;
+  stanceLabel: string;
+  riskPercent: number;
+  outcome: 'seguro' | 'acerto' | 'falha';
+  outcomeSummary: string;
+  paradeBonuses: {
+    harmonia: number;
+    bateria: number;
+    evolucao: number;
+  };
+  createdAt: string;
+}
+
+export interface SchoolSambaEnredoHistoryRecord {
+  id: string;
+  seasonYear: number;
+  enredoTitle: string;
+  titleLabel: string;
+  composers: string;
+  lyrics: string;
+  origin: 'autoral' | 'eliminatorias' | 'juncao';
+  overallRating?: number;
+  bonuses?: {
+    sambaEnredo: number;
+    harmonia: number;
+    bateria: number;
+    evolucao: number;
+  };
+  recordedAt: string;
 }
 
 export type BarracaoSponsorCategory = 'marca' | 'turismo';

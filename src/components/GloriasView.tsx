@@ -25,7 +25,9 @@ import {
   Palette,
   Calendar,
   Crown,
-  BookOpen
+  BookOpen,
+  Music,
+  Mic2
 } from 'lucide-react';
 import { getSchoolHistoricalEnredosList } from '../data/historicalEnredosData';
 import {
@@ -1271,6 +1273,105 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
                     </div>
                   ))}
                 </div>
+              </div>
+            );
+          })()}
+
+          {/* Acervo Musical da Escola: Sambas-Enredo & Alusivos Registrados */}
+          {(() => {
+            const sambaHist = selectedSchool.sambaEnredoHistory || [];
+            const alusivoHist = selectedSchool.alusivoHistory || [];
+            if (sambaHist.length === 0 && alusivoHist.length === 0) return null;
+
+            return (
+              <div className="pt-3 border-t border-slate-800/80 space-y-3">
+                <div className="flex items-center justify-between text-xs text-emerald-300 font-bold uppercase tracking-wider">
+                  <div className="flex items-center gap-1.5">
+                    <Music className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Acervo Musical da Escola (Sambas-Enredo &amp; Alusivos)</span>
+                  </div>
+                  <span className="text-[11px] text-slate-400 font-mono font-normal tabular-nums">
+                    {sambaHist.length} sambas · {alusivoHist.length} alusivos
+                  </span>
+                </div>
+
+                {sambaHist.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-semibold text-slate-400">Sambas-Enredo Oficiais</div>
+                    <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
+                      {sambaHist.map((item) => (
+                        <details
+                          key={item.id}
+                          className="rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs group"
+                        >
+                          <summary className="p-2.5 flex items-center justify-between gap-3 cursor-pointer list-none">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="font-mono font-bold text-emerald-400 shrink-0 text-[11px]">
+                                {item.seasonYear}
+                              </span>
+                              <span className="text-white font-semibold truncate">{item.titleLabel}</span>
+                              <span className="text-slate-500 text-[11px] truncate hidden sm:inline">
+                                · {item.enredoTitle}
+                              </span>
+                            </div>
+                            <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                              {item.origin === 'autoral'
+                                ? 'Autoral'
+                                : item.origin === 'juncao'
+                                ? 'Junção'
+                                : 'Eliminatórias'}
+                            </span>
+                          </summary>
+                          <div className="px-3 pb-3 pt-1 border-t border-slate-800/70 space-y-1.5">
+                            <div className="text-[11px] text-slate-400">
+                              Compositores: <strong className="text-slate-200">{item.composers}</strong>
+                            </div>
+                            <pre className="whitespace-pre-wrap font-sans text-xs text-slate-300 leading-relaxed">
+                              {item.lyrics}
+                            </pre>
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {alusivoHist.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-semibold text-sky-400 flex items-center gap-1.5">
+                      <Mic2 className="w-3 h-3" />
+                      <span>Alusivos de Concentração (Separados do Samba-Enredo)</span>
+                    </div>
+                    <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
+                      {alusivoHist.map((item) => (
+                        <details
+                          key={item.id}
+                          className="rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs"
+                        >
+                          <summary className="p-2.5 flex items-center justify-between gap-3 cursor-pointer list-none">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="font-mono font-bold text-sky-400 shrink-0 text-[11px]">
+                                {item.seasonYear}
+                              </span>
+                              <span className="text-white font-semibold truncate">{item.title}</span>
+                            </div>
+                            <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                              {item.stanceLabel}
+                            </span>
+                          </summary>
+                          <div className="px-3 pb-3 pt-1 border-t border-slate-800/70 space-y-1.5">
+                            <div className="text-[11px] text-slate-400">
+                              {item.composers} · {item.outcomeSummary}
+                            </div>
+                            <pre className="whitespace-pre-wrap font-sans text-xs text-slate-300 leading-relaxed">
+                              {item.lyrics}
+                            </pre>
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })()}
