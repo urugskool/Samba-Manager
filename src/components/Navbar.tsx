@@ -265,7 +265,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           { id: 'carnavais_passados', label: 'Carnavais Passados', icon: History },
           { id: 'ranking_liesa', label: 'Ranking LIESA', icon: Crown },
           { id: 'galeria_campeas', label: 'Galeria de Campeãs', icon: Award },
-          { id: 'ranking_carnavalescos', label: 'Carnavalescos', icon: Palette }
+          { id: 'ranking_carnavalescos', label: 'Carnavalescos', icon: Palette },
+          { id: 'ranking_interpretes', label: 'Intérpretes', icon: Mic }
         ]
       },
       {

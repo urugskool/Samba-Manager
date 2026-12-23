@@ -68,6 +68,7 @@ import { HistoricoTransferenciasModal } from './components/HistoricoTransferenci
 import { CarnavaisPassadosModal } from './components/CarnavaisPassadosModal';
 import { GaleriaDosCampeoesModal } from './components/GaleriaDosCampeoesModal';
 import { CarnavalescosRankingModal } from './components/CarnavalescosRankingModal';
+import { InterpretesRankingModal } from './components/InterpretesRankingModal';
 import { NewsService } from './services/newsService';
 import { NewsArticle } from './types/news';
 import { TransferMarketService } from './services/transferMarketService';
@@ -2687,6 +2688,18 @@ export default function App() {
 
         {activeTab === 'ranking_carnavalescos' && (
           <CarnavalescosRankingModal
+            embedded
+            isOpen
+            onClose={() => setActiveTab('glorias')}
+            schools={schools}
+            inGameHistory={history}
+            currentYear={currentYear}
+            onSelectSchool={handleOpenSchoolInGlorias}
+          />
+        )}
+
+        {activeTab === 'ranking_interpretes' && (
+          <InterpretesRankingModal
             embedded
             isOpen
             onClose={() => setActiveTab('glorias')}

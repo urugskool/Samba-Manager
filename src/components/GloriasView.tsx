@@ -44,6 +44,7 @@ import {
   getGrupoEDivisionDisplayLabel,
   getGrupoEChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
+import { getChampionInterpretesByYear } from '../services/interpretesRankingService';
 
 interface GloriasViewProps {
   schools: School[];
@@ -778,9 +779,20 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
                         c.schoolId === selectedSchool.id ||
                         c.schoolName.toLowerCase() === cleanSchoolName(selectedSchool).toLowerCase()
                     );
-                    const tooltipText = matchCarn
-                      ? `${divLabel} • Carnavalesco(s): ${matchCarn.displayLabel}`
-                      : divLabel;
+                    const yearInterps = getChampionInterpretesByYear(
+                      entry.year,
+                      history || [],
+                      schools
+                    );
+                    const matchInterp = yearInterps.find(
+                      (c) =>
+                        c.schoolId === selectedSchool.id ||
+                        c.schoolName.toLowerCase() === cleanSchoolName(selectedSchool).toLowerCase()
+                    );
+                    const tooltipParts = [divLabel];
+                    if (matchCarn) tooltipParts.push(`Carnavalesco(s): ${matchCarn.displayLabel}`);
+                    if (matchInterp) tooltipParts.push(`Intérprete(s): ${matchInterp.displayLabel}`);
+                    const tooltipText = tooltipParts.join(' • ');
                     return (
                       <span
                         key={`${entry.year}-${idx}`}

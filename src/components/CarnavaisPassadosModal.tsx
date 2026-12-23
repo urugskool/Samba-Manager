@@ -55,7 +55,8 @@ import {
   ArrowUpCircle,
   ArrowDownCircle,
   Palette,
-  Landmark
+  Landmark,
+  Mic
 } from 'lucide-react';
 import {
   getHistoricalEnredo,
@@ -81,6 +82,7 @@ import {
   getGrupoEChampionCarnavalescosByYear,
   HISTORICAL_GRUPO_E_DIVISION_TIMELINE
 } from '../services/carnavalescosRankingService';
+import { getChampionInterpretesByYear } from '../services/interpretesRankingService';
 
 interface CarnavaisPassadosModalProps {
   isOpen: boolean;
@@ -447,6 +449,11 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
   const currentYearCarnavalescos = useMemo(() => {
     if (!currentPastCarnaval) return [];
     return getChampionCarnavalescosByYear(currentPastCarnaval.year, inGameHistory, schools);
+  }, [currentPastCarnaval, inGameHistory, schools]);
+
+  const currentYearInterpretes = useMemo(() => {
+    if (!currentPastCarnaval) return [];
+    return getChampionInterpretesByYear(currentPastCarnaval.year, inGameHistory, schools);
   }, [currentPastCarnaval, inGameHistory, schools]);
 
   const currentOuroDivisionMeta = useMemo(() => {
@@ -1004,6 +1011,19 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                             </span>
                           </div>
                         )}
+                        {currentYearInterpretes.length > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <Mic className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                            <span className="text-slate-400">Intérprete(s):</span>
+                            <span className="text-sky-200 font-semibold">
+                              {currentYearInterpretes.length === 1
+                                ? currentYearInterpretes[0].displayLabel
+                                : currentYearInterpretes
+                                    .map((c) => `${c.schoolName}: ${c.displayLabel}`)
+                                    .join(' | ')}
+                            </span>
+                          </div>
+                        )}
                         {currentPastCarnaval.viceChampionNames.length > 0 && (
                           <div className="flex items-center gap-1.5">
                             <Medal className="w-3.5 h-3.5 text-slate-300" />
@@ -1402,12 +1422,28 @@ export const CarnavaisPassadosModal: React.FC<CarnavaisPassadosModalProps> = ({
                                                 c.schoolId === st.schoolId ||
                                                 c.schoolName.toLowerCase() === st.schoolName.toLowerCase()
                                             );
-                                            if (!carnavalescoMatch) return null;
+                                            const interpreteMatch = currentYearInterpretes.find(
+                                              (c) =>
+                                                c.schoolId === st.schoolId ||
+                                                c.schoolName.toLowerCase() === st.schoolName.toLowerCase()
+                                            );
+                                            if (!carnavalescoMatch && !interpreteMatch) return null;
                                             return (
-                                              <div className="flex items-center gap-1.5 text-purple-200">
-                                                <Palette className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                                                <span className="text-slate-400">Carnavalesco(s) Campeão(ões):</span>
-                                                <span className="font-semibold">{carnavalescoMatch.displayLabel}</span>
+                                              <div className="space-y-1">
+                                                {carnavalescoMatch && (
+                                                  <div className="flex items-center gap-1.5 text-purple-200">
+                                                    <Palette className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                                                    <span className="text-slate-400">Carnavalesco(s) Campeão(ões):</span>
+                                                    <span className="font-semibold">{carnavalescoMatch.displayLabel}</span>
+                                                  </div>
+                                                )}
+                                                {interpreteMatch && (
+                                                  <div className="flex items-center gap-1.5 text-sky-200">
+                                                    <Mic className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                                                    <span className="text-slate-400">Intérprete(s) Campeão(ões):</span>
+                                                    <span className="font-semibold">{interpreteMatch.displayLabel}</span>
+                                                  </div>
+                                                )}
                                               </div>
                                             );
                                           })()}

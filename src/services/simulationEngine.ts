@@ -20,6 +20,7 @@ import { LigaFinancialService } from './ligaFinancialService';
 import { RepassesFinanceirosService } from './repassesFinanceirosService';
 import { calcularTotalComPenalizacao } from './financasFMService';
 import { extractCarnavalescoNamesFromStaff } from './carnavalescosRankingService';
+import { extractInterpreteNamesFromStaff } from './interpretesRankingService';
 import { DemonstrativoFinanceiroService } from './demonstrativoFinanceiroService';
 import { StaffContractEngine } from './staffContractEngine';
 import { BarracaoSponsorService } from './barracaoSponsorService';
@@ -1754,18 +1755,28 @@ export class SimulationEngine {
 
     const espChampStaffCarnavalesco = espRanked[0]?.school?.staff?.carnavalesco;
     const espChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(espChampStaffCarnavalesco);
+    const espChampStaffInterprete = espRanked[0]?.school?.staff?.interprete;
+    const espChampInterpreteNames = extractInterpreteNamesFromStaff(espChampStaffInterprete);
 
     const ouroChampStaffCarnavalesco = ouroChamp?.staff?.carnavalesco;
     const ouroChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(ouroChampStaffCarnavalesco);
+    const ouroChampStaffInterprete = ouroChamp?.staff?.interprete;
+    const ouroChampInterpreteNames = extractInterpreteNamesFromStaff(ouroChampStaffInterprete);
 
     const prataChampStaffCarnavalesco = prataChamp?.staff?.carnavalesco;
     const prataChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(prataChampStaffCarnavalesco);
+    const prataChampStaffInterprete = prataChamp?.staff?.interprete;
+    const prataChampInterpreteNames = extractInterpreteNamesFromStaff(prataChampStaffInterprete);
 
     const bronzeChampStaffCarnavalesco = bronzeChamp?.staff?.carnavalesco;
     const bronzeChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(bronzeChampStaffCarnavalesco);
+    const bronzeChampStaffInterprete = bronzeChamp?.staff?.interprete;
+    const bronzeChampInterpreteNames = extractInterpreteNamesFromStaff(bronzeChampStaffInterprete);
 
     const avaliacaoChampStaffCarnavalesco = avaliacaoChamp?.staff?.carnavalesco;
     const avaliacaoChampCarnavalescoNames = extractCarnavalescoNamesFromStaff(avaliacaoChampStaffCarnavalesco);
+    const avaliacaoChampStaffInterprete = avaliacaoChamp?.staff?.interprete;
+    const avaliacaoChampInterpreteNames = extractInterpreteNamesFromStaff(avaliacaoChampStaffInterprete);
 
     const cleanedNewSchoolNames = newSchoolNames.map(n => cleanSchoolName(n));
 
@@ -1777,6 +1788,11 @@ export class SimulationEngine {
           ? espChampCarnavalescoNames.join(', ')
           : espChampStaffCarnavalesco?.name,
       especialChampionCarnavalescoNames: espChampCarnavalescoNames,
+      especialChampionInterprete:
+        espChampInterpreteNames.length > 0
+          ? espChampInterpreteNames.join(' e ')
+          : espChampStaffInterprete?.name,
+      especialChampionInterpreteNames: espChampInterpreteNames,
       especialRelegated: especialRelegated ? [cleanSchoolName(especialRelegated)] : [],
       ouroChampion: ouroChamp ? cleanSchoolName(ouroChamp) : 'Desconhecida',
       ouroPromoted: ouroPromotedNames.map(n => cleanSchoolName(n)),
@@ -1785,6 +1801,11 @@ export class SimulationEngine {
           ? ouroChampCarnavalescoNames.join(', ')
           : ouroChampStaffCarnavalesco?.name,
       ouroChampionCarnavalescoNames: ouroChampCarnavalescoNames,
+      ouroChampionInterprete:
+        ouroChampInterpreteNames.length > 0
+          ? ouroChampInterpreteNames.join(' e ')
+          : ouroChampStaffInterprete?.name,
+      ouroChampionInterpreteNames: ouroChampInterpreteNames,
       ouroRelegated: ouroRelegatedNames.map(n => cleanSchoolName(n)),
       prataChampion: prataChamp ? cleanSchoolName(prataChamp) : 'Desconhecida',
       prataPromoted: prataPromotedNames.map(n => cleanSchoolName(n)),
@@ -1793,6 +1814,11 @@ export class SimulationEngine {
           ? prataChampCarnavalescoNames.join(', ')
           : prataChampStaffCarnavalesco?.name,
       prataChampionCarnavalescoNames: prataChampCarnavalescoNames,
+      prataChampionInterprete:
+        prataChampInterpreteNames.length > 0
+          ? prataChampInterpreteNames.join(' e ')
+          : prataChampStaffInterprete?.name,
+      prataChampionInterpreteNames: prataChampInterpreteNames,
       prataRelegated: prataRelegatedNames.map(n => cleanSchoolName(n)),
       bronzeChampion: bronzeChamp ? cleanSchoolName(bronzeChamp) : 'Desconhecida',
       bronzePromoted: bronzePromotedNames.map(n => cleanSchoolName(n)),
@@ -1801,6 +1827,11 @@ export class SimulationEngine {
           ? bronzeChampCarnavalescoNames.join(', ')
           : bronzeChampStaffCarnavalesco?.name,
       bronzeChampionCarnavalescoNames: bronzeChampCarnavalescoNames,
+      bronzeChampionInterprete:
+        bronzeChampInterpreteNames.length > 0
+          ? bronzeChampInterpreteNames.join(' e ')
+          : bronzeChampStaffInterprete?.name,
+      bronzeChampionInterpreteNames: bronzeChampInterpreteNames,
       bronzeRelegated: bronzeRelegatedNames.map(n => cleanSchoolName(n)),
       avaliacaoChampion: avaliacaoChamp ? cleanSchoolName(avaliacaoChamp) : 'Desconhecida',
       avaliacaoRunnerUp: avaliacaoVice ? cleanSchoolName(avaliacaoVice) : (avaliacaoStandings.length > 1 ? avaliacaoStandings[1]?.schoolName : undefined),
@@ -1810,6 +1841,11 @@ export class SimulationEngine {
           ? avaliacaoChampCarnavalescoNames.join(', ')
           : avaliacaoChampStaffCarnavalesco?.name,
       avaliacaoChampionCarnavalescoNames: avaliacaoChampCarnavalescoNames,
+      avaliacaoChampionInterprete:
+        avaliacaoChampInterpreteNames.length > 0
+          ? avaliacaoChampInterpreteNames.join(' e ')
+          : avaliacaoChampStaffInterprete?.name,
+      avaliacaoChampionInterpreteNames: avaliacaoChampInterpreteNames,
       avaliacaoRelegated: avaliacaoAfastadasNames.map(n => cleanSchoolName(n)),
       avaliacaoSuspended: avaliacaoAfastadasNames.map(n => cleanSchoolName(n)),
       especialStandings: espStandings,

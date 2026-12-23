@@ -20,7 +20,8 @@ import {
   ChevronRight,
   Flame,
   Layers,
-  Palette
+  Palette,
+  Mic
 } from 'lucide-react';
 import {
   getTopDivisionDisplayLabel,
@@ -36,6 +37,7 @@ import {
   getGrupoEDivisionDisplayLabel,
   getGrupoEChampionCarnavalescosByYear
 } from '../services/carnavalescosRankingService';
+import { getChampionInterpretesByYear } from '../services/interpretesRankingService';
 
 export type GaleriaDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao' | 'grupoE';
 export type GaleriaResultTab = 'campeas' | 'vices' | 'ano_a_ano';
@@ -1405,9 +1407,27 @@ export const GaleriaDosCampeoesModal: React.FC<GaleriaDosCampeoesModalProps> = (
                                   : yearCarnavalescos
                                       .map((c) => `${c.schoolName}: ${c.displayLabel}`)
                                       .join(' • ');
+                                return (
+                                  <div className="flex items-center gap-1 text-[11px] text-purple-200/90 mt-1">
+                                    <Palette className="w-3 h-3 text-purple-400 shrink-0" />
+                                    <span className="truncate" title={summary}>
+                                      {summary}
+                                    </span>
+                                  </div>
+                                );
+                            })()}
+                            {selectedDivision === 'especial' && (() => {
+                              const yearInterpretes = getChampionInterpretesByYear(item.year, history, schools);
+                              if (yearInterpretes.length === 0) return null;
+                              const summary =
+                                yearInterpretes.length === 1
+                                  ? yearInterpretes[0].displayLabel
+                                  : yearInterpretes
+                                      .map((c) => `${c.schoolName}: ${c.displayLabel}`)
+                                      .join(' • ');
                               return (
-                                <div className="flex items-center gap-1 text-[11px] text-purple-200/90 mt-1">
-                                  <Palette className="w-3 h-3 text-purple-400 shrink-0" />
+                                <div className="flex items-center gap-1 text-[11px] text-sky-200/90 mt-0.5">
+                                  <Mic className="w-3 h-3 text-sky-400 shrink-0" />
                                   <span className="truncate" title={summary}>
                                     {summary}
                                   </span>
