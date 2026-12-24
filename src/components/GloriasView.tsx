@@ -27,8 +27,11 @@ import {
   Crown,
   BookOpen,
   Music,
-  Mic2
+  Mic2,
+  Box
 } from 'lucide-react';
+import { Alegoria3DBlueprint } from '../types/alegoria3d';
+import { Alegoria3DViewerModal } from './Alegoria3DViewerModal';
 import { getSchoolHistoricalEnredosList } from '../data/historicalEnredosData';
 import {
   getTopDivisionDisplayLabel,
@@ -71,6 +74,10 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
   const [divisionFilter, setDivisionFilter] = useState<'all' | DivisionId | 'inativas'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [tableDivisionFilter, setTableDivisionFilter] = useState<'all' | DivisionId | 'inativas'>('all');
+  const [viewer3DState, setViewer3DState] = useState<{
+    blueprints: Alegoria3DBlueprint[];
+    initialIndex: number;
+  } | null>(null);
 
   const espCount = useMemo(() => schools.filter((s) => s.division === 'especial' && isSchoolActive(s)).length, [schools]);
   const ouroCount = useMemo(() => schools.filter((s) => s.division === 'ouro' && isSchoolActive(s)).length, [schools]);
@@ -1387,8 +1394,116 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
               </div>
             );
           })()}
+
+          {/* Acervo Visual 3D — Alegorias Históricas (Caderno de Carnaval) */}
+          {(() => {
+            const alegHist = selectedSchool.paradeAlegoriaHistory || [];
+            if (alegHist.length === 0) return null;
+
+            return (
+              <div className="pt-3 border-t border-slate-800/80 space-y-3">
+                <div className="flex items-center justify-between text-xs text-amber-300 font-bold uppercase tracking-wider">
+                  <div className="flex items-center gap-1.5">
+                    <Box className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Acervo Visual 3D · Alegorias Históricas (Caderno de Carnaval)</span>
+                  </div>
+                  <span className="text-[11px] text-slate-400 font-mono font-normal tabular-nums">
+                    {alegHist.length} {alegHist.length === 1 ? 'desfile registrado' : 'desfiles registrados'}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {alegHist.map((entry) => (
+                    <div
+                      key={entry.id}
+                      className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 space-y-3"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/25 shrink-0">
+                            {entry.year}
+                          </span>
+                          <span className="font-bold text-white truncate">
+                            &ldquo;{entry.enredoTitle}&rdquo;
+                          </span>
+                          <span className="text-slate-500 hidden sm:inline">·</span>
+                          <span className="text-slate-400 text-[11px] hidden sm:inline">
+                            {entry.divisionLabel} · {entry.carnavalesco}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums shrink-0">
+                          <span className="text-amber-300 font-bold">
+                            Alegorias {entry.alegoriasScoreEstimate.toFixed(1)}
+                          </span>
+                          <span className="text-slate-600">·</span>
+                          <span className="text-emerald-400 font-bold">
+                            Enredo {entry.enredoScoreEstimate.toFixed(1)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+                        {entry.leadChronicle}
+                      </p>
+
+                      {entry.snapshots.length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          {entry.snapshots.map((snap, snapIdx) => (
+                            <button
+                              key={`${entry.id}-${snap.id}`}
+                              type="button"
+                              onClick={() =>
+                                setViewer3DState({
+                                  blueprints: entry.snapshots,
+                                  initialIndex: snapIdx
+                                })
+                              }
+                              className="group text-left rounded-lg overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/50 transition cursor-pointer"
+                            >
+                              {snap.imageDataUrl ? (
+                                <div className="aspect-[16/9] w-full bg-slate-950 overflow-hidden relative">
+                                  <img
+                                    src={snap.imageDataUrl}
+                                    alt={snap.caption}
+                                    className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                                  />
+                                  <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[10px] font-bold text-amber-300">
+                                    3D
+                                  </span>
+                                </div>
+                              ) : (
+                                <div className="aspect-[16/9] w-full bg-slate-950 flex items-center justify-center text-amber-400 text-xs font-bold gap-1.5">
+                                  <Box className="w-4 h-4" />
+                                  <span>Abrir Maquete 3D</span>
+                                </div>
+                              )}
+                              <div className="p-2 space-y-0.5">
+                                <div className="text-[11px] font-bold text-white truncate group-hover:text-amber-300 transition">
+                                  {snap.name}
+                                </div>
+                                <div className="text-[10px] text-slate-400 truncate">
+                                  {snap.archetypeLabel}
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
+
+      <Alegoria3DViewerModal
+        isOpen={Boolean(viewer3DState)}
+        onClose={() => setViewer3DState(null)}
+        blueprints={viewer3DState?.blueprints || []}
+        initialIndex={viewer3DState?.initialIndex || 0}
+      />
 
       {/* Tabela Geral do Palmarés Oficial (Limpa, Dinâmica & Filtrável) */}
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">

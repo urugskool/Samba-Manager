@@ -4,6 +4,7 @@ import { SeasonMonthId } from '../types/seasonCycle';
 import { TransferEvent } from '../types/professionals';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { EnredoAnnouncementEvent, isEnredoAnnounced } from './enredoLifecycleService';
+import { ParadeEditorialReport } from '../types/alegoria3d';
 
 export class NewsService {
   private static STORAGE_KEY = 'samba_manager_folia_news_v1';
@@ -62,13 +63,40 @@ export class NewsService {
   }
 
   public static saveNews(currentYear: number, newsList: NewsArticle[]): void {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    const deduped = this.mergeUniqueArticles([], newsList);
+    const storageKey = `${this.STORAGE_KEY}_${currentYear}`;
+
     try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        const deduped = this.mergeUniqueArticles([], newsList);
-        window.localStorage.setItem(`${this.STORAGE_KEY}_${currentYear}`, JSON.stringify(deduped));
+      window.localStorage.setItem(storageKey, JSON.stringify(deduped));
+      return;
+    } catch {
+      // Fallback: se o storage atingir a cota por conta de imagens 3D em base64,
+      // preserva os snapshots completos das 8 matérias ilustradas mais recentes
+      // e limpa apenas imageDataUrl das mais antigas (mantendo blueprints 3D interativos).
+      try {
+        let keptIllustrated = 0;
+        const compacted = deduped.map((art) => {
+          if (!art.alegoriaSnapshots?.length && !art.editorialReport?.snapshots?.length) {
+            return art;
+          }
+          keptIllustrated += 1;
+          if (keptIllustrated <= 8) return art;
+          return {
+            ...art,
+            alegoriaSnapshots: art.alegoriaSnapshots?.map((s) => ({ ...s, imageDataUrl: '' })),
+            editorialReport: art.editorialReport
+              ? {
+                  ...art.editorialReport,
+                  snapshots: art.editorialReport.snapshots.map((s) => ({ ...s, imageDataUrl: '' }))
+                }
+              : undefined
+          };
+        });
+        window.localStorage.setItem(storageKey, JSON.stringify(compacted));
+      } catch (e) {
+        console.warn('Erro ao salvar notícias compactadas no storage:', e);
       }
-    } catch (e) {
-      console.warn('Erro ao salvar notícias no storage:', e);
     }
   }
 
@@ -878,6 +906,75 @@ export class NewsService {
       monthId: params.monthId,
       timestamp: new Date().toISOString(),
       comentarios
+    };
+  }
+
+  /**
+   * Cria matéria ilustrada de pós-desfile em estilo Caderno de Carnaval com registros 3D das alegorias.
+   */
+  public static createPostParadeEditorialArticle(report: ParadeEditorialReport): NewsArticle {
+    const isEspecial = report.divisionLabel === 'Grupo Especial';
+    const portal: NewsPortal = isEspecial ? 'G1 Carnaval' : 'Portal SRzd / Carnavalesco';
+
+    const moraleImpact = Math.max(
+      -5,
+      Math.min(10, Math.round(4 + report.alegoriaBonusApplied * 2.2 + report.enredoBonusApplied * 1.4))
+    );
+
+    const leadFloat = report.snapshots[0];
+    const headline =
+      report.overallAtmosphere === 'apoteotico'
+        ? `Plástica de campeã! ${report.schoolName} arrebata a Sapucaí com alegorias monumentais em "${report.enredoTitle}"`
+        : report.overallAtmosphere === 'empolgante'
+        ? `${report.schoolName} levanta as arquibancadas com leitura visual vibrante de "${report.enredoTitle}"`
+        : report.overallAtmosphere === 'tenso'
+        ? `Emoção e tensão no cronômetro: ${report.schoolName} fecha desfile de "${report.enredoTitle}" em ${report.paradeTimeMinutes} min`
+        : `Caderno de Carnaval: ${report.schoolName} cumpre roteiro de "${report.enredoTitle}" em apresentação técnica`;
+
+    const subheadline = `${report.divisionLabel} · ${report.atmosphereLabel} · ${report.totalFloatsCount} alegorias assinadas por ${report.carnavalesco} (${report.paradeTimeMinutes} min)`;
+
+    const comentarios: NewsComment[] = [
+      {
+        autor: `Diretoria da ${report.schoolName}`,
+        tipo: 'DIRETORIA',
+        texto: `Nosso barracão e a equipe de ${report.carnavalesco} entregaram na pista cada detalhe previsto no roteiro de "${report.enredoTitle}". A comunidade fez história!`
+      },
+      {
+        autor: '@ArquibancadaSetor1',
+        tipo: 'TORCEDOR',
+        texto: leadFloat
+          ? `Quando "${leadFloat.name}" apontou na curva da concentração o Sambódromo veio abaixo! Que impacto visual na avenida!`
+          : `Desfile marcante da ${report.schoolName}! A escola passou grande e emocionou o público inteiro!`
+      },
+      {
+        autor: 'Milton Cunha',
+        tipo: 'ESPECIALISTA',
+        texto:
+          report.alegoriaBonusApplied >= 1.0
+            ? `Plástica luxuosa e leitura cristalina de enredo! A ${report.schoolName} entregou acabamento de gala (projeção ${report.alegoriasScoreEstimate.toFixed(1)} em Alegorias) e entra fortíssima na apuração.`
+            : report.alegoriaBonusApplied >= 0
+            ? `Conjunto alegórico coerente com o roteiro do enredo, com bons volumes e leitura clara para as cabines de jurados.`
+            : `Faltou acabamento mais rigoroso no barracão para sustentar o porte do enredo. Os jurados de Alegorias podem cobrar décimos preciosos na Quarta de Cinzas.`
+      }
+    ];
+
+    return {
+      id: `news_pos_desfile_${report.year}_${report.schoolId}`,
+      portal,
+      dataTemporada: `Fevereiro ${report.year} · Caderno Pós-Desfile (3D)`,
+      manchete: headline,
+      subtitulo: subheadline,
+      corpo: `${report.leadChronicle}\n\n${report.standoutMoment}`,
+      categoria: 'POS_DESFILE',
+      escolaEnvolvida: report.schoolName,
+      escolaId: report.schoolId,
+      impactoMoral: moraleImpact,
+      year: report.year,
+      monthId: 'fevereiro',
+      timestamp: new Date().toISOString(),
+      comentarios,
+      alegoriaSnapshots: report.snapshots,
+      editorialReport: report
     };
   }
 }

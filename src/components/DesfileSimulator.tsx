@@ -28,7 +28,9 @@ import {
   Crown,
   Hammer,
   Music,
-  ClipboardCheck
+  ClipboardCheck,
+  Box,
+  X
 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { generateParadeReport, ParadeReport } from '../utils/paradeReports';
@@ -50,6 +52,9 @@ import {
 } from '../services/enredoLifecycleService';
 import { Truck, GraduationCap } from 'lucide-react';
 import { MirimSchool } from '../types/mirim';
+import { ParadeEditorialReport } from '../types/alegoria3d';
+import { AlegoriaVisualService } from '../services/alegoriaVisualService';
+import { CadernoCarnavalReportView } from './CadernoCarnavalReportView';
 
 interface DesfileSimulatorProps {
   currentYear: number;
@@ -157,6 +162,7 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
   const [logisticsModalSchool, setLogisticsModalSchool] = useState<School | null>(null);
   const [checklistModalSchool, setChecklistModalSchool] = useState<School | null>(null);
   const [checklistIsPreFlight, setChecklistIsPreFlight] = useState<boolean>(false);
+  const [editorialReportModal, setEditorialReportModal] = useState<ParadeEditorialReport | null>(null);
 
   // Dynamic live parade simulation state
   const [activeParadeSim, setActiveParadeSim] = useState<{
@@ -215,6 +221,16 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
       bronzeScores.find((s) => s.schoolId === schoolId) ||
       avaliacaoScores.find((s) => s.schoolId === schoolId)
     );
+  };
+
+  const handleOpenCaderno3D = (sch: School) => {
+    const scoreData = getScoreDataForSchool(sch.id);
+    const report = AlegoriaVisualService.generatePostParadeEditorialReport(sch, currentYear, {
+      paradeTimeMinutes: scoreData?.paradeTimeMinutes || getParadeDuration(sch, currentYear),
+      timeStatus: scoreData?.timeStatus || 'regular',
+      maxSnapshots: 3
+    });
+    setEditorialReportModal(report);
   };
 
   const getElementCategoryLabel = (type: string): string => {
@@ -1346,6 +1362,15 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <button
+                    type="button"
+                    onClick={() => handleOpenCaderno3D(activeParadeSchool)}
+                    className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 font-black text-xs transition flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Box className="w-4 h-4 text-amber-400" />
+                    <span>Caderno Pós-Desfile (Alegorias 3D)</span>
+                  </button>
+
+                  <button
                     onClick={() => setActiveParadeSchool(null)}
                     className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition"
                   >
@@ -1932,13 +1957,23 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
                                   </div>
                                 )}
 
-                                <button
-                                  onClick={() => setViewingReportSchoolId(isViewingReport ? null : sch.id)}
-                                  className="text-[10px] text-amber-400 hover:underline font-bold flex items-center gap-1 pt-1 cursor-pointer"
-                                >
-                                  <Eye className="w-3 h-3" />
-                                  <span>{isViewingReport ? 'Ocultar Detalhes Técnicos' : 'Ver Relatório Completo dos Jurados'}</span>
-                                </button>
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                  <button
+                                    onClick={() => setViewingReportSchoolId(isViewingReport ? null : sch.id)}
+                                    className="text-[10px] text-amber-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <Eye className="w-3 h-3" />
+                                    <span>{isViewingReport ? 'Ocultar Detalhes Técnicos' : 'Ver Relatório dos Jurados'}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenCaderno3D(sch)}
+                                    className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[10px] font-bold text-amber-300 flex items-center gap-1 cursor-pointer transition"
+                                  >
+                                    <Box className="w-3 h-3 text-amber-400" />
+                                    <span>Caderno 3D</span>
+                                  </button>
+                                </div>
                               </div>
                             )}
                           </div>
@@ -2062,6 +2097,32 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
               : undefined
           }
         />
+      )}
+
+      {editorialReportModal && (
+        <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-5">
+          <div className="relative w-full max-w-4xl max-h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-800 bg-slate-950 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-white">
+                <Box className="w-4 h-4 text-amber-400" />
+                <span>
+                  Caderno de Carnaval (Alegorias 3D) · {editorialReportModal.schoolName} ({editorialReportModal.year})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditorialReportModal(null)}
+                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+                aria-label="Fechar Caderno de Carnaval"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-5">
+              <CadernoCarnavalReportView report={editorialReportModal} />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

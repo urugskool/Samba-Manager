@@ -24,6 +24,7 @@ import { extractInterpreteNamesFromStaff } from './interpretesRankingService';
 import { DemonstrativoFinanceiroService } from './demonstrativoFinanceiroService';
 import { StaffContractEngine } from './staffContractEngine';
 import { BarracaoSponsorService } from './barracaoSponsorService';
+import { AlegoriaVisualService } from './alegoriaVisualService';
 
 export { calcularTotalComPenalizacao };
 
@@ -134,6 +135,16 @@ export class SimulationEngine {
         modifier += sponsorSummary.fantasiasQualityBonus * 3.5;
       } else if (quesitoId === 'enredo' && sponsorSummary.totalEnredoCommercialPenalty < 0) {
         modifier += sponsorSummary.totalEnredoCommercialPenalty * 4.0;
+      }
+    }
+
+    // Impacto real da realização plástica das Alegorias 3D baseadas no roteiro do enredo
+    if (quesitoId === 'alegorias' || quesitoId === 'enredo') {
+      const visualImpact = AlegoriaVisualService.computeAlegoriaVisualScoreImpact(school);
+      if (quesitoId === 'alegorias') {
+        modifier += visualImpact.alegoriasBonus;
+      } else if (quesitoId === 'enredo') {
+        modifier += visualImpact.enredoBonus;
       }
     }
 

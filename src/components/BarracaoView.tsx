@@ -26,7 +26,8 @@ import {
   Award,
   FlaskConical,
   Calculator,
-  Handshake
+  Handshake,
+  Box
 } from 'lucide-react';
 import {
   DIVISION_REGULATIONS,
@@ -61,6 +62,8 @@ import { LabExecutiveReport } from '../services/laboratorioEnredoService';
 import { StaffContractEngine } from '../services/staffContractEngine';
 import { BarracaoSponsorService } from '../services/barracaoSponsorService';
 import { BarracaoSponsorModal } from './BarracaoSponsorPanel';
+import { AlegoriaVisualService } from '../services/alegoriaVisualService';
+import { Alegoria3DViewerModal } from './Alegoria3DViewerModal';
 
 interface BarracaoViewProps {
   school: School;
@@ -87,8 +90,10 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showLaboratorioModal, setShowLaboratorioModal] = useState<boolean>(false);
   const [showCostProjectionModal, setShowCostProjectionModal] = useState<boolean>(false);
   const [showSponsorQuotasModal, setShowSponsorQuotasModal] = useState<boolean>(false);
+  const [showAlegorias3DModal, setShowAlegorias3DModal] = useState<boolean>(false);
 
   const sponsorQuotaSummary = BarracaoSponsorService.getSeasonSummary(school, currentYear);
+  const alegoriaVisualImpact = AlegoriaVisualService.computeAlegoriaVisualScoreImpact(school);
 
   const enredoStage = getSchoolEnredoStage(school);
   const enredoAnnounced = isEnredoAnnounced(school);
@@ -806,6 +811,41 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
                 Aprimorar
               </button>
             </div>
+
+            {/* Maquete 3D das Alegorias baseada no Roteiro do Enredo */}
+            <div className="p-3.5 rounded-xl bg-slate-950 border border-amber-500/30 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <Box className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Maquete 3D das Alegorias ({alegoriaVisualImpact.floatsCount} carros)</span>
+                  </div>
+                  <div className="text-[11px] text-slate-400 font-mono tabular-nums mt-0.5">
+                    {alegoriaVisualImpact.plasticGradeLabel} ({alegoriaVisualImpact.finishQuality}/100) · Alegorias{' '}
+                    <span className={alegoriaVisualImpact.alegoriasBonus >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                      {alegoriaVisualImpact.alegoriasBonus >= 0 ? '+' : ''}
+                      {alegoriaVisualImpact.alegoriasBonus.toFixed(1)}
+                    </span>{' '}
+                    · Enredo{' '}
+                    <span className={alegoriaVisualImpact.enredoBonus >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                      {alegoriaVisualImpact.enredoBonus >= 0 ? '+' : ''}
+                      {alegoriaVisualImpact.enredoBonus.toFixed(1)}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAlegorias3DModal(true)}
+                  className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+                >
+                  <Box className="w-3.5 h-3.5" />
+                  <span>Ver em 3D</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-snug">
+                {alegoriaVisualImpact.summary} As fotos 3D destas alegorias ilustrarão o Caderno Pós-Desfile no Folia News.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -1331,6 +1371,17 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           onShowMessage={onShowMessage}
         />
       )}
+
+      {/* Visualizador 3D Interativo das Alegorias do Barracão */}
+      <Alegoria3DViewerModal
+        isOpen={showAlegorias3DModal}
+        onClose={() => setShowAlegorias3DModal(false)}
+        blueprints={
+          showAlegorias3DModal
+            ? AlegoriaVisualService.buildBlueprintsForSchool(school, currentYear)
+            : []
+        }
+      />
     </div>
   );
 };

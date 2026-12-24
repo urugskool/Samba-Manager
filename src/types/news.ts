@@ -9,6 +9,7 @@ export type NewsCategory =
   | 'ENREDO'
   | 'ORDEM_DESFILE'
   | 'BARRACAO'
+  | 'POS_DESFILE'
   | 'APURACAO'
   | 'HISTORICO';
 
@@ -34,6 +35,8 @@ export interface NewsArticle {
   monthId?: string;
   timestamp: string;
   read?: boolean;
+  alegoriaSnapshots?: import('./alegoria3d').ParadeAlegoriaSnapshot[];
+  editorialReport?: import('./alegoria3d').ParadeEditorialReport;
 }
 
 export interface NewsExportFormat {

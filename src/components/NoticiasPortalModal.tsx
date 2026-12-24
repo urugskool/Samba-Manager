@@ -17,8 +17,10 @@ import {
   UserCheck,
   Radio,
   Share2,
-  Calendar
+  Calendar,
+  Box
 } from 'lucide-react';
+import { CadernoCarnavalReportView } from './CadernoCarnavalReportView';
 
 interface NoticiasPortalModalProps {
   isOpen: boolean;
@@ -53,6 +55,7 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
 
   const categories: { id: NewsCategory | 'todas'; label: string }[] = [
     { id: 'todas', label: 'Todas as Categorias' },
+    { id: 'POS_DESFILE', label: 'Caderno Pós-Desfile (3D)' },
     { id: 'MERCADO', label: 'Mercado da Folia' },
     { id: 'ENREDO', label: 'Enredos & Sinopses' },
     { id: 'ORDEM_DESFILE', label: 'Ordem de Desfile' },
@@ -212,46 +215,73 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
               {heroArticle && (
                 <div
                   onClick={() => setReadingArticle(heroArticle)}
-                  className="group relative bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/30 border border-amber-500/30 hover:border-amber-400/60 rounded-2xl p-6 sm:p-8 shadow-xl transition cursor-pointer transform hover:-translate-y-0.5 space-y-3"
+                  className="group relative bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/30 border border-amber-500/30 hover:border-amber-400/60 rounded-2xl overflow-hidden shadow-xl transition cursor-pointer transform hover:-translate-y-0.5"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black uppercase text-[10px] tracking-wider">
-                      {heroArticle.portal}
-                    </span>
-                    <span className="text-slate-500">·</span>
-                    <span className="text-amber-400/90 font-mono font-bold text-xs">
-                      {heroArticle.dataTemporada}
-                    </span>
-                    <span className="text-slate-500">·</span>
-                    <span className="text-slate-300 font-bold">
-                      {heroArticle.escolaEnvolvida}
-                    </span>
-                  </div>
+                  {heroArticle.alegoriaSnapshots?.[0]?.imageDataUrl && (
+                    <div className="relative aspect-[21/9] w-full bg-slate-950 border-b border-slate-800 overflow-hidden">
+                      <img
+                        src={heroArticle.alegoriaSnapshots[0].imageDataUrl}
+                        alt={heroArticle.alegoriaSnapshots[0].caption}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
+                      <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between gap-2 text-xs">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-amber-500/40 text-amber-300 font-bold">
+                          <Box className="w-3.5 h-3.5" />
+                          <span>
+                            Alegorias 3D · {heroArticle.alegoriaSnapshots.length}{' '}
+                            {heroArticle.alegoriaSnapshots.length === 1 ? 'registro' : 'registros'} da Sapucaí
+                          </span>
+                        </span>
+                        <span className="text-[11px] text-slate-200 font-semibold truncate hidden sm:inline">
+                          {heroArticle.alegoriaSnapshots[0].caption}
+                        </span>
+                      </div>
+                    </div>
+                  )}
 
-                  <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition leading-snug">
-                    {heroArticle.manchete}
-                  </h3>
-
-                  <p className="text-sm text-slate-300 leading-relaxed line-clamp-2">
-                    {heroArticle.subtitulo}
-                  </p>
-
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 border-t border-slate-800/80">
-                    <div className="flex items-center gap-3">
-                      <span className="flex items-center gap-1 text-slate-300">
-                        <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
-                        <span>{heroArticle.comentarios.length} reações no X</span>
+                  <div className="p-6 sm:p-8 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black uppercase text-[10px] tracking-wider">
+                        {heroArticle.portal}
                       </span>
-                      <span>·</span>
-                      <span className="text-amber-400 font-bold">
-                        Impacto Moral: {heroArticle.impactoMoral > 0 ? `+${heroArticle.impactoMoral}` : heroArticle.impactoMoral}
+                      <span className="text-slate-500">·</span>
+                      <span className="text-amber-400/90 font-mono font-bold text-xs">
+                        {heroArticle.dataTemporada}
+                      </span>
+                      <span className="text-slate-500">·</span>
+                      <span className="text-slate-300 font-bold">
+                        {heroArticle.escolaEnvolvida}
                       </span>
                     </div>
 
-                    <span className="text-amber-400 group-hover:translate-x-1 transition font-bold flex items-center gap-1">
-                      <span>Ler Matéria Completa</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </span>
+                    <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition leading-snug">
+                      {heroArticle.manchete}
+                    </h3>
+
+                    <p className="text-sm text-slate-300 leading-relaxed line-clamp-2">
+                      {heroArticle.subtitulo}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 border-t border-slate-800/80">
+                      <div className="flex items-center gap-3">
+                        <span className="flex items-center gap-1 text-slate-300">
+                          <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
+                          <span>{heroArticle.comentarios.length} reações no X</span>
+                        </span>
+                        <span>·</span>
+                        <span className="text-amber-400 font-bold tabular-nums">
+                          Impacto Moral: {heroArticle.impactoMoral > 0 ? `+${heroArticle.impactoMoral}` : heroArticle.impactoMoral}
+                        </span>
+                      </div>
+
+                      <span className="text-amber-400 group-hover:translate-x-1 transition font-bold flex items-center gap-1">
+                        <span>
+                          {heroArticle.editorialReport ? 'Abrir Caderno Pós-Desfile 3D' : 'Ler Matéria Completa'}
+                        </span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               )}
@@ -265,44 +295,63 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
                   </h4>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {feedArticles.map((art, artIdx) => (
-                      <div
-                        key={`${art.id || 'article'}-${artIdx}`}
-                        onClick={() => setReadingArticle(art)}
-                        className="p-5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-950 transition cursor-pointer flex flex-col justify-between space-y-3 group"
-                      >
-                        <div className="space-y-2">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                            <span className="font-bold text-amber-400">{art.portal}</span>
-                            <span className="text-slate-600">·</span>
-                            <span className="text-slate-400 font-mono">{art.dataTemporada}</span>
-                            <span className="text-slate-600">·</span>
-                            <span className="text-slate-300 font-semibold truncate">
-                              {art.escolaEnvolvida}
-                            </span>
+                    {feedArticles.map((art, artIdx) => {
+                      const leadImg = art.alegoriaSnapshots?.[0]?.imageDataUrl;
+                      return (
+                        <div
+                          key={`${art.id || 'article'}-${artIdx}`}
+                          onClick={() => setReadingArticle(art)}
+                          className="p-5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-950 transition cursor-pointer flex flex-col justify-between space-y-3 group"
+                        >
+                          <div className="space-y-2.5">
+                            {leadImg && (
+                              <div className="relative aspect-[16/9] rounded-lg overflow-hidden border border-slate-800 bg-slate-950">
+                                <img
+                                  src={leadImg}
+                                  alt={art.alegoriaSnapshots?.[0]?.caption || art.manchete}
+                                  className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                                />
+                                <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/90 border border-amber-500/40 text-[10px] font-bold text-amber-300 flex items-center gap-1">
+                                  <Box className="w-3 h-3" />
+                                  <span>
+                                    3D · {art.alegoriaSnapshots?.length || 1} carros
+                                  </span>
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                              <span className="font-bold text-amber-400">{art.portal}</span>
+                              <span className="text-slate-600">·</span>
+                              <span className="text-slate-400 font-mono">{art.dataTemporada}</span>
+                              <span className="text-slate-600">·</span>
+                              <span className="text-slate-300 font-semibold truncate">
+                                {art.escolaEnvolvida}
+                              </span>
+                            </div>
+
+                            <h4 className="text-base font-bold text-white group-hover:text-amber-300 transition leading-snug line-clamp-2">
+                              {art.manchete}
+                            </h4>
+
+                            <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                              {art.subtitulo}
+                            </p>
                           </div>
 
-                          <h4 className="text-base font-bold text-white group-hover:text-amber-300 transition leading-snug line-clamp-2">
-                            {art.manchete}
-                          </h4>
-
-                          <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                            {art.subtitulo}
-                          </p>
+                          <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+                            <span className="flex items-center gap-1">
+                              <MessageSquare className="w-3 h-3 text-slate-400" />
+                              <span>{art.comentarios.length} comentários</span>
+                            </span>
+                            <span className="text-amber-400 font-bold group-hover:underline flex items-center gap-1 text-[11px]">
+                              <span>{art.editorialReport ? 'Ver Caderno 3D' : 'Ler'}</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </span>
+                          </div>
                         </div>
-
-                        <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
-                          <span className="flex items-center gap-1">
-                            <MessageSquare className="w-3 h-3 text-slate-400" />
-                            <span>{art.comentarios.length} comentários</span>
-                          </span>
-                          <span className="text-amber-400 font-bold group-hover:underline flex items-center gap-1 text-[11px]">
-                            <span>Ler</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </span>
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -331,7 +380,11 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
       {/* Article Detail Reader Modal (Full View with Comments, Reactions & JSON Export) */}
       {readingArticle && (
         <div className="fixed inset-0 z-60 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-fadeIn">
-          <div className="relative w-full max-w-3xl max-h-[90vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+          <div
+            className={`relative w-full ${
+              readingArticle.editorialReport ? 'max-w-4xl' : 'max-w-3xl'
+            } max-h-[90vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden`}
+          >
             {/* Header */}
             <div className="p-5 border-b border-slate-800 bg-slate-950 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs">
@@ -389,12 +442,16 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
                 </div>
               </div>
 
-              {/* Article Content */}
-              <div className="text-sm text-slate-200 leading-relaxed space-y-4">
-                <p className="first-letter:text-3xl first-letter:font-black first-letter:text-amber-400 first-letter:mr-1">
-                  {readingArticle.corpo}
-                </p>
-              </div>
+              {/* Article Content — Caderno de Carnaval 3D or Standard Editorial Body */}
+              {readingArticle.editorialReport ? (
+                <CadernoCarnavalReportView report={readingArticle.editorialReport} />
+              ) : (
+                <div className="text-sm text-slate-200 leading-relaxed space-y-4">
+                  <p className="first-letter:text-3xl first-letter:font-black first-letter:text-amber-400 first-letter:mr-1 whitespace-pre-line">
+                    {readingArticle.corpo}
+                  </p>
+                </div>
+              )}
 
               {/* Repercussão & Comentários (Twitter / X Style) */}
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">

@@ -76,6 +76,7 @@ import { getCanonical2026Enredo } from './data/canonicalEnredosRegistry';
 import { SaveGameModal } from './components/SaveGameModal';
 import { saveManager } from './services/saveManager';
 import { ParadeScriptService } from './services/paradeScriptService';
+import { AlegoriaVisualService } from './services/alegoriaVisualService';
 import { ThematicSponsorService } from './services/thematicSponsorService';
 import { DemonstrativoFinanceiroService } from './services/demonstrativoFinanceiroService';
 import { EscolasMirinsView, MirimSubTab } from './components/EscolasMirinsView';
@@ -1302,6 +1303,67 @@ export default function App() {
     [schools, sorteio]
   );
 
+  const publishPostParadeAlegoriaCoverage = useCallback(
+    (
+      targetSchools: School[],
+      timingMap?: Map<string, { duration: number; status: 'regular' | 'estouro' | 'abaixo' }>
+    ) => {
+      if (!targetSchools.length) return;
+
+      // Prioriza a escola do jogador e limita a até 3 relatórios 3D por ação em lote para manter a simulação instantânea
+      const sortedTargets = [...targetSchools].sort((a, b) => {
+        if (a.id === userSchoolId) return -1;
+        if (b.id === userSchoolId) return 1;
+        if (a.division === 'especial' && b.division !== 'especial') return -1;
+        if (b.division === 'especial' && a.division !== 'especial') return 1;
+        return 0;
+      });
+      const selected = sortedTargets.slice(0, 3);
+
+      const generatedArticles: NewsArticle[] = [];
+      const archiveBySchoolId = new Map<string, ReturnType<typeof AlegoriaVisualService.createHistoryArchiveFromReport>>();
+
+      selected.forEach((sch) => {
+        try {
+          const timing = timingMap?.get(sch.id);
+          const report = AlegoriaVisualService.generatePostParadeEditorialReport(sch, currentYear, {
+            paradeTimeMinutes: timing?.duration,
+            timeStatus: timing?.status,
+            maxSnapshots: 3
+          });
+          generatedArticles.push(NewsService.createPostParadeEditorialArticle(report));
+          archiveBySchoolId.set(sch.id, AlegoriaVisualService.createHistoryArchiveFromReport(report));
+        } catch (err) {
+          console.warn('Falha ao gerar relatório 3D pós-desfile:', err);
+        }
+      });
+
+      if (generatedArticles.length > 0) {
+        setNewsArticles((prev) => {
+          const merged = NewsService.mergeUniqueArticles(prev, generatedArticles);
+          NewsService.saveNews(currentYear, merged);
+          return merged;
+        });
+      }
+
+      if (archiveBySchoolId.size > 0) {
+        setSchools((prev) =>
+          prev.map((sch) => {
+            const archive = archiveBySchoolId.get(sch.id);
+            if (!archive) return sch;
+            const existing = (sch.paradeAlegoriaHistory || []).filter((item) => item.year !== currentYear);
+            const nextHistory = [archive, ...existing].slice(0, 8);
+            return {
+              ...sch,
+              paradeAlegoriaHistory: nextHistory
+            };
+          })
+        );
+      }
+    },
+    [currentYear, userSchoolId]
+  );
+
   const handleCompleteParade = useCallback(
     (
       schoolId: string,
@@ -1333,12 +1395,18 @@ export default function App() {
         );
       }
       const school = schools.find((s) => s.id === schoolId);
+      if (school) {
+        const timingMap = simulatedData
+          ? new Map([[school.id, { duration: simulatedData.duration, status: simulatedData.status }]])
+          : undefined;
+        publishPostParadeAlegoriaCoverage([school], timingMap);
+      }
       showToast(
-        `Desfile da ${school ? cleanSchoolName(school) : 'agremiação'} concluído na passarela! As notas dos 36 jurados foram lacradas.`,
+        `Desfile da ${school ? cleanSchoolName(school) : 'agremiação'} concluído na passarela! Caderno 3D publicado no Folia News e notas dos 36 jurados lacradas.`,
         'success'
       );
     },
-    [schools, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted]
+    [schools, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]
   );
 
   const handleCompleteParadesForDivision = useCallback(
@@ -1362,8 +1430,10 @@ export default function App() {
         .filter((s) => !completedParadeSchoolIds.includes(s.id))
         .sort((a, b) => (slotOrderMap.get(a.id) ?? 999) - (slotOrderMap.get(b.id) ?? 999));
 
+      const timingMap = new Map<string, { duration: number; status: 'regular' | 'estouro' | 'abaixo' }>();
       pendingSchools.forEach((sch) => {
         const timeResult = simulateParadeDuration(sch);
+        timingMap.set(sch.id, { duration: timeResult.duration, status: timeResult.timeStatus });
         handleRecordParadeTime(
           sch.id,
           timeResult.duration,
@@ -1377,6 +1447,9 @@ export default function App() {
         const set = new Set([...prev, ...divSchoolIds]);
         return Array.from(set);
       });
+      if (pendingSchools.length > 0) {
+        publishPostParadeAlegoriaCoverage(pendingSchools, timingMap);
+      }
       const divName =
         division === 'especial'
           ? 'Grupo Especial'
@@ -1387,9 +1460,9 @@ export default function App() {
           : division === 'bronze'
           ? 'Série Bronze'
           : 'Grupo de Avaliação';
-      showToast(`Todos os desfiles da ${divName} foram realizados na ordem oficial e avaliados pelos jurados!`, 'success');
+      showToast(`Todos os desfiles da ${divName} foram realizados na ordem oficial e cobertos em 3D no Folia News!`, 'success');
     },
-    [schools, completedParadeSchoolIds, showToast, isSchoolActive, handleRecordParadeTime, sorteio, currentSeasonMonth, isAllMirimParadesCompleted]
+    [schools, completedParadeSchoolIds, showToast, isSchoolActive, handleRecordParadeTime, sorteio, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]
   );
 
   const handleCompleteDayParades = useCallback(
@@ -1412,8 +1485,10 @@ export default function App() {
         .map((id) => schools.find((s) => s.id === id))
         .filter((s): s is School => !!s && !completedParadeSchoolIds.includes(s.id));
 
+      const timingMap = new Map<string, { duration: number; status: 'regular' | 'estouro' | 'abaixo' }>();
       daySchools.forEach((sch) => {
         const timeResult = simulateParadeDuration(sch);
+        timingMap.set(sch.id, { duration: timeResult.duration, status: timeResult.timeStatus });
         handleRecordParadeTime(
           sch.id,
           timeResult.duration,
@@ -1427,11 +1502,14 @@ export default function App() {
         const updated = new Set([...prev, ...daySchools.map((s) => s.id)]);
         return Array.from(updated);
       });
+      if (daySchools.length > 0) {
+        publishPostParadeAlegoriaCoverage(daySchools, timingMap);
+      }
 
       const dayInfo = PARADE_DAYS_ORDER.find((d) => d.id === day);
-      showToast(`Desfiles de ${dayInfo?.label || day} concluídos na ordem oficial!`, 'success');
+      showToast(`Desfiles de ${dayInfo?.label || day} concluídos na ordem oficial e registrados em 3D no Folia News!`, 'success');
     },
-    [sorteio, schools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted]
+    [sorteio, schools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]
   );
 
   const activeSchools = useMemo(() => sortSchools(schools.filter(isSchoolActive), history), [schools, isSchoolActive, history]);
@@ -1590,9 +1668,11 @@ export default function App() {
       : [];
     const pendingItems = chronologicalList.filter((item) => !completedParadeSchoolIds.includes(item.school.id));
 
+    const timingMap = new Map<string, { duration: number; status: 'regular' | 'estouro' | 'abaixo' }>();
     pendingItems.forEach((item) => {
       const sch = item.school;
       const timeResult = simulateParadeDuration(sch);
+      timingMap.set(sch.id, { duration: timeResult.duration, status: timeResult.timeStatus });
       handleRecordParadeTime(
         sch.id,
         timeResult.duration,
@@ -1604,8 +1684,14 @@ export default function App() {
 
     const allIds = activeSchools.map((s: School) => s.id);
     setCompletedParadeSchoolIds(allIds);
-    showToast('Todos os desfiles do Carnaval foram realizados na ordem cronológica oficial! A apuração oficial das notas está liberada!', 'success');
-  }, [sorteio, schools, activeSchools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted]);
+    if (pendingItems.length > 0) {
+      publishPostParadeAlegoriaCoverage(
+        pendingItems.map((i) => i.school),
+        timingMap
+      );
+    }
+    showToast('Todos os desfiles do Carnaval foram realizados na ordem cronológica oficial! Caderno 3D publicado no Folia News e apuração liberada!', 'success');
+  }, [sorteio, schools, activeSchools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]);
 
   // Find user school & division lists
   const userSchool = schools.find((s) => s.id === userSchoolId) || null;

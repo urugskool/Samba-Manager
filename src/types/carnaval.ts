@@ -470,6 +470,7 @@ export interface School {
   currentAlusivo?: SchoolAlusivoRecord;
   alusivoHistory?: SchoolAlusivoRecord[];
   sambaEnredoHistory?: SchoolSambaEnredoHistoryRecord[];
+  paradeAlegoriaHistory?: import('./alegoria3d').SchoolParadeAlegoriaArchive[];
 }
 
 export type AlusivoStanceId = 'esquenta_classico' | 'paradinha_concentracao' | 'saudacao_arquibancada';
