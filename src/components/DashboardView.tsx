@@ -46,6 +46,7 @@ import {
   getSchoolEnredoStage,
   isEnredoAnnounced
 } from '../services/enredoLifecycleService';
+import { VenueEconomyService } from '../services/venueEconomyService';
 
 interface DashboardViewProps {
   school: School;
@@ -89,6 +90,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onAnnouncePlayerEnredo
 }) => {
   const stats = getSchoolConsolidatedStats(school);
+  const venueProfile = VenueEconomyService.getVenueProfile(school.division);
   const currentPeriod = SeasonCycleService.getPeriod(currentMonth);
   const currentMonthIdx = SEASON_PERIODS.findIndex((p) => p.id === currentMonth);
   const nextMonthId = SeasonCycleService.getNextMonth(currentMonth);
@@ -120,6 +122,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   : school.division === 'bronze'
                   ? 'Série Bronze'
                   : 'Grupo de Avaliação'}
+              </span>
+              <span className="text-white/35">·</span>
+              <span className="font-semibold text-amber-200">
+                {venueProfile.shortName} ({venueProfile.governingLeague})
               </span>
               <span className="text-white/35">·</span>
               <span className="tabular-nums">
@@ -380,6 +386,42 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 )}
               </>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* Sambódromo Oficial da Divisão & Impacto em Finanças / Quadra */}
+      <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+            Sambódromo Oficial · {venueProfile.governingLeague} · {venueProfile.divisionsSummary}
+          </div>
+          <h3 className="text-base sm:text-lg font-bold text-white">
+            {venueProfile.fullName}
+          </h3>
+          <p className="text-xs text-slate-300 leading-relaxed max-w-3xl">
+            {venueProfile.atmosphereSummary} <span className="text-slate-400">{venueProfile.promotionMilestoneNote}</span>
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3 shrink-0 text-xs">
+          <div className="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div className="text-[10px] uppercase tracking-wider text-slate-400">Patrocínio</div>
+            <div className="font-mono font-bold text-emerald-400 tabular-nums mt-0.5">
+              {venueProfile.sponsorshipMultiplier.toFixed(2)}x
+            </div>
+          </div>
+          <div className="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div className="text-[10px] uppercase tracking-wider text-slate-400">Retorno Base</div>
+            <div className="font-mono font-bold text-white tabular-nums mt-0.5">
+              R$ {(venueProfile.baseParadeVisibilityPayout / 1000).toFixed(0)}k
+            </div>
+          </div>
+          <div className="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div className="text-[10px] uppercase tracking-wider text-slate-400">Moral Quadra</div>
+            <div className="font-mono font-bold text-amber-300 tabular-nums mt-0.5">
+              +{venueProfile.baseMoraleGainOnGoodParade}%
+            </div>
           </div>
         </div>
       </div>

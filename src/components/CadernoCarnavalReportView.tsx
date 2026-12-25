@@ -29,7 +29,7 @@ export const CadernoCarnavalReportView: React.FC<CadernoCarnavalReportViewProps>
           <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums text-slate-400">
             <span>{report.divisionLabel}</span>
             <span>·</span>
-            <span>Sapucaí {report.year}</span>
+            <span>{report.venueName || 'Marquês de Sapucaí'} {report.year}</span>
             <span>·</span>
             <span className="text-slate-200 font-bold">{report.atmosphereLabel}</span>
           </div>

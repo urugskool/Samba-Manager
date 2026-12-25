@@ -913,8 +913,14 @@ export class NewsService {
    * Cria matéria ilustrada de pós-desfile em estilo Caderno de Carnaval com registros 3D das alegorias.
    */
   public static createPostParadeEditorialArticle(report: ParadeEditorialReport): NewsArticle {
-    const isEspecial = report.divisionLabel === 'Grupo Especial';
-    const portal: NewsPortal = isEspecial ? 'G1 Carnaval' : 'Portal SRzd / Carnavalesco';
+    const isSapucai = report.venueId !== 'intendente';
+    const venueShort = report.venueName || (isSapucai ? 'Marquês de Sapucaí' : 'Intendente Magalhães');
+    const portal: NewsPortal =
+      report.divisionLabel === 'Grupo Especial'
+        ? 'G1 Carnaval'
+        : isSapucai
+        ? 'Portal SRzd / Carnavalesco'
+        : 'Voz do Terreiro';
 
     const moraleImpact = Math.max(
       -5,
@@ -924,44 +930,48 @@ export class NewsService {
     const leadFloat = report.snapshots[0];
     const headline =
       report.overallAtmosphere === 'apoteotico'
-        ? `Plástica de campeã! ${report.schoolName} arrebata a Sapucaí com alegorias monumentais em "${report.enredoTitle}"`
+        ? isSapucai
+          ? `Plástica de campeã! ${report.schoolName} arrebata a Sapucaí com alegorias monumentais em "${report.enredoTitle}"`
+          : `Festa na Zona Norte! ${report.schoolName} incendeia a Intendente Magalhães com "${report.enredoTitle}"`
         : report.overallAtmosphere === 'empolgante'
-        ? `${report.schoolName} levanta as arquibancadas com leitura visual vibrante de "${report.enredoTitle}"`
+        ? `${report.schoolName} levanta o público na ${venueShort} com leitura visual vibrante de "${report.enredoTitle}"`
         : report.overallAtmosphere === 'tenso'
-        ? `Emoção e tensão no cronômetro: ${report.schoolName} fecha desfile de "${report.enredoTitle}" em ${report.paradeTimeMinutes} min`
-        : `Caderno de Carnaval: ${report.schoolName} cumpre roteiro de "${report.enredoTitle}" em apresentação técnica`;
+        ? `Emoção e tensão no cronômetro na ${venueShort}: ${report.schoolName} fecha "${report.enredoTitle}" em ${report.paradeTimeMinutes} min`
+        : `Caderno de Carnaval (${venueShort}): ${report.schoolName} cumpre roteiro de "${report.enredoTitle}" em apresentação técnica`;
 
-    const subheadline = `${report.divisionLabel} · ${report.atmosphereLabel} · ${report.totalFloatsCount} alegorias assinadas por ${report.carnavalesco} (${report.paradeTimeMinutes} min)`;
+    const subheadline = `${report.divisionLabel} · ${venueShort} · ${report.atmosphereLabel} · ${report.totalFloatsCount} alegorias de ${report.carnavalesco} (${report.paradeTimeMinutes} min)`;
 
     const comentarios: NewsComment[] = [
       {
         autor: `Diretoria da ${report.schoolName}`,
         tipo: 'DIRETORIA',
-        texto: `Nosso barracão e a equipe de ${report.carnavalesco} entregaram na pista cada detalhe previsto no roteiro de "${report.enredoTitle}". A comunidade fez história!`
+        texto: `Nosso barracão e a equipe de ${report.carnavalesco} entregaram na ${venueShort} cada detalhe previsto no roteiro de "${report.enredoTitle}". A comunidade fez história!`
       },
       {
-        autor: '@ArquibancadaSetor1',
+        autor: isSapucai ? '@ArquibancadaSetor1' : '@GaleraDaIntendente',
         tipo: 'TORCEDOR',
         texto: leadFloat
-          ? `Quando "${leadFloat.name}" apontou na curva da concentração o Sambódromo veio abaixo! Que impacto visual na avenida!`
-          : `Desfile marcante da ${report.schoolName}! A escola passou grande e emocionou o público inteiro!`
+          ? isSapucai
+            ? `Quando "${leadFloat.name}" apontou na curva do Setor 1 a Sapucaí veio abaixo! Que impacto visual na avenida!`
+            : `Quando "${leadFloat.name}" atravessou o Pórtico da Intendente Magalhães a grade inteira explodiu de emoção!`
+          : `Desfile marcante da ${report.schoolName} na ${venueShort}! A escola passou grande e emocionou o público inteiro!`
       },
       {
         autor: 'Milton Cunha',
         tipo: 'ESPECIALISTA',
         texto:
           report.alegoriaBonusApplied >= 1.0
-            ? `Plástica luxuosa e leitura cristalina de enredo! A ${report.schoolName} entregou acabamento de gala (projeção ${report.alegoriasScoreEstimate.toFixed(1)} em Alegorias) e entra fortíssima na apuração.`
+            ? `Plástica luxuosa e leitura cristalina de enredo na ${venueShort}! A ${report.schoolName} entregou acabamento de gala (projeção ${report.alegoriasScoreEstimate.toFixed(1)} em Alegorias) e entra fortíssima na apuração.`
             : report.alegoriaBonusApplied >= 0
-            ? `Conjunto alegórico coerente com o roteiro do enredo, com bons volumes e leitura clara para as cabines de jurados.`
-            : `Faltou acabamento mais rigoroso no barracão para sustentar o porte do enredo. Os jurados de Alegorias podem cobrar décimos preciosos na Quarta de Cinzas.`
+            ? `Conjunto alegórico coerente com o roteiro do enredo na ${venueShort}, com bons volumes e leitura clara para as cabines de jurados.`
+            : `Faltou acabamento mais rigoroso no barracão para sustentar o porte do enredo na ${venueShort}. Os jurados de Alegorias podem cobrar décimos preciosos na Quarta de Cinzas.`
       }
     ];
 
     return {
       id: `news_pos_desfile_${report.year}_${report.schoolId}`,
       portal,
-      dataTemporada: `Fevereiro ${report.year} · Caderno Pós-Desfile (3D)`,
+      dataTemporada: `Fevereiro ${report.year} · Caderno Pós-Desfile (${venueShort})`,
       manchete: headline,
       subtitulo: subheadline,
       corpo: `${report.leadChronicle}\n\n${report.standoutMoment}`,

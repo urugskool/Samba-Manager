@@ -148,6 +148,80 @@ function createSapucaiRunwayTexture(maxAnisotropy: number): THREE.CanvasTexture 
   return texture;
 }
 
+function createIntendenteRunwayTexture(maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+
+  // Urban Zona Norte street asphalt (slightly warmer charcoal)
+  ctx.fillStyle = '#171922';
+  ctx.fillRect(0, 0, 512, 512);
+
+  for (let i = 0; i < 2400; i++) {
+    const x = (i * 113) % 512;
+    const y = (i * 179) % 512;
+    const shade = 22 + (i % 26);
+    ctx.fillStyle = `rgba(${shade + 4}, ${shade + 2}, ${shade}, 0.35)`;
+    ctx.fillRect(x, y, 2, 2);
+  }
+
+  // Painted white-and-amber street curbs / railings strip along Estrada Intendente Magalhães
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.8)';
+  ctx.fillRect(14, 0, 12, 512);
+  ctx.fillRect(486, 0, 12, 512);
+
+  // Authentic urban street dashed double-yellow center stripe
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.58)';
+  for (let y = 10; y < 512; y += 56) {
+    ctx.fillRect(247, y, 5, 32);
+    ctx.fillRect(260, y, 5, 32);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(2, 4);
+  texture.anisotropy = Math.min(8, maxAnisotropy || 1);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function createIntendentePortalTexture(maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 192;
+  const ctx = canvas.getContext('2d')!;
+
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+  grad.addColorStop(0, '#3b0764');
+  grad.addColorStop(0.5, '#581c87');
+  grad.addColorStop(1, '#3b0764');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 44px system-ui, sans-serif';
+  ctx.fillText('PASSARELA INTENDENTE MAGALHÃES', canvas.width / 2, 76);
+
+  ctx.fillStyle = '#fcd34d';
+  ctx.font = '700 24px system-ui, sans-serif';
+  ctx.fillText('SUPERLIGA CARNAVALESCA · CAMPINHO / MADUREIRA', canvas.width / 2, 134);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = Math.min(8, maxAnisotropy || 1);
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function createContactShadowTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
@@ -260,12 +334,17 @@ export function buildAlegoria3DScene(
     clearcoat: 1.0
   });
 
-  // Ground: Marquês de Sapucaí runway segment
-  const runwayTexture = createSapucaiRunwayTexture(maxAnisotropy);
+  const venueId = blueprint.venueId || 'sapucai';
+
+  // Ground: Marquês de Sapucaí (Especial/Ouro) OR Estrada Intendente Magalhães (Prata/Bronze/Avaliação)
+  const runwayTexture =
+    venueId === 'intendente'
+      ? createIntendenteRunwayTexture(maxAnisotropy)
+      : createSapucaiRunwayTexture(maxAnisotropy);
   const runwayMat = new THREE.MeshStandardMaterial({
     map: runwayTexture,
-    roughness: 0.48,
-    metalness: 0.15
+    roughness: venueId === 'intendente' ? 0.58 : 0.46,
+    metalness: venueId === 'intendente' ? 0.1 : 0.16
   });
   const runway = new THREE.Mesh(new THREE.PlaneGeometry(42, 68), runwayMat);
   runway.rotation.x = -Math.PI / 2;
@@ -273,27 +352,153 @@ export function buildAlegoria3DScene(
   runway.receiveShadow = true;
   scene.add(runway);
 
-  // Subtle background Sambódromo grandstands (arquibancadas) silhouettes on far flanks
-  const standMat = new THREE.MeshStandardMaterial({
-    color: 0x111827,
-    roughness: 0.9,
-    metalness: 0.05
-  });
-  for (const side of [-1, 1]) {
-    for (let tier = 0; tier < 3; tier++) {
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.35, 44), standMat);
-      stand.position.set(side * (13.5 + tier * 2.5), 0.7 + tier * 1.3, 0);
-      scene.add(stand);
-    }
-    // Overhead Sapucaí light tower beams along avenue
-    for (let z = -12; z <= 12; z += 12) {
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 12.5, 10), darkChassisMat);
-      pole.position.set(side * 12.2, 6.25, z);
-      scene.add(pole);
+  if (venueId === 'sapucai') {
+    // SAMBÓDROMO DA MARQUÊS DE SAPUCAÍ: Arquibancadas de concreto (Niemeyer), camarotes e Arco da Apoteose
+    const concreteStandMat = new THREE.MeshStandardMaterial({
+      color: 0x1e2536,
+      roughness: 0.85,
+      metalness: 0.08
+    });
+    const whiteNiemeyerMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.45,
+      metalness: 0.12
+    });
+    const camaroteGlowMat = new THREE.MeshStandardMaterial({
+      color: 0xfef3c7,
+      emissive: 0xf59e0b,
+      emissiveIntensity: 0.85,
+      roughness: 0.3
+    });
 
-      const lampHead = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.32, 0.55), emissiveMat);
-      lampHead.position.set(side * 11.4, 12.3, z);
-      scene.add(lampHead);
+    for (const side of [-1, 1]) {
+      // Multi-tier monumental Sapucaí concrete grandstands
+      for (let tier = 0; tier < 4; tier++) {
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.45, 50), concreteStandMat);
+        stand.position.set(side * (13.4 + tier * 2.35), 0.72 + tier * 1.4, -2);
+        scene.add(stand);
+      }
+      // Illuminated frisas / camarotes strip along lower concrete wall
+      const camaroteStrip = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.55, 46), camaroteGlowMat);
+      camaroteStrip.position.set(side * 11.75, 1.2, -2);
+      scene.add(camaroteStrip);
+
+      // Tall Sapucaí broadcast light towers along avenue
+      for (let z = -16; z <= 12; z += 14) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 13.5, 10), darkChassisMat);
+        pole.position.set(side * 12.1, 6.75, z);
+        scene.add(pole);
+
+        const lampHead = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.35, 0.6), emissiveMat);
+        lampHead.position.set(side * 11.2, 13.2, z);
+        scene.add(lampHead);
+      }
+    }
+
+    // Iconic Oscar Niemeyer Praça da Apoteose Monumental Arch in the background
+    const apoteoseGroup = new THREE.Group();
+    apoteoseGroup.position.set(0, 0, -25.5);
+    const apoteoseArch = new THREE.Mesh(
+      new THREE.TorusGeometry(11.5, 0.72, 14, 48, Math.PI),
+      whiteNiemeyerMat
+    );
+    apoteoseArch.position.y = 2.0;
+    apoteoseGroup.add(apoteoseArch);
+
+    for (const side of [-1, 1]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(1.5, 5.2, 1.6), whiteNiemeyerMat);
+      leg.position.set(side * 11.5, 2.6, 0);
+      apoteoseGroup.add(leg);
+    }
+    const apoteoseBar = new THREE.Mesh(new THREE.BoxGeometry(21.5, 0.65, 1.1), whiteNiemeyerMat);
+    apoteoseBar.position.y = 7.4;
+    apoteoseGroup.add(apoteoseBar);
+    scene.add(apoteoseGroup);
+  } else {
+    // ESTRADA INTENDENTE MAGALHÃES: Passarela popular de rua, arquibancadas tubulares, pórtico Superliga e cordões de luzes
+    const tubularStandMat = new THREE.MeshStandardMaterial({
+      color: 0x1e1b2e,
+      roughness: 0.75,
+      metalness: 0.35
+    });
+    const railingMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      roughness: 0.35,
+      metalness: 0.75
+    });
+    const warmSodiumMat = new THREE.MeshStandardMaterial({
+      color: 0xfef08a,
+      emissive: 0xf59e0b,
+      emissiveIntensity: 1.5,
+      roughness: 0.2
+    });
+    const purpleTrussMat = new THREE.MeshStandardMaterial({
+      color: 0x4c1d95,
+      roughness: 0.5,
+      metalness: 0.45
+    });
+
+    for (const side of [-1, 1]) {
+      // Closer popular tubular grandstands (2 compact tiers)
+      for (let tier = 0; tier < 2; tier++) {
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.05, 42), tubularStandMat);
+        stand.position.set(side * (10.8 + tier * 2.1), 0.55 + tier * 1.05, -2);
+        scene.add(stand);
+      }
+      // Street-level safety railing right where community watches closely
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.95, 44), railingMat);
+      rail.position.set(side * 9.3, 0.5, -2);
+      scene.add(rail);
+
+      // Urban Rio Zona Norte streetlamps (curved warm sodium lamps)
+      for (let z = -12; z <= 12; z += 12) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 9.2, 10), railingMat);
+        pole.position.set(side * 9.6, 4.6, z);
+        scene.add(pole);
+
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.14, 0.14), railingMat);
+        arm.position.set(side * 8.8, 9.1, z);
+        scene.add(arm);
+
+        const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.2, 0.36), warmSodiumMat);
+        lamp.position.set(side * 8.1, 8.98, z);
+        scene.add(lamp);
+      }
+    }
+
+    // Iconic Overhead Portal / Pórtico da Intendente Magalhães (Superliga)
+    const portalGroup = new THREE.Group();
+    portalGroup.position.set(0, 0, -18.5);
+    for (const side of [-1, 1]) {
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(0.95, 10.6, 0.95), purpleTrussMat);
+      tower.position.set(side * 9.2, 5.3, 0);
+      portalGroup.add(tower);
+    }
+    const portalTex = createIntendentePortalTexture(maxAnisotropy);
+    const portalSignMat = new THREE.MeshStandardMaterial({
+      map: portalTex,
+      roughness: 0.35,
+      metalness: 0.15,
+      emissive: 0x3b0764,
+      emissiveIntensity: 0.45
+    });
+    const portalBeam = new THREE.Mesh(new THREE.BoxGeometry(19.4, 2.3, 0.65), portalSignMat);
+    portalBeam.position.set(0, 9.6, 0);
+    portalGroup.add(portalBeam);
+    scene.add(portalGroup);
+
+    // Overhead festive street-carnival light cables spanning the avenue
+    for (const zLine of [-10, 2]) {
+      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 18.6, 6), railingMat);
+      cable.rotation.z = Math.PI / 2;
+      cable.position.set(0, 8.85, zLine);
+      scene.add(cable);
+
+      for (let bx = -7.5; bx <= 7.5; bx += 2.5) {
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), warmSodiumMat);
+        bulb.position.set(bx, 8.65, zLine);
+        scene.add(bulb);
+      }
     }
   }
 

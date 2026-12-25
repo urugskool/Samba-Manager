@@ -9,6 +9,7 @@ import {
 import { ParadeScript, ParadeScriptElement, ParadeScriptService } from './paradeScriptService';
 import { renderAlegoriaSnapshotDataUrl } from './alegoria3DBuilder';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
+import { VenueEconomyService } from './venueEconomyService';
 
 export interface AlegoriaVisualScoreImpact {
   alegoriasBonus: number; // effective modifier points in SimulationEngine (-2.0 to +2.8)
@@ -305,6 +306,8 @@ export class AlegoriaVisualService {
             }
           ];
 
+    const venueProfile = VenueEconomyService.getVenueProfile(school.division);
+
     return usedFloats.map((el, idx) => {
       const floatOrder = idx + 1;
       const archetype = classifyFloatArchetype(el, enredoTitle, enredoTheme, floatOrder);
@@ -324,9 +327,13 @@ export class AlegoriaVisualService {
 
       const lightingNote =
         el.detalhesPlasticos?.iluminacaoEEfeitos ||
-        (impact.finishQuality >= 85
-          ? 'Iluminação cênica em LED quente e refletores cruzados destacando o dourado na Sapucaí.'
-          : 'Iluminação tradicional de contorno e refletores frontais de avenida.');
+        (venueProfile.venueId === 'sapucai'
+          ? impact.finishQuality >= 85
+            ? 'Iluminação cênica em LED quente e refletores cruzados destacando o dourado na Marquês de Sapucaí.'
+            : 'Iluminação tradicional de contorno sob os holofotes da Marquês de Sapucaí.'
+          : impact.finishQuality >= 85
+          ? 'Iluminação cênica vibrante e contornos luminosos brilhando sob o Pórtico da Intendente Magalhães.'
+          : 'Iluminação de pista valorizando as cores da escola na passarela popular da Intendente Magalhães.');
 
       return {
         id: `${school.id}-${year}-float-${floatOrder}`,
@@ -347,7 +354,9 @@ export class AlegoriaVisualService {
         enredoTitle,
         year,
         finishQuality: impact.finishQuality,
-        seed
+        seed,
+        venueId: venueProfile.venueId,
+        venueName: venueProfile.shortName
       };
     });
   }
@@ -384,6 +393,9 @@ export class AlegoriaVisualService {
       }
     }
 
+    const venueProfile = VenueEconomyService.getVenueProfile(school.division);
+    const isSapucai = venueProfile.venueId === 'sapucai';
+
     const snapshots: ParadeAlegoriaSnapshot[] = selectedBlueprints.map((bp, idx) => {
       const imageDataUrl = renderAlegoriaSnapshotDataUrl(bp, {
         width: 640,
@@ -396,10 +408,12 @@ export class AlegoriaVisualService {
 
       const caption =
         bp.elementType === 'abre_alas'
-          ? `Abre-Alas "${bp.name}" na entrada do Setor 1 da Marquês de Sapucaí.`
+          ? isSapucai
+            ? `Abre-Alas "${bp.name}" na entrada do Setor 1 da Marquês de Sapucaí.`
+            : `Abre-Alas "${bp.name}" cruzando o Pórtico da Estrada Intendente Magalhães.`
           : bp.elementType === 'tripe'
-          ? `Tripé cênico "${bp.name}" reforçando a narrativa do ${bp.sectorTitle}.`
-          : `${bp.floatOrder}ª Alegoria "${bp.name}" sob os refletores da passarela (${bp.sectorTitle}).`;
+          ? `Tripé cênico "${bp.name}" reforçando a narrativa do ${bp.sectorTitle} (${venueProfile.shortName}).`
+          : `${bp.floatOrder}ª Alegoria "${bp.name}" sob os refletores da ${venueProfile.shortName} (${bp.sectorTitle}).`;
 
       const criticVerdict =
         plasticRating >= 9.9
@@ -417,7 +431,7 @@ export class AlegoriaVisualService {
       };
     });
 
-    const paradeTimeMinutes = options?.paradeTimeMinutes ?? 74;
+    const paradeTimeMinutes = options?.paradeTimeMinutes ?? (isSapucai ? 74 : 36);
     const timeStatus = options?.timeStatus ?? 'regular';
     const alegoriasScoreEstimate =
       Math.round(Math.min(10.0, Math.max(9.2, 9.15 + (impact.finishQuality / 100) * 0.85)) * 10) / 10;
@@ -431,10 +445,14 @@ export class AlegoriaVisualService {
       atmosphereLabel = 'Tensão no Cronômetro';
     } else if (impact.finishQuality >= 90) {
       overallAtmosphere = 'apoteotico';
-      atmosphereLabel = 'Noite Apoteótica na Sapucaí';
+      atmosphereLabel = isSapucai
+        ? 'Noite Apoteótica na Sapucaí'
+        : 'Explosão Popular na Intendente Magalhães';
     } else if (impact.finishQuality >= 80) {
       overallAtmosphere = 'empolgante';
-      atmosphereLabel = 'Arquibancada Empolgada';
+      atmosphereLabel = isSapucai
+        ? 'Arquibancada Empolgada na Sapucaí'
+        : 'Grade em Festa na Intendente';
     }
 
     const schoolName = cleanSchoolName(school);
@@ -444,17 +462,19 @@ export class AlegoriaVisualService {
 
     const leadChronicle =
       overallAtmosphere === 'apoteotico'
-        ? `Sob chuva de aplausos e luzes estourando na Marquês de Sapucaí, a ${schoolName} transformou "${enredoTitle}" em um espetáculo plástico memorável. Assinadas por ${carnavalesco}, as ${allBlueprints.length} alegorias desfilaram com acabamento primoroso e fidelidade cirúrgica ao roteiro, empurradas pela voz de ${interprete} em ${paradeTimeMinutes} minutos de apresentação.`
+        ? `Sob chuva de aplausos e luzes estourando na ${venueProfile.fullName}, a ${schoolName} transformou "${enredoTitle}" em um espetáculo plástico memorável. Assinadas por ${carnavalesco}, as ${allBlueprints.length} alegorias desfilaram com acabamento primoroso e fidelidade cirúrgica ao roteiro, empurradas pela voz de ${interprete} em ${paradeTimeMinutes} minutos de apresentação.`
         : overallAtmosphere === 'empolgante'
-        ? `A ${schoolName} cruzou a passarela em ${paradeTimeMinutes} minutos com um conjunto alegórico vibrante para defender "${enredoTitle}". O trabalho de ${carnavalesco} entregou boa leitura de enredo nas ${allBlueprints.length} alegorias e garantiu forte resposta das arquibancadas ao canto comandado por ${interprete}.`
+        ? `A ${schoolName} cruzou a ${venueProfile.shortName} em ${paradeTimeMinutes} minutos com um conjunto alegórico vibrante para defender "${enredoTitle}". O trabalho de ${carnavalesco} entregou boa leitura de enredo nas ${allBlueprints.length} alegorias e garantiu forte resposta do público ao canto comandado por ${interprete}.`
         : overallAtmosphere === 'tenso'
-        ? `Apesar da beleza plástica apresentada nas alegorias de "${enredoTitle}", a ${schoolName} viveu minutos de apreensão no encerramento do desfile (${paradeTimeMinutes} min). O conjunto concebido por ${carnavalesco} exibiu momentos de brilho, mas a correria no cronômetro pode pesar no fechamento das notas.`
-        : `Em apresentação correta de ${paradeTimeMinutes} minutos, a ${schoolName} levou para a avenida o projeto plástico de "${enredoTitle}" assinado por ${carnavalesco}. As ${allBlueprints.length} alegorias cumpriram a linha narrativa proposta, com destaque para a abertura e a regularidade visual dos setores.`;
+        ? `Apesar da beleza plástica apresentada nas alegorias de "${enredoTitle}", a ${schoolName} viveu minutos de apreensão no fechamento do desfile na ${venueProfile.shortName} (${paradeTimeMinutes} min). O conjunto concebido por ${carnavalesco} exibiu momentos de brilho, mas a correria no cronômetro pode pesar no fechamento das notas.`
+        : `Em apresentação correta de ${paradeTimeMinutes} minutos na ${venueProfile.shortName}, a ${schoolName} levou para a pista o projeto plástico de "${enredoTitle}" assinado por ${carnavalesco}. As ${allBlueprints.length} alegorias cumpriram a linha narrativa proposta, com destaque para a abertura e a regularidade visual dos setores.`;
 
     const standoutFloat = snapshots[0];
     const standoutMoment = standoutFloat
-      ? `A passagem do ${standoutFloat.elementType === 'abre_alas' ? 'Abre-Alas' : `carro "${standoutFloat.name}"`} (${standoutFloat.archetypeLabel}) arrancou gritos de "é campeã!" ao acender os refletores em frente ao primeiro módulo de jurados.`
-      : `A comissão e o carro abre-alas marcaram o ponto alto visual da apresentação na avenida.`;
+      ? isSapucai
+        ? `A passagem do ${standoutFloat.elementType === 'abre_alas' ? 'Abre-Alas' : `carro "${standoutFloat.name}"`} (${standoutFloat.archetypeLabel}) arrancou gritos de "é campeã!" ao acender os refletores em frente ao primeiro módulo de jurados da Sapucaí.`
+        : `A passagem do ${standoutFloat.elementType === 'abre_alas' ? 'Abre-Alas' : `carro "${standoutFloat.name}"`} (${standoutFloat.archetypeLabel}) incendiou o público colado na grade ao atravessar o Pórtico da Intendente Magalhães.`
+      : `A comissão e o carro abre-alas marcaram o ponto alto visual da apresentação na ${venueProfile.shortName}.`;
 
     const divisionLabel =
       school.division === 'especial'
@@ -471,6 +491,8 @@ export class AlegoriaVisualService {
       schoolId: school.id,
       schoolName,
       divisionLabel,
+      venueId: venueProfile.venueId,
+      venueName: venueProfile.shortName,
       year,
       enredoTitle,
       carnavalesco,
@@ -501,6 +523,8 @@ export class AlegoriaVisualService {
       id: `aleg-archive-${report.schoolId}-${report.year}`,
       year: report.year,
       divisionLabel: report.divisionLabel,
+      venueId: report.venueId,
+      venueName: report.venueName,
       enredoTitle: report.enredoTitle,
       carnavalesco: report.carnavalesco,
       atmosphereLabel: report.atmosphereLabel,

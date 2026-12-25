@@ -26,6 +26,8 @@ export interface Alegoria3DBlueprint {
   year: number;
   finishQuality: number; // 0-100 derived from barracao + carnavalesco + script detail
   seed: number;
+  venueId?: 'sapucai' | 'intendente';
+  venueName?: string;
 }
 
 export interface ParadeAlegoriaSnapshot extends Alegoria3DBlueprint {
@@ -39,6 +41,8 @@ export interface ParadeEditorialReport {
   schoolId: string;
   schoolName: string;
   divisionLabel: string;
+  venueId?: 'sapucai' | 'intendente';
+  venueName?: string;
   year: number;
   enredoTitle: string;
   carnavalesco: string;
@@ -62,6 +66,8 @@ export interface SchoolParadeAlegoriaArchive {
   id: string;
   year: number;
   divisionLabel: string;
+  venueId?: 'sapucai' | 'intendente';
+  venueName?: string;
   enredoTitle: string;
   carnavalesco: string;
   atmosphereLabel: string;

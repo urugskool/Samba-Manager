@@ -5,6 +5,7 @@ import { NewsArticle } from '../types/news';
 import { Music, Flag, Users, CheckCircle, Sparkles, Zap, Award, Mic2 } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { SambaDisputePanel } from './SambaDisputePanel';
+import { VenueEconomyService } from '../services/venueEconomyService';
 
 interface EnsaiosViewProps {
   school: School;
@@ -80,15 +81,20 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
     onShowMessage('Ensaio de quadra fervendo! A comunidade cantou o samba com força!', 'success');
   };
 
-  const handleEnsaioTecnicoSapucai = () => {
+  const venueProfile = VenueEconomyService.getVenueProfile(school.division);
+
+  const handleEnsaioTecnicoPassarela = () => {
     if (school.technicalParadeDone) {
-      onShowMessage('O ensaio técnico no Sambódromo deste ano já foi realizado!', 'info');
+      onShowMessage(`O ensaio técnico na ${venueProfile.shortName} deste ano já foi realizado!`, 'info');
       return;
     }
 
-    const cost = 80000;
+    const cost = venueProfile.technicalRehearsalCost;
     if (school.budget < cost) {
-      onShowMessage('Orçamento insuficiente para a logística do ensaio técnico na Sapucaí!', 'warning');
+      onShowMessage(
+        `Orçamento insuficiente para a logística do ensaio técnico na ${venueProfile.shortName} (R$ ${cost.toLocaleString('pt-BR')})!`,
+        'warning'
+      );
       return;
     }
 
@@ -99,7 +105,7 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
       ...school,
       budget: school.budget - cost,
       rehearsalLevel: Math.min(100, school.rehearsalLevel + 15),
-      fanBaseMorale: Math.min(100, school.fanBaseMorale + 6),
+      fanBaseMorale: Math.min(100, school.fanBaseMorale + venueProfile.technicalRehearsalMoraleGain),
       technicalParadeDone: true,
       attributes: {
         ...school.attributes,
@@ -110,7 +116,12 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
     };
 
     onUpdateSchool(updated);
-    onShowMessage('Sucesso absoluto no Ensaio Técnico da Sapucaí! Povo cantou "É Campeã" nas arquibancadas!', 'success');
+    onShowMessage(
+      venueProfile.venueId === 'sapucai'
+        ? `Sucesso absoluto no Ensaio Técnico da Marquês de Sapucaí! Povo cantou "É Campeã" nas arquibancadas (+${venueProfile.technicalRehearsalMoraleGain}% moral)!`
+        : `Festa na Estrada Intendente Magalhães! A comunidade lotou a grade no Campinho e incendiou a pista (+${venueProfile.technicalRehearsalMoraleGain}% moral)!`,
+      'success'
+    );
   };
 
   const handleTuneSamba = (type: 'cadencia' | 'explosao') => {
@@ -230,13 +241,18 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
         <>
           {/* Main Rehearsal Activities */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Ensaio Técnico no Sambódromo */}
+            {/* Ensaio Técnico na Passarela Oficial (Sapucaí ou Intendente Magalhães) */}
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                   <div className="flex items-center gap-2">
                     <Flag className="w-5 h-5 text-amber-400" />
-                    <h3 className="text-base font-bold text-white">Ensaio Técnico na Sapucaí</h3>
+                    <div>
+                      <h3 className="text-base font-bold text-white">{venueProfile.technicalRehearsalTitle}</h3>
+                      <span className="text-[11px] text-slate-400 block">
+                        {venueProfile.location} · {venueProfile.governingLeague}
+                      </span>
+                    </div>
                   </div>
                   {school.technicalParadeDone ? (
                     <span className="flex items-center gap-1 text-xs font-semibold text-emerald-400">
@@ -248,8 +264,7 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
                 </div>
 
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  O teste oficial de fogo da escola na pista da Marquês de Sapucaí diante de 40 mil pessoas.
-                  Permite aos diretores de harmonia corrigirem buracos e sincronizarem a comissão de frente com a bateria.
+                  {venueProfile.technicalRehearsalDescription}
                 </p>
 
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs space-y-1.5 tabular-nums">
@@ -258,12 +273,14 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
                     <span className="text-emerald-400 font-semibold">+2 pts em cada</span>
                   </div>
                   <div className="flex items-center justify-between text-slate-300">
-                    <span>Moral da Comunidade</span>
-                    <span className="text-rose-400 font-semibold">+6%</span>
+                    <span>Moral da Comunidade na Quadra</span>
+                    <span className="text-emerald-400 font-semibold">+{venueProfile.technicalRehearsalMoraleGain}%</span>
                   </div>
                   <div className="flex items-center justify-between text-slate-300">
-                    <span>Custo de Logística &amp; Ônibus</span>
-                    <span className="text-white font-semibold">R$ 80.000</span>
+                    <span>Custo de Logística &amp; Transporte</span>
+                    <span className="text-white font-semibold">
+                      R$ {venueProfile.technicalRehearsalCost.toLocaleString('pt-BR')}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -271,7 +288,7 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
               <button
                 type="button"
                 disabled={school.technicalParadeDone}
-                onClick={handleEnsaioTecnicoSapucai}
+                onClick={handleEnsaioTecnicoPassarela}
                 className={`w-full py-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 ${
                   school.technicalParadeDone
                     ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
@@ -281,8 +298,8 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
                 <Sparkles className="w-4 h-4" />
                 <span>
                   {school.technicalParadeDone
-                    ? 'Ensaio na Sapucaí Concluído'
-                    : 'Realizar Ensaio Técnico no Sambódromo'}
+                    ? venueProfile.technicalRehearsalDoneLabel
+                    : venueProfile.technicalRehearsalButtonLabel}
                 </span>
               </button>
             </div>

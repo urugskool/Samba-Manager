@@ -230,7 +230,8 @@ export const NoticiasPortalModal: React.FC<NoticiasPortalModalProps> = ({
                           <Box className="w-3.5 h-3.5" />
                           <span>
                             Alegorias 3D · {heroArticle.alegoriaSnapshots.length}{' '}
-                            {heroArticle.alegoriaSnapshots.length === 1 ? 'registro' : 'registros'} da Sapucaí
+                            {heroArticle.alegoriaSnapshots.length === 1 ? 'registro' : 'registros'} ·{' '}
+                            {heroArticle.editorialReport?.venueName || 'Passarela Oficial'}
                           </span>
                         </span>
                         <span className="text-[11px] text-slate-200 font-semibold truncate hidden sm:inline">

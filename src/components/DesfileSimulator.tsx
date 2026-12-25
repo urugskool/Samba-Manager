@@ -52,9 +52,12 @@ import {
 } from '../services/enredoLifecycleService';
 import { Truck, GraduationCap } from 'lucide-react';
 import { MirimSchool } from '../types/mirim';
-import { ParadeEditorialReport } from '../types/alegoria3d';
+import { Alegoria3DBlueprint, ParadeEditorialReport } from '../types/alegoria3d';
 import { AlegoriaVisualService } from '../services/alegoriaVisualService';
 import { CadernoCarnavalReportView } from './CadernoCarnavalReportView';
+import { Alegoria3DViewerModal } from './Alegoria3DViewerModal';
+import { DesfileVenueSceneCanvas } from './DesfileVenueSceneCanvas';
+import { PostParadeVenueImpact, VenueEconomyService } from '../services/venueEconomyService';
 
 interface DesfileSimulatorProps {
   currentYear: number;
@@ -97,6 +100,7 @@ interface DesfileSimulatorProps {
   ) => void;
   onCompleteParadesForDivision: (division: DivisionId) => void;
   onCompleteAllParades: () => void;
+  onApplyVenueParadeImpact?: (schoolId: string, impact: PostParadeVenueImpact) => void;
   onNavigateToApuracao: () => void;
 }
 
@@ -139,6 +143,7 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
   onCompleteParade,
   onCompleteParadesForDivision,
   onCompleteAllParades,
+  onApplyVenueParadeImpact,
   onNavigateToApuracao
 }) => {
   // Navigation within parades tab - Default to first chronological group with pending parades
@@ -163,6 +168,10 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
   const [checklistModalSchool, setChecklistModalSchool] = useState<School | null>(null);
   const [checklistIsPreFlight, setChecklistIsPreFlight] = useState<boolean>(false);
   const [editorialReportModal, setEditorialReportModal] = useState<ParadeEditorialReport | null>(null);
+  const [live3DBlueprints, setLive3DBlueprints] = useState<Alegoria3DBlueprint[] | null>(null);
+  const [crowdEnergy, setCrowdEnergy] = useState<number>(72);
+  const [highlightedMoments, setHighlightedMoments] = useState<number>(0);
+  const [lastVenueImpact, setLastVenueImpact] = useState<PostParadeVenueImpact | null>(null);
 
   // Dynamic live parade simulation state
   const [activeParadeSim, setActiveParadeSim] = useState<{
@@ -346,6 +355,13 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
       penalty: timeSim.penalty,
       diffMinutes: timeSim.diffMinutes
     });
+    const initialEnergy = Math.min(
+      88,
+      Math.max(58, Math.round(school.fanBaseMorale * 0.55 + school.attributes.harmonia * 0.35))
+    );
+    setCrowdEnergy(initialEnergy);
+    setHighlightedMoments(0);
+    setLastVenueImpact(null);
     setMinute(0);
     setEvents([]);
     setIsFinished(false);
@@ -420,7 +436,16 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
       setIsFinished(true);
       setIsPlaying(false);
       soundService.playChampionFanfare();
+      const computedImpact = VenueEconomyService.computePostParadeVenueImpact(activeParadeSchool, {
+        crowdEnergy,
+        highlightedMoments,
+        timeStatus: activeParadeSim?.timeStatus || 'regular'
+      });
+      setLastVenueImpact(computedImpact);
       if (!completedSchoolIds.includes(activeParadeSchool.id)) {
+        if (onApplyVenueParadeImpact) {
+          onApplyVenueParadeImpact(activeParadeSchool.id, computedImpact);
+        }
         onCompleteParade(
           activeParadeSchool.id,
           activeParadeSim
@@ -434,7 +459,7 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
         );
       }
     }
-  }, [minute, isFinished, activeParadeSchool, paradeDuration, activeParadeSim, onCompleteParade, completedSchoolIds]);
+  }, [minute, isFinished, activeParadeSchool, paradeDuration, activeParadeSim, onCompleteParade, onApplyVenueParadeImpact, completedSchoolIds, crowdEnergy, highlightedMoments]);
 
   const handleSkipToEnd = () => {
     if (!activeParadeSchool) return;
@@ -443,7 +468,16 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
     setIsFinished(true);
     setIsPlaying(false);
     soundService.playChampionFanfare();
+    const computedImpact = VenueEconomyService.computePostParadeVenueImpact(activeParadeSchool, {
+      crowdEnergy,
+      highlightedMoments,
+      timeStatus: activeParadeSim?.timeStatus || 'regular'
+    });
+    setLastVenueImpact(computedImpact);
     if (!completedSchoolIds.includes(activeParadeSchool.id)) {
+      if (onApplyVenueParadeImpact) {
+        onApplyVenueParadeImpact(activeParadeSchool.id, computedImpact);
+      }
       onCompleteParade(
         activeParadeSchool.id,
         activeParadeSim
@@ -1116,39 +1150,38 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
             </div>
           </div>
 
-          {/* Runway Progress Visualizer */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                Posição da Agremiação na Pista — {activeVenue?.name}:
-              </span>
-              <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
-                📍 {currentSector}
-              </span>
-            </div>
+          {/* Real-Time Interactive Passarela Scene (Sapucaí vs Intendente Magalhães) */}
+          <div className="space-y-3">
+            <DesfileVenueSceneCanvas
+              school={activeParadeSchool}
+              year={currentYear}
+              minute={minute}
+              duration={paradeDuration}
+              isPlaying={isPlaying}
+              isFinished={isFinished}
+              currentSector={currentSector}
+              checkpoints={activeVenue?.checkpoints || []}
+              crowdEnergy={crowdEnergy}
+              highlightedMoments={highlightedMoments}
+              latestEventLabel={events[0]?.elementName || events[0]?.categoryLabel}
+              onTriggerCrowdMoment={() => {
+                setCrowdEnergy((prev) => Math.min(100, prev + 7));
+                soundService.playSurdoBeat();
+              }}
+              onTriggerSponsorMoment={() => {
+                setHighlightedMoments((prev) => Math.min(6, prev + 1));
+                setCrowdEnergy((prev) => Math.min(100, prev + 3));
+                soundService.playScoreRevealTone(10.0);
+              }}
+              onInspect3DFloats={() => {
+                const blueprints = AlegoriaVisualService.buildBlueprintsForSchool(activeParadeSchool, currentYear);
+                setLive3DBlueprints(blueprints);
+              }}
+            />
 
-            {/* Track Bar */}
-            <div className="relative pt-6 pb-2">
-              <div className="h-4 bg-slate-950 rounded-full border border-slate-800 relative overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 rounded-full transition-all duration-300"
-                  style={{ width: `${(minute / Math.max(1, paradeDuration)) * 100}%` }}
-                />
-              </div>
-
-              {/* Sector Checkpoints */}
-              <div className="flex justify-between text-[9px] sm:text-[10px] text-slate-500 mt-2 font-mono overflow-x-hidden">
-                {activeVenue?.checkpoints.map((c) => (
-                  <span key={c} className="truncate max-w-[55px] sm:max-w-none text-center">
-                    <span className="sm:hidden">{c.replace('Setor ', 'S.').replace('(Bateria)', '🥁').replace('(Jurados)', '⚖️').replace('(Apoteose)', '🏁')}</span>
-                    <span className="hidden sm:inline">{c}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Playback Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-800/80">
+            {/* Playback Controls Bar */}
+            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3 shadow-lg">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 {!isPlaying ? (
                   <button
@@ -1205,6 +1238,7 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
                     {s}x
                   </button>
                 ))}
+              </div>
               </div>
             </div>
           </div>
@@ -1345,6 +1379,43 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
                     </div>
                   );
                 })()}
+
+                {/* Venue Economy, Sponsorship & Quadra Morale Impact */}
+                {lastVenueImpact && (
+                  <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 max-w-2xl mx-auto text-left space-y-2.5 mt-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                        Impacto do Sambódromo · {lastVenueImpact.venueFullName}
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                        Energia da Passarela: {lastVenueImpact.crowdEnergy}%
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                        <div className="text-[10px] text-slate-400 uppercase">Caixa & Visibilidade</div>
+                        <div className="font-mono font-bold text-emerald-400 tabular-nums mt-0.5">
+                          +R$ {lastVenueImpact.financialBonus.toLocaleString('pt-BR')}
+                        </div>
+                      </div>
+                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                        <div className="text-[10px] text-slate-400 uppercase">Moral da Quadra</div>
+                        <div className={`font-mono font-bold tabular-nums mt-0.5 ${lastVenueImpact.moraleDelta >= 0 ? 'text-amber-300' : 'text-rose-400'}`}>
+                          {lastVenueImpact.moraleDelta >= 0 ? `+${lastVenueImpact.moraleDelta}%` : `${lastVenueImpact.moraleDelta}%`}
+                        </div>
+                      </div>
+                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                        <div className="text-[10px] text-slate-400 uppercase">Valorização Patrocínio</div>
+                        <div className={`font-mono font-bold tabular-nums mt-0.5 ${lastVenueImpact.sponsorValuationDeltaPercent >= 0 ? 'text-emerald-300' : 'text-rose-400'}`}>
+                          {lastVenueImpact.sponsorValuationDeltaPercent >= 0 ? `+${lastVenueImpact.sponsorValuationDeltaPercent}%` : `${lastVenueImpact.sponsorValuationDeltaPercent}%`}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      {lastVenueImpact.narrativeSummary}
+                    </p>
+                  </div>
+                )}
 
                 {/* Performance report summary */}
                 {(() => {
@@ -2123,6 +2194,13 @@ export const DesfileSimulator: React.FC<DesfileSimulatorProps> = ({
             </div>
           </div>
         </div>
+      )}
+      {live3DBlueprints && live3DBlueprints.length > 0 && activeParadeSchool && (
+        <Alegoria3DViewerModal
+          isOpen={true}
+          blueprints={live3DBlueprints}
+          onClose={() => setLive3DBlueprints(null)}
+        />
       )}
     </div>
   );

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { School, DivisionId, YearHistory, ThematicSponsorOffer } from '../types/carnaval';
 import { CarnavalSorteio } from '../types/sorteio';
 import { SeasonMonthId } from '../types/seasonCycle';
+import { VenueEconomyService } from '../services/venueEconomyService';
 import {
   Landmark,
   TrendingUp,
@@ -853,6 +854,83 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Economia do Sambódromo Oficial (Marquês de Sapucaí vs. Intendente Magalhães) */}
+      {(() => {
+        const venueProfile = VenueEconomyService.getVenueProfile(school.division);
+        const isSapucai = venueProfile.venueId === 'sapucai';
+        return (
+          <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                  Economia da Passarela Oficial · {venueProfile.governingLeague}
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                  {venueProfile.fullName}
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {venueProfile.location} · {venueProfile.capacityLabel}
+                </p>
+              </div>
+
+              <div className="text-xs text-slate-300 md:text-right">
+                <div className="font-semibold text-white">
+                  {isSapucai ? 'Palco: Especial & Série Ouro' : 'Palco: Prata, Bronze & Avaliação'}
+                </div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  {isSapucai
+                    ? 'Vitrine nacional com maior apelo de patrocínio'
+                    : 'Festa popular gratuita com forte impulso na quadra'}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400">Apelo de Patrocínio</span>
+                  <span className="font-mono font-bold text-emerald-400 tabular-nums">
+                    {venueProfile.sponsorshipMultiplier.toFixed(2)}x
+                  </span>
+                </div>
+                <div className="font-semibold text-white">{venueProfile.sponsorAppealTitle}</div>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  {venueProfile.sponsorAppealDescription}
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400">Bônus Pós-Desfile</span>
+                  <span className="font-mono font-bold text-amber-300 tabular-nums">
+                    ~R$ {venueProfile.baseParadeVisibilityPayout.toLocaleString('pt-BR')}
+                  </span>
+                </div>
+                <div className="font-semibold text-white">
+                  {isSapucai ? 'Retorno de TV & Camarotes' : 'Fomento & Comércio da Zona Norte'}
+                </div>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Creditado ao caixa após o desfile oficial conforme a energia da passarela e os momentos de destaque ao vivo.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400">Moral da Comunidade</span>
+                  <span className="font-mono font-bold text-amber-300 tabular-nums">
+                    +{venueProfile.baseMoraleGainOnGoodParade}% base
+                  </span>
+                </div>
+                <div className="font-semibold text-white">{venueProfile.communityBondTitle}</div>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  {venueProfile.communityBondDescription}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Demonstrativo Financeiro Oficial, Orçamento Mínimo & Comitê Econômico */}
       <DemonstrativoFinanceiro

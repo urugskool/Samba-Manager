@@ -18,7 +18,7 @@ type CameraPresetId = 'avenida' | 'frontal' | 'aerea' | 'escultura';
 const CAMERA_PRESETS: Record<CameraPresetId, { label: string; pos: [number, number, number]; target: [number, number, number] }> = {
   avenida: { label: 'Avenida 3/4', pos: [8.8, 5.4, 9.8], target: [0, 2.7, -0.2] },
   frontal: { label: 'Frontal', pos: [0, 4.1, 12.6], target: [0, 2.9, -0.2] },
-  aerea: { label: 'Aérea Sapucaí', pos: [7.5, 9.4, 8.8], target: [0, 2.2, -0.3] },
+  aerea: { label: 'Aérea Pista', pos: [7.5, 9.4, 8.8], target: [0, 2.2, -0.3] },
   escultura: { label: 'Detalhe Escultura', pos: [-4.6, 4.8, 5.8], target: [0, 3.6, -0.3] }
 };
 
@@ -325,20 +325,25 @@ export const Alegoria3DViewerModal: React.FC<Alegoria3DViewerModalProps> = ({
 
           {/* Camera Presets */}
           <div className="flex flex-wrap items-center gap-1">
-            {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((presetId) => (
-              <button
-                key={presetId}
-                type="button"
-                onClick={() => handleSelectCamera(presetId)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  cameraPreset === presetId
-                    ? 'bg-amber-500 text-slate-950 font-black'
-                    : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800'
-                }`}
-              >
-                {CAMERA_PRESETS[presetId].label}
-              </button>
-            ))}
+            {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((presetId) => {
+              const venueShort = activeBlueprint?.venueId === 'intendente' ? 'Intendente' : 'Sapucaí';
+              const presetLabel =
+                presetId === 'aerea' ? `Aérea ${venueShort}` : CAMERA_PRESETS[presetId].label;
+              return (
+                <button
+                  key={presetId}
+                  type="button"
+                  onClick={() => handleSelectCamera(presetId)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    cameraPreset === presetId
+                      ? 'bg-amber-500 text-slate-950 font-black'
+                      : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800'
+                  }`}
+                >
+                  {presetLabel}
+                </button>
+              );
+            })}
           </div>
 
           {/* Lighting Preset Switcher */}
@@ -353,7 +358,7 @@ export const Alegoria3DViewerModal: React.FC<Alegoria3DViewerModalProps> = ({
               }`}
             >
               <Moon className="w-3.5 h-3.5" />
-              <span>Sapucaí</span>
+              <span>{activeBlueprint?.venueId === 'intendente' ? 'Intendente' : 'Sapucaí'}</span>
             </button>
             <button
               type="button"

@@ -3,7 +3,7 @@
  * Simulador e Gerenciador de Carnaval Carioca
  */
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   School,
   DivisionId,
@@ -24,6 +24,7 @@ import { SimulationEngine } from './services/simulationEngine';
 import { soundService } from './services/soundService';
 import { cleanSchoolName } from './utils/schoolNameUtils';
 import { sortSchools, sortInactiveSchoolsAlphabetically } from './utils/schoolSortingUtils';
+import { PostParadeVenueImpact, VenueEconomyService } from './services/venueEconomyService';
 
 import { Navbar } from './components/Navbar';
 import { DashboardView } from './components/DashboardView';
@@ -1364,6 +1365,65 @@ export default function App() {
     [currentYear, userSchoolId]
   );
 
+  const appliedVenueImpactKeysRef = useRef<Set<string>>(new Set());
+
+  const handleApplyVenueParadeImpact = useCallback(
+    (schoolId: string, impact: PostParadeVenueImpact) => {
+      const impactKey = `${currentYear}:${schoolId}`;
+      if (appliedVenueImpactKeysRef.current.has(impactKey)) {
+        return;
+      }
+      appliedVenueImpactKeysRef.current.add(impactKey);
+
+      setSchools((prev) =>
+        prev.map((s) => {
+          if (s.id !== schoolId) return s;
+          return {
+            ...s,
+            budget: Math.round(s.budget + impact.financialBonus),
+            fanBaseMorale: Math.max(0, Math.min(100, Math.round(s.fanBaseMorale + impact.moraleDelta)))
+          };
+        })
+      );
+    },
+    [currentYear]
+  );
+
+  const handleApplyBatchVenueParadeImpact = useCallback(
+    (
+      paradedSchools: School[],
+      timingMap: Map<string, { duration: number; status: 'regular' | 'estouro' | 'abaixo' }>
+    ) => {
+      const impactBySchoolId = new Map<string, PostParadeVenueImpact>();
+      paradedSchools.forEach((sch) => {
+        const impactKey = `${currentYear}:${sch.id}`;
+        if (appliedVenueImpactKeysRef.current.has(impactKey)) return;
+        appliedVenueImpactKeysRef.current.add(impactKey);
+        const timing = timingMap.get(sch.id);
+        impactBySchoolId.set(
+          sch.id,
+          VenueEconomyService.computePostParadeVenueImpact(sch, {
+            timeStatus: timing?.status || 'regular'
+          })
+        );
+      });
+      if (impactBySchoolId.size === 0) return;
+
+      setSchools((prev) =>
+        prev.map((s) => {
+          const impact = impactBySchoolId.get(s.id);
+          if (!impact) return s;
+          return {
+            ...s,
+            budget: Math.round(s.budget + impact.financialBonus),
+            fanBaseMorale: Math.max(0, Math.min(100, Math.round(s.fanBaseMorale + impact.moraleDelta)))
+          };
+        })
+      );
+    },
+    [currentYear]
+  );
+
   const handleCompleteParade = useCallback(
     (
       schoolId: string,
@@ -1396,17 +1456,23 @@ export default function App() {
       }
       const school = schools.find((s) => s.id === schoolId);
       if (school) {
+        const defaultImpact = VenueEconomyService.computePostParadeVenueImpact(school, {
+          timeStatus: simulatedData?.status || 'regular'
+        });
+        handleApplyVenueParadeImpact(school.id, defaultImpact);
+
         const timingMap = simulatedData
           ? new Map([[school.id, { duration: simulatedData.duration, status: simulatedData.status }]])
           : undefined;
         publishPostParadeAlegoriaCoverage([school], timingMap);
       }
+      const venueShort = school ? VenueEconomyService.getVenueShortName(school.division) : 'passarela';
       showToast(
-        `Desfile da ${school ? cleanSchoolName(school) : 'agremiação'} concluído na passarela! Caderno 3D publicado no Folia News e notas dos 36 jurados lacradas.`,
+        `Desfile da ${school ? cleanSchoolName(school) : 'agremiação'} concluído em ${venueShort}! Finanças, moral da quadra e Caderno 3D atualizados.`,
         'success'
       );
     },
-    [schools, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]
+    [schools, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage, handleApplyVenueParadeImpact]
   );
 
   const handleCompleteParadesForDivision = useCallback(
@@ -1448,6 +1514,7 @@ export default function App() {
         return Array.from(set);
       });
       if (pendingSchools.length > 0) {
+        handleApplyBatchVenueParadeImpact(pendingSchools, timingMap);
         publishPostParadeAlegoriaCoverage(pendingSchools, timingMap);
       }
       const divName =
@@ -1462,7 +1529,7 @@ export default function App() {
           : 'Grupo de Avaliação';
       showToast(`Todos os desfiles da ${divName} foram realizados na ordem oficial e cobertos em 3D no Folia News!`, 'success');
     },
-    [schools, completedParadeSchoolIds, showToast, isSchoolActive, handleRecordParadeTime, sorteio, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]
+    [schools, completedParadeSchoolIds, showToast, isSchoolActive, handleRecordParadeTime, sorteio, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage, handleApplyBatchVenueParadeImpact]
   );
 
   const handleCompleteDayParades = useCallback(
@@ -1503,13 +1570,14 @@ export default function App() {
         return Array.from(updated);
       });
       if (daySchools.length > 0) {
+        handleApplyBatchVenueParadeImpact(daySchools, timingMap);
         publishPostParadeAlegoriaCoverage(daySchools, timingMap);
       }
 
       const dayInfo = PARADE_DAYS_ORDER.find((d) => d.id === day);
       showToast(`Desfiles de ${dayInfo?.label || day} concluídos na ordem oficial e registrados em 3D no Folia News!`, 'success');
     },
-    [sorteio, schools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]
+    [sorteio, schools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage, handleApplyBatchVenueParadeImpact]
   );
 
   const activeSchools = useMemo(() => sortSchools(schools.filter(isSchoolActive), history), [schools, isSchoolActive, history]);
@@ -1685,13 +1753,12 @@ export default function App() {
     const allIds = activeSchools.map((s: School) => s.id);
     setCompletedParadeSchoolIds(allIds);
     if (pendingItems.length > 0) {
-      publishPostParadeAlegoriaCoverage(
-        pendingItems.map((i) => i.school),
-        timingMap
-      );
+      const pendingList = pendingItems.map((i) => i.school);
+      handleApplyBatchVenueParadeImpact(pendingList, timingMap);
+      publishPostParadeAlegoriaCoverage(pendingList, timingMap);
     }
     showToast('Todos os desfiles do Carnaval foram realizados na ordem cronológica oficial! Caderno 3D publicado no Folia News e apuração liberada!', 'success');
-  }, [sorteio, schools, activeSchools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage]);
+  }, [sorteio, schools, activeSchools, completedParadeSchoolIds, showToast, handleRecordParadeTime, currentSeasonMonth, isAllMirimParadesCompleted, publishPostParadeAlegoriaCoverage, handleApplyBatchVenueParadeImpact]);
 
   // Find user school & division lists
   const userSchool = schools.find((s) => s.id === userSchoolId) || null;
@@ -3010,6 +3077,7 @@ export default function App() {
             onRecordParadeTime={handleRecordParadeTime}
             onCompleteParadesForDivision={handleCompleteParadesForDivision}
             onCompleteAllParades={handleCompleteAllParades}
+            onApplyVenueParadeImpact={handleApplyVenueParadeImpact}
             onNavigateToApuracao={() => setActiveTab('apuracao')}
           />
         )}
