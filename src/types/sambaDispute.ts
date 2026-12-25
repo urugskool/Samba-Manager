@@ -1,5 +1,11 @@
 import { SeasonMonthId } from './seasonCycle';
 
+export type SambaDisputeStage =
+  | 'inscricoes'
+  | 'semifinal'
+  | 'final'
+  | 'consagrado';
+
 export type SambaStyleProfile =
   | 'raiz'
   | 'explosao'
@@ -7,12 +13,6 @@ export type SambaStyleProfile =
   | 'tecnico'
   | 'popular'
   | 'vanguarda';
-
-export type SambaDisputeStage =
-  | 'inscricoes' // 6 concorrentes -> escolhe 4 semifinalistas (corta 2)
-  | 'semifinal'  // 4 semifinalistas -> escolhe 2 finalistas (corta 2)
-  | 'final'      // 2 finalistas -> consagra campeao (ou juncao)
-  | 'consagrado';
 
 export type SambaStageDecisionId =
   | 'jurados_tecnicos'
@@ -24,69 +24,33 @@ export type SambaStageDecisionId =
   | 'consagracao_pura'
   | 'juncao_sambas';
 
-export interface SambaStageDecisionOption {
-  id: SambaStageDecisionId;
-  stage: Exclude<SambaDisputeStage, 'consagrado'>;
-  title: string;
-  subtitle: string;
-  impactSummary: string;
-  revenueDelta: number;
-  moraleDelta: number;
-  quadraHeatDelta: number;
-  rehearsalDelta: number;
-  favoredAttribute: 'melodia' | 'letraEnredo' | 'pegadaQuadra' | 'cantoComunidade';
-  bonusModifiers: {
-    sambaEnredo: number;
-    harmonia: number;
-    bateria: number;
-    evolucao: number;
-  };
-}
+export type AuthoredMelodyChoiceId =
+  | 'cadencia_classica'
+  | 'melodia_ousada'
+  | 'refrao_explosivo';
 
-export interface SambaLyricSection {
-  label: string;
-  kind: 'abertura' | 'primeira_parte' | 'refrao_meio' | 'segunda_parte' | 'refrao_principal';
-  lines: string[];
-  isBis?: boolean;
-  /** Em caso de junção, identifica qual parceria originou a estrofe */
-  sourceLabel?: string;
-}
+export type AuthoredTempoChoiceId =
+  | 'andamento_equilibrado'
+  | 'bossa_arrojada'
+  | 'pegada_acelerada';
 
-export interface SambaEntry {
-  id: string;
-  number: number; // 1 a 6
-  composers: string;
-  profile: SambaStyleProfile;
-  profileLabel: string;
-  refrain: string;
-  /** Letra completa estruturada em estrofes e refrãos (abertura, 1ª parte, refrão do meio, 2ª parte, refrão principal) */
-  sections?: SambaLyricSection[];
-  /** Letra completa em texto plano formatado */
-  fullLyrics?: string;
-  /** Leitura melódica / andamento e tom da obra */
-  melodicDirection?: string;
-  /** Como a parceria traduziu artisticamente o enredo */
-  enredoConnectionNote?: string;
-  melodia: number;         // 65 - 99
-  letraEnredo: number;     // 65 - 99
-  pegadaQuadra: number;    // 65 - 99
-  cantoComunidade: number; // 65 - 99
-  overall: number;         // media ponderada
-  quadraHeat: number;      // 50 - 100 (termometro da quadra)
-  torcidaQuote: string;
-  eliminatedInStage?: 'inscricoes' | 'semifinal' | 'final';
-  isJunction?: boolean;
-  isPlayerAuthored?: boolean;
-}
-
-export type AuthoredMelodyChoiceId = 'cadencia_classica' | 'melodia_ousada' | 'refrao_explosivo';
-export type AuthoredTempoChoiceId = 'andamento_equilibrado' | 'bossa_arrojada' | 'pegada_acelerada';
-export type AuthoredEnredoChoiceId = 'enredo_cirurgico' | 'poesia_livre' | 'compacto_direto';
+export type AuthoredEnredoChoiceId =
+  | 'enredo_cirurgico'
+  | 'poesia_livre'
+  | 'compacto_direto';
 
 export interface AuthoredSambaDecisionSelections {
   melody: AuthoredMelodyChoiceId;
   tempo: AuthoredTempoChoiceId;
   enredoApproach: AuthoredEnredoChoiceId;
+}
+
+export interface SambaChampionBonuses {
+  sambaEnredo: number;
+  enredo?: number;
+  harmonia: number;
+  bateria: number;
+  evolucao: number;
 }
 
 export interface AuthoredRiskRollResult {
@@ -95,20 +59,15 @@ export interface AuthoredRiskRollResult {
   riskPercent: number;
   outcome: 'seguro' | 'acerto' | 'falha';
   summary: string;
-  deltas: {
-    sambaEnredo: number;
-    harmonia: number;
-    bateria: number;
-    evolucao: number;
-  };
+  deltas: SambaChampionBonuses;
 }
 
 export interface AuthoredSambaXRayReport {
-  mode: 'encomenda_direta' | 'inscrito_eliminatorias';
+  mode: 'encomenda_direta' | 'eliminatorias' | 'inscrito_eliminatorias';
   titleLabel: string;
   composers: string;
-  lyricAlignmentPercent: number; // 0 - 100
-  lyricCompletenessPercent: number; // 0 - 100
+  lyricAlignmentPercent: number;
+  lyricCompletenessPercent: number;
   ratings: {
     melodia: number;
     letraEnredo: number;
@@ -130,21 +89,151 @@ export interface AuthoredSambaXRayReport {
   createdAt: string;
 }
 
+export interface SambaLyricSection {
+  label: string;
+  kind: 'abertura' | 'primeira_parte' | 'refrao_meio' | 'segunda_parte' | 'refrao_principal';
+  lines: string[];
+  isBis?: boolean;
+  sourceLabel?: string; // Ex: "Samba 01", "Samba 04" (junção) ou "Adaptação Pós-Escolha"
+}
+
+export interface SambaNarrativeReferenceMap {
+  themeAnchor: string;
+  synopsisHighlights: string[];
+  scriptSectorsUsed: string[];
+  alegoriasReferenced: string[];
+}
+
+export interface SambaSectorCoverageItem {
+  sectorNumber: number;
+  title: string;
+  matchedTerms: string[];
+}
+
+export interface SambaMissingSectorItem {
+  sectorNumber: number;
+  title: string;
+  summary: string;
+}
+
+export interface SambaNarrativeAudit {
+  overallCoverage: number; // 0-100
+  themeScore: number; // 0-100
+  synopsisScore: number; // 0-100
+  scriptScore: number; // 0-100
+  coveredSectors: SambaSectorCoverageItem[];
+  missingSectors: SambaMissingSectorItem[];
+  coveredSynopsisTerms: string[];
+  missingSynopsisTerms: string[];
+  verdictNote: string;
+}
+
+export interface SambaStageDecisionOption {
+  id: SambaStageDecisionId;
+  stage: Exclude<SambaDisputeStage, 'consagrado'>;
+  title: string;
+  subtitle: string;
+  impactSummary: string;
+  revenueDelta: number;
+  moraleDelta: number;
+  quadraHeatDelta: number;
+  rehearsalDelta: number;
+  favoredAttribute: 'melodia' | 'letraEnredo' | 'pegadaQuadra' | 'cantoComunidade';
+  bonusModifiers: SambaChampionBonuses;
+}
+
+export interface SambaEntry {
+  id: string;
+  number: number; // 1..6 (ou 7 se autoral inscrito)
+  title?: string; // Título original da obra derivado do enredo
+  composers: string;
+  profile: SambaStyleProfile;
+  profileLabel: string;
+  /** Recorte narrativo original derivado do enredo, sinopse e roteiro (sem pré-definições) */
+  narrativeAngle?: string;
+  /** Mapa explícito de referências do tema, sinopse e setores/alegorias do roteiro */
+  referenceMap?: SambaNarrativeReferenceMap;
+  /** Auditoria de fidelidade narrativa ao tema, sinopse e roteiro */
+  narrativeAudit?: SambaNarrativeAudit;
+  refrain: string;
+  sections?: SambaLyricSection[];
+  fullLyrics?: string;
+  melodicDirection?: string;
+  enredoConnectionNote?: string;
+  melodia: number;         // 0-100
+  letraEnredo: number;     // 0-100
+  pegadaQuadra: number;    // 0-100
+  cantoComunidade: number; // 0-100
+  overall: number;         // 0-100
+  quadraHeat: number;      // 0-100
+  torcidaQuote: string;
+  eliminatedInStage?: 'inscricoes' | 'semifinal' | 'final';
+  isJunction?: boolean;
+  isPlayerAuthored?: boolean;
+}
+
 export interface QuadraReactionItem {
   id: string;
   stage: SambaDisputeStage;
   author: string;
   segment: 'Comunidade' | 'Bateria' | 'Velha Guarda' | 'Compositores' | 'Imprensa';
-  sentiment: 'euforia' | 'elogio' | 'debate' | 'cobranca';
+  sentiment: 'euforia' | 'elogio' | 'debate' | 'alerta';
   text: string;
   timestamp: string;
 }
 
-export interface SambaChampionBonuses {
-  sambaEnredo: number; // bonus efetivo direto no SimulationEngine (ex: +1.0 a +4.5)
-  harmonia: number;    // ex: +0.4 a +2.2
-  bateria: number;     // ex: +0.2 a +1.6
-  evolucao: number;    // ex: +0.2 a +1.6
+export interface SambaMonthlyActionOption {
+  id: string;
+  month: SeasonMonthId;
+  phase: 'pre_escolha' | 'pos_escolha';
+  title: string;
+  subtitle: string;
+  focusLabel: string;
+  financialDelta: number; // positivo = receita de quadra; negativo = investimento
+  moraleDelta: number;
+  rehearsalDelta: number;
+  entryBoost?: {
+    melodia?: number;
+    letraEnredo?: number;
+    pegadaQuadra?: number;
+    cantoComunidade?: number;
+  };
+  bonusDelta: Partial<SambaChampionBonuses>;
+  impactSummary: string;
+}
+
+export interface SambaMonthlyLogEntry {
+  id: string;
+  month: SeasonMonthId;
+  actionId: string;
+  title: string;
+  summary: string;
+  financialDelta: number;
+  moraleDelta: number;
+  rehearsalDelta: number;
+  bonusDelta: Partial<SambaChampionBonuses>;
+  completedAt: string;
+}
+
+export type SambaPostSelectionApproach =
+  | 'cirurgico_carnavalesco'
+  | 'reescrita_compositores'
+  | 'lapidacao_comunidade';
+
+export interface SambaPostSelectionRevision {
+  id: string;
+  month: SeasonMonthId;
+  approach: SambaPostSelectionApproach;
+  approachLabel: string;
+  reason: string;
+  coverageBefore: number;
+  coverageAfter: number;
+  financialCost: number;
+  moraleDelta: number;
+  rehearsalDelta: number;
+  bonusDelta: Partial<SambaChampionBonuses>;
+  changedSections: string[];
+  createdAt: string;
 }
 
 export interface SambaEnredoDisputeState {
@@ -158,9 +247,10 @@ export interface SambaEnredoDisputeState {
     decisionId: SambaStageDecisionId;
     decisionTitle: string;
   }[];
-  quadraAtmosphere: number; // 0 - 100 (clima da quadra)
-  attendancePercent: number; // 45 - 100 (lotacao da quadra)
+  quadraAtmosphere: number; // 0-100
+  attendancePercent: number; // 0-100
   totalBoxOfficeRevenue: number;
+  totalManagementSpent?: number;
   reactions: QuadraReactionItem[];
   championId?: string;
   championTitleLabel?: string;
@@ -169,12 +259,17 @@ export interface SambaEnredoDisputeState {
   championSections?: SambaLyricSection[];
   championFullLyrics?: string;
   championMelodicDirection?: string;
+  championNarrativeAudit?: SambaNarrativeAudit;
   isJunctionChampion?: boolean;
   isPlayerAuthoredChampion?: boolean;
   authoredXRayReport?: AuthoredSambaXRayReport;
-  championBonuses?: SambaChampionBonuses;
   studioRecorded?: boolean;
-  startedAtMonth?: SeasonMonthId;
+  championBonuses?: SambaChampionBonuses;
+  /** Acompanhamento mensal de gestão do samba-enredo (finanças, moral da quadra e notas oficiais) */
+  monthlyLogs?: SambaMonthlyLogEntry[];
+  /** Histórico de adaptações realizadas no samba já escolhido */
+  postSelectionRevisions?: SambaPostSelectionRevision[];
+  startedAtMonth: SeasonMonthId;
   completedAtMonth?: SeasonMonthId;
   lastHeadline?: string;
 }

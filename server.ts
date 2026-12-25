@@ -599,6 +599,248 @@ Retorne EXCLUSIVAMENTE um objeto JSON válido (sem tags markdown ou texto fora d
   });
 });
 
+/**
+ * Endpoint dedicado de IA para gerar 3 sugestões originais de enredos
+ * a partir de Tema, Sinopse e Roteiro usando a Gemini Interactions API (gemini-helium).
+ */
+app.post('/api/enredo/sugerir-ia', async (req: Request, res: Response) => {
+  const {
+    schoolName = 'Escola de Samba',
+    division = 'especial',
+    divisionLabel = 'Grupo Especial',
+    venueName = 'Marquês de Sapucaí',
+    neighborhood = '',
+    colors = [],
+    carnavalescoName = 'Comissão de Carnaval',
+    creativeMode = 'explorar_do_zero',
+    themeInput = '',
+    preferredGenre = 'auto',
+    synopsisReference = '',
+    scriptReference = '',
+    avoidTitles = []
+  } = req.body || {};
+
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error:
+        'Chave da API Gemini não configurada no servidor. Configure a chave em Settings > Secrets para gerar sugestões de enredos com IA.'
+    });
+    return;
+  }
+
+  const modeInstruction =
+    creativeMode === 'evoluir_sinopse_roteiro'
+      ? 'REIMAGINAR E ELEVAR: Utilize o tema, a sinopse e o roteiro de referência como matéria-prima para propor 3 caminhos originais, mais profundos e visualmente memoráveis, corrigindo clichês e enriquecendo o arco dramático.'
+      : creativeMode === 'surpresa_autoral'
+      ? 'CURADORIA SURPRESA AUTORAL: Surpreenda a diretoria com 3 enredos completamente inéditos e inesperados que dialoguem com a identidade da escola, evitando temas batidos ou óbvios.'
+      : 'EXPLORAR DO ZERO COM BASE NO TEMA/REFERÊNCIAS: Crie 3 propostas originais e distintas entre si a partir do tema indicado e de qualquer sinopse ou roteiro fornecidos como inspiração.';
+
+  const avoidList = Array.isArray(avoidTitles)
+    ? avoidTitles.filter((t: unknown) => typeof t === 'string' && t.trim()).slice(0, 12)
+    : [];
+
+  const systemInstruction = `Você é um colegiado de carnavalescos e enredistas premiados do Carnaval do Rio de Janeiro (LIESA e Superliga).
+Sua tarefa é criar EXATAMENTE 3 sugestões de enredos 100% ORIGINAIS, literários, visualmente fortes e viáveis para a escola informada.
+
+Regras obrigatórias:
+1. Cada uma das 3 sugestões deve ter abordagem narrativa, estética e tom claramente distintos entre si.
+2. Sempre considere conjuntamente o TEMA, a SINOPSE DE REFERÊNCIA e o ROTEIRO DE REFERÊNCIA quando fornecidos, explicando no campo "connectionToInput" como cada proposta dialoga com esses três pilares.
+3. Respeite o sambódromo oficial da escola (${venueName}) e a realidade da divisão (${divisionLabel}).
+4. Evite clichês genéricos e nunca repita títulos presentes na lista de exclusão.
+5. Escreva tudo em português do Brasil rico, claro e autêntico do universo do samba.
+6. Retorne estritamente no formato JSON do schema definido.`;
+
+  const prompt = `Gere 3 sugestões originais de enredo para a agremiação:
+- Escola: ${String(schoolName)} (${neighborhood ? `Bairro: ${String(neighborhood)}, ` : ''}Cores: ${Array.isArray(colors) && colors.length > 0 ? colors.join(' e ') : 'Tradicionais'})
+- Divisão e Passarela Oficial: ${String(divisionLabel)} (${String(division)}) — ${String(venueName)}
+- Carnavalesco(a): ${String(carnavalescoName)}
+- Modo Criativo: ${modeInstruction}
+- Vertente Preferida: ${preferredGenre && preferredGenre !== 'auto' ? String(preferredGenre) : 'Livre (varie entre as 3 propostas)'}
+- Tema / Ideia-Semente fornecida: ${String(themeInput).trim() || 'Não especificado — crie temas originais sob medida para a identidade da escola'}
+- Sinopse de Referência:
+"""
+${String(synopsisReference).trim() || 'Nenhuma sinopse prévia fornecida.'}
+"""
+- Roteiro de Referência (setores/alegorias/diretrizes):
+"""
+${String(scriptReference).trim() || 'Nenhum roteiro prévio fornecido.'}
+"""
+${avoidList.length > 0 ? `- Títulos que NÃO devem ser repetidos: ${avoidList.join(' | ')}` : ''}
+
+Para cada uma das 3 sugestões, entregue:
+- Título poético oficial e subtítulo
+- Vertente temática exata dentre: "Histórico", "Afro-Brasileiro", "Regional", "Mitológico", "Crítica Social", "Cultural", "Lúdico", "Homenagem", "Ciência e Tecnologia"
+- Pitch criativo de 2 frases e explicação da conexão com Tema/Sinopse/Roteiro
+- Sinopse completa em 3 parágrafos bem desenvolvidos (separados por \\n\\n)
+- Justificativa para a banca de jurados
+- 4 setores narrativos estruturados (abertura, desenvolvimento, desenvolvimento, encerramento) com título, resumo e destaque visual
+- Plano plástico (Comissão de Frente, Abre-Alas, 2 a 3 Alegorias Principais, conceito de Bateria e paleta de 3 a 4 cores)
+- Estimativa de potencial técnico (qualityBoost de 10 a 15), nível de risco perante jurados ("baixo", "medio", "alto") e nota de risco.`;
+
+  const suggestionsSchema = {
+    type: 'object',
+    properties: {
+      curationSummary: {
+        type: 'string',
+        description: 'Síntese editorial breve (1 a 2 frases) da curadoria feita pela IA para a escola.'
+      },
+      suggestions: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            title: { type: 'string' },
+            subTitle: { type: 'string' },
+            themeType: {
+              type: 'string',
+              enum: [
+                'Histórico',
+                'Afro-Brasileiro',
+                'Regional',
+                'Mitológico',
+                'Crítica Social',
+                'Cultural',
+                'Lúdico',
+                'Homenagem',
+                'Ciência e Tecnologia'
+              ]
+            },
+            creativePitch: { type: 'string' },
+            connectionToInput: { type: 'string' },
+            synopsis: { type: 'string' },
+            justificativa: { type: 'string' },
+            qualityBoost: { type: 'integer' },
+            juryRiskLevel: { type: 'string', enum: ['baixo', 'medio', 'alto'] },
+            juryRiskNote: { type: 'string' },
+            setores: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  sectorNumber: { type: 'integer' },
+                  title: { type: 'string' },
+                  narrativeStage: {
+                    type: 'string',
+                    enum: ['abertura', 'desenvolvimento', 'encerramento']
+                  },
+                  summary: { type: 'string' },
+                  visualHighlight: { type: 'string' }
+                },
+                required: ['sectorNumber', 'title', 'narrativeStage', 'summary', 'visualHighlight']
+              }
+            },
+            visualPlan: {
+              type: 'object',
+              properties: {
+                comissaoDeFrente: { type: 'string' },
+                abreAlas: { type: 'string' },
+                alegoriasPrincipais: { type: 'array', items: { type: 'string' } },
+                bateriaConcept: { type: 'string' },
+                colorPalette: { type: 'array', items: { type: 'string' } }
+              },
+              required: [
+                'comissaoDeFrente',
+                'abreAlas',
+                'alegoriasPrincipais',
+                'bateriaConcept',
+                'colorPalette'
+              ]
+            }
+          },
+          required: [
+            'title',
+            'subTitle',
+            'themeType',
+            'creativePitch',
+            'connectionToInput',
+            'synopsis',
+            'justificativa',
+            'qualityBoost',
+            'juryRiskLevel',
+            'juryRiskNote',
+            'setores',
+            'visualPlan'
+          ]
+        }
+      }
+    },
+    required: ['curationSummary', 'suggestions']
+  };
+
+  const maxAttempts = 2;
+  let lastError: any = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction: systemInstruction,
+        generation_config: {
+          thinking_level: 'low'
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: suggestionsSchema
+        },
+        store: false
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        throw new Error('A IA retornou uma resposta vazia.');
+      }
+
+      const parsed = JSON.parse(rawText);
+      if (!parsed || !Array.isArray(parsed.suggestions) || parsed.suggestions.length === 0) {
+        throw new Error('A IA não retornou sugestões estruturadas válidas.');
+      }
+
+      res.json({
+        model: 'gemini-helium',
+        curationSummary: String(parsed.curationSummary || ''),
+        suggestions: parsed.suggestions.slice(0, 3)
+      });
+      return;
+    } catch (err: any) {
+      lastError = err;
+      const status = Number(err?.status || err?.code || 0);
+      const isRetryable = status === 429 || status === 503 || status === 500 || status === 0;
+      if (attempt < maxAttempts - 1 && isRetryable) {
+        await new Promise((resolve) => setTimeout(resolve, 900 * Math.pow(2, attempt)));
+        continue;
+      }
+      break;
+    }
+  }
+
+  console.warn('[sugerir-ia] Falha na chamada Gemini Interactions API:', lastError?.message || lastError);
+  const status = Number(lastError?.status || 502);
+  const rawMessage = String(lastError?.message || '');
+
+  if (status === 403 || status === 400 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMessage)) {
+    res.status(status === 403 ? 403 : 400).json({
+      error:
+        'A chave da API Gemini parece inválida ou sem permissão. Verifique sua chave em Settings > Secrets.'
+    });
+    return;
+  }
+
+  if (status === 429 || /RESOURCE_EXHAUSTED/i.test(rawMessage)) {
+    res.status(429).json({
+      error:
+        'Limite temporário de requisições da API Gemini atingido. Aguarde alguns instantes ou verifique sua cota em Settings > Secrets.'
+    });
+    return;
+  }
+
+  res.status(502).json({
+    error: `Não foi possível gerar sugestões de enredo com a IA no momento (${rawMessage || 'erro de conexão'}). Tente novamente.`
+  });
+});
+
 // Inicialização do Vite middleware (dev) ou arquivos estáticos (prod)
 async function startServer() {
   if (!isProduction) {

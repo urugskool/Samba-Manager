@@ -2,6 +2,7 @@ import { School, DivisionId, Enredo, EnredoThemeType } from '../types/carnaval';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { DIVISION_REGULATIONS, generateDefaultParadeComposition } from '../config/obrigatoriedadesConfig';
 import { EnredoArtisticInterpreter, EnredoArtisticContext, SectorBlueprint } from './enredoArtisticInterpreter';
+import { OriginalSambaComposer } from './originalSambaComposer';
 
 export type ParadeElementType =
   | 'comissao_frente'
@@ -285,7 +286,7 @@ export class ParadeScriptService {
     const enredoTitle = school.currentEnredo?.title || 'O Canto Sagrado da Passarela';
     const enredoId = school.currentEnredo?.id || 'default_enr';
     const championKey = school.sambaDispute?.stage === 'consagrado'
-      ? `${school.sambaDispute.championId || 'champ'}_${school.sambaDispute.isJunctionChampion ? 'j' : 'p'}`
+      ? `${school.sambaDispute.championId || 'champ'}_${school.sambaDispute.isJunctionChampion ? 'j' : 'p'}_rev${school.sambaDispute.postSelectionRevisions?.length || 0}_len${school.sambaDispute.championFullLyrics?.length || 0}`
       : 'no_champ';
     const cacheKey = `${school.id}_${div}_${enredoId}_${enredoTitle}_${championKey}`;
 
@@ -2453,17 +2454,41 @@ export class ParadeScriptService {
       };
     }
 
-    // 2. Caso ainda não tenha ocorrido a consagração na disputa, compõe uma obra poética completa alinhada aos setores
-    const composed = EnredoArtisticInterpreter.composeFullSambaEnredo(
+    // 2. Caso ainda não tenha ocorrido a consagração na disputa, compõe uma obra original ancorada no tema, sinopse e setores
+    const minimalScript: ParadeScript = {
+      schoolId: school.id,
+      schoolName: cleanSchoolName(school),
+      shortName: school.shortName || cleanSchoolName(school),
+      division: school.division,
+      divisionLabel: school.division,
+      enredoTitle: enredo.title,
+      enredoTheme: enredo.themeType,
+      synopsis: enredo.synopsis || '',
+      carnavalesco: school.staff?.carnavalesco?.name || 'Carnavalesco',
+      obrigatoriedades: {
+        totalComponentes: 0,
+        totalAlas: 0,
+        totalAlegorias: 0,
+        totalTripes: 0,
+        ritmistasCount: 0,
+        baianasCount: 0,
+        comissaoDeFrenteCount: 0,
+        componentesPorAla: 0,
+        casaisCount: 0
+      },
+      setores,
+      elements: []
+    };
+    const composed = OriginalSambaComposer.composeOriginalCandidate(
       school,
       enredo,
-      'tecnico',
+      minimalScript,
       0,
-      setores.map((s) => ({ sectorNumber: s.sectorNumber, title: s.title }))
+      0
     );
 
     return {
-      compositores: [`Ala dos Compositores de ${cleanSchoolName(school)} (Obra de Referência do Roteiro)`],
+      compositores: [`Ala dos Compositores de ${cleanSchoolName(school)} (Obra Original de Referência)`],
       interprete,
       letra: composed.fullLyrics,
       defesaLetra: composed.verseDefense,

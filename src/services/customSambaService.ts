@@ -19,7 +19,8 @@ import {
   SambaStyleProfile
 } from '../types/sambaDispute';
 import { EnredoArtisticInterpreter } from './enredoArtisticInterpreter';
-import { ParadeScriptService } from './paradeScriptService';
+import { OriginalSambaComposer } from './originalSambaComposer';
+import { ParadeScript, ParadeScriptService } from './paradeScriptService';
 import { SambaDisputeService } from './sambaDisputeService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 
@@ -72,7 +73,7 @@ export interface AuthoredDecisionOption<T extends string> {
 }
 
 export interface RivalQuesitoComparisonRow {
-  quesitoId: 'sambaEnredo' | 'harmonia' | 'bateria' | 'evolucao' | 'total';
+  quesitoId: 'sambaEnredo' | 'enredo' | 'harmonia' | 'bateria' | 'evolucao' | 'total';
   label: string;
   schoolBase: number;
   sambaDelta: number;
@@ -386,30 +387,22 @@ export class CustomSambaService {
     const enredo = school.currentEnredo;
     if (!enredo) return this.createEmptyDraft(school);
 
-    let sectors: { sectorNumber: number; title: string }[] = [];
+    let script: ParadeScript | null = null;
     try {
-      const script = ParadeScriptService.getOrGenerateParadeScript(school);
-      if (script?.setores?.length) {
-        sectors = script.setores.map((s) => ({ sectorNumber: s.sectorNumber, title: s.title }));
-      }
+      script = ParadeScriptService.getOrGenerateParadeScript(school);
     } catch {
-      // silent fallback
+      script = null;
     }
 
-    const melodyOpt = findOption(
-      MELODY_DECISIONS,
-      currentDecisions?.melody || 'cadencia_classica'
-    );
-
-    const composition = EnredoArtisticInterpreter.composeFullSambaEnredo(
+    const composition = OriginalSambaComposer.composeOriginalCandidate(
       school,
       enredo,
-      melodyOpt.profileHint,
-      7,
-      sectors
+      script,
+      0,
+      Math.floor(Date.now() / 1000) % 97
     );
 
-    // Pure Samba-Enredo stanzas (abertura/alusivo is already excluded)
+    // Pure Samba-Enredo stanzas (abertura/alusivo is never included)
     const pureSections = composition.sections.filter((s) => s.kind !== 'abertura');
     const freeLyrics = pureSections
       .map((sec) => sec.lines.join('\n'))
@@ -549,12 +542,13 @@ export class CustomSambaService {
     };
 
     const defs: {
-      id: 'sambaEnredo' | 'harmonia' | 'bateria' | 'evolucao';
+      id: 'sambaEnredo' | 'enredo' | 'harmonia' | 'bateria' | 'evolucao';
       label: string;
       sambaDelta: number;
       alusivoDelta: number;
     }[] = [
       { id: 'sambaEnredo', label: 'Samba-Enredo', sambaDelta: sb.sambaEnredo, alusivoDelta: 0 },
+      { id: 'enredo', label: 'Enredo (Narrativa)', sambaDelta: sb.enredo || 0, alusivoDelta: 0 },
       { id: 'harmonia', label: 'Harmonia', sambaDelta: sb.harmonia, alusivoDelta: ab.harmonia },
       { id: 'bateria', label: 'Bateria', sambaDelta: sb.bateria, alusivoDelta: ab.bateria },
       { id: 'evolucao', label: 'Evolução', sambaDelta: sb.evolucao, alusivoDelta: ab.evolucao }
@@ -609,22 +603,24 @@ export class CustomSambaService {
       };
     });
 
-    // Total Musical consolidated row (average across the 4 musical quesitos)
-    const schoolBaseTotal = round1(rows.reduce((a, r) => a + r.schoolBase, 0) / 4);
-    const sambaDeltaTotal = round1(rows.reduce((a, r) => a + r.sambaDelta, 0) / 4);
-    const alusivoDeltaTotal = round1(rows.reduce((a, r) => a + r.alusivoDelta, 0) / 4);
-    const schoolEffTotal = round1(rows.reduce((a, r) => a + r.schoolEffective, 0) / 4);
-    const rivalAvgTotal = round1(rows.reduce((a, r) => a + r.rivalAvg, 0) / 4);
+    // Total consolidado (média nos 5 quesitos impactados: Samba-Enredo, Enredo, Harmonia, Bateria, Evolução)
+    const count = rows.length || 5;
+    const schoolBaseTotal = round1(rows.reduce((a, r) => a + r.schoolBase, 0) / count);
+    const sambaDeltaTotal = round1(rows.reduce((a, r) => a + r.sambaDelta, 0) / count);
+    const alusivoDeltaTotal = round1(rows.reduce((a, r) => a + r.alusivoDelta, 0) / count);
+    const schoolEffTotal = round1(rows.reduce((a, r) => a + r.schoolEffective, 0) / count);
+    const rivalAvgTotal = round1(rows.reduce((a, r) => a + r.rivalAvg, 0) / count);
 
     const rivalTotals = rivals
       .map((r) => ({
         name: cleanSchoolName(r),
         score: round1(
           (r.attributes.sambaEnredo +
+            r.attributes.enredo +
             r.attributes.harmonia +
             r.attributes.bateria +
             r.attributes.evolucao) /
-            4
+            5
         )
       }))
       .sort((a, b) => b.score - a.score);
@@ -638,7 +634,7 @@ export class CustomSambaService {
 
     rows.push({
       quesitoId: 'total',
-      label: 'Média Musical (4 Quesitos)',
+      label: 'Média Musical & Enredo (5 Quesitos)',
       schoolBase: schoolBaseTotal,
       sambaDelta: sambaDeltaTotal,
       alusivoDelta: alusivoDeltaTotal,
@@ -1034,16 +1030,32 @@ export class CustomSambaService {
         ? `As apostas ousadas de melodia e bateria encaixaram nos testes e colocam a agremiação entre os destaques musicais da temporada.`
         : `A direção musical optou por condução segura, garantindo regularidade nos quesitos musicais diante dos jurados.`);
 
+    let scriptForAudit: ParadeScript | null = null;
+    try {
+      scriptForAudit = ParadeScriptService.getOrGenerateParadeScript(school);
+    } catch {
+      scriptForAudit = null;
+    }
+    const championNarrativeAudit = OriginalSambaComposer.auditLyricsAgainstEnredo(
+      sections.length > 0 ? sections : fullLyrics,
+      enredo,
+      scriptForAudit
+    );
+    finalBonuses.enredo = round1(
+      Math.max(-0.2, Math.min(1.1, (championNarrativeAudit.overallCoverage - 66) * 0.03))
+    );
+
     const updatedDispute: SambaEnredoDisputeState = {
       seasonYear: currentYear,
       enredoId: enredo.id,
       enredoTitle: enredo.title,
       stage: 'consagrado',
-      entries: [authoredEntry],
+      entries: [{ ...authoredEntry, narrativeAudit: championNarrativeAudit }],
       decisionsMade: existingDispute?.decisionsMade || [],
       quadraAtmosphere: existingDispute?.quadraAtmosphere ?? 84,
       attendancePercent: existingDispute?.attendancePercent ?? 90,
       totalBoxOfficeRevenue: existingDispute?.totalBoxOfficeRevenue ?? 0,
+      totalManagementSpent: existingDispute?.totalManagementSpent ?? 0,
       reactions: existingDispute?.reactions || [],
       championId: authoredEntry.id,
       championTitleLabel: titleLabel,
@@ -1052,10 +1064,13 @@ export class CustomSambaService {
       championSections: sections,
       championFullLyrics: fullLyrics,
       championMelodicDirection: evaluation.melodicDirection,
+      championNarrativeAudit,
       isJunctionChampion: false,
       isPlayerAuthoredChampion: true,
       authoredXRayReport: report,
       championBonuses: finalBonuses,
+      monthlyLogs: existingDispute?.monthlyLogs || [],
+      postSelectionRevisions: existingDispute?.postSelectionRevisions || [],
       startedAtMonth: existingDispute?.startedAtMonth || currentMonth,
       completedAtMonth: currentMonth,
       lastHeadline: headline

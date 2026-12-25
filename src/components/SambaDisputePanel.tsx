@@ -30,13 +30,22 @@ import {
   ChevronUp,
   ScrollText,
   PenTool,
-  BarChart3
+  BarChart3,
+  Calendar,
+  RefreshCw,
+  Sliders,
+  AlertTriangle
 } from 'lucide-react';
 import { CustomSambaComposerModal } from './CustomSambaComposerModal';
 import { AlusivoComposerModal } from './AlusivoComposerModal';
+import { PostSelectionSambaAdapterModal } from './PostSelectionSambaAdapterModal';
 import { SambaRivalComparisonTable } from './SambaRivalComparisonTable';
 import { CustomSambaService } from '../services/customSambaService';
-import { AuthoredSambaXRayReport } from '../types/sambaDispute';
+import {
+  AuthoredSambaXRayReport,
+  SambaNarrativeAudit,
+  SambaPostSelectionRevision
+} from '../types/sambaDispute';
 import { SchoolAlusivoRecord } from '../types/carnaval';
 
 interface SambaDisputePanelProps {
@@ -88,6 +97,8 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
   const [selectedEntryIds, setSelectedEntryIds] = useState<string[]>([]);
   const [showComposerModal, setShowComposerModal] = useState<boolean>(false);
   const [showAlusivoModal, setShowAlusivoModal] = useState<boolean>(false);
+  const [showAdapterModal, setShowAdapterModal] = useState<boolean>(false);
+  const [cropSeedCounter, setCropSeedCounter] = useState<number>(1);
 
   const currentAlusivo =
     school.currentAlusivo && school.currentAlusivo.seasonYear === currentYear
@@ -103,6 +114,21 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
       currentAlusivo?.paradeBonuses
     );
   }, [dispute, school, allSchools, currentAlusivo]);
+
+  const championAudit = useMemo(() => {
+    if (!dispute || dispute.stage !== 'consagrado') return null;
+    return SambaDisputeService.getChampionNarrativeAudit(dispute, school);
+  }, [dispute, school]);
+
+  const monthlyActions = useMemo(() => {
+    if (!dispute) return [];
+    return SambaDisputeService.getMonthlyActionsForMonth(school, dispute, currentSeasonMonth);
+  }, [school, dispute, currentSeasonMonth]);
+
+  const currentMonthLog = useMemo(() => {
+    if (!dispute?.monthlyLogs) return undefined;
+    return dispute.monthlyLogs.find((l) => l.month === currentSeasonMonth);
+  }, [dispute?.monthlyLogs, currentSeasonMonth]);
 
   const handleAuthoredSambaComplete = (
     updatedSchool: School,
@@ -384,6 +410,102 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
     );
   };
 
+  const handleRegenerateOriginalCrop = () => {
+    if (!dispute || dispute.stage !== 'inscricoes' || !school.currentEnredo) return;
+    const nextSeed = cropSeedCounter;
+    setCropSeedCounter((c) => c + 1);
+    const created = SambaDisputeService.createDispute(school, currentYear, currentSeasonMonth, nextSeed);
+    if (!created) return;
+
+    // Preserva logs mensais já realizados nesta temporada
+    const merged: typeof created = {
+      ...created,
+      monthlyLogs: dispute.monthlyLogs || [],
+      totalBoxOfficeRevenue: dispute.totalBoxOfficeRevenue,
+      totalManagementSpent: dispute.totalManagementSpent || 0
+    };
+
+    soundService.playSurdoBeat(true);
+    setSelectedEntryIds([]);
+    onUpdateSchool({
+      ...school,
+      sambaDispute: merged
+    });
+    onShowMessage(
+      'Nova safra de 6 sambas originais composta a partir do tema, sinopse e roteiro atualizados!',
+      'success'
+    );
+  };
+
+  const handleExecuteMonthlyAction = (actionId: string) => {
+    if (!dispute) return;
+    const res = SambaDisputeService.executeMonthlyAction(school, dispute, actionId, currentSeasonMonth);
+    if ('error' in res) {
+      onShowMessage(res.error, 'warning');
+      return;
+    }
+
+    soundService.playSurdoBeat(true);
+    onUpdateSchool(res.updatedSchool);
+
+    if (onPublishSambaNews) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: res.updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: dispute.stage === 'consagrado' ? 'gravacao' : 'abertura',
+        headline: res.headline,
+        body: res.summaryBody,
+        moraleImpact: res.logEntry.moraleDelta,
+        enredoTitle: dispute.enredoTitle,
+        refrain: res.updatedSchool.sambaDispute?.championRefrain
+      });
+      onPublishSambaNews(article, {
+        title: res.headline,
+        body: res.summaryBody
+      });
+    }
+
+    onShowMessage(
+      `Acompanhamento de ${currentSeasonMonth.toUpperCase()} concluído: ${res.logEntry.title}!`,
+      'success'
+    );
+  };
+
+  const handlePostSelectionAdaptationComplete = (result: {
+    updatedSchool: School;
+    revision: SambaPostSelectionRevision;
+    newAudit: SambaNarrativeAudit;
+    headline: string;
+    summaryBody: string;
+  }) => {
+    soundService.playLevelUp();
+    onUpdateSchool(result.updatedSchool);
+
+    if (onPublishSambaNews) {
+      const article = NewsService.createSambaDisputeArticle({
+        school: result.updatedSchool,
+        seasonYear: currentYear,
+        monthId: currentSeasonMonth,
+        stageKey: 'gravacao',
+        headline: result.headline,
+        body: result.summaryBody,
+        moraleImpact: result.revision.moraleDelta,
+        enredoTitle: result.updatedSchool.sambaDispute?.enredoTitle || school.currentEnredo?.title || '',
+        refrain: result.updatedSchool.sambaDispute?.championRefrain
+      });
+      onPublishSambaNews(article, {
+        title: result.headline,
+        body: result.summaryBody
+      });
+    }
+
+    onShowMessage(
+      `Samba adaptado pós-escolha! Cobertura narrativa: ${result.revision.coverageBefore}% → ${result.revision.coverageAfter}%. Livro Abre-Alas e notas oficiais atualizados.`,
+      'success'
+    );
+  };
+
   // 1. Sem enredo definido
   if (!school.currentEnredo) {
     return (
@@ -650,22 +772,90 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                   </p>
                 </div>
 
-                {!dispute.studioRecorded ? (
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
-                    onClick={handleRecordStudioTrack}
-                    className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                    onClick={() => setShowAdapterModal(true)}
+                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-300 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
-                    <Disc3 className="w-4 h-4" />
-                    <span>Gravar Faixa Oficial</span>
+                    <Sliders className="w-3.5 h-3.5" />
+                    <span>Adaptar Letra Pós-Escolha</span>
                   </button>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 whitespace-nowrap shrink-0">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Faixa Oficial Gravada
-                  </span>
-                )}
+
+                  {!dispute.studioRecorded ? (
+                    <button
+                      type="button"
+                      onClick={handleRecordStudioTrack}
+                      className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                    >
+                      <Disc3 className="w-4 h-4" />
+                      <span>Gravar Faixa Oficial</span>
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 whitespace-nowrap">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Faixa Oficial Gravada
+                    </span>
+                  )}
+                </div>
               </div>
+
+              {/* Auditoria de Fidelidade ao Enredo, Sinopse e Roteiro */}
+              {championAudit && (
+                <div className="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+                    <div className="flex items-center gap-2 text-xs font-bold text-white">
+                      <BookOpen className="w-4 h-4 text-amber-400" />
+                      <span>Auditoria Narrativa · Tema, Sinopse &amp; Roteiro</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs font-mono tabular-nums">
+                      <span className="text-slate-400">
+                        Tema <strong className="text-white">{championAudit.themeScore}%</strong>
+                      </span>
+                      <span className="text-slate-400">
+                        Sinopse <strong className="text-amber-300">{championAudit.synopsisScore}%</strong>
+                      </span>
+                      <span className="text-slate-400">
+                        Roteiro <strong className="text-emerald-400">{championAudit.scriptScore}%</strong>
+                      </span>
+                      <span
+                        className={`font-extrabold ${
+                          championAudit.overallCoverage >= 82
+                            ? 'text-emerald-400'
+                            : championAudit.overallCoverage >= 68
+                            ? 'text-amber-300'
+                            : 'text-rose-400'
+                        }`}
+                      >
+                        Geral {championAudit.overallCoverage}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-300 leading-relaxed">{championAudit.verdictNote}</p>
+
+                  {championAudit.missingSectors.length > 0 && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
+                      <div className="flex items-center gap-1.5 text-amber-300">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          Setor(es) ainda sem menção direta:{' '}
+                          <strong>
+                            {championAudit.missingSectors.map((s) => `S${s.sectorNumber} (${s.title})`).join(', ')}
+                          </strong>
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowAdapterModal(true)}
+                        className="text-xs font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer whitespace-nowrap"
+                      >
+                        Adaptar agora
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Letra Completa do Hino Oficial Consagrado */}
               {(() => {
@@ -741,10 +931,11 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Impacto Ativo nas Notas do Desfile Oficial
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono tabular-nums">
                     {(
                       [
                         { label: 'Samba-Enredo', val: dispute.championBonuses.sambaEnredo, posColor: 'text-amber-400' },
+                        { label: 'Enredo', val: dispute.championBonuses.enredo ?? 0, posColor: 'text-teal-400' },
                         { label: 'Harmonia', val: dispute.championBonuses.harmonia, posColor: 'text-emerald-400' },
                         { label: 'Bateria', val: dispute.championBonuses.bateria, posColor: 'text-sky-400' },
                         { label: 'Evolução', val: dispute.championBonuses.evolucao, posColor: 'text-purple-400' }
@@ -758,6 +949,39 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                           }`}
                         >
                           {item.val >= 0 ? `+${item.val.toFixed(1)}` : item.val.toFixed(1)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Post-Selection Revisions History */}
+              {dispute.postSelectionRevisions && dispute.postSelectionRevisions.length > 0 && (
+                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-white pb-2 border-b border-slate-800">
+                    <span className="flex items-center gap-1.5">
+                      <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                      Histórico de Adaptações Pós-Escolha ({dispute.postSelectionRevisions.length})
+                    </span>
+                    <span className="text-[11px] font-normal text-slate-400">
+                      Sincronizado com Livro Abre-Alas
+                    </span>
+                  </div>
+                  <div className="divide-y divide-slate-800/80 text-xs">
+                    {dispute.postSelectionRevisions.map((rev) => (
+                      <div key={rev.id} className="py-2.5 space-y-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold text-white">
+                            {rev.month.toUpperCase()} · {rev.approachLabel}
+                          </span>
+                          <span className="font-mono tabular-nums text-[11px] text-emerald-400 font-bold">
+                            Cobertura {rev.coverageBefore}% → {rev.coverageAfter}% · R$ {rev.financialCost.toLocaleString('pt-BR')}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-400">{rev.reason}</p>
+                        <div className="text-[10px] text-slate-500">
+                          Trechos adaptados: {rev.changedSections.join(', ')}
                         </div>
                       </div>
                     ))}
@@ -933,6 +1157,18 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2 flex-wrap">
+                    {dispute.stage === 'inscricoes' && (
+                      <button
+                        type="button"
+                        onClick={handleRegenerateOriginalCrop}
+                        className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer"
+                        title="Compor 6 novas obras originais a partir do tema, sinopse e roteiro atuais"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>Nova Safra Original</span>
+                      </button>
+                    )}
+
                     {!isJunctionSelected && (
                       <button
                         type="button"
@@ -1016,8 +1252,108 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
           )}
         </div>
 
-        {/* RIGHT 1 COL: Mural da Quadra & Folia News */}
+        {/* RIGHT 1 COL: Gestão Mês a Mês, Mural da Quadra & Folia News */}
         <div className="space-y-4">
+          {/* Acompanhamento Mês a Mês do Samba-Enredo */}
+          <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                <Calendar className="w-4 h-4 text-amber-400" />
+                <span>Gestão Mês a Mês · {currentSeasonMonth.toUpperCase()}</span>
+              </div>
+              <span className="text-[11px] font-mono tabular-nums text-slate-400">
+                {(dispute.monthlyLogs || []).length} ações
+              </span>
+            </div>
+
+            {currentMonthLog ? (
+              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Meta de {currentSeasonMonth.toUpperCase()} concluída</span>
+                </div>
+                <div className="text-xs font-semibold text-white">{currentMonthLog.title}</div>
+                <p className="text-[11px] text-slate-300">{currentMonthLog.summary}</p>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Escolha 1 ação estratégica para este mês com impacto real em finanças, moral da quadra e notas oficiais:
+                </p>
+                {monthlyActions.map((act) => {
+                  const isCost = act.financialDelta < 0;
+                  const canAfford = !isCost || school.budget >= Math.abs(act.financialDelta);
+                  return (
+                    <div
+                      key={act.id}
+                      className="p-3 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="text-xs font-bold text-white leading-snug">{act.title}</div>
+                        <span
+                          className={`text-[11px] font-mono font-bold tabular-nums shrink-0 ${
+                            isCost ? 'text-amber-300' : 'text-emerald-400'
+                          }`}
+                        >
+                          {isCost
+                            ? `-R$ ${Math.abs(act.financialDelta).toLocaleString('pt-BR')}`
+                            : `+R$ ${act.financialDelta.toLocaleString('pt-BR')}`}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 leading-snug">{act.subtitle}</p>
+                      <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
+                        <span className="text-[10px] font-semibold text-amber-300 leading-snug">
+                          {act.impactSummary}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleExecuteMonthlyAction(act.id)}
+                          disabled={!canAfford}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 ${
+                            canAfford
+                              ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer'
+                              : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                          }`}
+                        >
+                          Executar
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {dispute.monthlyLogs && dispute.monthlyLogs.length > 0 && (
+              <div className="pt-2 border-t border-slate-800 space-y-1.5">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  Histórico Mensal da Temporada
+                </div>
+                <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                  {dispute.monthlyLogs.map((log) => (
+                    <div
+                      key={log.id}
+                      className="flex items-center justify-between gap-2 text-[11px] text-slate-300"
+                    >
+                      <span className="truncate">
+                        <strong className="text-amber-300 uppercase">{log.month.slice(0, 3)}</strong> · {log.title}
+                      </span>
+                      <span
+                        className={`font-mono tabular-nums shrink-0 ${
+                          log.financialDelta >= 0 ? 'text-emerald-400' : 'text-slate-400'
+                        }`}
+                      >
+                        {log.financialDelta >= 0
+                          ? `+R$ ${(log.financialDelta / 1000).toFixed(0)}k`
+                          : `-R$ ${(Math.abs(log.financialDelta) / 1000).toFixed(0)}k`}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Latest Folia News Box */}
           {dispute.lastHeadline && (
             <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2.5">
@@ -1096,6 +1432,16 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
           onClose={() => setShowAlusivoModal(false)}
         />
       )}
+
+      {showAdapterModal && dispute && dispute.stage === 'consagrado' && (
+        <PostSelectionSambaAdapterModal
+          school={school}
+          dispute={dispute}
+          currentMonth={currentSeasonMonth}
+          onConfirmAdaptation={handlePostSelectionAdaptationComplete}
+          onClose={() => setShowAdapterModal(false)}
+        />
+      )}
     </div>
   );
 };
@@ -1154,9 +1500,14 @@ const SambaCandidateCard: React.FC<SambaCandidateCardProps> = ({
               <span className="text-slate-600">·</span>
               <span className="font-semibold text-slate-300">{entry.profileLabel}</span>
             </div>
-            <div className="text-xs font-bold text-white mt-0.5 truncate" title={entry.composers}>
-              {entry.composers}
+            <div className="text-xs font-bold text-white mt-0.5 truncate" title={entry.title || entry.composers}>
+              {entry.title ? `${entry.title}` : entry.composers}
             </div>
+            {entry.title && (
+              <div className="text-[11px] text-slate-400 truncate" title={entry.composers}>
+                {entry.composers}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -1179,6 +1530,37 @@ const SambaCandidateCard: React.FC<SambaCandidateCardProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Original Narrative Angle & Source References */}
+        {(entry.narrativeAngle || entry.narrativeAudit) && (
+          <div className="text-[11px] bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2 space-y-1">
+            {entry.narrativeAngle && (
+              <div className="text-slate-300 leading-snug">
+                <strong className="text-amber-300">Recorte Original:</strong> {entry.narrativeAngle}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 font-mono tabular-nums">
+              {entry.referenceMap && entry.referenceMap.scriptSectorsUsed.length > 0 && (
+                <span className="font-sans truncate max-w-[72%]" title={entry.referenceMap.scriptSectorsUsed.join(' · ')}>
+                  Roteiro: {entry.referenceMap.scriptSectorsUsed.join(' · ')}
+                </span>
+              )}
+              {entry.narrativeAudit && (
+                <span
+                  className={`font-bold shrink-0 ${
+                    entry.narrativeAudit.overallCoverage >= 80
+                      ? 'text-emerald-400'
+                      : entry.narrativeAudit.overallCoverage >= 65
+                      ? 'text-amber-300'
+                      : 'text-rose-400'
+                  }`}
+                >
+                  Fidelidade {entry.narrativeAudit.overallCoverage}%
+                </span>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Refrão Principal Preview + Leitura do Enredo */}
         <div className="bg-slate-950/75 border border-slate-800/80 rounded-xl p-3 space-y-2">

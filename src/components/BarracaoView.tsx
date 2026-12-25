@@ -27,7 +27,8 @@ import {
   FlaskConical,
   Calculator,
   Handshake,
-  Box
+  Box,
+  Wand2
 } from 'lucide-react';
 import {
   DIVISION_REGULATIONS,
@@ -64,6 +65,7 @@ import { BarracaoSponsorService } from '../services/barracaoSponsorService';
 import { BarracaoSponsorModal } from './BarracaoSponsorPanel';
 import { AlegoriaVisualService } from '../services/alegoriaVisualService';
 import { Alegoria3DViewerModal } from './Alegoria3DViewerModal';
+import { AiEnredoSuggestionsModal } from './AiEnredoSuggestionsModal';
 
 interface BarracaoViewProps {
   school: School;
@@ -91,6 +93,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showCostProjectionModal, setShowCostProjectionModal] = useState<boolean>(false);
   const [showSponsorQuotasModal, setShowSponsorQuotasModal] = useState<boolean>(false);
   const [showAlegorias3DModal, setShowAlegorias3DModal] = useState<boolean>(false);
+  const [showAiSuggestionsModal, setShowAiSuggestionsModal] = useState<boolean>(false);
 
   const sponsorQuotaSummary = BarracaoSponsorService.getSeasonSummary(school, currentYear);
   const alegoriaVisualImpact = AlegoriaVisualService.computeAlegoriaVisualScoreImpact(school);
@@ -390,6 +393,40 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
     );
   };
 
+  const handleApplyAiEnredoSuggestion = (enredo: Enredo, script: ParadeScript): boolean => {
+    if (school.budget < enredo.cost) {
+      onShowMessage('Orçamento insuficiente para adotar esta proposta de enredo da IA!', 'warning');
+      return false;
+    }
+
+    const baseUpdated: School = {
+      ...school,
+      budget: school.budget - enredo.cost,
+      currentEnredo: enredo,
+      customParadeScript: script,
+      attributes: {
+        ...school.attributes,
+        enredo: Math.min(99, school.attributes.enredo + Math.floor(enredo.qualityBoost / 2))
+      }
+    };
+
+    const updated = updatePlayerEnredoStage(
+      baseUpdated,
+      currentYear,
+      currentSeasonMonth,
+      'definido_nao_anunciado',
+      { enredo, synopsisApproved: true }
+    );
+
+    ParadeScriptService.clearCache(school.id);
+    onUpdateSchool(updated);
+    onShowMessage(
+      `Enredo original "${enredo.title}" e roteiro de ${script.setores.length} setores adotados pela Curadoria de IA! Livro Abre-Alas, Alegorias 3D e Disputa de Samba atualizados.`,
+      'success'
+    );
+    return true;
+  };
+
   const handleInvestBarracao = (type: 'alegorias' | 'fantasias', cost: number, boost: number) => {
     if (school.budget < cost) {
       onShowMessage('Orçamento insuficiente na tesouraria!', 'warning');
@@ -540,6 +577,16 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowAiSuggestionsModal(true)}
+              className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
+              title="Gerar 3 sugestões automáticas de enredos originais com IA a partir do tema, sinopse e roteiro da escola"
+            >
+              <Wand2 className="w-4 h-4 text-slate-950" />
+              <span>Sugestões de IA</span>
+            </button>
+
             <button
               onClick={() => setShowLaboratorioModal(true)}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:via-indigo-500 hover:to-purple-600 text-white font-black text-xs flex items-center gap-2 shadow-lg shadow-purple-600/30 transition cursor-pointer border border-purple-400/40"
@@ -1347,6 +1394,16 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
           allSchools={allSchools}
           onClose={() => setShowLaboratorioModal(false)}
           onApplyEnredo={handleApplyLabEnredo}
+        />
+      )}
+
+      {/* Curadoria de Sugestões Originais de Enredo com IA */}
+      {showAiSuggestionsModal && (
+        <AiEnredoSuggestionsModal
+          school={school}
+          division={school.division}
+          onApplyEnredoAndScript={handleApplyAiEnredoSuggestion}
+          onClose={() => setShowAiSuggestionsModal(false)}
         />
       )}
 

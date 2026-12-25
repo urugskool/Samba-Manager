@@ -7,13 +7,20 @@ import {
   SambaEnredoDisputeState,
   SambaEntry,
   SambaLyricSection,
+  SambaMonthlyActionOption,
+  SambaMonthlyLogEntry,
+  SambaNarrativeAudit,
+  SambaPostSelectionApproach,
+  SambaPostSelectionRevision,
   SambaStageDecisionId,
   SambaStageDecisionOption,
   SambaStyleProfile
 } from '../types/sambaDispute';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { EnredoArtisticInterpreter } from './enredoArtisticInterpreter';
-import { ParadeScriptService } from './paradeScriptService';
+import { OriginalSambaComposer } from './originalSambaComposer';
+import { ParadeScript, ParadeScriptService } from './paradeScriptService';
+import { VenueEconomyService } from './venueEconomyService';
 import { StaffContractEngine } from './staffContractEngine';
 
 const COMPOSER_FIRST_NAMES = [
@@ -199,16 +206,16 @@ function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Math.round(val)));
 }
 
-function getSectorsForComposition(school: School): { sectorNumber: number; title: string }[] {
+function round1(val: number): number {
+  return Math.round(val * 10) / 10;
+}
+
+function getParadeScriptForComposition(school: School): ParadeScript | null {
   try {
-    const script = ParadeScriptService.getOrGenerateParadeScript(school);
-    if (script && Array.isArray(script.setores) && script.setores.length > 0) {
-      return script.setores.map((s) => ({ sectorNumber: s.sectorNumber, title: s.title }));
-    }
+    return ParadeScriptService.getOrGenerateParadeScript(school);
   } catch {
-    // fallback silencioso usando o interpretador artistico
+    return null;
   }
-  return [];
 }
 
 function getDivisionRevenueMultiplier(division: School['division']): number {
@@ -256,19 +263,19 @@ export class SambaDisputeService {
 
     const enredo: Enredo = school.currentEnredo || {
       id: 'fallback_enredo',
-      title: school.sambaDispute?.enredoTitle || 'O Canto Sagrado da Passarela',
+      title: school.sambaDispute?.enredoTitle || 'Enredo Oficial da Escola',
       themeType: 'Cultural',
-      synopsis: 'Narrativa oficial da agremiação na Marquês de Sapucaí.',
+      synopsis: `Narrativa oficial da agremiação para ${school.sambaDispute?.enredoTitle || 'o desfile'}.`,
       qualityBoost: 10,
       cost: 120000
     };
-    const sectors = getSectorsForComposition(school);
-    const composed = EnredoArtisticInterpreter.composeFullSambaEnredo(
+    const script = getParadeScriptForComposition(school);
+    const composed = OriginalSambaComposer.composeOriginalCandidate(
       school,
       enredo,
-      entry.profile,
+      script,
       Math.max(0, entry.number - 1),
-      sectors
+      0
     );
 
     return {
@@ -277,6 +284,26 @@ export class SambaDisputeService {
       melodicDirection: composed.melodicDirection,
       enredoConnectionNote: composed.enredoConnectionNote
     };
+  }
+
+  /**
+   * Calcula ou retorna a auditoria narrativa atualizada do samba campeão contra tema, sinopse e roteiro.
+   */
+  public static getChampionNarrativeAudit(
+    dispute: SambaEnredoDisputeState,
+    school: School
+  ): SambaNarrativeAudit | null {
+    const enredo = school.currentEnredo;
+    if (!enredo) return dispute.championNarrativeAudit || null;
+    const script = getParadeScriptForComposition(school);
+    const ensured = this.ensureChampionFullLyrics(dispute, school);
+    if (ensured.sections.length > 0) {
+      return OriginalSambaComposer.auditLyricsAgainstEnredo(ensured.sections, enredo, script);
+    }
+    if (ensured.fullLyrics) {
+      return OriginalSambaComposer.auditLyricsAgainstEnredo(ensured.fullLyrics, enredo, script);
+    }
+    return dispute.championNarrativeAudit || null;
   }
 
   /**
@@ -328,26 +355,19 @@ export class SambaDisputeService {
   }
 
   /**
-   * Inicia uma nova disputa de Samba-Enredo na quadra com 6 parcerias distintas inspiradas no enredo aprovado.
+   * Inicia uma nova disputa de Samba-Enredo na quadra com 6 parcerias compostas
+   * de forma 100% original a partir do tema, sinopse e roteiro do desfile (sem pré-definições).
    */
   public static createDispute(
     school: School,
     seasonYear: number,
-    currentMonth: SeasonMonthId
+    currentMonth: SeasonMonthId,
+    variantSeed: number = 0
   ): SambaEnredoDisputeState | null {
     if (!school.currentEnredo) return null;
     const enredo = school.currentEnredo;
     const schoolName = cleanSchoolName(school);
-    const seed = hashString(`${school.id}_${seasonYear}_${enredo.id}_${enredo.title}`);
-
-    const profiles: SambaStyleProfile[] = [
-      'raiz',
-      'explosao',
-      'poetico',
-      'tecnico',
-      'popular',
-      'vanguarda'
-    ];
+    const seed = hashString(`${school.id}_${seasonYear}_${enredo.id}_${enredo.title}_${variantSeed}`);
 
     const staffMods = StaffContractEngine.computeStaffContractModifiers(school, seasonYear);
     const baseSkill = Math.round(
@@ -370,10 +390,21 @@ export class SambaDisputeService {
         ? 'vanguarda'
         : null;
 
-    const sectors = getSectorsForComposition(school);
+    const script = getParadeScriptForComposition(school);
     const usedPairs = new Set<string>();
-    const entries: SambaEntry[] = profiles.map((profile, idx) => {
+
+    const entries: SambaEntry[] = Array.from({ length: 6 }, (_, idx) => {
+      // Compõe obra 100% original partindo do tema, sinopse e roteiro (zero alusivo misturado)
+      const composed = OriginalSambaComposer.composeOriginalCandidate(
+        school,
+        enredo,
+        script,
+        idx,
+        variantSeed
+      );
+      const profile = composed.styleProfile;
       const meta = PROFILE_META[profile];
+
       const r1 = seededRand(seed, idx * 11 + 1);
       const r2 = seededRand(seed, idx * 11 + 2);
       const r3 = seededRand(seed, idx * 11 + 3);
@@ -391,17 +422,22 @@ export class SambaDisputeService {
       }
       usedPairs.add(composerLabel);
 
-      // Cria variacao realista entre os 6 concorrentes (alguns favoritos, alguns azarao)
       const isLabAligned = labMusicalTargetProfile === profile;
       const labBonus = isLabAligned ? 3.5 : 0;
-      const tierVariance = (seededRand(seed, idx * 23 + 9) - 0.42) * 14;
+      const tierVariance = (seededRand(seed, idx * 23 + 9) - 0.42) * 13;
+      const narrativeBonus = (composed.narrativeAudit.overallCoverage - 72) * 0.16;
+
       const melodia = clamp((baseSkill + tierVariance + labBonus + (r1 - 0.5) * 10) * meta.weights.melodia, 68, 98);
-      const letraEnredo = clamp((baseSkill + tierVariance + (labBonus * 0.6) + (r2 - 0.5) * 10) * meta.weights.letraEnredo, 68, 98);
+      const letraEnredo = clamp(
+        (baseSkill + tierVariance + narrativeBonus + labBonus * 0.6 + (r2 - 0.5) * 8) * meta.weights.letraEnredo,
+        68,
+        99
+      );
       const pegadaQuadra = clamp((baseSkill + tierVariance + labBonus + (r3 - 0.5) * 10) * meta.weights.pegadaQuadra, 68, 98);
-      const cantoComunidade = clamp((baseSkill + tierVariance + (labBonus * 0.8) + (r4 - 0.5) * 10) * meta.weights.cantoComunidade, 68, 98);
+      const cantoComunidade = clamp((baseSkill + tierVariance + labBonus * 0.8 + (r4 - 0.5) * 10) * meta.weights.cantoComunidade, 68, 98);
 
       const overall = Math.round(
-        melodia * 0.28 + letraEnredo * 0.26 + pegadaQuadra * 0.23 + cantoComunidade * 0.23
+        melodia * 0.27 + letraEnredo * 0.29 + pegadaQuadra * 0.22 + cantoComunidade * 0.22
       );
       const quadraHeat = clamp(
         (pegadaQuadra * 0.5 + cantoComunidade * 0.5) - 6 + (isLabAligned ? 4 : 0) + (seededRand(seed, idx * 31) - 0.5) * 10,
@@ -409,25 +445,20 @@ export class SambaDisputeService {
         96
       );
 
-      // Compõe o samba-enredo INTEIRO (5 seções: Abertura, 1ª Parte, Refrão do Meio, 2ª Parte, Refrão Principal)
-      const composed = EnredoArtisticInterpreter.composeFullSambaEnredo(
-        school,
-        enredo,
-        profile,
-        idx,
-        sectors
-      );
-
       const connectionNote = isLabAligned
-        ? `${composed.enredoConnectionNote} Alinhado diretamente à direção musical definida no Laboratório de Enredos.`
+        ? `${composed.enredoConnectionNote} Alinhado também à direção musical do Laboratório de Enredos.`
         : composed.enredoConnectionNote;
 
       return {
-        id: `samba_${seasonYear}_${idx + 1}`,
+        id: `samba_${seasonYear}_${idx + 1}_${variantSeed}`,
         number: idx + 1,
+        title: composed.title,
         composers: composerLabel,
         profile,
-        profileLabel: meta.label,
+        profileLabel: composed.styleLabel,
+        narrativeAngle: composed.narrativeAngle,
+        referenceMap: composed.referenceMap,
+        narrativeAudit: composed.narrativeAudit,
         refrain: composed.refrain,
         sections: composed.sections,
         fullLyrics: composed.fullLyrics,
@@ -454,17 +485,17 @@ export class SambaDisputeService {
         author: 'Ala dos Compositores',
         segment: 'Compositores',
         sentiment: 'euforia',
-        text: `Seis parcerias inscreveram obras para "${enredo.title}". A quadra ${school.quadraName || `da ${schoolName}`} já sente o clima das eliminatórias!`,
-        timestamp: 'Abertura das Eliminatórias'
+        text: `Seis obras originais foram entregues a partir da sinopse e do roteiro de "${enredo.title}". Nenhuma parceria usou fórmula pronta — cada samba propõe um olhar próprio sobre o enredo!`,
+        timestamp: 'Entrega dos Sambas Originais'
       },
       {
         id: `react_open_2_${Date.now()}`,
         stage: 'inscricoes',
-        author: school.staff.interprete?.name || 'Carro de Som',
-        segment: 'Bateria',
+        author: school.staff.carnavalesco?.name || 'Direção de Carnaval',
+        segment: 'Comunidade',
         sentiment: 'elogio',
-        text: `A safra veio forte este ano. Vale observar quais refrãos sustentam o canto da comunidade sem cansar na pista.`,
-        timestamp: 'Bastidores da Quadra'
+        text: `Analisamos a cobertura de cada parceria sobre a sinopse e os setores do roteiro. Mesmo após a escolha do campeão, poderemos adaptar versos na oficina pós-escolha se algum setor precisar de reforço.`,
+        timestamp: 'Análise do Enredo'
       }
     ];
 
@@ -478,9 +509,12 @@ export class SambaDisputeService {
       quadraAtmosphere: initialAtmosphere,
       attendancePercent: initialAttendance,
       totalBoxOfficeRevenue: 0,
+      totalManagementSpent: 0,
       reactions: openingReactions,
+      monthlyLogs: [],
+      postSelectionRevisions: [],
       startedAtMonth: currentMonth,
-      lastHeadline: `${schoolName} abre eliminatórias de samba-enredo com 6 parcerias na quadra`
+      lastHeadline: `${schoolName} recebe 6 sambas originais inspirados na sinopse e no roteiro de "${enredo.title}"`
     };
   }
 
@@ -789,6 +823,24 @@ export class SambaDisputeService {
       championMelodicDirection = merged.melodicDirection;
     }
 
+    const scriptForAudit = getParadeScriptForComposition(school);
+    const championNarrativeAudit = school.currentEnredo
+      ? OriginalSambaComposer.auditLyricsAgainstEnredo(championSections, school.currentEnredo, scriptForAudit)
+      : chosen.narrativeAudit;
+
+    // Bônus adicional no quesito Enredo baseado na fidelidade narrativa da letra à sinopse e roteiro
+    const coverageRatio = championNarrativeAudit ? championNarrativeAudit.overallCoverage : 74;
+    const enredoNarrativeBonus = round1(
+      Math.max(-0.2, Math.min(1.1, (coverageRatio - 66) * 0.03 + (effectiveLetra - 82) * 0.02))
+    );
+    bonuses.enredo = enredoNarrativeBonus;
+
+    // Atualiza referência do sambódromo oficial na reação da Velha Guarda
+    const officialVenue = VenueEconomyService.getVenueProfile(school.division).shortName;
+    if (finalReactions[2] && !isJunction) {
+      finalReactions[2].text = `Hino à altura do nosso pavilhão. Vai emocionar a ${officialVenue} do início ao fim.`;
+    }
+
     const updatedDispute: SambaEnredoDisputeState = {
       ...dispute,
       stage: 'consagrado',
@@ -808,8 +860,11 @@ export class SambaDisputeService {
       championSections,
       championFullLyrics,
       championMelodicDirection,
+      championNarrativeAudit,
       isJunctionChampion: isJunction,
       championBonuses: bonuses,
+      monthlyLogs: dispute.monthlyLogs || [],
+      postSelectionRevisions: dispute.postSelectionRevisions || [],
       completedAtMonth: currentMonth,
       lastHeadline: headline
     };
@@ -887,6 +942,7 @@ export class SambaDisputeService {
 
     const nextBonuses: SambaChampionBonuses = {
       sambaEnredo: Math.round((currentBonuses.sambaEnredo + 0.6) * 10) / 10,
+      enredo: round1((currentBonuses.enredo || 0) + 0.2),
       harmonia: Math.round((currentBonuses.harmonia + 0.4) * 10) / 10,
       bateria: Math.round((currentBonuses.bateria + 0.3) * 10) / 10,
       evolucao: currentBonuses.evolucao
@@ -905,6 +961,7 @@ export class SambaDisputeService {
     const updatedDispute: SambaEnredoDisputeState = {
       ...dispute,
       studioRecorded: true,
+      totalManagementSpent: (dispute.totalManagementSpent || 0) + cost,
       championBonuses: nextBonuses,
       reactions: [studioReaction, ...dispute.reactions],
       lastHeadline: `${schoolName} lança gravação oficial do samba-enredo e empolga sambistas nas plataformas`
@@ -922,6 +979,624 @@ export class SambaDisputeService {
       updatedSchool,
       cost,
       headline: updatedDispute.lastHeadline || ''
+    };
+  }
+
+  /**
+   * Retorna as opções de gestão mensal disponíveis para o mês corrente da temporada,
+   * respeitando se o samba ainda está em eliminatórias ou já foi consagrado.
+   */
+  public static getMonthlyActionsForMonth(
+    school: School,
+    dispute: SambaEnredoDisputeState,
+    currentMonth: SeasonMonthId
+  ): SambaMonthlyActionOption[] {
+    const mult = getDivisionRevenueMultiplier(school.division);
+    const scaleMoney = (base: number) => Math.round(base * mult);
+    const venueShort = VenueEconomyService.getVenueProfile(school.division).shortName;
+    const isCrowned = dispute.stage === 'consagrado';
+
+    if (!isCrowned) {
+      if (currentMonth === 'maio' || currentMonth === 'junho' || currentMonth === 'julho') {
+        return [
+          {
+            id: `oficina_sinopse_${currentMonth}`,
+            month: currentMonth,
+            phase: 'pre_escolha',
+            title: 'Oficina de Sinopse com Compositores',
+            subtitle: 'Carnavalesco e enredistas detalham setor por setor para elevar a fidelidade das obras concorrentes.',
+            focusLabel: 'Fidelidade ao Enredo',
+            financialDelta: -scaleMoney(18000),
+            moraleDelta: 2,
+            rehearsalDelta: 2,
+            entryBoost: { letraEnredo: 3, melodia: 1 },
+            bonusDelta: { enredo: 0.2, sambaEnredo: 0.2 },
+            impactSummary: '+3 Letra nos concorrentes · +2% Moral · prepara nota de Enredo'
+          },
+          {
+            id: `noite_lancamento_${currentMonth}`,
+            month: currentMonth,
+            phase: 'pre_escolha',
+            title: 'Noite de Lançamento da Sinopse na Quadra',
+            subtitle: 'Evento aberto à comunidade com bar, mesas e apresentação das primeiras obras originais.',
+            focusLabel: 'Caixa & Quadra',
+            financialDelta: scaleMoney(32000),
+            moraleDelta: 4,
+            rehearsalDelta: 1,
+            entryBoost: { pegadaQuadra: 2, cantoComunidade: 2 },
+            bonusDelta: { harmonia: 0.1 },
+            impactSummary: `+R$ ${scaleMoney(32000).toLocaleString('pt-BR')} caixa · +4% Moral · +2 Quadra`
+          }
+        ];
+      }
+
+      if (currentMonth === 'agosto') {
+        return [
+          {
+            id: 'auditoria_enredistas_agosto',
+            month: currentMonth,
+            phase: 'pre_escolha',
+            title: 'Auditoria Técnica de Letra com Enredistas',
+            subtitle: 'Revisão criteriosa de cada samba vivo frente ao roteiro do desfile antes da semifinal.',
+            focusLabel: 'Nota Técnica',
+            financialDelta: -scaleMoney(22000),
+            moraleDelta: 1,
+            rehearsalDelta: 2,
+            entryBoost: { letraEnredo: 4, melodia: 2 },
+            bonusDelta: { sambaEnredo: 0.3, enredo: 0.2 },
+            impactSummary: '+4 Letra & +2 Melodia nos sambas vivos · rigor técnico elevado'
+          },
+          {
+            id: 'feijoada_eliminatorias_agosto',
+            month: currentMonth,
+            phase: 'pre_escolha',
+            title: 'Feijoada de Eliminatórias com Quadra Lotada',
+            subtitle: 'Ação comercial e comunitária reforça o caixa do barracão e ferve a torcida nas eliminatórias.',
+            focusLabel: 'Finanças & Moral',
+            financialDelta: scaleMoney(46000),
+            moraleDelta: 5,
+            rehearsalDelta: 2,
+            entryBoost: { cantoComunidade: 3, pegadaQuadra: 2 },
+            bonusDelta: { harmonia: 0.2 },
+            impactSummary: `+R$ ${scaleMoney(46000).toLocaleString('pt-BR')} caixa · +5% Moral · +3 Canto`
+          }
+        ];
+      }
+
+      // Setembro (ou meses posteriores ainda em disputa)
+      return [
+        {
+          id: `ensaio_finalistas_${currentMonth}`,
+          month: currentMonth,
+          phase: 'pre_escolha',
+          title: 'Ensaio Aberto dos Finalistas com a Bateria',
+          subtitle: 'Teste decisivo de andamento e pegada para medir qual samba levanta o chão da escola.',
+          focusLabel: 'Bateria & Evolução',
+          financialDelta: -scaleMoney(20000),
+          moraleDelta: 3,
+          rehearsalDelta: 4,
+          entryBoost: { pegadaQuadra: 4, cantoComunidade: 2 },
+          bonusDelta: { bateria: 0.3, evolucao: 0.2 },
+          impactSummary: '+4 Pegada nos finalistas · +4% Entrosamento · +3% Moral'
+        },
+        {
+          id: `camarotes_final_${currentMonth}`,
+          month: currentMonth,
+          phase: 'pre_escolha',
+          title: 'Venda Especial de Camarotes da Final',
+          subtitle: 'Operação comercial forte na quadra para capitalizar o barracão na semana da consagração.',
+          focusLabel: 'Receita de Quadra',
+          financialDelta: scaleMoney(58000),
+          moraleDelta: 3,
+          rehearsalDelta: 1,
+          entryBoost: { cantoComunidade: 2 },
+          bonusDelta: {},
+          impactSummary: `+R$ ${scaleMoney(58000).toLocaleString('pt-BR')} no caixa · +3% Moral`
+        }
+      ];
+    }
+
+    // FASE PÓS-ESCOLHA (acompanhamento mensal após consagração do samba)
+    if (currentMonth === 'setembro' || currentMonth === 'outubro') {
+      return [
+        {
+          id: `arranjo_enredo_${currentMonth}`,
+          month: currentMonth,
+          phase: 'pos_escolha',
+          title: 'Arranjo Oficial & Leitura Dramática com Intérprete',
+          subtitle: 'Carro de som e carnavalesco ajustam nuances de interpretação para destacar cada ponto da sinopse.',
+          focusLabel: 'Samba-Enredo & Enredo',
+          financialDelta: -scaleMoney(26000),
+          moraleDelta: 3,
+          rehearsalDelta: 4,
+          bonusDelta: { sambaEnredo: 0.4, enredo: 0.3 },
+          impactSummary: '+0.4 Samba-Enredo · +0.3 Enredo · +3% Moral · +4% Entrosamento'
+        },
+        {
+          id: `festa_hino_${currentMonth}`,
+          month: currentMonth,
+          phase: 'pos_escolha',
+          title: 'Show de Apresentação do Hino na Quadra',
+          subtitle: 'Primeira grande noite de canto coletivo do samba campeão com renda de ingressos e bar.',
+          focusLabel: 'Caixa & Comunidade',
+          financialDelta: scaleMoney(48000),
+          moraleDelta: 5,
+          rehearsalDelta: 3,
+          bonusDelta: { harmonia: 0.2 },
+          impactSummary: `+R$ ${scaleMoney(48000).toLocaleString('pt-BR')} caixa · +5% Moral · +0.2 Harmonia`
+        }
+      ];
+    }
+
+    if (currentMonth === 'novembro') {
+      return [
+        {
+          id: 'laboratorio_diccao_novembro',
+          month: currentMonth,
+          phase: 'pos_escolha',
+          title: 'Laboratório de Dicção e Canto das Alas',
+          subtitle: 'Ensaio segmentado ala por ala garantindo que toda a comunidade cante a letra completa sem embolar.',
+          focusLabel: 'Harmonia & Enredo',
+          financialDelta: -scaleMoney(22000),
+          moraleDelta: 3,
+          rehearsalDelta: 5,
+          bonusDelta: { harmonia: 0.4, enredo: 0.2, sambaEnredo: 0.2 },
+          impactSummary: '+0.4 Harmonia · +0.2 Enredo · +0.2 Samba-Enredo · +5% Entrosamento'
+        },
+        {
+          id: 'ensaio_comercial_novembro',
+          month: currentMonth,
+          phase: 'pos_escolha',
+          title: 'Ensaio Comercial & Noite das Coirmãs',
+          subtitle: 'Quadra cheia com visita de escolas convidadas gera caixa vital e aquece o moral do bairro.',
+          focusLabel: 'Receita & Moral',
+          financialDelta: scaleMoney(52000),
+          moraleDelta: 5,
+          rehearsalDelta: 2,
+          bonusDelta: { evolucao: 0.2 },
+          impactSummary: `+R$ ${scaleMoney(52000).toLocaleString('pt-BR')} caixa · +5% Moral · +0.2 Evolução`
+        }
+      ];
+    }
+
+    if (currentMonth === 'dezembro') {
+      return [
+        {
+          id: 'bossas_rua_dezembro',
+          month: currentMonth,
+          phase: 'pos_escolha',
+          title: 'Afinação de Bossas e Andamento na Rua',
+          subtitle: 'Mestre de bateria e direção de harmonia cravam paradinhas e retomadas sem perder o canto.',
+          focusLabel: 'Bateria & Evolução',
+          financialDelta: -scaleMoney(25000),
+          moraleDelta: 4,
+          rehearsalDelta: 6,
+          bonusDelta: { bateria: 0.4, evolucao: 0.3, harmonia: 0.2 },
+          impactSummary: '+0.4 Bateria · +0.3 Evolução · +0.2 Harmonia · +6% Entrosamento'
+        },
+        {
+          id: 'mutirao_canto_dezembro',
+          month: currentMonth,
+          phase: 'pos_escolha',
+          title: 'Mutirão de Canto & Roda Comunitária no Bairro',
+          subtitle: 'Mobilização popular com a Velha Guarda e alas de comunidade para incendiar o sentimento de pertencimento.',
+          focusLabel: 'Moral & Harmonia',
+          financialDelta: scaleMoney(18000),
+          moraleDelta: 7,
+          rehearsalDelta: 4,
+          bonusDelta: { harmonia: 0.3, sambaEnredo: 0.1 },
+          impactSummary: `+R$ ${scaleMoney(18000).toLocaleString('pt-BR')} · +7% Moral · +0.3 Harmonia`
+        }
+      ];
+    }
+
+    // Janeiro / Fevereiro (Reta final)
+    return [
+      {
+        id: `simulacao_passarela_${currentMonth}`,
+        month: currentMonth,
+        phase: 'pos_escolha',
+        title: `Simulação Cronometrada de Canto (${venueShort})`,
+        subtitle: `Passagem integral em andamento oficial validando dicção, fôlego do carro de som e evolução rumo à ${venueShort}.`,
+        focusLabel: 'Notas Oficiais',
+        financialDelta: -scaleMoney(30000),
+        moraleDelta: 4,
+        rehearsalDelta: 7,
+        bonusDelta: { sambaEnredo: 0.3, harmonia: 0.3, evolucao: 0.3, enredo: 0.2 },
+        impactSummary: '+0.3 Samba/Harmonia/Evolução · +0.2 Enredo · +7% Entrosamento'
+      },
+      {
+        id: `ensaio_gala_${currentMonth}`,
+        month: currentMonth,
+        phase: 'pos_escolha',
+        title: 'Ensaio de Gala & Camisa Oficial do Enredo',
+        subtitle: 'Última grande arrecadação na quadra antes do desfile, fechando contas e elevando a confiança da escola.',
+        focusLabel: 'Caixa & Moral',
+        financialDelta: scaleMoney(62000),
+        moraleDelta: 6,
+        rehearsalDelta: 3,
+        bonusDelta: { harmonia: 0.2, evolucao: 0.2 },
+        impactSummary: `+R$ ${scaleMoney(62000).toLocaleString('pt-BR')} caixa · +6% Moral · +0.2 Harmonia/Evolução`
+      }
+    ];
+  }
+
+  /**
+   * Executa uma ação da gestão mensal do samba-enredo, registrando impacto real em
+   * finanças, moral da quadra, entrosamento e notas oficiais.
+   */
+  public static executeMonthlyAction(
+    school: School,
+    dispute: SambaEnredoDisputeState,
+    actionId: string,
+    currentMonth: SeasonMonthId
+  ): {
+    updatedSchool: School;
+    logEntry: SambaMonthlyLogEntry;
+    headline: string;
+    summaryBody: string;
+  } | { error: string } {
+    const existingLogs = dispute.monthlyLogs || [];
+    if (existingLogs.some((l) => l.month === currentMonth)) {
+      return { error: 'A ação de gestão do samba-enredo deste mês já foi concluída.' };
+    }
+
+    const options = this.getMonthlyActionsForMonth(school, dispute, currentMonth);
+    const action = options.find((o) => o.id === actionId);
+    if (!action) {
+      return { error: 'Ação mensal não disponível para o estado atual.' };
+    }
+
+    if (action.financialDelta < 0 && school.budget < Math.abs(action.financialDelta)) {
+      return {
+        error: `Caixa insuficiente para "${action.title}" (necessário R$ ${Math.abs(action.financialDelta).toLocaleString('pt-BR')}).`
+      };
+    }
+
+    const schoolName = cleanSchoolName(school);
+
+    // Atualiza sambas vivos (pré-escolha) se houver boost
+    const updatedEntries = action.entryBoost
+      ? dispute.entries.map((e) => {
+          if (e.eliminatedInStage) return e;
+          const nextMel = clamp(e.melodia + (action.entryBoost?.melodia || 0), 68, 99);
+          const nextLet = clamp(e.letraEnredo + (action.entryBoost?.letraEnredo || 0), 68, 99);
+          const nextPeg = clamp(e.pegadaQuadra + (action.entryBoost?.pegadaQuadra || 0), 68, 99);
+          const nextCan = clamp(e.cantoComunidade + (action.entryBoost?.cantoComunidade || 0), 68, 99);
+          const nextOverall = Math.round(nextMel * 0.27 + nextLet * 0.29 + nextPeg * 0.22 + nextCan * 0.22);
+          return {
+            ...e,
+            melodia: nextMel,
+            letraEnredo: nextLet,
+            pegadaQuadra: nextPeg,
+            cantoComunidade: nextCan,
+            overall: nextOverall,
+            quadraHeat: clamp(e.quadraHeat + (action.entryBoost?.cantoComunidade || 0), 58, 100)
+          };
+        })
+      : dispute.entries;
+
+    // Atualiza championBonuses se já estiver consagrado
+    let nextBonuses = dispute.championBonuses;
+    if (dispute.stage === 'consagrado' && dispute.championBonuses) {
+      nextBonuses = {
+        sambaEnredo: round1(dispute.championBonuses.sambaEnredo + (action.bonusDelta.sambaEnredo || 0)),
+        enredo: round1((dispute.championBonuses.enredo || 0) + (action.bonusDelta.enredo || 0)),
+        harmonia: round1(dispute.championBonuses.harmonia + (action.bonusDelta.harmonia || 0)),
+        bateria: round1(dispute.championBonuses.bateria + (action.bonusDelta.bateria || 0)),
+        evolucao: round1(dispute.championBonuses.evolucao + (action.bonusDelta.evolucao || 0))
+      };
+    }
+
+    const logEntry: SambaMonthlyLogEntry = {
+      id: `samba_month_${currentMonth}_${Date.now()}`,
+      month: currentMonth,
+      actionId: action.id,
+      title: action.title,
+      summary: action.impactSummary,
+      financialDelta: action.financialDelta,
+      moraleDelta: action.moraleDelta,
+      rehearsalDelta: action.rehearsalDelta,
+      bonusDelta: action.bonusDelta,
+      completedAt: new Date().toISOString()
+    };
+
+    const reaction: QuadraReactionItem = {
+      id: `react_month_${Date.now()}`,
+      stage: dispute.stage,
+      author: 'Gestão Mensal do Samba',
+      segment: action.financialDelta > 0 ? 'Comunidade' : 'Compositores',
+      sentiment: 'elogio',
+      text: `${action.title} concluída em ${currentMonth.toUpperCase()}: ${action.impactSummary}.`,
+      timestamp: `Acompanhamento · ${currentMonth.toUpperCase()}`
+    };
+
+    const headline = `${schoolName} executa "${action.title}" no acompanhamento mensal do samba-enredo`;
+    const summaryBody = `Mantendo acompanhamento mês a mês na temporada ${dispute.seasonYear}, a ${schoolName} realizou "${action.title}" para fortalecer "${dispute.enredoTitle}" (${action.impactSummary}).`;
+
+    const updatedDispute: SambaEnredoDisputeState = {
+      ...dispute,
+      entries: updatedEntries,
+      championBonuses: nextBonuses,
+      totalBoxOfficeRevenue:
+        dispute.totalBoxOfficeRevenue + (action.financialDelta > 0 ? action.financialDelta : 0),
+      totalManagementSpent:
+        (dispute.totalManagementSpent || 0) + (action.financialDelta < 0 ? Math.abs(action.financialDelta) : 0),
+      quadraAtmosphere: clamp(dispute.quadraAtmosphere + Math.max(1, Math.round(action.moraleDelta * 0.8)), 45, 100),
+      monthlyLogs: [logEntry, ...existingLogs],
+      reactions: [reaction, ...dispute.reactions],
+      lastHeadline: headline
+    };
+
+    const updatedSchool: School = {
+      ...school,
+      budget: school.budget + action.financialDelta,
+      fanBaseMorale: clamp(school.fanBaseMorale + action.moraleDelta, 35, 100),
+      rehearsalLevel: clamp((school.rehearsalLevel || 50) + action.rehearsalDelta, 0, 100),
+      sambaDispute: updatedDispute
+    };
+
+    return {
+      updatedSchool,
+      logEntry,
+      headline,
+      summaryBody
+    };
+  }
+
+  /**
+   * Adaptação Pós-Escolha: permite modificar livremente as estrofes do samba já consagrado
+   * para adequar melhor a narrativa ao enredo, sinopse e roteiro, recalculando auditoria,
+   * finanças, moral da quadra, entrosamento, notas oficiais e Livro Abre-Alas.
+   */
+  public static adaptChampionSamba(params: {
+    school: School;
+    dispute: SambaEnredoDisputeState;
+    editedSections: SambaLyricSection[];
+    approach: SambaPostSelectionApproach;
+    reason: string;
+    currentMonth: SeasonMonthId;
+  }): {
+    updatedSchool: School;
+    revision: SambaPostSelectionRevision;
+    newAudit: SambaNarrativeAudit;
+    headline: string;
+    summaryBody: string;
+  } | { error: string } {
+    const { school, dispute, editedSections, approach, reason, currentMonth } = params;
+    if (dispute.stage !== 'consagrado') {
+      return { error: 'A adaptação pós-escolha só fica disponível após a consagração do samba-enredo.' };
+    }
+    if (!school.currentEnredo) {
+      return { error: 'A escola precisa ter um enredo ativo para auditar e adaptar o samba.' };
+    }
+
+    const cleanedSections: SambaLyricSection[] = editedSections
+      .filter((s) => s.kind !== 'abertura')
+      .map((s) => ({
+        ...s,
+        lines: s.lines.map((l) => l.trim()).filter(Boolean)
+      }))
+      .filter((s) => s.lines.length > 0);
+
+    const totalLines = cleanedSections.reduce((acc, s) => acc + s.lines.length, 0);
+    if (totalLines < 8) {
+      return { error: 'O samba adaptado precisa manter pelo menos 8 versos estruturados narrando o enredo.' };
+    }
+
+    const mult = getDivisionRevenueMultiplier(school.division);
+    const approachConfig: Record<
+      SambaPostSelectionApproach,
+      { label: string; baseCost: number; moraleBase: number; rehearsalBase: number }
+    > = {
+      cirurgico_carnavalesco: {
+        label: 'Ajuste Cirúrgico com Carnavalesco',
+        baseCost: 14000,
+        moraleBase: 1,
+        rehearsalBase: 0
+      },
+      reescrita_compositores: {
+        label: 'Reescrita Poética em Estúdio com Compositores',
+        baseCost: 28000,
+        moraleBase: 0,
+        rehearsalBase: -2
+      },
+      lapidacao_comunidade: {
+        label: 'Oficina de Lapidação com a Comunidade',
+        baseCost: 18000,
+        moraleBase: 4,
+        rehearsalBase: 2
+      }
+    };
+
+    const cfg = approachConfig[approach];
+    const financialCost = Math.round(cfg.baseCost * mult);
+    if (school.budget < financialCost) {
+      return {
+        error: `Caixa insuficiente para "${cfg.label}" (custo de R$ ${financialCost.toLocaleString('pt-BR')}).`
+      };
+    }
+
+    const script = getParadeScriptForComposition(school);
+    const prevEnsured = this.ensureChampionFullLyrics(dispute, school);
+    const prevAudit =
+      dispute.championNarrativeAudit ||
+      OriginalSambaComposer.auditLyricsAgainstEnredo(
+        prevEnsured.sections.length > 0 ? prevEnsured.sections : prevEnsured.fullLyrics,
+        school.currentEnredo,
+        script
+      );
+
+    const newAudit = OriginalSambaComposer.auditLyricsAgainstEnredo(
+      cleanedSections,
+      school.currentEnredo,
+      script
+    );
+
+    // Detecta quais seções mudaram
+    const changedSections: string[] = [];
+    for (const sec of cleanedSections) {
+      const prevSec = prevEnsured.sections.find((p) => p.kind === sec.kind);
+      const prevJoined = (prevSec?.lines || []).join('\n').trim();
+      const nextJoined = sec.lines.join('\n').trim();
+      if (prevJoined !== nextJoined) {
+        changedSections.push(sec.label);
+      }
+    }
+
+    if (changedSections.length === 0) {
+      return { error: 'Faça pelo menos uma alteração na letra antes de confirmar a adaptação pós-escolha.' };
+    }
+
+    const coverageDelta = newAudit.overallCoverage - prevAudit.overallCoverage;
+    const refrainChanged = changedSections.some((lbl) => lbl.toLowerCase().includes('refrão principal'));
+
+    // Calcula impacto real nas notas oficiais (limitando excessos por múltiplas revisões)
+    const priorRevisionCount = (dispute.postSelectionRevisions || []).length;
+    const diminishingFactor = priorRevisionCount === 0 ? 1 : priorRevisionCount === 1 ? 0.65 : 0.35;
+
+    let enredoDelta = round1(
+      (coverageDelta > 0
+        ? Math.min(0.6, coverageDelta * 0.025 + 0.1)
+        : coverageDelta < -5
+        ? -0.2
+        : 0.1) * diminishingFactor
+    );
+    let sambaDelta = round1(
+      (approach === 'reescrita_compositores'
+        ? coverageDelta >= 0
+          ? 0.45
+          : 0.1
+        : approach === 'cirurgico_carnavalesco'
+        ? coverageDelta >= 0
+          ? 0.3
+          : 0.05
+        : coverageDelta >= 0
+        ? 0.25
+        : 0.05) * diminishingFactor
+    );
+    let harmoniaDelta = round1(
+      approach === 'lapidacao_comunidade'
+        ? 0.35 * diminishingFactor
+        : refrainChanged && (currentMonth === 'janeiro' || currentMonth === 'fevereiro')
+        ? -0.2
+        : 0.1 * diminishingFactor
+    );
+    let evolucaoDelta = round1(
+      approach === 'lapidacao_comunidade' ? 0.2 * diminishingFactor : 0
+    );
+    let bateriaDelta = round1(
+      approach === 'reescrita_compositores' ? 0.15 * diminishingFactor : 0
+    );
+
+    // Garante que uma adaptação que de fato aumenta cobertura traga recompensa visível
+    if (coverageDelta >= 4 && enredoDelta < 0.2) enredoDelta = 0.2;
+    if (coverageDelta >= 6 && sambaDelta < 0.2) sambaDelta = 0.2;
+
+    const currentBonuses = dispute.championBonuses || {
+      sambaEnredo: 1.4,
+      enredo: 0.2,
+      harmonia: 0.7,
+      bateria: 0.5,
+      evolucao: 0.4
+    };
+
+    const nextBonuses: SambaChampionBonuses = {
+      sambaEnredo: round1(Math.min(5.2, Math.max(-0.5, currentBonuses.sambaEnredo + sambaDelta))),
+      enredo: round1(Math.min(1.8, Math.max(-0.5, (currentBonuses.enredo || 0) + enredoDelta))),
+      harmonia: round1(Math.min(3.5, Math.max(-0.5, currentBonuses.harmonia + harmoniaDelta))),
+      bateria: round1(Math.min(3.0, Math.max(-0.5, currentBonuses.bateria + bateriaDelta))),
+      evolucao: round1(Math.min(3.0, Math.max(-0.5, currentBonuses.evolucao + evolucaoDelta)))
+    };
+
+    // Impacto em moral da quadra e entrosamento (mudar refrão muito perto do desfile cobra adaptação)
+    const lateChangePenalty = refrainChanged && (currentMonth === 'janeiro' || currentMonth === 'fevereiro') ? -3 : 0;
+    const moraleDelta = cfg.moraleBase + (coverageDelta >= 5 ? 2 : 0) + lateChangePenalty;
+    const rehearsalDelta = cfg.rehearsalBase + (changedSections.length >= 3 ? -2 : 0) + lateChangePenalty;
+
+    const stampedSections: SambaLyricSection[] = cleanedSections.map((sec) =>
+      changedSections.includes(sec.label)
+        ? { ...sec, sourceLabel: sec.sourceLabel ? `${sec.sourceLabel} · Adaptado` : 'Adaptação Pós-Escolha' }
+        : sec
+    );
+
+    const nextFullLyrics = OriginalSambaComposer.formatSectionsToFullLyrics(stampedSections);
+    const mainRefrainSec = stampedSections.find((s) => s.kind === 'refrao_principal') || stampedSections[stampedSections.length - 1];
+    const nextRefrain = mainRefrainSec ? `"${mainRefrainSec.lines.join(' / ')}"` : dispute.championRefrain || '';
+
+    const revision: SambaPostSelectionRevision = {
+      id: `samba_rev_${Date.now()}`,
+      month: currentMonth,
+      approach,
+      approachLabel: cfg.label,
+      reason: reason.trim() || 'Adaptação de versos para narrar integralmente o enredo, a sinopse e o roteiro.',
+      coverageBefore: prevAudit.overallCoverage,
+      coverageAfter: newAudit.overallCoverage,
+      financialCost,
+      moraleDelta,
+      rehearsalDelta,
+      bonusDelta: {
+        sambaEnredo: sambaDelta,
+        enredo: enredoDelta,
+        harmonia: harmoniaDelta,
+        bateria: bateriaDelta,
+        evolucao: evolucaoDelta
+      },
+      changedSections,
+      createdAt: new Date().toISOString()
+    };
+
+    const schoolName = cleanSchoolName(school);
+    const headline = `${schoolName} realiza adaptação pós-escolha no samba-enredo para reforçar narrativa de "${dispute.enredoTitle}"`;
+    const summaryBody = `Por meio de "${cfg.label}", a ${schoolName} ajustou ${changedSections.join(', ')} no samba oficial de "${dispute.enredoTitle}" (${currentMonth.toUpperCase()}). A aderência ao tema, sinopse e roteiro passou de ${prevAudit.overallCoverage}% para ${newAudit.overallCoverage}%, com atualização imediata do Livro Abre-Alas.`;
+
+    const revisionReaction: QuadraReactionItem = {
+      id: `react_rev_${Date.now()}`,
+      stage: 'consagrado',
+      author: school.staff.carnavalesco?.name || 'Direção de Carnaval',
+      segment: 'Compositores',
+      sentiment: coverageDelta >= 0 ? 'elogio' : 'debate',
+      text: `${cfg.label}: ajustamos ${changedSections.join(', ')}. Cobertura narrativa de ${prevAudit.overallCoverage}% → ${newAudit.overallCoverage}%.`,
+      timestamp: `Adaptação · ${currentMonth.toUpperCase()}`
+    };
+
+    const updatedDispute: SambaEnredoDisputeState = {
+      ...dispute,
+      championSections: stampedSections,
+      championFullLyrics: nextFullLyrics,
+      championRefrain: nextRefrain,
+      championNarrativeAudit: newAudit,
+      championBonuses: nextBonuses,
+      totalManagementSpent: (dispute.totalManagementSpent || 0) + financialCost,
+      postSelectionRevisions: [revision, ...(dispute.postSelectionRevisions || [])],
+      reactions: [revisionReaction, ...dispute.reactions],
+      lastHeadline: headline
+    };
+
+    // Sincroniza histórico da escola e invalida cache do Livro Abre-Alas
+    const updatedHistory = (school.sambaEnredoHistory || []).map((rec) =>
+      rec.seasonYear === dispute.seasonYear
+        ? { ...rec, lyrics: nextFullLyrics, bonuses: nextBonuses }
+        : rec
+    );
+
+    ParadeScriptService.clearCache(school.id);
+
+    const updatedSchool: School = {
+      ...school,
+      budget: school.budget - financialCost,
+      fanBaseMorale: clamp(school.fanBaseMorale + moraleDelta, 35, 100),
+      rehearsalLevel: clamp((school.rehearsalLevel || 50) + rehearsalDelta, 0, 100),
+      sambaDispute: updatedDispute,
+      sambaEnredoHistory: updatedHistory
+    };
+
+    return {
+      updatedSchool,
+      revision,
+      newAudit,
+      headline,
+      summaryBody
     };
   }
 }

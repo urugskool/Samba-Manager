@@ -85,11 +85,13 @@ export class SimulationEngine {
       modifier += (school.rehearsalLevel - 80) * 0.08;
     }
 
-    // Impacto da Disputa de Samba-Enredo consagrada na quadra
+    // Impacto da Disputa de Samba-Enredo consagrada na quadra (inclui fidelidade narrativa ao Enredo)
     if (school.sambaDispute?.stage === 'consagrado' && school.sambaDispute.championBonuses) {
       const sb = school.sambaDispute.championBonuses;
       if (quesitoId === 'sambaEnredo') {
         modifier += sb.sambaEnredo;
+      } else if (quesitoId === 'enredo' && typeof sb.enredo === 'number') {
+        modifier += sb.enredo;
       } else if (quesitoId === 'harmonia') {
         modifier += sb.harmonia;
       } else if (quesitoId === 'bateria') {
