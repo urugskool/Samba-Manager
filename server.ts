@@ -820,7 +820,7 @@ Para cada uma das 3 sugestões, entregue:
   const status = Number(lastError?.status || 502);
   const rawMessage = String(lastError?.message || '');
 
-  if (status === 403 || status === 400 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMessage)) {
+  if (status === 403 || /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(rawMessage)) {
     res.status(status === 403 ? 403 : 400).json({
       error:
         'A chave da API Gemini parece inválida ou sem permissão. Verifique sua chave em Settings > Secrets.'
@@ -938,40 +938,20 @@ REGRAS CRÍTICAS DE COMPOSIÇÃO:
       },
       suggestions: {
         type: 'array',
-        minItems: 3,
-        maxItems: 3,
         items: {
           type: 'object',
           properties: {
-            title: { type: 'string', description: 'Título poético original da obra de samba-enredo.' },
-            composers: {
-              type: 'string',
-              description: 'Nome da parceria de compositores (ex.: "Mestre Dito, Júlia do Cavaco e cia.").'
-            },
+            title: { type: 'string' },
+            composers: { type: 'string' },
             profile: {
               type: 'string',
               enum: ['raiz', 'explosao', 'poetico', 'tecnico', 'popular', 'vanguarda']
             },
-            profileLabel: {
-              type: 'string',
-              description: 'Rótulo curto do perfil musical (ex.: "Fiel ao Enredo", "Poético & Melódico", "Explosão de Arquibancada").'
-            },
-            narrativeAngle: {
-              type: 'string',
-              description: 'Resumo em 1 frase do ângulo criativo que diferencia esta letra das demais.'
-            },
-            enredoConnectionNote: {
-              type: 'string',
-              description: 'Explicação clara de como a letra costura o tema, a sinopse e os setores do roteiro.'
-            },
-            melodicDirection: {
-              type: 'string',
-              description: 'Indicação de tom, andamento (BPM), curvas melódicas e convenções de bateria.'
-            },
-            juryNotes: {
-              type: 'string',
-              description: 'Análise curta dos pontos fortes e cuidados diante dos jurados de Samba-Enredo e Enredo.'
-            },
+            profileLabel: { type: 'string' },
+            narrativeAngle: { type: 'string' },
+            enredoConnectionNote: { type: 'string' },
+            melodicDirection: { type: 'string' },
+            juryNotes: { type: 'string' },
             recommendedDecisions: {
               type: 'object',
               properties: {
@@ -990,14 +970,9 @@ REGRAS CRÍTICAS DE COMPOSIÇÃO:
               },
               required: ['melody', 'tempo', 'enredoApproach']
             },
-            refrain: {
-              type: 'string',
-              description: 'Os 2 versos mais marcantes do refrão principal separados por " / ".'
-            },
+            refrain: { type: 'string' },
             sections: {
               type: 'array',
-              minItems: 4,
-              maxItems: 4,
               items: {
                 type: 'object',
                 properties: {
@@ -1009,8 +984,6 @@ REGRAS CRÍTICAS DE COMPOSIÇÃO:
                   isBis: { type: 'boolean' },
                   lines: {
                     type: 'array',
-                    minItems: 2,
-                    maxItems: 10,
                     items: { type: 'string' }
                   }
                 },
@@ -1101,7 +1074,7 @@ REGRAS CRÍTICAS DE COMPOSIÇÃO:
   const status = Number(lastError?.status || 502);
   const rawMessage = String(lastError?.message || '');
 
-  if (status === 403 || status === 400 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMessage)) {
+  if (status === 403 || /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(rawMessage)) {
     res.status(status === 403 ? 403 : 400).json({
       error:
         'A chave da API Gemini parece inválida ou sem permissão. Verifique sua chave em Settings > Secrets.'
@@ -1250,15 +1223,9 @@ REGRAS CRÍTICAS:
   const roteiroSuggestionsSchema = {
     type: 'object',
     properties: {
-      curationSummary: {
-        type: 'string',
-        description:
-          'Parecer editorial curto (2 frases) apresentando as 3 leituras cênicas propostas para o Livro Abre-Alas.'
-      },
+      curationSummary: { type: 'string' },
       suggestions: {
         type: 'array',
-        minItems: 3,
-        maxItems: 3,
         items: {
           type: 'object',
           properties: {
@@ -1268,12 +1235,10 @@ REGRAS CRÍTICAS:
             justificativaEnredo: { type: 'string' },
             colorPalette: {
               type: 'array',
-              minItems: 4,
-              maxItems: 5,
               items: {
                 type: 'object',
                 properties: {
-                  hex: { type: 'string', description: 'Código hexadecimal como #D97706' },
+                  hex: { type: 'string' },
                   name: { type: 'string' }
                 },
                 required: ['hex', 'name']
@@ -1281,23 +1246,16 @@ REGRAS CRÍTICAS:
             },
             pesquisaBibliografica: {
               type: 'array',
-              minItems: 3,
-              maxItems: 4,
               items: { type: 'string' }
             },
             setores: {
               type: 'array',
-              minItems: 4,
-              maxItems: 4,
               items: {
                 type: 'object',
                 properties: {
                   sectorNumber: { type: 'integer' },
                   title: { type: 'string' },
-                  narrativeStage: {
-                    type: 'string',
-                    enum: ['abertura', 'desenvolvimento', 'encerramento']
-                  },
+                  narrativeStage: { type: 'string' },
                   themeSynopsis: { type: 'string' },
                   resumoConceitual: { type: 'string' },
                   atmosphereNote: { type: 'string' }
@@ -1320,8 +1278,6 @@ REGRAS CRÍTICAS:
                 sinopseAcao: { type: 'string' },
                 atos: {
                   type: 'array',
-                  minItems: 3,
-                  maxItems: 3,
                   items: {
                     type: 'object',
                     properties: {
@@ -1346,14 +1302,10 @@ REGRAS CRÍTICAS:
             abreAlas: allegorySchema,
             alegorias: {
               type: 'array',
-              minItems: 1,
-              maxItems: 4,
               items: allegorySchema
             },
             alasDestaque: {
               type: 'array',
-              minItems: 6,
-              maxItems: 8,
               items: {
                 type: 'object',
                 properties: {
@@ -1392,8 +1344,6 @@ REGRAS CRÍTICAS:
                 particularidades: { type: 'string' },
                 bossas: {
                   type: 'array',
-                  minItems: 2,
-                  maxItems: 2,
                   items: {
                     type: 'object',
                     properties: {
@@ -1472,10 +1422,30 @@ REGRAS CRÍTICAS:
         throw new Error('A IA não retornou propostas válidas de roteiro.');
       }
 
+      const normalizedSuggestions = parsed.suggestions.slice(0, 3).map((item: any) => ({
+        ...item,
+        setores: Array.isArray(item.setores)
+          ? item.setores.map((sec: any, idx: number, arr: any[]) => ({
+              ...sec,
+              sectorNumber: Number(sec.sectorNumber) || idx + 1,
+              narrativeStage:
+                sec.narrativeStage === 'abertura' ||
+                sec.narrativeStage === 'desenvolvimento' ||
+                sec.narrativeStage === 'encerramento'
+                  ? sec.narrativeStage
+                  : idx === 0
+                  ? 'abertura'
+                  : idx === arr.length - 1
+                  ? 'encerramento'
+                  : 'desenvolvimento'
+            }))
+          : []
+      }));
+
       res.json({
         model: 'gemini-helium',
         curationSummary: String(parsed.curationSummary || ''),
-        suggestions: parsed.suggestions.slice(0, 3)
+        suggestions: normalizedSuggestions
       });
       return;
     } catch (err: any) {
@@ -1494,7 +1464,7 @@ REGRAS CRÍTICAS:
   const status = Number(lastError?.status || 502);
   const rawMessage = String(lastError?.message || '');
 
-  if (status === 403 || status === 400 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMessage)) {
+  if (status === 403 || /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(rawMessage)) {
     res.status(status === 403 ? 403 : 400).json({
       error:
         'A chave da API Gemini parece inválida ou sem permissão. Verifique sua chave em Settings > Secrets.'
