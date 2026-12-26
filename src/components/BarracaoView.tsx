@@ -1233,6 +1233,9 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         <RoteiroDesfileModal
           school={school}
           division={school.division}
+          isOwnerSchool={true}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
           onClose={() => setShowRoteiroModal(false)}
         />
       )}

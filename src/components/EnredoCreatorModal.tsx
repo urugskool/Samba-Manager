@@ -6,6 +6,7 @@ import {
 } from '../services/enredoResearchService';
 import { ParadeScript, ParadeScriptService } from '../services/paradeScriptService';
 import { ParadeScriptReviewEditor } from './ParadeScriptReviewEditor';
+import { AiRoteiroSuggestionsModal } from './AiRoteiroSuggestionsModal';
 import { soundService } from '../services/soundService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { DIVISION_REGULATIONS } from '../config/obrigatoriedadesConfig';
@@ -68,7 +69,7 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
   const [isEditingSynopsis, setIsEditingSynopsis] = useState(false);
 
   const [generatedScript, setGeneratedScript] = useState<ParadeScript | null>(null);
-  const [isBuildingScript, setIsBuildingScript] = useState(false);
+  const [showAiRoteiroModal, setShowAiRoteiroModal] = useState(false);
 
   const handleProceedToSynopsisReadyFromAuthor = () => {
     if (!authorTitle.trim() || !authorSynopsis.trim()) return;
@@ -114,25 +115,11 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
     setStep('script');
   };
 
-  const handleBuildParadeScriptFromSynopsis = async () => {
+  const handleOpenAiRoteiroModal = () => {
     const enredoObj = buildFinalEnredoObject();
     if (!enredoObj) return;
     soundService.playClick();
-    setIsBuildingScript(true);
-
-    try {
-      const proposal = await ParadeScriptService.generateScriptProposal(
-        school,
-        enredoObj,
-        undefined,
-        effectiveDiv
-      );
-      setGeneratedScript(proposal.script);
-      setStep('script');
-      soundService.playLevelUp();
-    } finally {
-      setIsBuildingScript(false);
-    }
+    setShowAiRoteiroModal(true);
   };
 
   const handleSaveScriptResult = (finalScript: ParadeScript) => {
@@ -421,26 +408,20 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    disabled={isBuildingScript}
-                    onClick={handleBuildManualParadeScript}
-                    className="px-5 py-3 rounded-xl font-black text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-2 cursor-pointer disabled:opacity-60 transition"
+                    onClick={handleOpenAiRoteiroModal}
+                    className="px-5 py-3 rounded-xl font-black text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-2 cursor-pointer transition"
                   >
-                    <Edit3 className="w-4 h-4" />
-                    <span>Montar Roteiro Manualmente</span>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Sugestões de Roteiro com IA</span>
                   </button>
 
                   <button
                     type="button"
-                    disabled={isBuildingScript}
-                    onClick={handleBuildParadeScriptFromSynopsis}
-                    className="px-4 py-3 rounded-xl font-bold text-xs bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 flex items-center gap-2 cursor-pointer disabled:opacity-60 transition"
+                    onClick={handleBuildManualParadeScript}
+                    className="px-4 py-3 rounded-xl font-bold text-xs bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 flex items-center gap-2 cursor-pointer transition"
                   >
-                    <Sparkles className={`w-4 h-4 ${isBuildingScript ? 'animate-spin' : ''}`} />
-                    <span>
-                      {isBuildingScript
-                        ? 'Estruturando Roteiro...'
-                        : 'Derivar Estrutura da Minha Sinopse'}
-                    </span>
+                    <Edit3 className="w-4 h-4" />
+                    <span>Montar Roteiro Manualmente</span>
                   </button>
                 </div>
               </div>
@@ -464,6 +445,30 @@ export const EnredoCreatorModal: React.FC<EnredoCreatorModalProps> = ({
           )}
         </div>
       </div>
+
+      {/* Curadoria de Sugestões de Roteiro com IA baseada na Sinopse Manual */}
+      {showAiRoteiroModal && selectedApproach && (() => {
+        const draftEnredo = buildFinalEnredoObject();
+        if (!draftEnredo) return null;
+        const previewSchool: School = {
+          ...school,
+          currentEnredo: draftEnredo
+        };
+        return (
+          <AiRoteiroSuggestionsModal
+            school={previewSchool}
+            division={effectiveDiv}
+            onApplyScript={(script) => {
+              handleSaveScriptResult(script);
+            }}
+            onSendToManualEditor={(draftScript) => {
+              setGeneratedScript(draftScript);
+              setStep('script');
+            }}
+            onClose={() => setShowAiRoteiroModal(false)}
+          />
+        );
+      })()}
     </div>
   );
 };

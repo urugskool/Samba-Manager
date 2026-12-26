@@ -1,17 +1,26 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { School, DivisionId } from '../types/carnaval';
-import { ParadeScriptService, ParadeScriptElement, ParadeElementType } from '../services/paradeScriptService';
-import { getOriginBadgeStyle } from './ParadeScriptReviewEditor';
+import {
+  ParadeScript,
+  ParadeScriptService,
+  ParadeElementType
+} from '../services/paradeScriptService';
+import { DIVISION_REGULATIONS } from '../config/obrigatoriedadesConfig';
+import { VenueEconomyService } from './../services/venueEconomyService';
+import { ParadeScriptReviewEditor } from './ParadeScriptReviewEditor';
+import { AiRoteiroSuggestionsModal } from './AiRoteiroSuggestionsModal';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
-import { getEnredoStageLabel, getSchoolEnredoStage, isEnredoAnnounced } from '../services/enredoLifecycleService';
+import {
+  getEnredoStageLabel,
+  getSchoolEnredoStage,
+  isEnredoAnnounced
+} from '../services/enredoLifecycleService';
 import {
   X,
   Scroll,
   BookOpen,
-  Layers,
   Sparkles,
   Users,
-  ShieldCheck,
   CheckCircle2,
   Crown,
   Music,
@@ -24,13 +33,16 @@ import {
   Search,
   Wrench,
   Award,
-  Heart
+  Edit3,
+  MapPin
 } from 'lucide-react';
 
 interface RoteiroDesfileModalProps {
   school: School;
   division?: DivisionId;
   isOwnerSchool?: boolean;
+  onUpdateSchool?: (updatedSchool: School) => void;
+  onShowMessage?: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
   onClose: () => void;
 }
 
@@ -38,24 +50,88 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
   school,
   division,
   isOwnerSchool = true,
+  onUpdateSchool,
+  onShowMessage,
   onClose
 }) => {
-  const [activeTab, setActiveTab] = useState<'cortejo' | 'sinopse_setores' | 'bateria' | 'samba' | 'comissao_casais'>('cortejo');
-  const [selectedFilter, setSelectedFilter] = useState<'all' | 'alegorias' | 'alas' | 'principais'>('all');
+  const [activeTab, setActiveTab] = useState<
+    'cortejo' | 'sinopse_setores' | 'bateria' | 'samba' | 'comissao_casais'
+  >('cortejo');
+  const [selectedFilter, setSelectedFilter] = useState<'all' | 'alegorias' | 'alas' | 'principais'>(
+    'all'
+  );
   const [selectedSector, setSelectedSector] = useState<number | 'all'>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [showAiRoteiroModal, setShowAiRoteiroModal] = useState<boolean>(false);
+  const [manualEditorScript, setManualEditorScript] = useState<ParadeScript | null>(null);
 
   const canViewScript = isOwnerSchool || isEnredoAnnounced(school);
+  const div = division || school.division;
+  const reg = DIVISION_REGULATIONS[div];
+  const venue = VenueEconomyService.getVenueProfile(div);
+  const governingBody = reg?.governingBody || 'LIESA';
+
+  const script = useMemo(
+    () => ParadeScriptService.getOrGenerateParadeScript(school, div),
+    [school, div]
+  );
+
+  const activeElements = useMemo(
+    () => ParadeScriptService.getOrderedAvenueElements(script),
+    [script]
+  );
+
+  // Extrai paleta cromática consolidada do roteiro para a faixa editorial do Livro Abre-Alas
+  const consolidatedPalette = useMemo(() => {
+    const hexSet = new Set<string>();
+    activeElements.forEach((el) => {
+      (el.detalhesPlasticos?.paletaCores || []).forEach((hex) => {
+        if (/^#[0-9a-fA-F]{3,8}$/.test(hex) && hexSet.size < 6) {
+          hexSet.add(hex);
+        }
+      });
+    });
+    if (hexSet.size === 0) {
+      if (school.colors?.primary) hexSet.add(school.colors.primary);
+      if (school.colors?.secondary) hexSet.add(school.colors.secondary);
+    }
+    return Array.from(hexSet);
+  }, [activeElements, school.colors]);
+
+  const savedCustomScript = useMemo(() => {
+    if (!school.customParadeScript) return null;
+    return ParadeScriptService.normalizeParadeScript(
+      school.customParadeScript as ParadeScript,
+      school
+    );
+  }, [school]);
+
+  const persistUpdatedScript = (nextScript: ParadeScript, toastMsg?: string) => {
+    if (!onUpdateSchool) return;
+    ParadeScriptService.clearCache(school.id);
+    ParadeScriptService.registerCustomScript(school.id, nextScript);
+    onUpdateSchool({
+      ...school,
+      customParadeScript: nextScript
+    });
+    if (toastMsg && onShowMessage) {
+      onShowMessage(toastMsg, 'success');
+    }
+  };
+
   if (!canViewScript) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-        <div className="w-full max-w-md bg-slate-900 border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-4 text-center">
-          <div className="text-xs font-black uppercase tracking-wider text-amber-400">
+        <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4 text-center">
+          <div className="text-[11px] font-black uppercase tracking-wider text-amber-400">
             Roteiro Indisponível Publicamente
           </div>
           <h3 className="text-lg font-black text-white">{cleanSchoolName(school)}</h3>
           <p className="text-xs text-slate-300 leading-relaxed">
-            Esta agremiação encontra-se na etapa <strong>{getEnredoStageLabel(getSchoolEnredoStage(school))}</strong> e ainda não anunciou seu enredo. O roteiro de desfile só é divulgado ao público após o anúncio oficial.
+            Esta agremiação encontra-se na etapa{' '}
+            <strong>{getEnredoStageLabel(getSchoolEnredoStage(school))}</strong> e ainda não
+            anunciou seu enredo. O roteiro de desfile só é divulgado ao público após o anúncio
+            oficial.
           </p>
           <button
             onClick={onClose}
@@ -68,14 +144,17 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
     );
   }
 
-  const div = division || school.division;
-  const script = ParadeScriptService.getOrGenerateParadeScript(school, div);
-  const activeElements = ParadeScriptService.getOrderedAvenueElements(script);
-
   const filteredElements = activeElements.filter((el) => {
     if (selectedSector !== 'all' && el.sectorNumber !== selectedSector) return false;
     if (selectedFilter === 'alegorias') return el.isAllegoryOrTripod;
-    if (selectedFilter === 'alas') return el.type === 'ala' || el.type === 'baianas' || el.type === 'passistas' || el.type === 'velha_guarda';
+    if (selectedFilter === 'alas') {
+      return (
+        el.type === 'ala' ||
+        el.type === 'baianas' ||
+        el.type === 'passistas' ||
+        el.type === 'velha_guarda'
+      );
+    }
     if (selectedFilter === 'principais') {
       return (
         el.type === 'comissao_frente' ||
@@ -89,100 +168,137 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
 
     if (searchTerm.trim()) {
       const q = searchTerm.toLowerCase();
-      const matchName = el.name.toLowerCase().includes(q);
-      const matchDesc = el.description?.toLowerCase().includes(q) || false;
-      const matchCat = el.categoryLabel.toLowerCase().includes(q);
-      const matchCostume = el.costumeDetails?.toLowerCase().includes(q) || false;
-      const matchDef = el.defesaEnredo?.toLowerCase().includes(q) || false;
-      return matchName || matchDesc || matchCat || matchCostume || matchDef;
+      return (
+        el.name.toLowerCase().includes(q) ||
+        (el.description?.toLowerCase().includes(q) ?? false) ||
+        el.categoryLabel.toLowerCase().includes(q) ||
+        (el.costumeDetails?.toLowerCase().includes(q) ?? false) ||
+        (el.defesaEnredo?.toLowerCase().includes(q) ?? false)
+      );
     }
     return true;
   });
 
-  const getElementBadge = (type: ParadeElementType) => {
+  const getElementAccentColor = (type: ParadeElementType) => {
     switch (type) {
       case 'comissao_frente':
-        return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+        return 'text-purple-300';
       case 'casal_mspb':
-        return 'bg-blue-500/20 text-blue-300 border-blue-500/40';
+        return 'text-sky-300';
       case 'abre_alas':
       case 'alegoria':
       case 'apoteose':
-        return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
       case 'tripe':
-        return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40';
+        return 'text-amber-300';
       case 'baianas':
-        return 'bg-pink-500/20 text-pink-300 border-pink-500/40';
+        return 'text-pink-300';
       case 'bateria':
-        return 'bg-red-500/20 text-red-300 border-red-500/40';
-      case 'passistas':
-        return 'bg-teal-500/20 text-teal-300 border-teal-500/40';
+        return 'text-red-300';
       case 'velha_guarda':
-        return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-      case 'musa_destaque_chao':
-        return 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40';
+        return 'text-emerald-300';
       default:
-        return 'bg-slate-800 text-slate-300 border-slate-700';
+        return 'text-slate-300';
     }
   };
 
+  const getProductionLabel = (status?: string) => {
+    if (status === 'concluido') return { text: 'Concluído', cls: 'text-emerald-400' };
+    if (status === 'em_construcao') return { text: 'Em construção', cls: 'text-sky-400' };
+    return { text: 'Planejado', cls: 'text-amber-400' };
+  };
+
+  const getStageLabel = (stage?: string, idx?: number, total?: number) => {
+    if (stage === 'abertura' || idx === 0) return 'Abertura';
+    if (stage === 'encerramento' || (total && idx === total - 1)) return 'Apoteose';
+    return 'Desenvolvimento';
+  };
+
+  const canEdit = Boolean(isOwnerSchool && onUpdateSchool);
+
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-5 animate-fadeIn">
-      <div className="bg-slate-900 border border-amber-500/40 rounded-3xl w-full max-w-5xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden relative">
-        {/* Glow Decorativo */}
+      <div className="bg-slate-950 border border-slate-800 rounded-2xl w-full max-w-6xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden relative">
+        {/* Editorial Header */}
         <div
-          className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-15 pointer-events-none -mr-20 -mt-20"
-          style={{ backgroundColor: school.colors.primary }}
-        />
-
-        {/* Modal Header */}
-        <div
-          className="p-5 sm:p-6 border-b border-slate-800 flex items-start justify-between gap-4 relative z-10"
+          className="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10 shrink-0"
           style={{
-            background: `linear-gradient(135deg, ${school.colors.primary}25 0%, #0f172a 100%)`
+            background: `linear-gradient(120deg, ${school.colors.primary}22 0%, #0f172a 55%, #020617 100%)`
           }}
         >
-          <div className="flex items-center gap-4">
+          <div className="flex items-start sm:items-center gap-4 min-w-0">
             <div
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl font-black shadow-xl border-2 shrink-0"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-xl font-black shadow-lg border shrink-0"
               style={{
                 backgroundColor: school.colors.primary,
                 color: school.colors.text,
-                borderColor: school.colors.border || '#fff'
+                borderColor: school.colors.border || 'rgba(255,255,255,0.25)'
               }}
             >
               {school.shortName.charAt(0)}
             </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 flex items-center gap-1 shadow">
-                  <Scroll className="w-3 h-3" />
-                  ROTEIRO OFICIAL DO DESFILE • LIVRO ABRE-ALAS (LIESA)
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                <span className="inline-flex items-center gap-1">
+                  <Scroll className="w-3.5 h-3.5" />
+                  Livro Abre-Alas Oficial
                 </span>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-slate-600">·</span>
+                <span className="text-slate-300">{governingBody}</span>
+                <span className="text-slate-600">·</span>
+                <span className="text-slate-400 normal-case font-medium">
                   {script.divisionLabel}
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
+
+              <h2 className="text-lg sm:text-2xl font-black text-white truncate">
                 {cleanSchoolName(school)}
               </h2>
-              <p className="text-xs text-amber-300 font-serif italic mt-0.5">
-                "{script.enredoTitle}"
-              </p>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                <span className="text-amber-200/95 font-serif italic">"{script.enredoTitle}"</span>
+                <span className="text-slate-600 hidden sm:inline">·</span>
+                <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                  <MapPin className="w-3 h-3 text-slate-500" />
+                  {venue.shortName}
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Owner Actions + Utility Controls */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {canEdit && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShowAiRoteiroModal(true)}
+                  className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Sugestões com IA</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setManualEditorScript(script)}
+                  className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                  <span>Editar Manualmente</span>
+                </button>
+              </>
+            )}
             <button
+              type="button"
               onClick={() => window.print()}
-              className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition cursor-pointer"
               title="Imprimir Livro Abre-Alas"
             >
               <Printer className="w-4 h-4" />
             </button>
             <button
+              type="button"
               onClick={onClose}
-              className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition cursor-pointer"
               title="Fechar"
             >
               <X className="w-5 h-5" />
@@ -190,307 +306,350 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex items-center gap-1 px-5 pt-3 border-b border-slate-800 bg-slate-950/90 overflow-x-auto scrollbar-none shrink-0">
-          <button
-            onClick={() => setActiveTab('cortejo')}
-            className={`px-4 py-2 text-xs font-black rounded-t-xl transition cursor-pointer flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'cortejo'
-                ? 'bg-slate-900 text-amber-400 border-amber-400'
-                : 'text-slate-400 hover:text-white border-transparent'
-            }`}
-          >
-            <Scroll className="w-3.5 h-3.5" />
-            <span>Roteiro do Desfile (Cortejo)</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('sinopse_setores')}
-            className={`px-4 py-2 text-xs font-black rounded-t-xl transition cursor-pointer flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'sinopse_setores'
-                ? 'bg-slate-900 text-amber-400 border-amber-400'
-                : 'text-slate-400 hover:text-white border-transparent'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Histórico, Sinopse & Setores</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('bateria')}
-            className={`px-4 py-2 text-xs font-black rounded-t-xl transition cursor-pointer flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'bateria'
-                ? 'bg-slate-900 text-amber-400 border-amber-400'
-                : 'text-slate-400 hover:text-white border-transparent'
-            }`}
-          >
-            <Drum className="w-3.5 h-3.5" />
-            <span>Ficha da Bateria & Bossas</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('samba')}
-            className={`px-4 py-2 text-xs font-black rounded-t-xl transition cursor-pointer flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'samba'
-                ? 'bg-slate-900 text-amber-400 border-amber-400'
-                : 'text-slate-400 hover:text-white border-transparent'
-            }`}
-          >
-            <Music className="w-3.5 h-3.5" />
-            <span>Samba-Enredo & Defesas</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('comissao_casais')}
-            className={`px-4 py-2 text-xs font-black rounded-t-xl transition cursor-pointer flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'comissao_casais'
-                ? 'bg-slate-900 text-amber-400 border-amber-400'
-                : 'text-slate-400 hover:text-white border-transparent'
-            }`}
-          >
-            <Crown className="w-3.5 h-3.5" />
-            <span>Comissão, Casais & Equipe</span>
-          </button>
+        {/* Navigation Tabs & Palette Strip */}
+        <div className="flex items-center justify-between gap-4 px-5 pt-2.5 border-b border-slate-800 bg-slate-900/70 overflow-x-auto scrollbar-none shrink-0">
+          <div className="flex items-center gap-1">
+            {[
+              { id: 'cortejo', label: 'Cortejo na Avenida', icon: Scroll },
+              { id: 'sinopse_setores', label: 'Sinopse, Defesa & Setores', icon: BookOpen },
+              { id: 'bateria', label: 'Bateria & Bossas', icon: Drum },
+              { id: 'samba', label: 'Samba-Enredo', icon: Music },
+              { id: 'comissao_casais', label: 'Comissão, Casais & Equipe', icon: Crown }
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={`px-3.5 py-2.5 text-xs font-bold transition cursor-pointer flex items-center gap-1.5 border-b-2 whitespace-nowrap ${
+                    isActive
+                      ? 'text-amber-400 border-amber-400'
+                      : 'text-slate-400 hover:text-white border-transparent'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {consolidatedPalette.length > 0 && (
+            <div className="hidden md:flex items-center gap-2 pb-2 text-[11px] text-slate-400 shrink-0">
+              <Palette className="w-3.5 h-3.5 text-slate-500" />
+              <span>Paleta:</span>
+              <div className="flex items-center gap-1">
+                {consolidatedPalette.map((hex, i) => (
+                  <span
+                    key={`${hex}-${i}`}
+                    className="w-3.5 h-3.5 rounded-full border border-white/20"
+                    style={{ backgroundColor: hex }}
+                    title={hex}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Modal Body Scrollable */}
+        {/* Scrollable Editorial Body */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1 text-slate-300 text-xs">
-          {/* TAB 1: CORTEJO OFICIAL NA PISTA */}
+          {/* TAB 1: CORTEJO NA AVENIDA */}
           {activeTab === 'cortejo' && (
             <div className="space-y-5">
-              {/* Setores Narrativos (Filtro Superior) */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase tracking-wider">
-                  <span className="flex items-center gap-1 text-amber-400">
-                    <Compass className="w-4 h-4" />
-                    Setores Dramatúrgicos do Desfile
+              {/* Concepção IA Banner (when generated by AI) */}
+              {script.generationMode === 'ia' && script.aiNotice && (
+                <div className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="text-slate-300 flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span>{script.aiNotice}</span>
                   </span>
-                  <span>{script.setores.length} Setores</span>
+                  <span className="text-slate-500 tabular-nums">
+                    {script.setores.length} setores · {activeElements.length} elementos no cortejo
+                  </span>
+                </div>
+              )}
+
+              {/* Caminho Dramatúrgico da Avenida (Visual Narrative Journey) */}
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                    <Compass className="w-3.5 h-3.5" />
+                    Caminho Dramatúrgico na {venue.shortName}
+                  </span>
+                  <span className="text-[11px] text-slate-400 tabular-nums">
+                    {script.setores.length} setores ·{' '}
+                    {script.obrigatoriedades.totalAlegorias} alegorias
+                    {script.obrigatoriedades.totalTripes > 0
+                      ? ` · ${script.obrigatoriedades.totalTripes} tripés`
+                      : ''}{' '}
+                    · {script.obrigatoriedades.totalAlas} alas
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                  <div
+                  <button
+                    type="button"
                     onClick={() => setSelectedSector('all')}
-                    className={`p-3 rounded-xl border transition cursor-pointer ${
+                    className={`text-left p-3.5 rounded-xl border transition cursor-pointer ${
                       selectedSector === 'all'
-                        ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/30'
-                        : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                        ? 'bg-slate-900 border-amber-400 ring-1 ring-amber-400/30'
+                        : 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
                     }`}
                   >
-                    <div className="text-[10px] font-black text-amber-400 uppercase">Todos os Setores</div>
-                    <div className="text-xs font-bold text-white mt-0.5">Cortejo Completo</div>
-                    <div className="text-[10px] text-slate-400 mt-1">{script.elements.length} elementos</div>
-                  </div>
-
-                  {script.setores.map((setor) => (
-                    <div
-                      key={setor.sectorNumber}
-                      onClick={() => setSelectedSector(selectedSector === setor.sectorNumber ? 'all' : setor.sectorNumber)}
-                      className={`p-3 rounded-xl border transition cursor-pointer ${
-                        selectedSector === setor.sectorNumber
-                          ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/30 shadow'
-                          : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
-                      }`}
-                    >
-                      <div className="text-[10px] font-black text-amber-400 uppercase">Setor {setor.sectorNumber}</div>
-                      <div className="text-xs font-bold text-white mt-0.5 line-clamp-2 leading-snug">
-                        {setor.title.replace(/^\d+º\s*Setor\s*[-–—:]\s*/i, '').replace(/["“”]/g, '')}
-                      </div>
-                      <div className="text-[10px] text-slate-400 mt-1 line-clamp-1 italic">
-                        {setor.themeSynopsis}
-                      </div>
+                    <div className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                      Cortejo Integral
                     </div>
-                  ))}
+                    <div className="text-xs font-black text-white mt-1">Todos os Setores</div>
+                    <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
+                      {activeElements.length} elementos ativos
+                    </div>
+                  </button>
+
+                  {script.setores.map((setor, idx) => {
+                    const isSelected = selectedSector === setor.sectorNumber;
+                    const sectorElementsCount = activeElements.filter(
+                      (el) => el.sectorNumber === setor.sectorNumber
+                    ).length;
+
+                    return (
+                      <button
+                        key={setor.sectorNumber}
+                        type="button"
+                        onClick={() =>
+                          setSelectedSector(isSelected ? 'all' : setor.sectorNumber)
+                        }
+                        className={`text-left p-3.5 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
+                          isSelected
+                            ? 'bg-slate-900 border-amber-400 ring-1 ring-amber-400/30'
+                            : 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
+                            <span className="text-amber-400 tabular-nums">
+                              Setor 0{setor.sectorNumber}
+                            </span>
+                            <span className="text-slate-500">
+                              {getStageLabel(setor.narrativeStage, idx, script.setores.length)}
+                            </span>
+                          </div>
+                          <div className="text-xs font-black text-white mt-1 line-clamp-2 leading-snug">
+                            {setor.title
+                              .replace(/^\d+º\s*Setor\s*[-–—:]\s*/i, '')
+                              .replace(/["“”]/g, '')}
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-slate-500 mt-2 pt-1.5 border-t border-slate-800/70 tabular-nums">
+                          {sectorElementsCount} elementos
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Filtros e Busca */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-800">
+              {/* Active Sector Narrative Spotlight (when filtering a single sector) */}
+              {selectedSector !== 'all' &&
+                (() => {
+                  const sec = script.setores.find((s) => s.sectorNumber === selectedSector);
+                  if (!sec) return null;
+                  return (
+                    <div className="p-4 rounded-xl bg-slate-900 border border-amber-500/30 space-y-1.5">
+                      <div className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                        Dramaturgia do Setor 0{sec.sectorNumber} — {sec.title}
+                      </div>
+                      <p className="text-xs text-slate-200 leading-relaxed font-serif">
+                        {sec.resumoConceitual || sec.themeSynopsis}
+                      </p>
+                    </div>
+                  );
+                })()}
+
+              {/* Filters & Search */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-bold text-slate-400 mr-1">Filtrar:</span>
-                  <button
-                    onClick={() => setSelectedFilter('all')}
-                    className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition cursor-pointer ${
-                      selectedFilter === 'all' ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                    }`}
-                  >
-                    Todos ({script.elements.length})
-                  </button>
-                  <button
-                    onClick={() => setSelectedFilter('principais')}
-                    className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition cursor-pointer ${
-                      selectedFilter === 'principais' ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                    }`}
-                  >
-                    Principais
-                  </button>
-                  <button
-                    onClick={() => setSelectedFilter('alegorias')}
-                    className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition cursor-pointer ${
-                      selectedFilter === 'alegorias' ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                    }`}
-                  >
-                    Alegorias & Tripés ({script.obrigatoriedades.totalAlegorias + script.obrigatoriedades.totalTripes})
-                  </button>
-                  <button
-                    onClick={() => setSelectedFilter('alas')}
-                    className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition cursor-pointer ${
-                      selectedFilter === 'alas' ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                    }`}
-                  >
-                    Alas ({script.obrigatoriedades.totalAlas})
-                  </button>
+                  {[
+                    { id: 'all', label: `Todos (${activeElements.length})` },
+                    { id: 'principais', label: 'Segmentos Principais' },
+                    {
+                      id: 'alegorias',
+                      label: `Alegorias & Tripés (${
+                        script.obrigatoriedades.totalAlegorias +
+                        script.obrigatoriedades.totalTripes
+                      })`
+                    },
+                    { id: 'alas', label: `Alas (${script.obrigatoriedades.totalAlas})` }
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setSelectedFilter(f.id as any)}
+                      className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition cursor-pointer tabular-nums ${
+                        selectedFilter === f.id
+                          ? 'bg-amber-500 text-slate-950 font-black'
+                          : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
                 </div>
 
-                <div className="relative min-w-[220px]">
+                <div className="relative min-w-[240px]">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Buscar ala, alegoria ou personagem..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
-              {/* Lista do Cortejo */}
+              {/* Clean Single-Elevation Editorial Parade List */}
               <div className="space-y-3">
                 {filteredElements.map((el) => {
-                  const badgeClass = getElementBadge(el.type);
+                  const accentClass = getElementAccentColor(el.type);
+                  const prodInfo = el.barracaoProduction
+                    ? getProductionLabel(el.barracaoProduction.status)
+                    : null;
 
                   return (
-                    <div
+                    <article
                       key={el.id}
-                      className={`p-4 rounded-2xl border transition-all ${
+                      className={`p-4 sm:p-5 rounded-xl border transition-colors ${
                         el.isAllegoryOrTripod
-                          ? 'bg-amber-950/20 border-amber-500/40'
-                          : el.type === 'bateria'
-                          ? 'bg-red-950/20 border-red-500/40'
-                          : el.type === 'comissao_frente' || el.type === 'casal_mspb'
-                          ? 'bg-blue-950/20 border-blue-500/40'
-                          : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700'
+                          ? 'bg-slate-900 border-amber-500/35'
+                          : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                        <div className="space-y-1.5 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono font-bold text-[11px] text-slate-400 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div className="space-y-2.5 flex-1 min-w-0">
+                          {/* Unboxed Editorial Metadata Line */}
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px]">
+                            <span className="font-mono font-black text-slate-400 tabular-nums">
                               #{String(el.orderNumber).padStart(2, '0')}
                             </span>
-                            <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border ${badgeClass}`}>
+                            <span className={`font-black uppercase tracking-wider ${accentClass}`}>
                               {el.categoryLabel}
                             </span>
-                            <span className="text-[10px] text-amber-300 font-semibold bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
-                              {el.sectorTitle}
+                            <span className="text-slate-600">·</span>
+                            <span className="text-slate-400">
+                              Setor 0{el.sectorNumber} ({el.sectorTitle})
                             </span>
                             {el.componentsCount > 0 && (
-                              <span className="text-[10px] text-slate-400 flex items-center gap-1">
-                                <Users className="w-3 h-3 text-slate-500" />
-                                {el.componentsCount} desfilantes
-                              </span>
+                              <>
+                                <span className="text-slate-600">·</span>
+                                <span className="text-slate-400 inline-flex items-center gap-1 tabular-nums">
+                                  <Users className="w-3 h-3 text-slate-500" />
+                                  {el.componentsCount} componentes
+                                </span>
+                              </>
                             )}
-                            {el.sourceOrigin && (
-                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${getOriginBadgeStyle(el.sourceOrigin).className}`}>
-                                {getOriginBadgeStyle(el.sourceOrigin).label}
-                              </span>
+                            {el.isAllegoryOrTripod && el.dimensions && (
+                              <>
+                                <span className="text-slate-600">·</span>
+                                <span className="font-mono text-slate-400 tabular-nums">
+                                  {el.dimensions}
+                                </span>
+                              </>
                             )}
-                            {el.isAllegoryOrTripod && (
-                              <span className="text-[10px] font-mono text-slate-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
-                                Dimensões: {el.dimensions || 'A definir'}
-                              </span>
-                            )}
-                            {el.barracaoProduction && (
-                              <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
-                                  el.barracaoProduction.status === 'concluido'
-                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                    : el.barracaoProduction.status === 'em_construcao'
-                                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
-                                    : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                                }`}
-                              >
-                                Barracão:{' '}
-                                {el.barracaoProduction.status === 'concluido'
-                                  ? 'Concluído'
-                                  : el.barracaoProduction.status === 'em_construcao'
-                                  ? 'Em construção'
-                                  : 'Planejado'}
-                              </span>
+                            {prodInfo && (
+                              <>
+                                <span className="text-slate-600">·</span>
+                                <span className={`font-semibold ${prodInfo.cls}`}>
+                                  Barracão: {prodInfo.text}
+                                </span>
+                              </>
                             )}
                           </div>
 
-                          <h4 className="text-sm font-black text-white mt-1">
+                          {/* Element Heading */}
+                          <h4 className="text-sm sm:text-base font-black text-white leading-snug">
                             {el.name}
                           </h4>
 
-                          {/* Defesa do Enredo e Significado Simbólico */}
-                          <div className="text-xs text-slate-300 leading-relaxed font-sans bg-slate-900/60 p-3 rounded-xl border border-slate-800/70 space-y-1.5">
-                            <div>
-                              <span className="text-[10px] font-bold text-amber-400 uppercase block mb-0.5">
-                                Significado &amp; Defesa Artística no Enredo
-                              </span>
-                              {el.defesaEnredo || el.description}
-                            </div>
+                          {/* Defesa Artística */}
+                          <div className="space-y-1 text-xs text-slate-200 leading-relaxed">
+                            <p>{el.defesaEnredo || el.description}</p>
                             {el.detalhesPlasticos?.significadoSimbolico &&
                               el.detalhesPlasticos.significadoSimbolico !== el.defesaEnredo && (
-                                <p className="text-[11px] text-slate-400 border-t border-slate-800/70 pt-1.5">
-                                  <strong className="text-slate-300">Simbolismo:</strong>{' '}
-                                  {el.detalhesPlasticos.significadoSimbolico}
+                                <p className="text-[11px] text-slate-400 italic">
+                                  Simbolismo: {el.detalhesPlasticos.significadoSimbolico}
                                 </p>
                               )}
                           </div>
 
-                          {/* Detalhamento Plástico Completo: Alegorias/Tripés vs Fantasias/Segmentos */}
+                          {/* Detalhamento Plástico */}
                           {el.isAllegoryOrTripod ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px]">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 text-[11px]">
                               {el.detalhesPlasticos?.esculturas && (
-                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
-                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
-                                    Esculturas &amp; Formas
+                                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/90 space-y-0.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                                    Esculturas & Formas
                                   </span>
-                                  {el.detalhesPlasticos.esculturas}
+                                  <p className="text-slate-300 leading-relaxed">
+                                    {el.detalhesPlasticos.esculturas}
+                                  </p>
                                 </div>
                               )}
                               {el.detalhesPlasticos?.chassiOuModulos && (
-                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
-                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
-                                    Arquitetura Cênica &amp; Chassi
+                                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/90 space-y-0.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                                    Arquitetura Cênica & Chassi
                                   </span>
-                                  {el.detalhesPlasticos.chassiOuModulos}
+                                  <p className="text-slate-300 leading-relaxed">
+                                    {el.detalhesPlasticos.chassiOuModulos}
+                                  </p>
                                 </div>
                               )}
                               {el.detalhesPlasticos?.aderecos && (
-                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
-                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
-                                    Adereços &amp; Acabamentos
+                                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/90 space-y-0.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                                    Adereços & Acabamentos
                                   </span>
-                                  {el.detalhesPlasticos.aderecos}
+                                  <p className="text-slate-300 leading-relaxed">
+                                    {el.detalhesPlasticos.aderecos}
+                                  </p>
                                 </div>
                               )}
                               {el.detalhesPlasticos?.iluminacaoEEfeitos && (
-                                <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-slate-300 leading-relaxed">
-                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
-                                    Iluminação &amp; Efeitos Cênicos
+                                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/90 space-y-0.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                                    Iluminação & Efeitos Cênicos
                                   </span>
-                                  {el.detalhesPlasticos.iluminacaoEEfeitos}
+                                  <p className="text-slate-300 leading-relaxed">
+                                    {el.detalhesPlasticos.iluminacaoEEfeitos}
+                                  </p>
                                 </div>
                               )}
                               {!el.detalhesPlasticos?.esculturas && el.costumeDetails && (
-                                <div className="md:col-span-2 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/90 text-amber-200/90 leading-relaxed">
-                                  <span className="text-[10px] font-bold uppercase text-amber-400 block mb-0.5">
-                                    Concepção Plástica &amp; Cenografia
+                                <div className="md:col-span-2 p-3 rounded-lg bg-slate-950 border border-slate-800/90 space-y-0.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                                    Concepção Plástica & Cenografia
                                   </span>
-                                  {el.costumeDetails}
+                                  <p className="text-slate-300 leading-relaxed">
+                                    {el.costumeDetails}
+                                  </p>
                                 </div>
                               )}
                             </div>
                           ) : (
                             (el.detalhesPlasticos?.estruturaFantasia || el.costumeDetails) && (
-                              <div className="text-[11px] text-amber-100/90 bg-slate-950/75 p-2.5 rounded-lg border border-slate-800/90 border-l-2 border-l-amber-500/60 space-y-1 leading-relaxed">
-                                <span className="text-[10px] font-bold uppercase text-amber-400 block">
-                                  Composição da Fantasia &amp; Adereços
+                              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/90 space-y-1 text-[11px] leading-relaxed">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                                  Composição da Fantasia & Adereços
                                 </span>
-                                <p>{el.costumeDetails || el.detalhesPlasticos?.estruturaFantasia}</p>
+                                <p className="text-slate-200">
+                                  {el.costumeDetails || el.detalhesPlasticos?.estruturaFantasia}
+                                </p>
                                 {el.detalhesPlasticos?.iluminacaoEEfeitos && (
-                                  <p className="text-slate-300 pt-1 border-t border-slate-800/70">
-                                    <strong className="text-amber-300">Efeitos Cênicos:</strong>{' '}
+                                  <p className="text-slate-400 pt-1 border-t border-slate-800/80">
+                                    <strong className="text-slate-300">Efeitos Cênicos:</strong>{' '}
                                     {el.detalhesPlasticos.iluminacaoEEfeitos}
                                   </p>
                                 )}
@@ -498,33 +657,36 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                             )
                           )}
 
-                          {/* Destaques e Composições (Alegorias, Tripés e Guardiões dos Casais) */}
                           {el.detalhesPlasticos?.destaquesComposicoes && (
-                            <div className="text-[11px] text-slate-300 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 leading-relaxed">
+                            <div className="text-[11px] text-slate-300 pt-1">
                               <strong className="text-amber-400">
-                                {el.isAllegoryOrTripod ? 'Destaques & Composições de Chassi:' : 'Guardiões & Composições:'}
+                                {el.isAllegoryOrTripod
+                                  ? 'Destaques & Composições:'
+                                  : 'Guardiões & Composições:'}
                               </strong>{' '}
                               {el.detalhesPlasticos.destaquesComposicoes}
                             </div>
                           )}
 
-                          {/* Paleta Cromática e Materiais */}
-                          {((el.detalhesPlasticos?.paletaCores && el.detalhesPlasticos.paletaCores.length > 0) ||
+                          {/* Paleta & Materiais */}
+                          {((el.detalhesPlasticos?.paletaCores &&
+                            el.detalhesPlasticos.paletaCores.length > 0) ||
                             (el.suggestedMaterials && el.suggestedMaterials.length > 0)) && (
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[11px] text-slate-400">
-                              {el.detalhesPlasticos?.paletaCores && el.detalhesPlasticos.paletaCores.length > 0 && (
-                                <div className="flex items-center gap-1.5">
-                                  <span className="text-slate-500 font-semibold">Paleta:</span>
-                                  {el.detalhesPlasticos.paletaCores.slice(0, 5).map((hex, cIdx) => (
-                                    <span
-                                      key={`${hex}-${cIdx}`}
-                                      className="w-3.5 h-3.5 rounded-full border border-white/20 inline-block"
-                                      style={{ backgroundColor: hex }}
-                                      title={hex}
-                                    />
-                                  ))}
-                                </div>
-                              )}
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] text-slate-400">
+                              {el.detalhesPlasticos?.paletaCores &&
+                                el.detalhesPlasticos.paletaCores.length > 0 && (
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-slate-500">Paleta:</span>
+                                    {el.detalhesPlasticos.paletaCores.slice(0, 5).map((hex, i) => (
+                                      <span
+                                        key={`${hex}-${i}`}
+                                        className="w-3 h-3 rounded-full border border-white/20 inline-block"
+                                        style={{ backgroundColor: hex }}
+                                        title={hex}
+                                      />
+                                    ))}
+                                  </div>
+                                )}
                               {el.suggestedMaterials && el.suggestedMaterials.length > 0 && (
                                 <span>
                                   <strong className="text-slate-300">Materiais:</strong>{' '}
@@ -536,83 +698,105 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                         </div>
 
                         {el.highlightPeople && (
-                          <div className="shrink-0 p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-300 sm:max-w-xs self-start">
-                            <span className="text-amber-400 font-bold block text-[10px] uppercase tracking-wider">
+                          <div className="shrink-0 p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-300 sm:max-w-[220px] self-start">
+                            <span className="text-amber-400 font-bold block text-[10px] uppercase tracking-wider mb-0.5">
                               Destaque / Responsável
                             </span>
                             <span>{el.highlightPeople}</span>
                           </div>
                         )}
                       </div>
-                    </div>
+                    </article>
                   );
                 })}
+
+                {filteredElements.length === 0 && (
+                  <div className="p-8 rounded-xl bg-slate-900/50 border border-slate-800 text-center text-slate-400">
+                    Nenhum elemento encontrado com o filtro atual.
+                  </div>
+                )}
               </div>
             </div>
           )}
 
-          {/* TAB 2: HISTÓRICO, SINOPSE & SETORIZAÇÃO */}
+          {/* TAB 2: SINOPSE, DEFESA & SETORES */}
           {activeTab === 'sinopse_setores' && (
             <div className="space-y-6">
-              {/* Capa do Livro Abre-Alas */}
-              <div className="p-6 rounded-3xl bg-slate-950 border border-amber-500/30 text-center space-y-3 relative overflow-hidden">
-                <div className="text-[10px] uppercase tracking-widest font-black text-amber-400">
-                  LIGA INDEPENDENTE DAS ESCOLAS DE SAMBA • LIVRO ABRE-ALAS OFICIAL
+              {/* Folha de Rosto do Livro Abre-Alas */}
+              <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+                <div className="text-[10px] uppercase tracking-[0.2em] font-black text-amber-400">
+                  {governingBody} · LIVRO ABRE-ALAS OFICIAL · {venue.fullName.toUpperCase()}
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-white">
+                <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   G.R.E.S. {cleanSchoolName(school).toUpperCase()}
                 </h1>
-                <div className="text-sm font-serif italic text-amber-300">
+                <div className="text-sm sm:text-base font-serif italic text-amber-200 max-w-2xl mx-auto">
                   "{script.enredoTitle}"
                 </div>
-                <div className="pt-3 border-t border-slate-800 flex flex-wrap justify-center gap-6 text-xs text-slate-300">
-                  <span>Presidente: <strong>{script.presidente || 'Diretoria Executiva'}</strong></span>
-                  <span>Carnavalesco: <strong>{script.carnavalesco}</strong></span>
-                  <span>Linha Temática: <strong>{script.enredoTheme}</strong></span>
-                  <span>Divisão: <strong>{script.divisionLabel}</strong></span>
+                <div className="pt-4 border-t border-slate-800 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+                  <span>
+                    Presidente:{' '}
+                    <strong className="text-slate-200">
+                      {script.presidente || 'Diretoria Executiva'}
+                    </strong>
+                  </span>
+                  <span>
+                    Carnavalesco: <strong className="text-slate-200">{script.carnavalesco}</strong>
+                  </span>
+                  <span>
+                    Linha Temática:{' '}
+                    <strong className="text-slate-200">{script.enredoTheme}</strong>
+                  </span>
+                  <span>
+                    Divisão: <strong className="text-slate-200">{script.divisionLabel}</strong>
+                  </span>
                 </div>
               </div>
 
               {/* Justificativa do Enredo */}
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+              <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                   <FileText className="w-4 h-4" />
-                  <span>Justificativa do Enredo (Defesa Perante o Egrégio Júri)</span>
+                  <span>Justificativa do Enredo (Defesa Perante o Corpo de Jurados)</span>
                 </div>
-                <div className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line font-serif">
+                <div className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line font-serif">
                   {script.justificativaEnredo}
                 </div>
               </div>
 
-              {/* Sinopse Oficial Completa */}
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+              {/* Sinopse Oficial */}
+              <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                   <BookOpen className="w-4 h-4" />
                   <span>Sinopse Oficial do Enredo</span>
                 </div>
-                <div className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line border-l-2 border-amber-500/40 pl-4 py-1 italic font-serif bg-slate-900/40 rounded-r-xl">
+                <div className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line font-serif italic bg-slate-950 p-4 rounded-xl border border-slate-800">
                   {script.synopsis}
                 </div>
               </div>
 
               {/* Abordagem Setorizada */}
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4">
+              <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
                 <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                   <Compass className="w-4 h-4" />
                   <span>Abordagem Setorizada (Dramaturgia do Desfile)</span>
                 </div>
-                <div className="space-y-3">
-                  {script.setores.map((sec) => (
-                    <div key={sec.sectorNumber} className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-black text-amber-400 uppercase">
-                          {sec.title}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {script.setores.map((sec, idx) => (
+                    <div
+                      key={sec.sectorNumber}
+                      className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
+                        <span className="text-amber-400 tabular-nums">
+                          Setor 0{sec.sectorNumber}
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">
-                          Setor {sec.sectorNumber}
+                        <span className="text-slate-500">
+                          {getStageLabel(sec.narrativeStage, idx, script.setores.length)}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                      <div className="text-xs font-black text-white">{sec.title}</div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
                         {sec.resumoConceitual || sec.themeSynopsis}
                       </p>
                     </div>
@@ -622,7 +806,7 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
 
               {/* Pesquisa Bibliográfica */}
               {script.pesquisaBibliografica && script.pesquisaBibliografica.length > 0 && (
-                <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                     <Award className="w-4 h-4" />
                     <span>Pesquisa Bibliográfica & Documental</span>
@@ -640,74 +824,85 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
           {/* TAB 3: FICHA DA BATERIA & BOSSAS */}
           {activeTab === 'bateria' && script.fichaBateria && (
             <div className="space-y-5">
-              {/* Cabeçalho da Bateria */}
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-red-500/40 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-black text-red-400 uppercase tracking-wider">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                     <Drum className="w-4 h-4" />
                     <span>Ficha Técnica Oficial da Bateria</span>
                   </div>
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40">
+                  <span className="text-xs font-bold text-slate-200 tabular-nums">
                     {script.fichaBateria.totalRitmistas} Ritmistas
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase">Diretor Geral de Bateria:</span>
-                    <strong className="text-white text-sm">{script.fichaBateria.mestreGeral}</strong>
+                    <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                      Diretor Geral de Bateria
+                    </span>
+                    <strong className="text-white text-sm">
+                      {script.fichaBateria.mestreGeral}
+                    </strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase">Diretoria de Naipes:</span>
+                    <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                      Diretoria de Naipes
+                    </span>
                     <span className="text-slate-300">{script.fichaBateria.diretores}</span>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800 font-sans">
+                <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">
                   {script.fichaBateria.particularidades}
                 </p>
               </div>
 
-              {/* Quantitativo por Instrumento */}
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                 <h4 className="text-xs font-black text-amber-400 uppercase tracking-wider">
                   Quantitativo de Instrumentos por Grupo
                 </h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                   {Object.entries(script.fichaBateria.instrumentos).map(([inst, count]) => (
-                    <div key={inst} className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                    <div
+                      key={inst}
+                      className="p-3 rounded-xl bg-slate-950 border border-slate-800"
+                    >
                       <div className="text-[10px] text-slate-400 truncate">{inst}</div>
-                      <div className="text-sm font-black text-white font-mono">{count}</div>
+                      <div className="text-sm font-black text-white font-mono tabular-nums mt-0.5">
+                        {count}
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Defesa dos Arranjos / Bossas */}
               <div className="space-y-3">
-                <h4 className="text-xs font-black text-red-400 uppercase tracking-wider flex items-center gap-2">
+                <h4 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
                   <Music className="w-4 h-4" />
                   Defesa dos Arranjos Musicais, Bossas e Paradinhas
                 </h4>
 
-                <div className="space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {script.fichaBateria.bossas.map((b) => (
-                    <div key={b.numero} className="p-4 rounded-2xl bg-slate-950/80 border border-red-500/30 space-y-2">
-                      <div className="flex items-center justify-between">
+                    <div
+                      key={b.numero}
+                      className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-black text-white">
                           Arranjo {b.numero}: {b.nome}
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40">
-                          Bossa {b.numero}
+                        <span className="text-[10px] font-mono text-amber-400">
+                          Bossa 0{b.numero}
                         </span>
                       </div>
-                      <div className="text-[11px] text-amber-300 font-serif italic">
-                        🎶 <strong>Trecho do Samba:</strong> "{b.trechoSamba}"
+                      <div className="text-xs text-amber-200 font-serif italic">
+                        "{b.trechoSamba}"
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        ✋ <strong>Sinal do Mestre:</strong> {b.sinal}
+                        <strong className="text-slate-300">Sinal do Mestre:</strong> {b.sinal}
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed font-sans pt-1 border-t border-slate-800/80">
+                      <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">
                         {b.defesa}
                       </p>
                     </div>
@@ -720,9 +915,8 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
           {/* TAB 4: SAMBA-ENREDO & DEFESAS */}
           {activeTab === 'samba' && script.fichaSambaEnredo && (
             <div className="space-y-5">
-              {/* Ficha Técnica */}
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-amber-500/40 space-y-3">
-                <div className="flex items-center justify-between">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                     <Music className="w-4 h-4" />
                     <span>Ficha Técnica do Samba-Enredo</span>
@@ -732,44 +926,47 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-400">
-                  Autoria: <strong className="text-white">{script.fichaSambaEnredo.compositores.join(', ')}</strong>
+                  Autoria:{' '}
+                  <strong className="text-slate-200">
+                    {script.fichaSambaEnredo.compositores.join(', ')}
+                  </strong>
                 </div>
               </div>
 
-              {/* Letra Oficial & Defesa da Melodia */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {/* Letra Oficial */}
-                <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                   <h4 className="text-xs font-black text-white uppercase tracking-wider">
                     Letra Oficial do Samba-Enredo
                   </h4>
-                  <pre className="text-xs text-amber-200/90 leading-relaxed font-serif whitespace-pre-wrap font-sans bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                  <pre className="text-xs text-amber-100/90 leading-relaxed font-serif whitespace-pre-wrap bg-slate-950 p-4 rounded-xl border border-slate-800">
                     {script.fichaSambaEnredo.letra}
                   </pre>
                 </div>
 
-                {/* Defesa da Melodia & Letra */}
                 <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
                     <h4 className="text-xs font-black text-amber-400 uppercase tracking-wider">
                       Defesa da Melodia & Harmonia
                     </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    <p className="text-xs text-slate-300 leading-relaxed">
                       {script.fichaSambaEnredo.defesaMelodia}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                     <h4 className="text-xs font-black text-white uppercase tracking-wider">
                       Defesa da Letra (Verso a Verso)
                     </h4>
                     <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                       {script.fichaSambaEnredo.defesaLetra.map((def, idx) => (
-                        <div key={idx} className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                          <div className="text-[11px] font-bold text-amber-300 font-serif italic">
+                        <div
+                          key={idx}
+                          className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1"
+                        >
+                          <div className="text-[11px] font-bold text-amber-200 font-serif italic">
                             "{def.versoOuEstrofe}"
                           </div>
-                          <p className="text-[11px] text-slate-300 font-sans leading-snug">
+                          <p className="text-[11px] text-slate-300 leading-snug">
                             {def.explicacao}
                           </p>
                         </div>
@@ -784,42 +981,59 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
           {/* TAB 5: COMISSÃO, CASAIS & EQUIPE */}
           {activeTab === 'comissao_casais' && (
             <div className="space-y-6">
-              {/* Comissão de Frente */}
               {script.fichaComissaoFrente && (
-                <div className="p-5 rounded-2xl bg-slate-950/80 border border-purple-500/40 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-black text-purple-400 uppercase tracking-wider">
+                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                       <Crown className="w-4 h-4" />
                       <span>Ficha Técnica: Comissão de Frente</span>
                     </div>
-                    <span className="text-xs font-bold text-purple-300">
+                    <span className="text-xs font-bold text-slate-300 tabular-nums">
                       {script.fichaComissaoFrente.totalComponentes} Integrantes
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase">Coreógrafo(a):</span>
-                      <strong className="text-white">{script.fichaComissaoFrente.coreografo}</strong>
+                      <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                        Coreógrafo(a)
+                      </span>
+                      <strong className="text-white">
+                        {script.fichaComissaoFrente.coreografo}
+                      </strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase">Encenação:</span>
-                      <strong className="text-white">{script.fichaComissaoFrente.nomeApresentacao}</strong>
+                      <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                        Encenação
+                      </span>
+                      <strong className="text-white">
+                        {script.fichaComissaoFrente.nomeApresentacao}
+                      </strong>
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                  {script.fichaComissaoFrente.elementoCenografico && (
+                    <div className="text-xs text-slate-400">
+                      <strong className="text-slate-200">Elemento cenográfico:</strong>{' '}
+                      {script.fichaComissaoFrente.elementoCenografico}
+                    </div>
+                  )}
+
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     {script.fichaComissaoFrente.sinopseAcao}
                   </p>
 
                   <div className="space-y-2 pt-2 border-t border-slate-800">
                     <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">
-                      Atos Coreográficos Perante as Cabines de Julgamento:
+                      Atos Coreográficos Perante as Cabines de Julgamento
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {script.fichaComissaoFrente.atos.map((ato, i) => (
-                        <div key={i} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                          <div className="text-[11px] font-bold text-purple-300">{ato.ato}</div>
+                        <div
+                          key={i}
+                          className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1"
+                        >
+                          <div className="text-[11px] font-bold text-amber-300">{ato.ato}</div>
                           <p className="text-[11px] text-slate-300 leading-snug">{ato.descricao}</p>
                         </div>
                       ))}
@@ -828,39 +1042,42 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                 </div>
               )}
 
-              {/* Casais de Mestre-Sala e Porta-Bandeira */}
               {script.casaisMSPB && script.casaisMSPB.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-xs font-black text-blue-400 uppercase tracking-wider flex items-center gap-2">
+                  <h4 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
                     <Flag className="w-4 h-4" />
                     Casais Oficiais de Mestre-Sala e Porta-Bandeira
                   </h4>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {script.casaisMSPB.map((c) => (
-                      <div key={c.numeroCasal} className="p-4 rounded-2xl bg-slate-950/80 border border-blue-500/30 space-y-2">
+                      <div
+                        key={c.numeroCasal}
+                        className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2"
+                      >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black text-white">
                             {c.numeroCasal}º Casal de MS & PB
                           </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                          <span className="text-[10px] font-semibold text-slate-400">
                             Pavilhão Oficial
                           </span>
                         </div>
-                        <div className="text-xs">
+                        <div className="text-xs text-slate-300">
                           Porta-Bandeira: <strong className="text-white">{c.portaBandeira}</strong>
                           <br />
                           Mestre-Sala: <strong className="text-white">{c.mestreSala}</strong>
                         </div>
-                        <div className="text-[11px] text-amber-300 font-serif italic">
-                          👗 <strong>Fantasia:</strong> {c.fantasiaCasal}
+                        <div className="text-[11px] text-amber-200 font-serif italic">
+                          <strong>Fantasia:</strong> {c.fantasiaCasal}
                         </div>
                         {c.fantasiaGuardioes && (
-                          <div className="text-[10px] text-slate-400">
-                            🛡️ <strong>Guardiões:</strong> {c.fantasiaGuardioes}
+                          <div className="text-[11px] text-slate-400">
+                            <strong className="text-slate-300">Guardiões:</strong>{' '}
+                            {c.fantasiaGuardioes}
                           </div>
                         )}
-                        <p className="text-xs text-slate-300 leading-relaxed font-sans pt-1 border-t border-slate-800">
+                        <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">
                           {c.defesaDança}
                         </p>
                       </div>
@@ -869,37 +1086,58 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
                 </div>
               )}
 
-              {/* Equipe de Barracão e Ateliês */}
               {script.profissionaisEscola && (
-                <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-wider">
                     <Wrench className="w-4 h-4" />
                     <span>Profissionais da Escola & Equipe de Criação</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block uppercase">Carnavalesco</span>
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                        Carnavalesco
+                      </span>
                       <strong className="text-white">{script.carnavalesco}</strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block uppercase">Direção de Carnaval</span>
-                      <strong className="text-white">{script.profissionaisEscola.diretorCarnaval || 'Direção Executiva'}</strong>
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                        Direção de Carnaval
+                      </span>
+                      <strong className="text-white">
+                        {script.profissionaisEscola.diretorCarnaval || 'Direção Executiva'}
+                      </strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block uppercase">Harmonia Geral</span>
-                      <strong className="text-white">{script.profissionaisEscola.diretorHarmonia || 'Direção de Harmonia'}</strong>
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                        Harmonia Geral
+                      </span>
+                      <strong className="text-white">
+                        {script.profissionaisEscola.diretorHarmonia || 'Direção de Harmonia'}
+                      </strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block uppercase">Produção de Barracão</span>
-                      <strong className="text-white">{script.profissionaisEscola.diretorBarracao || 'Diretoria de Barracão'}</strong>
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                        Produção de Barracão
+                      </span>
+                      <strong className="text-white">
+                        {script.profissionaisEscola.diretorBarracao || 'Diretoria de Barracão'}
+                      </strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block uppercase">Ateliê de Costura</span>
-                      <strong className="text-white">{script.profissionaisEscola.chefeCostura || 'Equipe de Ateliê'}</strong>
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                        Ateliê de Costura
+                      </span>
+                      <strong className="text-white">
+                        {script.profissionaisEscola.chefeCostura || 'Equipe de Ateliê'}
+                      </strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block uppercase">Esculturas & Formas</span>
-                      <strong className="text-white">{script.profissionaisEscola.chefeEscultura || 'Equipe de Escultura'}</strong>
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                        Esculturas & Formas
+                      </span>
+                      <strong className="text-white">
+                        {script.profissionaisEscola.chefeEscultura || 'Equipe de Escultura'}
+                      </strong>
                     </div>
                   </div>
                 </div>
@@ -908,21 +1146,88 @@ export const RoteiroDesfileModal: React.FC<RoteiroDesfileModalProps> = ({
           )}
         </div>
 
-        {/* Modal Footer */}
-        <div className="p-4 sm:p-5 border-t border-slate-800 bg-slate-950 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* Footer */}
+        <div className="px-5 py-3.5 sm:px-6 border-t border-slate-800 bg-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div className="text-[11px] text-slate-400 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Roteiro oficial do Livro Abre-Alas homologado para os 36 julgadores das cabines de notas da LIESA.</span>
+            <span>
+              Livro Abre-Alas oficial homologado para o corpo de julgadores da{' '}
+              <strong className="text-slate-200">{governingBody}</strong> ({venue.fullName}).
+            </span>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition cursor-pointer shadow-lg shadow-amber-500/20"
+            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition cursor-pointer"
           >
-            Fechar Roteiro
+            Fechar Livro Abre-Alas
           </button>
         </div>
       </div>
+
+      {/* Curadoria de Roteiro com IA integrada direto no Livro Abre-Alas */}
+      {showAiRoteiroModal && canEdit && (
+        <AiRoteiroSuggestionsModal
+          school={school}
+          division={div}
+          onApplyScript={(nextScript, conceptTitle) => {
+            persistUpdatedScript(
+              nextScript,
+              `Concepção "${conceptTitle}" adotada no Livro Abre-Alas e integrada ao Barracão!`
+            );
+          }}
+          onSendToManualEditor={(draftScript) => {
+            setManualEditorScript(draftScript);
+          }}
+          onClose={() => setShowAiRoteiroModal(false)}
+        />
+      )}
+
+      {/* Editor Manual de Roteiro integrado direto no Livro Abre-Alas */}
+      {manualEditorScript && canEdit && (
+        <div className="fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md animate-fadeIn">
+          <div className="bg-slate-950 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] uppercase font-black tracking-wider text-amber-400">
+                  Editor Manual do Livro Abre-Alas
+                </span>
+                <h3 className="text-base font-black text-white mt-0.5">
+                  {manualEditorScript.enredoTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setManualEditorScript(null)}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1">
+              <ParadeScriptReviewEditor
+                school={school}
+                initialScript={manualEditorScript}
+                existingConfirmedScript={savedCustomScript}
+                researchDossier={school.currentEnredo?.researchDossier}
+                onSaveDraft={(draft) => {
+                  persistUpdatedScript(draft, 'Roteiro salvo como rascunho no Livro Abre-Alas.');
+                  setManualEditorScript(null);
+                }}
+                onConfirmScript={(confirmed) => {
+                  persistUpdatedScript(
+                    confirmed,
+                    'Roteiro atualizado e confirmado no Livro Abre-Alas e no Barracão!'
+                  );
+                  setManualEditorScript(null);
+                }}
+                onCancel={() => setManualEditorScript(null)}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

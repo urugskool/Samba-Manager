@@ -1122,6 +1122,399 @@ REGRAS CRÍTICAS DE COMPOSIÇÃO:
   });
 });
 
+// Rota de IA (Gemini Interactions API) para gerar 3 concepções completas e originais de Roteiro de Desfile (Livro Abre-Alas)
+app.post('/api/roteiro/sugerir-ia', async (req, res) => {
+  const {
+    schoolName = 'Escola de Samba',
+    division = 'especial',
+    divisionLabel = 'Grupo Especial',
+    governingBody = 'LIESA',
+    venueName = 'Marquês de Sapucaí',
+    neighborhood = '',
+    colors = [],
+    carnavalescoName = 'Comissão de Carnaval',
+    coreografoName = 'Coreógrafo Oficial',
+    mestreBateriaName = 'Mestre de Bateria',
+    interpreteName = 'Intérprete Oficial',
+    casalName = '1º Casal de Mestre-Sala e Porta-Bandeira',
+    creativeMode = 'narrativa_imersiva',
+    enredoTitle = '',
+    enredoThemeType = 'Cultural',
+    artisticDirective = '',
+    synopsisReference = '',
+    sambaLyricsReference = '',
+    regulationLimits = {
+      alegoriasCount: 4,
+      tripesCount: 1,
+      alasCount: 14,
+      comissaoDeFrenteCount: 14,
+      baianasCount: 55,
+      ritmistasCount: 220
+    },
+    avoidConcepts = []
+  } = req.body || {};
+
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error:
+        'Chave da API Gemini (GEMINI_API_KEY) não configurada no servidor. Verifique Settings > Secrets para ativar a curadoria de roteiro com IA.'
+    });
+    return;
+  }
+
+  const modeDirectives: Record<string, string> = {
+    narrativa_imersiva:
+      'Priorize leitura dramatúrgica cristalina, narrativa cinematográfica setor a setor e encadeamento orgânico entre Comissão de Frente, Abre-Alas, Alas, Alegorias e Samba-Enredo para encantar o júri do Livro Abre-Alas.',
+    epico_monumental:
+      'Priorize grandiosidade plástica, esculturas monumentais, arquitetura cênica impactante, iluminação teatral e efeitos especiais que elevem Alegorias, Fantasias e Conjunto.',
+    raiz_comunidade:
+      'Priorize identidade popular, simbolismo ancestral, leveza coreográfica nas alas de comunidade, protagonismo das Baianas, Bateria e Velha Guarda, e forte comunicação emocional com a arquibancada.'
+  };
+
+  const targetSecondaryAllegories = Math.max(
+    1,
+    Math.min(4, Number(regulationLimits?.alegoriasCount || 4) - 1)
+  );
+
+  const systemInstruction = `Você é um carnavalesco e diretor de carnaval premiado do Rio de Janeiro, autor de Livros Abre-Alas oficiais (${governingBody}).
+Sua missão é criar EXATAMENTE 3 concepções originais, imersivas e distintas de Roteiro de Desfile (Livro Abre-Alas) para a escola "${schoolName}", coerentes com o enredo, a sinopse, o samba-enredo e o sambódromo (${venueName}).
+
+REGRAS CRÍTICAS:
+1. Produza EXATAMENTE 3 propostas contrastantes entre si (cada uma com título curatorial próprio, estilo estético próprio e paleta própria em códigos hex válidos).
+2. Cada proposta deve estruturar o cortejo completo em 4 setores dramatúrgicos (abertura, desenvolvimento, desenvolvimento, encerramento), com textos ricos, autorais e específicos ao tema — nunca textos genéricos ou clichês.
+3. Para cada proposta, detalhe:
+   - Justificativa oficial do enredo (defesa perante o júri, 2 parágrafos)
+   - 3 referências bibliográficas/documentais coerentes com o tema
+   - Comissão de Frente (nome, elemento cenográfico, sinopse e 3 atos coreográficos)
+   - 1º Casal de Mestre-Sala e Porta-Bandeira (fantasia, guardiões e defesa da dança)
+   - Carro Abre-Alas completo (nome, defesa no enredo, esculturas, chassi/módulos, adereços, iluminação/efeitos, destaques/composições, significado simbólico)
+   - ${targetSecondaryAllegories} Alegoria(s) adicionais distribuídas nos setores 2, 3 e 4, com o mesmo nível de detalhamento plástico do Abre-Alas
+   - 6 Alas temáticas marcantes distribuídas pelos 4 setores (nome, defesa no enredo, estrutura da fantasia, adereços, simbolismo)
+   - Ala das Baianas, Conceito da Bateria (fantasia, particularidades e 2 bossas ligadas a trechos do samba/tema) e Velha Guarda
+4. Escreva integralmente em português do Brasil, em tom editorial autêntico de Livro Abre-Alas.
+5. NÃO repita concepções ou títulos listados em concepções anteriores.`;
+
+  const prompt = [
+    `ESCOLA: ${schoolName} (${divisionLabel} / ${governingBody})`,
+    `PASSARELA OFICIAL: ${venueName}`,
+    neighborhood ? `BAIRRO / RAIZ: ${neighborhood}` : '',
+    Array.isArray(colors) && colors.length > 0 ? `CORES DA ESCOLA: ${colors.join(', ')}` : '',
+    `EQUIPE: Carnavalesco(a) ${carnavalescoName} | Coreógrafo(a) ${coreografoName} | Mestre de Bateria ${mestreBateriaName} | Intérprete ${interpreteName} | 1º Casal ${casalName}`,
+    `REGULAMENTO DA DIVISÃO: ${regulationLimits.alegoriasCount} alegorias (incluindo Abre-Alas), ${regulationLimits.tripesCount} tripé(s), ${regulationLimits.alasCount} alas, ${regulationLimits.comissaoDeFrenteCount} integrantes na Comissão de Frente, ${regulationLimits.baianasCount} baianas, ${regulationLimits.ritmistasCount} ritmistas.`,
+    `ENREDO OFICIAL: ${String(enredoTitle || '').trim() || '(não informado)'} (${enredoThemeType})`,
+    `MODO CURATORIAL: ${creativeMode} — ${modeDirectives[creativeMode] || modeDirectives.narrativa_imersiva}`,
+    String(artisticDirective || '').trim()
+      ? `DIRETRIZ VISUAL / DESEJO DO JOGADOR:\n${String(artisticDirective).trim().slice(0, 700)}`
+      : '',
+    String(synopsisReference || '').trim()
+      ? `SINOPSE OFICIAL DE REFERÊNCIA:\n${String(synopsisReference).trim().slice(0, 2600)}`
+      : 'SINOPSE OFICIAL: (não informada)',
+    String(sambaLyricsReference || '').trim()
+      ? `SAMBA-ENREDO DE REFERÊNCIA (USE TRECHOS REAIS NAS BOSSAS E CONEXÕES):\n${String(sambaLyricsReference).trim().slice(0, 1800)}`
+      : 'SAMBA-ENREDO: (ainda não consagrado — crie bossas integradas à dramaturgia do enredo)',
+    Array.isArray(avoidConcepts) && avoidConcepts.length > 0
+      ? `CONCEPÇÕES A EVITAR (NÃO REPETIR): ${avoidConcepts.slice(0, 18).join(' | ')}`
+      : '',
+    `Entregue 3 concepções completas, autorais e visualmente imersivas para o Livro Abre-Alas da ${schoolName}.`
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const allegorySchema = {
+    type: 'object',
+    properties: {
+      sectorNumber: { type: 'integer' },
+      name: { type: 'string' },
+      defesaEnredo: { type: 'string' },
+      esculturas: { type: 'string' },
+      chassiOuModulos: { type: 'string' },
+      aderecos: { type: 'string' },
+      iluminacaoEEfeitos: { type: 'string' },
+      destaquesComposicoes: { type: 'string' },
+      significadoSimbolico: { type: 'string' }
+    },
+    required: [
+      'sectorNumber',
+      'name',
+      'defesaEnredo',
+      'esculturas',
+      'chassiOuModulos',
+      'aderecos',
+      'iluminacaoEEfeitos',
+      'destaquesComposicoes',
+      'significadoSimbolico'
+    ]
+  };
+
+  const roteiroSuggestionsSchema = {
+    type: 'object',
+    properties: {
+      curationSummary: {
+        type: 'string',
+        description:
+          'Parecer editorial curto (2 frases) apresentando as 3 leituras cênicas propostas para o Livro Abre-Alas.'
+      },
+      suggestions: {
+        type: 'array',
+        minItems: 3,
+        maxItems: 3,
+        items: {
+          type: 'object',
+          properties: {
+            conceptTitle: { type: 'string' },
+            aestheticStyle: { type: 'string' },
+            editorialPitch: { type: 'string' },
+            justificativaEnredo: { type: 'string' },
+            colorPalette: {
+              type: 'array',
+              minItems: 4,
+              maxItems: 5,
+              items: {
+                type: 'object',
+                properties: {
+                  hex: { type: 'string', description: 'Código hexadecimal como #D97706' },
+                  name: { type: 'string' }
+                },
+                required: ['hex', 'name']
+              }
+            },
+            pesquisaBibliografica: {
+              type: 'array',
+              minItems: 3,
+              maxItems: 4,
+              items: { type: 'string' }
+            },
+            setores: {
+              type: 'array',
+              minItems: 4,
+              maxItems: 4,
+              items: {
+                type: 'object',
+                properties: {
+                  sectorNumber: { type: 'integer' },
+                  title: { type: 'string' },
+                  narrativeStage: {
+                    type: 'string',
+                    enum: ['abertura', 'desenvolvimento', 'encerramento']
+                  },
+                  themeSynopsis: { type: 'string' },
+                  resumoConceitual: { type: 'string' },
+                  atmosphereNote: { type: 'string' }
+                },
+                required: [
+                  'sectorNumber',
+                  'title',
+                  'narrativeStage',
+                  'themeSynopsis',
+                  'resumoConceitual',
+                  'atmosphereNote'
+                ]
+              }
+            },
+            comissaoDeFrente: {
+              type: 'object',
+              properties: {
+                nomeApresentacao: { type: 'string' },
+                elementoCenografico: { type: 'string' },
+                sinopseAcao: { type: 'string' },
+                atos: {
+                  type: 'array',
+                  minItems: 3,
+                  maxItems: 3,
+                  items: {
+                    type: 'object',
+                    properties: {
+                      ato: { type: 'string' },
+                      descricao: { type: 'string' }
+                    },
+                    required: ['ato', 'descricao']
+                  }
+                }
+              },
+              required: ['nomeApresentacao', 'elementoCenografico', 'sinopseAcao', 'atos']
+            },
+            casalMspb: {
+              type: 'object',
+              properties: {
+                fantasiaCasal: { type: 'string' },
+                fantasiaGuardioes: { type: 'string' },
+                defesaDanca: { type: 'string' }
+              },
+              required: ['fantasiaCasal', 'fantasiaGuardioes', 'defesaDanca']
+            },
+            abreAlas: allegorySchema,
+            alegorias: {
+              type: 'array',
+              minItems: 1,
+              maxItems: 4,
+              items: allegorySchema
+            },
+            alasDestaque: {
+              type: 'array',
+              minItems: 6,
+              maxItems: 8,
+              items: {
+                type: 'object',
+                properties: {
+                  sectorNumber: { type: 'integer' },
+                  name: { type: 'string' },
+                  defesaEnredo: { type: 'string' },
+                  estruturaFantasia: { type: 'string' },
+                  aderecos: { type: 'string' },
+                  significadoSimbolico: { type: 'string' }
+                },
+                required: [
+                  'sectorNumber',
+                  'name',
+                  'defesaEnredo',
+                  'estruturaFantasia',
+                  'aderecos',
+                  'significadoSimbolico'
+                ]
+              }
+            },
+            baianasConcept: {
+              type: 'object',
+              properties: {
+                name: { type: 'string' },
+                defesaEnredo: { type: 'string' },
+                estruturaFantasia: { type: 'string' },
+                significadoSimbolico: { type: 'string' }
+              },
+              required: ['name', 'defesaEnredo', 'estruturaFantasia', 'significadoSimbolico']
+            },
+            bateriaConcept: {
+              type: 'object',
+              properties: {
+                name: { type: 'string' },
+                fantasiaRitmistas: { type: 'string' },
+                particularidades: { type: 'string' },
+                bossas: {
+                  type: 'array',
+                  minItems: 2,
+                  maxItems: 2,
+                  items: {
+                    type: 'object',
+                    properties: {
+                      numero: { type: 'integer' },
+                      nome: { type: 'string' },
+                      trechoSamba: { type: 'string' },
+                      sinal: { type: 'string' },
+                      defesa: { type: 'string' }
+                    },
+                    required: ['numero', 'nome', 'trechoSamba', 'sinal', 'defesa']
+                  }
+                }
+              },
+              required: ['name', 'fantasiaRitmistas', 'particularidades', 'bossas']
+            },
+            velhaGuardaConcept: {
+              type: 'object',
+              properties: {
+                name: { type: 'string' },
+                defesaEnredo: { type: 'string' },
+                estruturaFantasia: { type: 'string' }
+              },
+              required: ['name', 'defesaEnredo', 'estruturaFantasia']
+            }
+          },
+          required: [
+            'conceptTitle',
+            'aestheticStyle',
+            'editorialPitch',
+            'justificativaEnredo',
+            'colorPalette',
+            'pesquisaBibliografica',
+            'setores',
+            'comissaoDeFrente',
+            'casalMspb',
+            'abreAlas',
+            'alegorias',
+            'alasDestaque',
+            'baianasConcept',
+            'bateriaConcept',
+            'velhaGuardaConcept'
+          ]
+        }
+      }
+    },
+    required: ['curationSummary', 'suggestions']
+  };
+
+  const maxAttempts = 2;
+  let lastError: any = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction: systemInstruction,
+        generation_config: {
+          thinking_level: 'low'
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: roteiroSuggestionsSchema
+        },
+        store: false
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        throw new Error('A IA retornou uma resposta vazia.');
+      }
+
+      const parsed = JSON.parse(rawText);
+      if (!parsed || !Array.isArray(parsed.suggestions) || parsed.suggestions.length === 0) {
+        throw new Error('A IA não retornou propostas válidas de roteiro.');
+      }
+
+      res.json({
+        model: 'gemini-helium',
+        curationSummary: String(parsed.curationSummary || ''),
+        suggestions: parsed.suggestions.slice(0, 3)
+      });
+      return;
+    } catch (err: any) {
+      lastError = err;
+      const status = Number(err?.status || err?.code || 0);
+      const isRetryable = status === 429 || status === 503 || status === 500 || status === 0;
+      if (attempt < maxAttempts - 1 && isRetryable) {
+        await new Promise((resolve) => setTimeout(resolve, 900 * Math.pow(2, attempt)));
+        continue;
+      }
+      break;
+    }
+  }
+
+  console.warn('[roteiro/sugerir-ia] Falha na chamada Gemini Interactions API:', lastError?.message || lastError);
+  const status = Number(lastError?.status || 502);
+  const rawMessage = String(lastError?.message || '');
+
+  if (status === 403 || status === 400 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMessage)) {
+    res.status(status === 403 ? 403 : 400).json({
+      error:
+        'A chave da API Gemini parece inválida ou sem permissão. Verifique sua chave em Settings > Secrets.'
+    });
+    return;
+  }
+
+  if (status === 429 || /RESOURCE_EXHAUSTED/i.test(rawMessage)) {
+    res.status(429).json({
+      error:
+        'Limite temporário de requisições da API Gemini atingido. Aguarde alguns instantes ou verifique sua cota em Settings > Secrets.'
+    });
+    return;
+  }
+
+  res.status(502).json({
+    error: `Não foi possível gerar sugestões de roteiro com a IA no momento (${rawMessage || 'erro de conexão'}). Tente novamente.`
+  });
+});
+
 // Inicialização do Vite middleware (dev) ou arquivos estáticos (prod)
 async function startServer() {
   if (!isProduction) {

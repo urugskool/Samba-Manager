@@ -23,6 +23,7 @@ import {
   BarracaoFieldSource
 } from '../services/paradeScriptService';
 import { ParadeScriptReviewEditor, getOriginBadgeStyle } from './ParadeScriptReviewEditor';
+import { AiRoteiroSuggestionsModal } from './AiRoteiroSuggestionsModal';
 import { isEnredoAnnounced } from '../services/enredoLifecycleService';
 
 interface BarracaoScriptProductionPanelProps {
@@ -41,7 +42,7 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
   onShowMessage
 }) => {
   const [editorScript, setEditorScript] = useState<ParadeScript | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
+  const [showAiRoteiroModal, setShowAiRoteiroModal] = useState(false);
   const [sectorFilter, setSectorFilter] = useState<number | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | BarracaoProductionStatus>('all');
   const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
@@ -120,26 +121,12 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
     }
   };
 
-  const handleGenerateFromApprovedSynopsis = async () => {
+  const handleOpenAiRoteiro = () => {
     if (!school.currentEnredo) {
-      onShowMessage('Defina ou aprove primeiro um enredo e sinopse para gerar o roteiro.', 'warning');
+      onShowMessage('Defina ou aprove primeiro um enredo e sinopse para gerar o roteiro com IA.', 'warning');
       return;
     }
-    setIsGenerating(true);
-    try {
-      const proposal = await ParadeScriptService.generateScriptProposal(
-        school,
-        school.currentEnredo,
-        school.currentEnredo.researchDossier,
-        school.division
-      );
-      setEditorScript(proposal.script);
-      if (!proposal.aiAvailable && proposal.aiNotice) {
-        onShowMessage(proposal.aiNotice, 'info');
-      }
-    } finally {
-      setIsGenerating(false);
-    }
+    setShowAiRoteiroModal(true);
   };
 
   const handleStartManualScript = () => {
@@ -231,11 +218,19 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
             <>
               <button
                 type="button"
+                onClick={handleOpenAiRoteiro}
+                className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Sugestões de Roteiro com IA</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setEditorScript(savedScript)}
-                className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Edit3 className="w-3.5 h-3.5" />
-                <span>{savedScript.status === 'rascunho' ? 'Continuar Revisão do Rascunho' : 'Revisar / Editar Roteiro'}</span>
+                <span>{savedScript.status === 'rascunho' ? 'Revisar Rascunho' : 'Editar Manualmente'}</span>
               </button>
               <button
                 type="button"
@@ -260,12 +255,11 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
             <>
               <button
                 type="button"
-                disabled={isGenerating}
-                onClick={handleGenerateFromApprovedSynopsis}
-                className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                onClick={handleOpenAiRoteiro}
+                className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer"
               >
-                <Sparkles className={`w-4 h-4 ${isGenerating ? 'animate-spin' : ''}`} />
-                <span>{isGenerating ? 'Gerando Proposta...' : 'Criar Roteiro da Sinopse Aprovada'}</span>
+                <Sparkles className="w-4 h-4" />
+                <span>Sugestões de Roteiro com IA</span>
               </button>
               <button
                 type="button"
@@ -293,7 +287,7 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
           </div>
           <p className="text-slate-400 leading-relaxed">
             {school.currentEnredo
-              ? 'Clique em "Criar Roteiro da Sinopse Aprovada" para interpretar a pesquisa/sinopse em setores, comissão de frente, alas, fantasias e alegorias para sua revisão, ou escolha "Criar Manualmente".'
+              ? 'Clique em "Sugestões de Roteiro com IA" para receber 3 concepções completas do Livro Abre-Alas alinhadas ao regulamento da sua divisão, ou escolha "Criar Manualmente".'
               : 'Escolha ou crie um enredo acima para gerar o roteiro narrativo do desfile e planejar cada elemento no barracão.'}
           </p>
         </div>
@@ -657,6 +651,23 @@ export const BarracaoScriptProductionPanel: React.FC<BarracaoScriptProductionPan
             </div>
           </div>
         </div>
+      )}
+      {/* Curadoria de Sugestões de Roteiro com IA */}
+      {showAiRoteiroModal && (
+        <AiRoteiroSuggestionsModal
+          school={school}
+          division={school.division}
+          onApplyScript={(nextScript, conceptTitle) => {
+            persistScript(
+              nextScript,
+              `Roteiro "${conceptTitle}" adotado no Livro Abre-Alas e pronto para produção no Barracão!`
+            );
+          }}
+          onSendToManualEditor={(draftScript) => {
+            setEditorScript(draftScript);
+          }}
+          onClose={() => setShowAiRoteiroModal(false)}
+        />
       )}
     </div>
   );
