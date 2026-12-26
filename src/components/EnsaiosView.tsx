@@ -1,11 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { School } from '../types/carnaval';
 import { SeasonMonthId } from '../types/seasonCycle';
 import { NewsArticle } from '../types/news';
-import { Music, Flag, Users, CheckCircle, Sparkles, Zap, Award, Mic2 } from 'lucide-react';
+import {
+  Music,
+  Flag,
+  Users,
+  CheckCircle,
+  Sparkles,
+  Zap,
+  Award,
+  Mic2,
+  BookOpen,
+  ChevronRight,
+  Drum,
+  Crown
+} from 'lucide-react';
 import { soundService } from '../services/soundService';
 import { SambaDisputePanel } from './SambaDisputePanel';
 import { VenueEconomyService } from '../services/venueEconomyService';
+import { ParadeScriptService } from '../services/paradeScriptService';
+import { LivroAbreAlasInteractiveViewer } from './LivroAbreAlasInteractiveViewer';
+import { RoteiroDesfileModal } from './RoteiroDesfileModal';
 
 interface EnsaiosViewProps {
   school: School;
@@ -42,13 +58,30 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
   );
 
   // Em Agosto ou Setembro (enquanto não houver samba oficial) ou com disputa aberta, abre direto na aba de Samba-Enredo
-  const [subView, setSubView] = useState<'disputa' | 'ensaios'>(() =>
+  const [subView, setSubView] = useState<'disputa' | 'ensaios' | 'livro_abre_alas'>(() =>
     currentSeasonMonth === 'agosto' ||
     (currentSeasonMonth === 'setembro' && !hasCrownedSamba) ||
     hasActiveDispute
       ? 'disputa'
       : 'ensaios'
   );
+  const [focusedElementId, setFocusedElementId] = useState<string | null>(null);
+  const [showFullRoteiroModal, setShowFullRoteiroModal] = useState<boolean>(false);
+
+  const paradeScript = useMemo(
+    () => ParadeScriptService.getOrGenerateParadeScript(school, school.division),
+    [school]
+  );
+
+  const orderedAvenueElements = useMemo(
+    () => ParadeScriptService.getOrderedAvenueElements(paradeScript),
+    [paradeScript]
+  );
+
+  const openFichaInLivro = (elementId?: string | null) => {
+    setFocusedElementId(elementId || null);
+    setSubView('livro_abre_alas');
+  };
 
   useEffect(() => {
     if ((currentSeasonMonth === 'agosto' || currentSeasonMonth === 'setembro') && !hasCrownedSamba) {
@@ -222,6 +255,26 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
             <Music className="w-3.5 h-3.5" />
             <span>Ensaios &amp; Andamento</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setSubView('livro_abre_alas')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0 ${
+              subView === 'livro_abre_alas'
+                ? 'bg-amber-400 text-slate-950'
+                : 'bg-slate-950/70 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Livro Abre-Alas</span>
+            <span
+              className={`text-[10px] font-semibold tabular-nums ${
+                subView === 'livro_abre_alas' ? 'text-slate-900/80' : 'text-amber-400'
+              }`}
+            >
+              · {orderedAvenueElements.length} fichas
+            </span>
+          </button>
         </div>
       </div>
 
@@ -236,6 +289,18 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
           onOpenNewsPortal={onOpenNewsPortal}
           onNavigateToBarracao={onNavigateToBarracao}
           onShowMessage={onShowMessage}
+        />
+      ) : subView === 'livro_abre_alas' ? (
+        <LivroAbreAlasInteractiveViewer
+          school={school}
+          division={school.division}
+          context="ensaios"
+          initialElementId={focusedElementId}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
+          onOpenFullModal={() => setShowFullRoteiroModal(true)}
+          onNavigateToBarracao={onNavigateToBarracao}
+          onJumpToRehearsals={() => setSubView('ensaios')}
         />
       ) : (
         <>
@@ -400,7 +465,141 @@ export const EnsaiosView: React.FC<EnsaiosViewProps> = ({
               </div>
             </div>
           </div>
+          {/* Caderno de Pista — Guia Rápido do Livro Abre-Alas nos Ensaios */}
+          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+              <div className="space-y-0.5">
+                <div className="text-[11px] font-bold text-amber-400">
+                  Guia do Livro Abre-Alas para Ensaio
+                </div>
+                <h3 className="text-base font-bold text-white">
+                  Roteiro de Pista: "{paradeScript.enredoTitle}"
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Acompanhe os setores do cortejo, atos da Comissão de Frente e bossas da Bateria durante os ensaios.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => openFichaInLivro(null)}
+                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 transition cursor-pointer self-start sm:self-auto whitespace-nowrap"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Abrir Livro Abre-Alas Interativo</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {/* Bossas da Bateria para Ensaio */}
+              {paradeScript.fichaBateria && (
+                <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <Drum className="w-4 h-4 text-rose-400" />
+                      Bossas da Bateria — Mestre {paradeScript.fichaBateria.mestreGeral}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const batEl = orderedAvenueElements.find((e) => e.type === 'bateria');
+                        openFichaInLivro(batEl?.id || null);
+                      }}
+                      className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <span>Ver ficha</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {paradeScript.fichaBateria.bossas.slice(0, 2).map((b) => (
+                      <div
+                        key={b.numero}
+                        className="p-3 rounded-lg bg-slate-900 border border-slate-800/80 space-y-1 text-xs"
+                      >
+                        <div className="font-bold text-slate-100">
+                          Bossa 0{b.numero}: {b.nome}
+                        </div>
+                        <div className="text-[11px] text-amber-200 font-serif italic">
+                          "{b.trechoSamba}"
+                        </div>
+                        <div className="text-[11px] text-slate-400">Sinal: {b.sinal}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Comissão de Frente & Setores do Cortejo */}
+              <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-white flex items-center gap-1.5">
+                    <Crown className="w-4 h-4 text-purple-300" />
+                    Comissão de Frente &amp; Setores na Pista
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const cfEl = orderedAvenueElements.find((e) => e.type === 'comissao_frente');
+                      openFichaInLivro(cfEl?.id || null);
+                    }}
+                    className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-0.5 cursor-pointer"
+                  >
+                    <span>Ver ficha</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {paradeScript.fichaComissaoFrente && (
+                  <div className="text-xs text-slate-300 leading-relaxed">
+                    <strong className="text-white">
+                      {paradeScript.fichaComissaoFrente.nomeApresentacao}:
+                    </strong>{' '}
+                    {paradeScript.fichaComissaoFrente.sinopseAcao}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                  {paradeScript.setores.map((sec) => {
+                    const firstInSector = orderedAvenueElements.find(
+                      (el) => el.sectorNumber === sec.sectorNumber
+                    );
+                    const cleanTitle = sec.title
+                      .replace(/^\d+º\s*Setor\s*[-–—:]\s*/i, '')
+                      .replace(/["“”]/g, '');
+
+                    return (
+                      <button
+                        key={sec.sectorNumber}
+                        type="button"
+                        onClick={() => openFichaInLivro(firstInSector?.id || null)}
+                        className="text-left p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer"
+                      >
+                        <div className="text-[10px] font-bold text-amber-400 tabular-nums">
+                          Setor 0{sec.sectorNumber}
+                        </div>
+                        <div className="text-xs font-bold text-white truncate mt-0.5">
+                          {cleanTitle}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
         </>
+      )}
+
+      {/* Modal da Edição Completa / Impressão do Livro Abre-Alas */}
+      {showFullRoteiroModal && (
+        <RoteiroDesfileModal
+          school={school}
+          division={school.division}
+          isOwnerSchool={true}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
+          onClose={() => setShowFullRoteiroModal(false)}
+        />
       )}
     </div>
   );

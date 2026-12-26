@@ -36,6 +36,7 @@ import { RegulamentoObrigatoriedadesModal } from './RegulamentoObrigatoriedadesM
 import { RoteiroDesfileModal } from './RoteiroDesfileModal';
 import { EnredoCreatorModal } from './EnredoCreatorModal';
 import { BarracaoScriptProductionPanel } from './BarracaoScriptProductionPanel';
+import { LivroAbreAlasInteractiveViewer } from './LivroAbreAlasInteractiveViewer';
 import { BarracaoCostProjectionModal } from './BarracaoCostProjectionModal';
 import { ParadeScriptService, ParadeScript } from '../services/paradeScriptService';
 import { GestaoFinanceiraEscola, TipoBarracao } from '../types/financasFM';
@@ -88,6 +89,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showSponsorQuotasModal, setShowSponsorQuotasModal] = useState<boolean>(false);
   const [showAlegorias3DModal, setShowAlegorias3DModal] = useState<boolean>(false);
   const [showAiSuggestionsModal, setShowAiSuggestionsModal] = useState<boolean>(false);
+  const [barracaoScriptTab, setBarracaoScriptTab] = useState<'livro' | 'producao'>('livro');
 
   const sponsorQuotaSummary = BarracaoSponsorService.getSeasonSummary(school, currentYear);
   const alegoriaVisualImpact = AlegoriaVisualService.computeAlegoriaVisualScoreImpact(school);
@@ -803,14 +805,66 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         </div>
       </div>
 
-      {/* Planejamento de Produção do Roteiro de Desfile no Barracão */}
-      <BarracaoScriptProductionPanel
-        school={school}
-        onUpdateSchool={onUpdateSchool}
-        onOpenRoteiroModal={() => setShowRoteiroModal(true)}
-        onOpenCostProjection={() => setShowCostProjectionModal(true)}
-        onShowMessage={onShowMessage}
-      />
+      {/* Livro Abre-Alas Interativo & Planejamento de Produção no Barracão */}
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="text-base sm:text-lg font-black text-white tracking-tight">
+              Roteiro Oficial &amp; Livro Abre-Alas no Barracão
+            </h3>
+            <p className="text-xs text-slate-400">
+              Consulte as fichas detalhadas de alas, tripés, alegorias e fantasias ou acompanhe custos e prazos de produção.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setBarracaoScriptTab('livro')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                barracaoScriptTab === 'livro'
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Livro Abre-Alas Interativo</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setBarracaoScriptTab('producao')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                barracaoScriptTab === 'producao'
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Hammer className="w-3.5 h-3.5" />
+              <span>Produção &amp; Custos</span>
+            </button>
+          </div>
+        </div>
+
+        {barracaoScriptTab === 'livro' ? (
+          <LivroAbreAlasInteractiveViewer
+            school={school}
+            division={school.division}
+            context="barracao"
+            onUpdateSchool={onUpdateSchool}
+            onShowMessage={onShowMessage}
+            onOpenFullModal={() => setShowRoteiroModal(true)}
+            onOpenAlegorias3D={() => setShowAlegorias3DModal(true)}
+          />
+        ) : (
+          <BarracaoScriptProductionPanel
+            school={school}
+            onUpdateSchool={onUpdateSchool}
+            onOpenRoteiroModal={() => setShowRoteiroModal(true)}
+            onOpenCostProjection={() => setShowCostProjectionModal(true)}
+            onShowMessage={onShowMessage}
+          />
+        )}
+      </div>
 
       {/* Ficha Técnica & Obrigatoriedades do Desfile Section */}
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
