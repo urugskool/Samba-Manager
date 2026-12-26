@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { School, Enredo, SchoolParadeComposition } from '../types/carnaval';
-import { SAMPLE_ENREDOS } from '../data/carnavalData';
-import { EnredoService } from '../services/enredoService';
 import { cleanSchoolName } from '../utils/schoolNameUtils';
 import {
   Hammer,
@@ -24,7 +22,6 @@ import {
   Building2,
   TrendingUp,
   Award,
-  FlaskConical,
   Calculator,
   Handshake,
   Box,
@@ -38,7 +35,6 @@ import {
 import { RegulamentoObrigatoriedadesModal } from './RegulamentoObrigatoriedadesModal';
 import { RoteiroDesfileModal } from './RoteiroDesfileModal';
 import { EnredoCreatorModal } from './EnredoCreatorModal';
-import { LaboratorioEnredoModal } from './LaboratorioEnredoModal';
 import { BarracaoScriptProductionPanel } from './BarracaoScriptProductionPanel';
 import { BarracaoCostProjectionModal } from './BarracaoCostProjectionModal';
 import { ParadeScriptService, ParadeScript } from '../services/paradeScriptService';
@@ -59,7 +55,6 @@ import {
   updatePlayerEnredoStage
 } from '../services/enredoLifecycleService';
 
-import { LabExecutiveReport } from '../services/laboratorioEnredoService';
 import { StaffContractEngine } from '../services/staffContractEngine';
 import { BarracaoSponsorService } from '../services/barracaoSponsorService';
 import { BarracaoSponsorModal } from './BarracaoSponsorPanel';
@@ -89,7 +84,6 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   const [showRegulamentoModal, setShowRegulamentoModal] = useState<boolean>(false);
   const [showRoteiroModal, setShowRoteiroModal] = useState<boolean>(false);
   const [showEnredoCreatorModal, setShowEnredoCreatorModal] = useState<boolean>(false);
-  const [showLaboratorioModal, setShowLaboratorioModal] = useState<boolean>(false);
   const [showCostProjectionModal, setShowCostProjectionModal] = useState<boolean>(false);
   const [showSponsorQuotasModal, setShowSponsorQuotasModal] = useState<boolean>(false);
   const [showAlegorias3DModal, setShowAlegorias3DModal] = useState<boolean>(false);
@@ -107,7 +101,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
     onUpdateSchool(updated);
     onShowMessage(
       stage === 'em_pesquisa'
-        ? 'Pesquisa de enredo iniciada no barracão! Explore o Laboratório, o Criador de Enredo ou as propostas da comissão.'
+        ? 'Pesquisa de enredo iniciada no barracão! Use as Sugestões de IA ou a Criação Manual de Enredo.'
         : 'Enredo em desenvolvimento! Agora defina o título e aprove a sinopse antes de anunciar publicamente.',
       'info'
     );
@@ -265,132 +259,6 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
       paradeComposition: ideal
     });
     onShowMessage('Ficha técnica ajustada em total conformidade com o regulamento oficial!', 'success');
-  };
-  const handleSelectEnredo = (enredo: Enredo) => {
-    if (enredo.isSponsored) {
-      const sponsorContribution = enredo.sponsorValue || 0;
-      const baseUpdated: School = {
-        ...school,
-        budget: school.budget + sponsorContribution,
-        currentEnredo: enredo,
-        attributes: {
-          ...school.attributes,
-          enredo: Math.min(99, school.attributes.enredo + Math.floor(enredo.qualityBoost / 2))
-        }
-      };
-      const updated = updatePlayerEnredoStage(
-        baseUpdated,
-        currentYear,
-        currentSeasonMonth,
-        'definido_nao_anunciado',
-        { enredo, synopsisApproved: true }
-      );
-
-      onUpdateSchool(updated);
-      ParadeScriptService.clearCache(school.id);
-      onShowMessage(
-        `Contrato de patrocínio fechado com ${enredo.sponsorName || 'patrocinador'} (+R$ ${sponsorContribution.toLocaleString('pt-BR')})! Enredo "${enredo.title}" definido internamente — clique em "Anunciar Enredo Oficialmente" quando desejar divulgá-lo.`,
-        'success'
-      );
-      return;
-    }
-
-    if (school.budget < enredo.cost) {
-      onShowMessage('Orçamento insuficiente para bancar os direitos e pesquisa deste enredo autoral!', 'warning');
-      return;
-    }
-
-    const baseUpdated: School = {
-      ...school,
-      budget: school.budget - enredo.cost,
-      currentEnredo: enredo,
-      attributes: {
-        ...school.attributes,
-        enredo: Math.min(99, school.attributes.enredo + Math.floor(enredo.qualityBoost / 2))
-      }
-    };
-    const updated = updatePlayerEnredoStage(
-      baseUpdated,
-      currentYear,
-      currentSeasonMonth,
-      'definido_nao_anunciado',
-      { enredo, synopsisApproved: true }
-    );
-
-    onUpdateSchool(updated);
-    ParadeScriptService.clearCache(school.id);
-    onShowMessage(
-      `Enredo autoral "${enredo.title}" definido internamente com sinopse aprovada! Você já pode montar o roteiro de desfile e decidir quando anunciá-lo oficialmente.`,
-      'success'
-    );
-  };
-
-  const handleApplyThematicPreset = (presetEnredo: Enredo) => {
-    const baseUpdated: School = {
-      ...school,
-      currentEnredo: presetEnredo,
-      attributes: {
-        ...school.attributes,
-        enredo: Math.max(school.attributes.enredo, 95)
-      }
-    };
-    const updated = updatePlayerEnredoStage(
-      baseUpdated,
-      currentYear,
-      currentSeasonMonth,
-      'definido_nao_anunciado',
-      { enredo: presetEnredo, synopsisApproved: true }
-    );
-
-    onUpdateSchool(updated);
-    ParadeScriptService.clearCache(school.id);
-    onShowMessage(
-      `🎭 Tema "${presetEnredo.title}" aprovado internamente! Monte o roteiro de desfile e anuncie oficialmente quando desejar.`,
-      'success'
-    );
-  };
-
-  const handleApplyLabEnredo = (labEnredo: Enredo, report?: LabExecutiveReport) => {
-    const cost = labEnredo.cost || 0;
-    const newBudget = school.budget >= cost ? school.budget - cost : school.budget;
-
-    const baseUpdated: School = {
-      ...school,
-      budget: newBudget,
-      currentEnredo: labEnredo,
-      customParadeScript: undefined,
-      attributes: {
-        ...school.attributes,
-        enredo: Math.min(
-          99,
-          Math.max(
-            school.attributes.enredo,
-            Math.round(school.attributes.enredo + Math.max(1, (labEnredo.labScoreImpact?.enredo || 1)))
-          )
-        )
-      }
-    };
-    const updated = updatePlayerEnredoStage(
-      baseUpdated,
-      currentYear,
-      currentSeasonMonth,
-      'definido_nao_anunciado',
-      { enredo: labEnredo, synopsisApproved: true }
-    );
-
-    ParadeScriptService.clearCache(school.id);
-    onUpdateSchool(updated);
-
-    const categoryLabel = labEnredo.labClassification?.primaryCategory || labEnredo.themeType;
-    const deltaLabel =
-      report && report.totalScoreDelta !== 0
-        ? ` (${report.totalScoreDelta > 0 ? '+' : ''}${report.totalScoreDelta.toFixed(1)} pts projetados)`
-        : '';
-
-    onShowMessage(
-      `Enredo "${labEnredo.title}" homologado como ${categoryLabel}${deltaLabel}. Roteiro Oficial, Disputa de Samba e Barracão atualizados.`,
-      'success'
-    );
   };
 
   const handleApplyAiEnredoSuggestion = (enredo: Enredo, script: ParadeScript): boolean => {
@@ -588,21 +456,13 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
             </button>
 
             <button
-              onClick={() => setShowLaboratorioModal(true)}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:via-indigo-500 hover:to-purple-600 text-white font-black text-xs flex items-center gap-2 shadow-lg shadow-purple-600/30 transition cursor-pointer border border-purple-400/40"
-              title="Laboratório de Enredo: Ajuste parâmetros de temática, complexidade narrativa e tom lírico para conceber sinopses originais!"
-            >
-              <FlaskConical className="w-4 h-4 text-purple-200" />
-              <span>Laboratório de Enredo</span>
-            </button>
-
-            <button
+              type="button"
               onClick={() => setShowEnredoCreatorModal(true)}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer"
-              title="Crie sua sinopse autoral ou utilize a pesquisa integrada do jogo; com a sinopse pronta, o roteiro oficial é montado segundo o regulamento vigente!"
+              title="Redija manualmente o título, a vertente, a sinopse e o roteiro oficial do enredo"
             >
-              <Sparkles className="w-4 h-4 text-slate-950" />
-              <span>Criar Enredo & Roteiro</span>
+              <Feather className="w-4 h-4 text-slate-950" />
+              <span>Criação Manual de Enredo</span>
             </button>
 
             <button
@@ -738,9 +598,9 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
                 >
                   {enredoAnnounced ? 'Anunciado Publicamente' : 'Projeto Interno • Ainda Não Anunciado'}
                 </span>
-                {school.currentEnredo.proponent?.includes('Laboratório') && (
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 flex items-center gap-1">
-                    <FlaskConical className="w-3 h-3 text-purple-400" /> {school.currentEnredo.proponent}
+                {school.currentEnredo.proponent?.includes('IA') && (
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 flex items-center gap-1">
+                    <Wand2 className="w-3 h-3 text-sky-400" /> {school.currentEnredo.proponent}
                   </span>
                 )}
                 {school.customParadeScript && (
@@ -1377,23 +1237,13 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
         />
       )}
 
-      {/* Enredo Creator Modal */}
+      {/* Enredo Creator Modal (Manual) */}
       {showEnredoCreatorModal && (
         <EnredoCreatorModal
           school={school}
           division={school.division}
           onSaveEnredo={handleSaveCustomEnredo}
           onClose={() => setShowEnredoCreatorModal(false)}
-        />
-      )}
-
-      {/* Laboratório Autoral de Enredos */}
-      {showLaboratorioModal && (
-        <LaboratorioEnredoModal
-          school={school}
-          allSchools={allSchools}
-          onClose={() => setShowLaboratorioModal(false)}
-          onApplyEnredo={handleApplyLabEnredo}
         />
       )}
 

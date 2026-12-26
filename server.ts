@@ -841,6 +841,287 @@ Para cada uma das 3 sugestões, entregue:
   });
 });
 
+// Rota de IA (Gemini Interactions API) para gerar 3 sugestões originais de Samba-Enredo com base no tema, sinopse e roteiro
+app.post('/api/samba/sugerir-ia', async (req, res) => {
+  const {
+    schoolName = 'Escola de Samba',
+    division = 'especial',
+    divisionLabel = 'Grupo Especial',
+    venueName = 'Marquês de Sapucaí',
+    neighborhood = '',
+    colors = [],
+    interpreteName = 'Intérprete Oficial',
+    mestreBateriaName = 'Mestre de Bateria',
+    creativeMode = 'fiel_ao_roteiro',
+    enredoTitle = '',
+    enredoThemeType = 'Cultural',
+    musicalFocus = '',
+    melodyStyle = 'auto',
+    synopsisReference = '',
+    scriptReference = '',
+    avoidTitles = []
+  } = req.body || {};
+
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error:
+        'Chave da API Gemini (GEMINI_API_KEY) não configurada no servidor. Verifique Settings > Secrets para ativar a composição de samba-enredo com IA.'
+    });
+    return;
+  }
+
+  const modeDirectives: Record<string, string> = {
+    fiel_ao_roteiro:
+      'Priorize fidelidade narrativa cirúrgica: cada estrofe deve percorrer claramente os setores do roteiro, imagens da sinopse e alegorias planejadas, garantindo nota máxima em Letra e Enredo.',
+    poetico_autoral:
+      'Priorize riqueza literária, metáforas originais e desenhos melódicos refinados que encantem os jurados técnicos sem abandonar a linha narrativa do tema, sinopse e roteiro.',
+    explosao_quadra:
+      'Priorize comunicação imediata, versos cantáveis pela comunidade e refrãos explosivos de arquibancada, sempre narrando o tema, a sinopse e os momentos-chave do roteiro.'
+  };
+
+  const melodyDirectives: Record<string, string> = {
+    auto: 'Escolha a linha melódica ideal para cada uma das 3 propostas, variando entre cadência clássica, modulação ousada e refrão explosivo.',
+    cadencia_classica: 'Dê preferência à cadência clássica em tom maior, fluida e fácil de sustentar na pista.',
+    melodia_ousada: 'Dê preferência a modulações ousadas em tom menor e subidas dramáticas de alto impacto técnico.',
+    refrao_explosivo: 'Dê preferência a curvas melódicas diretas com refrãos curtos e explosivos para levantar a arquibancada.'
+  };
+
+  const systemInstruction = `Você é um compositor consagrado de escolas de samba do Carnaval do Rio de Janeiro, especialista em criar sambas-enredo 100% originais, poéticos e cantáveis a partir de Tema, Sinopse e Roteiro de Desfile.
+
+REGRAS CRÍTICAS DE COMPOSIÇÃO:
+1. Produza EXATAMENTE 3 sugestões distintas e originais de Samba-Enredo para a escola "${schoolName}".
+2. NUNCA inclua alusivo ou esquenta de concentração (o alusivo é composto à parte). Cada verso deve narrar exclusivamente o enredo, seus personagens, cenários, símbolos, sinopse e setores do roteiro.
+3. NÃO use fórmulas genéricas ou clichês prontos. Cada uma das 3 propostas deve ter ângulo narrativo próprio, vocabulário autoral, rima natural e ritmo autêntico de samba-enredo carioca.
+4. Estrutura obrigatória de cada samba em "sections" (4 blocos):
+   - kind: "primeira_parte", label: "1ª Parte" (6 a 8 versos narrando abertura e primeiros setores)
+   - kind: "refrao_meio", label: "Refrão do Meio", isBis: true (2 a 4 versos fortes ligando o desenvolvimento)
+   - kind: "segunda_parte", label: "2ª Parte" (6 a 8 versos aprofundando o conflito/desenvolvimento e clímax do roteiro)
+   - kind: "refrao_principal", label: "Refrão Principal", isBis: true (4 versos memoráveis em CAIXA ALTA que resumem a alma do enredo e o apogeu final)
+5. Escreva integralmente em português do Brasil com métrica cantável e coerência com o sambódromo (${venueName}).
+6. NÃO repita títulos listados em títulos anteriores.`;
+
+  const prompt = [
+    `ESCOLA: ${schoolName} (${divisionLabel} / ${division})`,
+    `SAMBÓDROMO: ${venueName}`,
+    neighborhood ? `BAIRRO / COMUNIDADE: ${neighborhood}` : '',
+    Array.isArray(colors) && colors.length > 0 ? `CORES DO PAVILHÃO: ${colors.join(', ')}` : '',
+    `INTÉRPRETE OFICIAL: ${interpreteName} | MESTRE DE BATERIA: ${mestreBateriaName}`,
+    `ENREDO OFICIAL (TEMA): ${String(enredoTitle || '').trim() || '(não informado)'}`,
+    `VERTENTE DO ENREDO: ${enredoThemeType}`,
+    `MODO DE COMPOSIÇÃO: ${creativeMode} — ${modeDirectives[creativeMode] || modeDirectives.fiel_ao_roteiro}`,
+    `ESTILO MELÓDICO: ${melodyStyle} — ${melodyDirectives[melodyStyle] || melodyDirectives.auto}`,
+    String(musicalFocus || '').trim()
+      ? `DIRETRIZ CRIATIVA / IDEIA DO JOGADOR:\n${String(musicalFocus).trim().slice(0, 600)}`
+      : '',
+    String(synopsisReference || '').trim()
+      ? `SINOPSE DE REFERÊNCIA:\n${String(synopsisReference).trim().slice(0, 2600)}`
+      : 'SINOPSE DE REFERÊNCIA: (não informada)',
+    String(scriptReference || '').trim()
+      ? `ROTEIRO DE DESFILE DE REFERÊNCIA (SETORES E ALEGORIAS):\n${String(scriptReference).trim().slice(0, 2200)}`
+      : 'ROTEIRO DE DESFILE DE REFERÊNCIA: (não informado)',
+    Array.isArray(avoidTitles) && avoidTitles.length > 0
+      ? `TÍTULOS A EVITAR (NÃO REPETIR): ${avoidTitles.slice(0, 20).join(' | ')}`
+      : '',
+    `Crie 3 obras concorrentes originais e contrastantes entre si para a curadoria musical da ${schoolName}.`
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const sambaSuggestionsSchema = {
+    type: 'object',
+    properties: {
+      curationSummary: {
+        type: 'string',
+        description:
+          'Parecer editorial curto (2 frases) explicando como as 3 composições traduzem o tema, a sinopse e o roteiro para a avenida.'
+      },
+      suggestions: {
+        type: 'array',
+        minItems: 3,
+        maxItems: 3,
+        items: {
+          type: 'object',
+          properties: {
+            title: { type: 'string', description: 'Título poético original da obra de samba-enredo.' },
+            composers: {
+              type: 'string',
+              description: 'Nome da parceria de compositores (ex.: "Mestre Dito, Júlia do Cavaco e cia.").'
+            },
+            profile: {
+              type: 'string',
+              enum: ['raiz', 'explosao', 'poetico', 'tecnico', 'popular', 'vanguarda']
+            },
+            profileLabel: {
+              type: 'string',
+              description: 'Rótulo curto do perfil musical (ex.: "Fiel ao Enredo", "Poético & Melódico", "Explosão de Arquibancada").'
+            },
+            narrativeAngle: {
+              type: 'string',
+              description: 'Resumo em 1 frase do ângulo criativo que diferencia esta letra das demais.'
+            },
+            enredoConnectionNote: {
+              type: 'string',
+              description: 'Explicação clara de como a letra costura o tema, a sinopse e os setores do roteiro.'
+            },
+            melodicDirection: {
+              type: 'string',
+              description: 'Indicação de tom, andamento (BPM), curvas melódicas e convenções de bateria.'
+            },
+            juryNotes: {
+              type: 'string',
+              description: 'Análise curta dos pontos fortes e cuidados diante dos jurados de Samba-Enredo e Enredo.'
+            },
+            recommendedDecisions: {
+              type: 'object',
+              properties: {
+                melody: {
+                  type: 'string',
+                  enum: ['cadencia_classica', 'melodia_ousada', 'refrao_explosivo']
+                },
+                tempo: {
+                  type: 'string',
+                  enum: ['andamento_equilibrado', 'bossa_arrojada', 'pegada_acelerada']
+                },
+                enredoApproach: {
+                  type: 'string',
+                  enum: ['enredo_cirurgico', 'poesia_livre', 'compacto_direto']
+                }
+              },
+              required: ['melody', 'tempo', 'enredoApproach']
+            },
+            refrain: {
+              type: 'string',
+              description: 'Os 2 versos mais marcantes do refrão principal separados por " / ".'
+            },
+            sections: {
+              type: 'array',
+              minItems: 4,
+              maxItems: 4,
+              items: {
+                type: 'object',
+                properties: {
+                  kind: {
+                    type: 'string',
+                    enum: ['primeira_parte', 'refrao_meio', 'segunda_parte', 'refrao_principal']
+                  },
+                  label: { type: 'string' },
+                  isBis: { type: 'boolean' },
+                  lines: {
+                    type: 'array',
+                    minItems: 2,
+                    maxItems: 10,
+                    items: { type: 'string' }
+                  }
+                },
+                required: ['kind', 'label', 'isBis', 'lines']
+              }
+            }
+          },
+          required: [
+            'title',
+            'composers',
+            'profile',
+            'profileLabel',
+            'narrativeAngle',
+            'enredoConnectionNote',
+            'melodicDirection',
+            'juryNotes',
+            'recommendedDecisions',
+            'refrain',
+            'sections'
+          ]
+        }
+      }
+    },
+    required: ['curationSummary', 'suggestions']
+  };
+
+  const maxAttempts = 2;
+  let lastError: any = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction: systemInstruction,
+        generation_config: {
+          thinking_level: 'low'
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: sambaSuggestionsSchema
+        },
+        store: false
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        throw new Error('A IA retornou uma resposta vazia.');
+      }
+
+      const parsed = JSON.parse(rawText);
+      if (!parsed || !Array.isArray(parsed.suggestions) || parsed.suggestions.length === 0) {
+        throw new Error('A IA não retornou sugestões válidas de samba-enredo.');
+      }
+
+      const normalizedSuggestions = parsed.suggestions.slice(0, 3).map((item: any) => {
+        const sections = Array.isArray(item.sections) ? item.sections : [];
+        const fullLyrics = sections
+          .map((sec: any) => (Array.isArray(sec.lines) ? sec.lines.join('\n') : ''))
+          .filter(Boolean)
+          .join('\n\n');
+        return {
+          ...item,
+          fullLyrics
+        };
+      });
+
+      res.json({
+        model: 'gemini-helium',
+        curationSummary: String(parsed.curationSummary || ''),
+        suggestions: normalizedSuggestions
+      });
+      return;
+    } catch (err: any) {
+      lastError = err;
+      const status = Number(err?.status || err?.code || 0);
+      const isRetryable = status === 429 || status === 503 || status === 500 || status === 0;
+      if (attempt < maxAttempts - 1 && isRetryable) {
+        await new Promise((resolve) => setTimeout(resolve, 900 * Math.pow(2, attempt)));
+        continue;
+      }
+      break;
+    }
+  }
+
+  console.warn('[samba/sugerir-ia] Falha na chamada Gemini Interactions API:', lastError?.message || lastError);
+  const status = Number(lastError?.status || 502);
+  const rawMessage = String(lastError?.message || '');
+
+  if (status === 403 || status === 400 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMessage)) {
+    res.status(status === 403 ? 403 : 400).json({
+      error:
+        'A chave da API Gemini parece inválida ou sem permissão. Verifique sua chave em Settings > Secrets.'
+    });
+    return;
+  }
+
+  if (status === 429 || /RESOURCE_EXHAUSTED/i.test(rawMessage)) {
+    res.status(429).json({
+      error:
+        'Limite temporário de requisições da API Gemini atingido. Aguarde alguns instantes ou verifique sua cota em Settings > Secrets.'
+    });
+    return;
+  }
+
+  res.status(502).json({
+    error: `Não foi possível gerar sugestões de samba-enredo com a IA no momento (${rawMessage || 'erro de conexão'}). Tente novamente.`
+  });
+});
+
 // Inicialização do Vite middleware (dev) ou arquivos estáticos (prod)
 async function startServer() {
   if (!isProduction) {

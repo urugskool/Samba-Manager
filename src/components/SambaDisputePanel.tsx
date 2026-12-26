@@ -34,13 +34,15 @@ import {
   Calendar,
   RefreshCw,
   Sliders,
-  AlertTriangle
+  AlertTriangle,
+  Wand2
 } from 'lucide-react';
 import { CustomSambaComposerModal } from './CustomSambaComposerModal';
+import { AiSambaSuggestionsModal } from './AiSambaSuggestionsModal';
 import { AlusivoComposerModal } from './AlusivoComposerModal';
 import { PostSelectionSambaAdapterModal } from './PostSelectionSambaAdapterModal';
 import { SambaRivalComparisonTable } from './SambaRivalComparisonTable';
-import { CustomSambaService } from '../services/customSambaService';
+import { CustomSambaDraft, CustomSambaService } from '../services/customSambaService';
 import {
   AuthoredSambaXRayReport,
   SambaNarrativeAudit,
@@ -96,6 +98,8 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
   const [selectedDecisionId, setSelectedDecisionId] = useState<SambaStageDecisionId>('jurados_tecnicos');
   const [selectedEntryIds, setSelectedEntryIds] = useState<string[]>([]);
   const [showComposerModal, setShowComposerModal] = useState<boolean>(false);
+  const [showAiSambaModal, setShowAiSambaModal] = useState<boolean>(false);
+  const [manualStudioInitialDraft, setManualStudioInitialDraft] = useState<CustomSambaDraft | undefined>(undefined);
   const [showAlusivoModal, setShowAlusivoModal] = useState<boolean>(false);
   const [showAdapterModal, setShowAdapterModal] = useState<boolean>(false);
   const [cropSeedCounter, setCropSeedCounter] = useState<number>(1);
@@ -557,11 +561,23 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setShowComposerModal(true)}
+                onClick={() => setShowAiSambaModal(true)}
+                className="px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              >
+                <Wand2 className="w-4 h-4" />
+                <span>Sugestões de IA (Samba)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setManualStudioInitialDraft(undefined);
+                  setShowComposerModal(true);
+                }}
                 className="px-4 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <PenTool className="w-4 h-4" />
-                <span>Criar Samba-Enredo Livre</span>
+                <span>Criar Samba Manual</span>
               </button>
 
               <button
@@ -640,8 +656,32 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
             allSchools={allSchools}
             currentYear={currentYear}
             currentSeasonMonth={currentSeasonMonth}
+            initialDraft={manualStudioInitialDraft}
+            onOpenAiSuggestions={() => {
+              setShowComposerModal(false);
+              setShowAiSambaModal(true);
+            }}
             onComplete={handleAuthoredSambaComplete}
-            onClose={() => setShowComposerModal(false)}
+            onClose={() => {
+              setShowComposerModal(false);
+              setManualStudioInitialDraft(undefined);
+            }}
+          />
+        )}
+
+        {showAiSambaModal && (
+          <AiSambaSuggestionsModal
+            school={school}
+            allSchools={allSchools}
+            division={school.division}
+            currentYear={currentYear}
+            currentSeasonMonth={currentSeasonMonth}
+            onComplete={handleAuthoredSambaComplete}
+            onSendToManualStudio={(draft) => {
+              setManualStudioInitialDraft(draft);
+              setShowComposerModal(true);
+            }}
+            onClose={() => setShowAiSambaModal(false)}
           />
         )}
 
@@ -678,18 +718,31 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
           {/* Unboxed Tabular Metrics + Quick Composer & Alusivo Actions */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs tabular-nums shrink-0">
             {dispute.stage === 'inscricoes' && (
-              <button
-                type="button"
-                onClick={() => setShowComposerModal(true)}
-                className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
-              >
-                <PenTool className="w-3.5 h-3.5" />
-                <span>
-                  {dispute.entries.some((e) => e.isPlayerAuthored)
-                    ? 'Editar Samba Autoral'
-                    : 'Inscrever Samba Autoral'}
-                </span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShowAiSambaModal(true)}
+                  className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Wand2 className="w-3.5 h-3.5" />
+                  <span>Sugestões de IA</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setManualStudioInitialDraft(undefined);
+                    setShowComposerModal(true);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <PenTool className="w-3.5 h-3.5" />
+                  <span>
+                    {dispute.entries.some((e) => e.isPlayerAuthored)
+                      ? 'Editar Samba Manual'
+                      : 'Compor Samba Manual'}
+                  </span>
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -1418,8 +1471,33 @@ export const SambaDisputePanel: React.FC<SambaDisputePanelProps> = ({
           currentYear={currentYear}
           currentSeasonMonth={currentSeasonMonth}
           existingDispute={dispute}
+          initialDraft={manualStudioInitialDraft}
+          onOpenAiSuggestions={() => {
+            setShowComposerModal(false);
+            setShowAiSambaModal(true);
+          }}
           onComplete={handleAuthoredSambaComplete}
-          onClose={() => setShowComposerModal(false)}
+          onClose={() => {
+            setShowComposerModal(false);
+            setManualStudioInitialDraft(undefined);
+          }}
+        />
+      )}
+
+      {showAiSambaModal && (
+        <AiSambaSuggestionsModal
+          school={school}
+          allSchools={allSchools}
+          division={school.division}
+          currentYear={currentYear}
+          currentSeasonMonth={currentSeasonMonth}
+          existingDispute={dispute}
+          onComplete={handleAuthoredSambaComplete}
+          onSendToManualStudio={(draft) => {
+            setManualStudioInitialDraft(draft);
+            setShowComposerModal(true);
+          }}
+          onClose={() => setShowAiSambaModal(false)}
         />
       )}
 

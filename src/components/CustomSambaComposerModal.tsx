@@ -8,7 +8,8 @@ import {
   AlertTriangle,
   Music,
   Users,
-  Award
+  Award,
+  Wand2
 } from 'lucide-react';
 import { School } from '../types/carnaval';
 import { SeasonMonthId } from '../types/seasonCycle';
@@ -32,6 +33,8 @@ export interface CustomSambaComposerModalProps {
   currentYear: number;
   currentSeasonMonth: SeasonMonthId;
   existingDispute?: SambaEnredoDisputeState;
+  initialDraft?: CustomSambaDraft;
+  onOpenAiSuggestions?: () => void;
   onComplete: (
     updatedSchool: School,
     report: AuthoredSambaXRayReport,
@@ -57,11 +60,13 @@ export const CustomSambaComposerModal: React.FC<CustomSambaComposerModalProps> =
   currentYear,
   currentSeasonMonth,
   existingDispute,
+  initialDraft,
+  onOpenAiSuggestions,
   onComplete,
   onClose
 }) => {
-  const [draft, setDraft] = useState<CustomSambaDraft>(() =>
-    CustomSambaService.createEmptyDraft(school)
+  const [draft, setDraft] = useState<CustomSambaDraft>(
+    () => initialDraft || CustomSambaService.createEmptyDraft(school)
   );
   const [activeEditorTab, setActiveEditorTab] = useState<'letra' | 'decisoes'>('letra');
   const [finalReport, setFinalReport] = useState<AuthoredSambaXRayReport | null>(null);
@@ -83,10 +88,6 @@ export const CustomSambaComposerModal: React.FC<CustomSambaComposerModalProps> =
 
   const schoolName = cleanSchoolName(school);
   const canEnrollInDispute = !existingDispute || existingDispute.stage === 'inscricoes';
-
-  const handleSeedFromEnredo = () => {
-    setDraft(CustomSambaService.generateEnredoSeedDraft(school, draft.decisions));
-  };
 
   const handleClearLyrics = () => {
     setDraft((prev) => ({ ...prev, freeLyrics: '' }));
@@ -273,14 +274,16 @@ export const CustomSambaComposerModal: React.FC<CustomSambaComposerModalProps> =
 
                   {activeEditorTab === 'letra' && (
                     <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={handleSeedFromEnredo}
-                        className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer"
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Rascunho do Enredo</span>
-                      </button>
+                      {onOpenAiSuggestions && (
+                        <button
+                          type="button"
+                          onClick={onOpenAiSuggestions}
+                          className="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer"
+                        >
+                          <Wand2 className="w-3.5 h-3.5" />
+                          <span>Sugestões de IA</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={handleClearLyrics}
