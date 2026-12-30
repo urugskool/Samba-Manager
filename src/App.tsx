@@ -1612,6 +1612,70 @@ export default function App() {
     quesitosDraw
   ]);
 
+  // Helper compartilhado: reativa uma escola inativa/extinta (ou Bloco FBCERJ) diretamente no Grupo de Avaliação (último grupo)
+  function buildReactivatedAvaliacaoSchool(
+    s: School,
+    seasonYear: number,
+    seasonMonth: SeasonMonthId
+  ): School {
+    const wasBloco = Boolean(
+      s.isBlocoCarnavalesco ||
+        s.federation === 'FBCERJ' ||
+        (s.denomination && s.denomination !== 'G.R.E.S.')
+    );
+
+    let newDenomination = s.denomination || 'G.R.E.S.';
+    let newCorporateName = s.corporateName || s.name;
+
+    if (wasBloco) {
+      newDenomination = 'G.R.E.S.';
+      newCorporateName = newCorporateName
+        .replace(/Grêmio Recreativo Bloco Carnavalesco e Cultural/gi, 'Grêmio Recreativo Escola de Samba')
+        .replace(/Grêmio Recreativo Bloco Carnavalesco/gi, 'Grêmio Recreativo Escola de Samba')
+        .replace(/Centro Cultural Bloco Carnavalesco/gi, 'Grêmio Recreativo Escola de Samba')
+        .replace(/Bloco Carnavalesco Cultural e Recreativo/gi, 'Grêmio Recreativo Escola de Samba')
+        .replace(/^GRBCC\s+/gi, 'GRES ')
+        .replace(/^GRBC\s+/gi, 'GRES ')
+        .replace(/^CCBC\s+/gi, 'GRES ')
+        .replace(/^BCCR\s+/gi, 'GRES ');
+
+      if (
+        !newCorporateName.startsWith('GRES') &&
+        !newCorporateName.startsWith('Grêmio Recreativo Escola de Samba')
+      ) {
+        newCorporateName = `Grêmio Recreativo Escola de Samba ${s.name}`;
+      }
+    }
+
+    const reactivatedCore: School = {
+      ...s,
+      denomination: newDenomination,
+      corporateName: newCorporateName,
+      isBlocoCarnavalesco: false,
+      federation: 'SUPERLIGA',
+      isInactive: false,
+      inactive: false,
+      division: 'avaliacao',
+      inactiveYearsCount: 0,
+      suspensionReason: undefined,
+      inactiveReason: undefined,
+      budget: 0,
+      fanBaseMorale: Math.max(72, s.fanBaseMorale || 76),
+      rehearsalLevel: Math.max(66, s.rehearsalLevel || 70),
+      barracaoProgress: Math.max(62, s.barracaoProgress || 66)
+    };
+
+    const reactivatedWithCommittee: School = {
+      ...reactivatedCore,
+      comiteEconomico: DemonstrativoFinanceiroService.getOrInitEstadoComite(
+        reactivatedCore,
+        seasonYear
+      )
+    };
+
+    return enrollSchoolInActiveSeason(reactivatedWithCommittee, seasonYear, seasonMonth);
+  }
+
   const handleReactivateSchool = useCallback((schoolId: string) => {
     const targetSchool = schools.find((s) => s.id === schoolId);
     if (!targetSchool) return;
@@ -1624,54 +1688,11 @@ export default function App() {
     const schoolConvertedName = targetSchool.name;
 
     setSchools((prev) => {
-      const usedActiveTitles = new Set<string>();
-      prev.forEach((sc) => {
-        if (!sc.isInactive && !sc.inactive && sc.currentEnredo?.title) {
-          usedActiveTitles.add(sc.currentEnredo.title);
-        }
-      });
-
-      return prev.map((s) => {
+      const updated = prev.map((s) => {
         if (s.id !== schoolId) return s;
-
-        let newDenomination = s.denomination || 'G.R.E.S.';
-        let newCorporateName = s.corporateName || s.name;
-
-        // Ao se tornarem escolas de samba, mudam sua denominação para G.R.E.S.
-        // e ajustam a razão social trocando Bloco Carnavalesco por Escola de Samba
-        if (wasBloco) {
-          newDenomination = 'G.R.E.S.';
-          newCorporateName = newCorporateName
-            .replace(/Grêmio Recreativo Bloco Carnavalesco e Cultural/gi, 'Grêmio Recreativo Escola de Samba')
-            .replace(/Grêmio Recreativo Bloco Carnavalesco/gi, 'Grêmio Recreativo Escola de Samba')
-            .replace(/Centro Cultural Bloco Carnavalesco/gi, 'Grêmio Recreativo Escola de Samba')
-            .replace(/Bloco Carnavalesco Cultural e Recreativo/gi, 'Grêmio Recreativo Escola de Samba')
-            .replace(/^GRBCC\s+/gi, 'GRES ')
-            .replace(/^GRBC\s+/gi, 'GRES ')
-            .replace(/^CCBC\s+/gi, 'GRES ')
-            .replace(/^BCCR\s+/gi, 'GRES ');
-
-          if (!newCorporateName.startsWith('GRES') && !newCorporateName.startsWith('Grêmio Recreativo Escola de Samba')) {
-            newCorporateName = `Grêmio Recreativo Escola de Samba ${s.name}`;
-          }
-        }
-
-        const reactivatedBase: School = {
-          ...s,
-          denomination: newDenomination,
-          corporateName: newCorporateName,
-          isBlocoCarnavalesco: false,
-          federation: 'SUPERLIGA',
-          isInactive: false,
-          inactive: false,
-          division: 'avaliacao',
-          inactiveYearsCount: 0,
-          suspensionReason: undefined,
-          inactiveReason: undefined
-        };
-
-        return enrollSchoolInActiveSeason(reactivatedBase, currentYear, currentSeasonMonth);
+        return buildReactivatedAvaliacaoSchool(s, currentYear, currentSeasonMonth);
       });
+      return DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(updated, currentYear);
     });
 
     // Se o sorteio do Grupo de Avaliação já foi concluído para esta temporada,
@@ -1901,6 +1922,7 @@ export default function App() {
       })
     : false;
 
+
   // Start from Title Screen (preserva estágio e trabalho das escolas em trocas no meio da temporada)
   const handleStartGame = (schoolId: string | null, name: string, customSchool?: School) => {
     if (customSchool) {
@@ -1964,13 +1986,65 @@ export default function App() {
       return;
     }
 
+    const chosen = schoolId ? schools.find((s) => s.id === schoolId) : null;
+    const isReactivatingInactive = Boolean(chosen && (chosen.isInactive || chosen.inactive));
+
     setSchools((prev) => {
-      const switched = handleMidSeasonSchoolSwitch(prev, userSchoolId, schoolId, currentYear, currentSeasonMonth);
-      const withEqualitarianIfNeeded = switched.some((s) => !s.isInactive && !s.inactive && !s.comiteEconomico?.receitasIniciaisCreditadasAno)
+      const baseList = isReactivatingInactive && schoolId
+        ? prev.map((s) =>
+            s.id === schoolId
+              ? buildReactivatedAvaliacaoSchool(s, currentYear, currentSeasonMonth)
+              : s
+          )
+        : prev;
+
+      const switched = handleMidSeasonSchoolSwitch(
+        baseList,
+        userSchoolId,
+        schoolId,
+        currentYear,
+        currentSeasonMonth
+      );
+      const withEqualitarianIfNeeded = switched.some(
+        (s) => !s.isInactive && !s.inactive && !s.comiteEconomico?.receitasIniciaisCreditadasAno
+      )
         ? DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(switched, currentYear)
         : switched;
       return withEqualitarianIfNeeded;
     });
+
+    if (isReactivatingInactive && schoolId && chosen) {
+      setSorteio((prev) => {
+        const avaDiv = prev?.divisions?.avaliacao;
+        if (!avaDiv || !avaDiv.isCompleted) return prev;
+        if (avaDiv.slots.some((sl) => sl.schoolId === schoolId)) return prev;
+
+        const nextOrder = avaDiv.slots.length + 1;
+        return {
+          ...prev,
+          divisions: {
+            ...prev.divisions,
+            avaliacao: {
+              ...avaDiv,
+              slots: [
+                ...avaDiv.slots,
+                {
+                  id: `avaliacao_quarta_cinzas_${nextOrder}_${schoolId}`,
+                  division: 'avaliacao' as DivisionId,
+                  day: 'quarta_cinzas' as const,
+                  dayLabel: 'Quarta-Feira de Cinzas',
+                  order: nextOrder,
+                  schoolId,
+                  schoolName: cleanSchoolName(chosen),
+                  reason: 'Agremiação histórica reativada para iniciar no Grupo de Avaliação',
+                  drawOrder: nextOrder
+                }
+              ]
+            }
+          }
+        };
+      });
+    }
 
     setUserSchoolId(schoolId);
     setIsSpectatorMode(!schoolId);
@@ -1978,7 +2052,14 @@ export default function App() {
     setIsGameStarted(true);
     setActiveTab('dashboard');
 
-    const chosen = schoolId ? schools.find((s) => s.id === schoolId) : null;
+    if (isReactivatingInactive && chosen) {
+      showToast(
+        `🏛️ ${cleanSchoolName(chosen)} foi reativada oficialmente! Sua jornada de reconstrução começa no Grupo de Avaliação (Intendente Magalhães) no Carnaval ${currentYear}!`,
+        'success'
+      );
+      return;
+    }
+
     showToast(
       chosen
         ? `Bem-vindo ao comando da ${chosen.name}! Temporada do Carnaval ${currentYear} em andamento!`
@@ -2003,7 +2084,25 @@ export default function App() {
       localStorage.removeItem('sambamanager_save_v3');
     }
     const novoJogo = criarNovoJogo(schoolId || '');
-    const sanitizedFreshSchools = sanitizeSchoolsData(novoJogo.escolas as School[], schoolId, 2027);
+    let sanitizedFreshSchools = sanitizeSchoolsData(novoJogo.escolas as School[], schoolId, 2027);
+
+    const selectedFreshSchool = schoolId
+      ? sanitizedFreshSchools.find((s) => s.id === schoolId)
+      : null;
+    const isReactivatingInactive = Boolean(
+      selectedFreshSchool && (selectedFreshSchool.isInactive || selectedFreshSchool.inactive)
+    );
+
+    if (isReactivatingInactive && schoolId) {
+      const withReactivated = sanitizedFreshSchools.map((s) =>
+        s.id === schoolId ? buildReactivatedAvaliacaoSchool(s, 2027, 'marco') : s
+      );
+      sanitizedFreshSchools = DemonstrativoFinanceiroService.inicializarOrcamentosIgualitarios(
+        withReactivated,
+        2027
+      );
+    }
+
     setSchools(sanitizedFreshSchools);
     pavilhaoStorageService.getAllPavilhoesMap().then((map) => {
       if (Object.keys(map).length > 0) {
@@ -2034,6 +2133,14 @@ export default function App() {
     setIsNewGameModalOpen(false);
     setIsGameStarted(schoolId !== null);
     setActiveTab('dashboard');
+
+    if (isReactivatingInactive && selectedFreshSchool) {
+      showToast(
+        `🏛️ Novo save iniciado! ${cleanSchoolName(selectedFreshSchool)} foi reativada e entra no Grupo de Avaliação (Intendente Magalhães) no Carnaval 2027!`,
+        'success'
+      );
+      return;
+    }
 
     showToast('Novo save criado! O Carnaval 2027 foi reiniciado no estado original de todas as 5 divisões.', 'success');
   };
@@ -2918,6 +3025,7 @@ export default function App() {
           prataSchools={prataSchools}
           bronzeSchools={bronzeSchools}
           avaliacaoSchools={avaliacaoSchools}
+          inactiveSchools={inactiveSchools}
           allSchools={schools}
           mirimSchools={mirimSchools}
           onStartGame={handleStartGame}
@@ -3465,6 +3573,7 @@ export default function App() {
         prataSchools={prataSchools}
         bronzeSchools={bronzeSchools}
         avaliacaoSchools={avaliacaoSchools}
+        inactiveSchools={inactiveSchools}
         onStartGame={handleStartNewGame}
         onOpenCreateMode={() => {
           setIsNewGameModalOpen(false);

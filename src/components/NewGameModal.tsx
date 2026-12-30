@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { School, DivisionId } from '../types/carnaval';
 import { getSchoolConsolidatedStats } from '../data/carnavalData';
-import { Trophy, Shield, Sparkles, Check, User } from 'lucide-react';
+import { Trophy, Shield, Sparkles, User, Search } from 'lucide-react';
 import { soundService } from '../services/soundService';
 import {
   cleanSchoolName,
@@ -16,6 +16,7 @@ interface NewGameModalProps {
   prataSchools: School[];
   bronzeSchools: School[];
   avaliacaoSchools?: School[];
+  inactiveSchools?: School[];
   onStartGame: (selectedSchoolId: string | null, managerName: string) => void;
   onOpenCreateMode?: () => void;
   onClose?: () => void;
@@ -28,13 +29,15 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
   prataSchools,
   bronzeSchools,
   avaliacaoSchools = [],
+  inactiveSchools = [],
   onStartGame,
   onOpenCreateMode,
   onClose
 }) => {
   const [managerName, setManagerName] = useState<string>('Diretor Presidente');
-  const [selectedDivision, setSelectedDivision] = useState<DivisionId>('especial');
+  const [selectedDivision, setSelectedDivision] = useState<DivisionId | 'inativas'>('especial');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>(especialSchools[0]?.id || 'viradouro');
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const [isSpectator, setIsSpectator] = useState<boolean>(false);
 
   if (!isOpen) return null;
@@ -48,12 +51,35 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
       ? prataSchools
       : selectedDivision === 'bronze'
       ? bronzeSchools
-      : avaliacaoSchools;
-  const currentSelectedSchool = activeSchoolList.find(s => s.id === selectedSchoolId) || activeSchoolList[0];
+      : selectedDivision === 'avaliacao'
+      ? avaliacaoSchools
+      : inactiveSchools;
+
+  const filteredSchoolList = activeSchoolList.filter((s) => {
+    if (!searchTerm.trim()) return true;
+    const q = searchTerm.toLowerCase();
+    return (
+      s.name.toLowerCase().includes(q) ||
+      s.shortName.toLowerCase().includes(q) ||
+      s.neighborhood.toLowerCase().includes(q)
+    );
+  });
+
+  const currentSelectedSchool =
+    activeSchoolList.find((s) => s.id === selectedSchoolId) ||
+    filteredSchoolList[0] ||
+    activeSchoolList[0];
+
+  const isSelectedInactive = Boolean(
+    currentSelectedSchool && (currentSelectedSchool.isInactive || currentSelectedSchool.inactive)
+  );
 
   const handleConfirm = () => {
     soundService.playGavel();
-    onStartGame(isSpectator ? null : selectedSchoolId, managerName);
+    onStartGame(
+      isSpectator ? null : currentSelectedSchool?.id || selectedSchoolId,
+      managerName
+    );
   };
 
   return (
@@ -197,11 +223,13 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
                     Série Bronze ({bronzeSchools.length})
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       setSelectedDivision('avaliacao');
                       setSelectedSchoolId(avaliacaoSchools[0]?.id || '');
+                      setSearchTerm('');
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       selectedDivision === 'avaliacao'
                         ? 'bg-purple-600 text-white ring-1 ring-purple-400'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -209,18 +237,57 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
                   >
                     Avaliação ({avaliacaoSchools.length})
                   </button>
+                  {inactiveSchools.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedDivision('inativas');
+                        setSelectedSchoolId(inactiveSchools[0]?.id || '');
+                        setSearchTerm('');
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                        selectedDivision === 'inativas'
+                          ? 'bg-rose-600 text-white ring-1 ring-rose-400'
+                          : 'bg-slate-800 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Inativas / Extintas ({inactiveSchools.length})
+                    </button>
+                  )}
                 </div>
+              </div>
+
+              {selectedDivision === 'inativas' && (
+                <div className="p-3 rounded-xl bg-slate-950 border border-rose-500/30 text-[11px] text-slate-300 leading-relaxed">
+                  <strong className="text-amber-300">Reativação no Último Grupo:</strong> a escola
+                  inativa ou extinta escolhida é reativada oficialmente na Superliga e inicia a
+                  temporada no <strong className="text-white">Grupo de Avaliação</strong> (Intendente
+                  Magalhães).
+                </div>
+              )}
+
+              {/* Search box */}
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Buscar agremiação por nome ou bairro..."
+                  className="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
+                />
               </div>
 
               {/* Schools Grid Selector */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
-                {activeSchoolList.map((school) => {
-                  const isSelected = selectedSchoolId === school.id;
+                {filteredSchoolList.map((school) => {
+                  const isSelected = (currentSelectedSchool?.id || selectedSchoolId) === school.id;
                   return (
                     <button
+                      type="button"
                       key={school.id}
                       onClick={() => setSelectedSchoolId(school.id)}
-                      className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition ${
+                      className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition cursor-pointer ${
                         isSelected
                           ? 'bg-amber-500/20 border-amber-500 shadow-md ring-1 ring-amber-400'
                           : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
@@ -244,6 +311,11 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
                     </button>
                   );
                 })}
+                {filteredSchoolList.length === 0 && (
+                  <div className="col-span-full py-6 text-center text-xs text-slate-500">
+                    Nenhuma escola encontrada com "{searchTerm}".
+                  </div>
+                )}
               </div>
 
               {/* Selected School Preview Details - Perfil Cadastral */}
@@ -268,6 +340,23 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
                     <div className="text-[11px] text-slate-300">
                       Razão Social: <span className="font-semibold text-white">{getSchoolCorporateName(currentSelectedSchool)}</span>
                     </div>
+
+                    {isSelectedInactive && (
+                      <div className="text-[11px] text-rose-200 bg-rose-950/40 px-2.5 py-2 rounded-lg border border-rose-500/30 space-y-1">
+                        <div>
+                          <strong className="text-rose-300">Inativa / Extinta:</strong>{' '}
+                          {currentSelectedSchool.inactiveReason ||
+                            currentSelectedSchool.suspensionReason ||
+                            'Agremiação histórica elegível para retorno pela Superliga.'}
+                        </div>
+                        <div className="text-amber-300">
+                          Ao iniciar, a agremiação será reativada no <strong>Grupo de Avaliação</strong>
+                          {currentSelectedSchool.isBlocoCarnavalesco
+                            ? ' (convertida para G.R.E.S.).'
+                            : '.'}
+                        </div>
+                      </div>
+                    )}
 
                     <div className="flex items-center gap-1.5 text-[11px] text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
                       <Trophy className="w-3.5 h-3.5 flex-shrink-0" />
@@ -300,11 +389,16 @@ export const NewGameModal: React.FC<NewGameModalProps> = ({
         {/* Footer */}
         <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
           <button
+            type="button"
             onClick={handleConfirm}
-            className="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-xl text-sm transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-xl text-sm transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
-            <span>INICIAR CARREIRA DE SAMBA</span>
+            <span>
+              {!isSpectator && isSelectedInactive
+                ? 'REATIVAR E INICIAR NO GRUPO DE AVALIAÇÃO'
+                : 'INICIAR CARREIRA DE SAMBA'}
+            </span>
           </button>
         </div>
       </div>

@@ -6,7 +6,11 @@ import {
   getSchoolCorporateName,
   getSchoolDenomination
 } from '../utils/schoolNameUtils';
-import { getSchoolLastCarnavalRank, sortSchools } from '../utils/schoolSortingUtils';
+import {
+  getSchoolLastCarnavalRank,
+  sortInactiveSchoolsAlphabetically,
+  sortSchools
+} from '../utils/schoolSortingUtils';
 import {
   Trophy,
   Shield,
@@ -44,6 +48,7 @@ interface StartScreenViewProps {
   prataSchools: School[];
   bronzeSchools: School[];
   avaliacaoSchools?: School[];
+  inactiveSchools?: School[];
   allSchools: School[];
   mirimSchools?: MirimSchool[];
   onStartGame: (selectedSchoolId: string | null, managerName: string, customSchool?: School) => void;
@@ -62,6 +67,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
   prataSchools,
   bronzeSchools,
   avaliacaoSchools = [],
+  inactiveSchools,
   allSchools,
   mirimSchools = [],
   onStartGame,
@@ -75,7 +81,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
   const [mode, setMode] = useState<'manage' | 'create' | 'spectator'>(
     initialMode || (initialSpectator ? 'spectator' : 'manage')
   );
-  const [selectedDivision, setSelectedDivision] = useState<DivisionId>('especial');
+  const [selectedDivision, setSelectedDivision] = useState<DivisionId | 'inativas'>('especial');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>(
     initialSchoolId || especialSchools[0]?.id || 'portela'
   );
@@ -85,18 +91,28 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [showResetModal, setShowResetModal] = useState<boolean>(false);
 
-  // Active division school list ordered by last carnival classification
-  const activeDivisionSchools = sortSchools(
-    selectedDivision === 'especial'
-      ? especialSchools
-      : selectedDivision === 'ouro'
-      ? ouroSchools
-      : selectedDivision === 'prata'
-      ? prataSchools
-      : selectedDivision === 'bronze'
-      ? bronzeSchools
-      : avaliacaoSchools
-  );
+  const resolvedInactiveSchools =
+    inactiveSchools && inactiveSchools.length > 0
+      ? sortInactiveSchoolsAlphabetically(inactiveSchools)
+      : sortInactiveSchoolsAlphabetically(
+          allSchools.filter((s) => Boolean(s.isInactive || s.inactive))
+        );
+
+  // Active division school list ordered by last carnival classification (or alphabetical for inactive/extinct)
+  const activeDivisionSchools =
+    selectedDivision === 'inativas'
+      ? resolvedInactiveSchools
+      : sortSchools(
+          selectedDivision === 'especial'
+            ? especialSchools
+            : selectedDivision === 'ouro'
+            ? ouroSchools
+            : selectedDivision === 'prata'
+            ? prataSchools
+            : selectedDivision === 'bronze'
+            ? bronzeSchools
+            : avaliacaoSchools
+        );
 
   const totalSchoolsCount =
     especialSchools.length + ouroSchools.length + prataSchools.length + bronzeSchools.length + avaliacaoSchools.length;
@@ -121,7 +137,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
 
   const handleStartCareer = () => {
     soundService.playGavel();
-    onStartGame(selectedSchoolId, managerName.trim() || 'Diretor Presidente');
+    onStartGame(currentSchool?.id || selectedSchoolId, managerName.trim() || 'Diretor Presidente');
   };
 
   const handleStartSpectator = () => {
@@ -130,6 +146,9 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
   };
 
   const stats = currentSchool ? getSchoolConsolidatedStats(currentSchool) : null;
+  const isCurrentSchoolInactive = Boolean(
+    currentSchool && (currentSchool.isInactive || currentSchool.inactive)
+  );
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
@@ -209,7 +228,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                   )}
                 </div>
                 <p className="text-xs text-slate-300 leading-snug">
-                  Escolha entre as 84 agremiações reais do Rio de Janeiro nas 5 divisões oficiais (Especial, Ouro, Prata, Bronze ou Avaliação).
+                  Escolha entre as {totalSchoolsCount} escolas ativas nas 5 divisões ou reative uma das {resolvedInactiveSchools.length} agremiações inativas/extintas começando pelo Grupo de Avaliação.
                 </p>
               </div>
             </button>
@@ -328,7 +347,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                     2. Escolha a Agremiação que Deseja Comandar
                   </h2>
                   <p className="text-xs text-slate-400">
-                    Selecione entre as {especialSchools.length} escolas do Especial, {ouroSchools.length} da Série Ouro, {prataSchools.length} da Série Prata ou {bronzeSchools.length} da Série Bronze (Carnaval {currentYear}).
+                    Selecione entre as {especialSchools.length} escolas do Especial, {ouroSchools.length} da Série Ouro, {prataSchools.length} da Série Prata, {bronzeSchools.length} da Série Bronze, {avaliacaoSchools.length} do Grupo de Avaliação ou reative uma das {resolvedInactiveSchools.length} inativas/extintas (iniciando pelo último grupo).
                   </p>
                 </div>
 
@@ -418,8 +437,39 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                       {avaliacaoSchools.length}
                     </span>
                   </button>
+
+                  {resolvedInactiveSchools.length > 0 && (
+                    <button
+                      onClick={() => {
+                        setSelectedDivision('inativas');
+                        setSelectedSchoolId(resolvedInactiveSchools[0]?.id || '');
+                      }}
+                      className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 sm:gap-2 shrink-0 ${
+                        selectedDivision === 'inativas'
+                          ? 'bg-rose-600 text-white font-black shadow ring-1 ring-rose-400'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <span>Inativas / Extintas</span>
+                      <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-950/20 font-mono">
+                        {resolvedInactiveSchools.length}
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
+
+              {selectedDivision === 'inativas' && (
+                <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+                  <div>
+                    <strong className="text-amber-300">Retorno Histórico pelo Último Grupo:</strong>{' '}
+                    ao escolher uma agremiação atualmente inativa ou extinta, ela é reativada oficialmente na Superliga e inicia a reconstrução no <strong className="text-white">Grupo de Avaliação (Intendente Magalhães)</strong>.
+                  </div>
+                  <span className="text-[11px] font-mono text-slate-400 shrink-0 tabular-nums">
+                    {resolvedInactiveSchools.length} disponíveis
+                  </span>
+                </div>
+              )}
 
               {/* Search Filter Box */}
               <div className="relative">
@@ -428,16 +478,18 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder={`Filtrar escolas da ${
+                  placeholder={`Filtrar escolas ${
                     selectedDivision === 'especial'
-                      ? 'Série Especial'
+                      ? 'do Grupo Especial'
                       : selectedDivision === 'ouro'
-                      ? 'Série Ouro'
+                      ? 'da Série Ouro'
                       : selectedDivision === 'prata'
-                      ? 'Série Prata'
+                      ? 'da Série Prata'
                       : selectedDivision === 'bronze'
-                      ? 'Série Bronze'
-                      : 'Grupo de Avaliação'
+                      ? 'da Série Bronze'
+                      : selectedDivision === 'avaliacao'
+                      ? 'do Grupo de Avaliação'
+                      : 'inativas / extintas'
                   } por nome ou bairro...`}
                   className="w-full bg-slate-900 border border-slate-800 focus:border-amber-400 pl-10 pr-4 py-2.5 rounded-xl text-base sm:text-xs text-white placeholder-slate-500 outline-none transition"
                 />
@@ -503,10 +555,16 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                                   : 'Em busca do 1º título'}
                               </span>
                             </span>
-                            {lastRank.rank <= 50 && (
-                              <span className="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-800 text-[9px] font-bold shrink-0">
-                                {lastRank.rank}º Lugar
+                            {Boolean(school.isInactive || school.inactive) ? (
+                              <span className="text-[10px] text-rose-300 font-semibold shrink-0">
+                                {school.isBlocoCarnavalesco ? 'Bloco · Avaliação' : 'Inativa · Avaliação'}
                               </span>
+                            ) : (
+                              lastRank.rank <= 50 && (
+                                <span className="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-800 text-[9px] font-bold shrink-0">
+                                  {lastRank.rank}º Lugar
+                                </span>
+                              )
                             )}
                           </div>
                         </div>
@@ -535,13 +593,17 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                       >
                         <div className="flex items-center justify-center gap-1.5 flex-wrap">
                           <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-black/40 text-amber-300 border border-white/10">
-                            {currentSchool.division === 'especial'
+                            {isCurrentSchoolInactive
+                              ? 'Inativa / Extinta · Inicia no Grupo de Avaliação'
+                              : currentSchool.division === 'especial'
                               ? 'Grupo Especial'
                               : currentSchool.division === 'ouro'
                               ? 'Série Ouro'
                               : currentSchool.division === 'prata'
                               ? 'Série Prata (Superliga)'
-                              : 'Série Bronze (Superliga)'}
+                              : currentSchool.division === 'bronze'
+                              ? 'Série Bronze (Superliga)'
+                              : 'Grupo de Avaliação (Superliga)'}
                           </span>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
                             {getSchoolDenomination(currentSchool)}
@@ -581,31 +643,50 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                         )}
                       </div>
 
-                      {/* Enredo Preview */}
-                      <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1">
-                        <div className="text-[10px] text-slate-400 uppercase font-semibold">
-                          Enredo para o Carnaval {currentYear}:
+                      {/* Enredo Preview OR Reactivation Dossier */}
+                      {isCurrentSchoolInactive ? (
+                        <div className="bg-slate-950 p-3.5 rounded-xl border border-rose-500/30 space-y-1.5">
+                          <div className="text-[11px] font-bold text-rose-300">
+                            Situação Atual: Agremiação Inativa / Extinta
+                          </div>
+                          <p className="text-[11px] text-slate-300 leading-relaxed">
+                            {currentSchool.inactiveReason ||
+                              currentSchool.suspensionReason ||
+                              'Agremiação histórica afastada ou extinta, elegível para reativação oficial pela Superliga.'}
+                          </p>
+                          <p className="text-[11px] text-amber-300 leading-relaxed pt-1 border-t border-slate-800">
+                            Ao iniciar o save, será reativada no <strong>Grupo de Avaliação (último grupo)</strong> na Estrada Intendente Magalhães
+                            {currentSchool.isBlocoCarnavalesco
+                              ? ' e convertida oficialmente em Escola de Samba (G.R.E.S.).'
+                              : '.'}
+                          </p>
                         </div>
-                        {isEnredoAnnounced(currentSchool) && currentSchool.currentEnredo?.title ? (
-                          <>
-                            <div className="text-xs font-bold text-amber-300">
-                              "{currentSchool.currentEnredo.title}"
-                            </div>
-                            <p className="text-[11px] text-slate-400 line-clamp-2">
-                              {currentSchool.currentEnredo.synopsis}
-                            </p>
-                          </>
-                        ) : (
-                          <>
-                            <div className="text-xs font-bold text-slate-300">
-                              {getEnredoStageLabel(getSchoolEnredoStage(currentSchool))}
-                            </div>
-                            <p className="text-[11px] text-slate-400">
-                              Esta escola ainda não anunciou publicamente seu enredo para o Carnaval {currentYear}.
-                            </p>
-                          </>
-                        )}
-                      </div>
+                      ) : (
+                        <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                          <div className="text-[10px] text-slate-400 uppercase font-semibold">
+                            Enredo para o Carnaval {currentYear}:
+                          </div>
+                          {isEnredoAnnounced(currentSchool) && currentSchool.currentEnredo?.title ? (
+                            <>
+                              <div className="text-xs font-bold text-amber-300">
+                                "{currentSchool.currentEnredo.title}"
+                              </div>
+                              <p className="text-[11px] text-slate-400 line-clamp-2">
+                                {currentSchool.currentEnredo.synopsis}
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <div className="text-xs font-bold text-slate-300">
+                                {getEnredoStageLabel(getSchoolEnredoStage(currentSchool))}
+                              </div>
+                              <p className="text-[11px] text-slate-400">
+                                Esta escola ainda não anunciou publicamente seu enredo para o Carnaval {currentYear}.
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      )}
 
                       {/* Palmarés / Titles stats */}
                       {stats && (
@@ -673,7 +754,11 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                         className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-sm tracking-wide transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
                       >
                         <Sparkles className="w-4 h-4 text-slate-950" />
-                        <span>COMANDAR {cleanSchoolName(currentSchool).toUpperCase()} NO CARNAVAL {currentYear}</span>
+                        <span>
+                          {isCurrentSchoolInactive
+                            ? `REATIVAR E COMANDAR ${cleanSchoolName(currentSchool).toUpperCase()} NO GRUPO DE AVALIAÇÃO`
+                            : `COMANDAR ${cleanSchoolName(currentSchool).toUpperCase()} NO CARNAVAL ${currentYear}`}
+                        </span>
                         <ArrowRight className="w-4 h-4 text-slate-950" />
                       </button>
                     </>
@@ -701,7 +786,9 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                       {cleanSchoolName(currentSchool)}
                     </div>
                     <div className="text-[10px] text-amber-300 font-mono">
-                      {currentSchool.division === 'especial'
+                      {isCurrentSchoolInactive
+                        ? 'Reativar · Avaliação'
+                        : currentSchool.division === 'especial'
                         ? 'Grupo Especial'
                         : currentSchool.division === 'ouro'
                         ? 'Série Ouro'
@@ -719,7 +806,7 @@ export const StartScreenView: React.FC<StartScreenViewProps> = ({
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/25 flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-slate-950" />
-                  <span>COMANDAR</span>
+                  <span>{isCurrentSchoolInactive ? 'REATIVAR' : 'COMANDAR'}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
                 </button>
               </div>
