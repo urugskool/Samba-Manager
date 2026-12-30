@@ -6,6 +6,11 @@ import { getLabDirectionOptions } from './laboratorioEnredoService';
 export type ThematicUniverse =
   | 'afro'
   | 'religioso'
+  | 'japao'
+  | 'egito'
+  | 'futebol'
+  | 'inteligencia_artificial'
+  | 'cosmos'
   | 'amazonia'
   | 'sertao'
   | 'historico'
@@ -129,6 +134,11 @@ interface UniverseProfile {
     climaxImage: string;
     celebrationCry: string;
   };
+  // Títulos temáticos próprios do abre-alas e da última alegoria.
+  // Sem eles, o abre-alas usa o portal genérico e o fechamento usa o
+  // título do setor final (nunca "A Apoteose Eterna de ..." para todos).
+  openingFloatTitle?: (ctx: EnredoArtisticContext) => string;
+  closingFloatTitle?: (ctx: EnredoArtisticContext) => string;
 }
 
 function hashString(input: string): number {
@@ -160,7 +170,11 @@ function titleCasePt(str: string): string {
     .map((word, idx) => {
       const lower = word.toLowerCase();
       if (idx > 0 && minor.has(lower)) return lower;
-      return lower.charAt(0).toUpperCase() + lower.slice(1);
+      // Capitaliza também depois de hífen: "Nipo-Brasileira", "Futebol-Arte".
+      return lower
+        .split('-')
+        .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+        .join('-');
     })
     .join(' ');
 }
@@ -212,14 +226,103 @@ function extractCoreSubject(enredo: Enredo, dossier?: any): { coreSubject: strin
     ? stripped
     : rawTitle;
 
-  const afterColon = core.includes(':') ? core.split(':')[1].trim() : core;
-  const words = afterColon.split(/\s+/).filter(Boolean);
-  const short = words.length <= 5 ? afterColon : words.slice(0, 5).join(' ');
-
   return {
     coreSubject: core,
-    poeticSubjectShort: short
+    poeticSubjectShort: derivePoeticSubjectShort(core)
   };
+}
+
+const MINOR_WORDS = new Set([
+  'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'no', 'na', 'nos', 'nas', 'a', 'o',
+  'as', 'os', 'ao', 'aos', 'à', 'às', 'por', 'para', 'com', 'sem', 'sob', 'que',
+  'um', 'uma', 'uns', 'umas', 'pelo', 'pela', 'pelos', 'pelas', 'ao', 'num', 'numa'
+]);
+
+function stripLeadingMinorWords(phrase: string): string {
+  const words = phrase.split(/\s+/).filter(Boolean);
+  while (words.length > 1 && MINOR_WORDS.has(words[0].toLowerCase().replace(/[,;:!?]+$/, ''))) {
+    words.shift();
+  }
+  return words.join(' ');
+}
+
+/**
+ * Remove artigo inicial de figuras/iconografia/lugares para os moldes
+ * "de ${figura}" não gerarem "de o Público Apaixonado".
+ */
+function stripLeadingArticle(phrase: string): string {
+  return phrase.replace(/^(?:O|A|Os|As|Um|Uma)\s+/, '').trim();
+}
+
+function stripTrailingMinorWords(phrase: string): string {
+  const words = phrase.split(/\s+/).filter(Boolean);
+  while (words.length > 1 && MINOR_WORDS.has(words[words.length - 1].toLowerCase().replace(/[,;:!?]+$/, ''))) {
+    words.pop();
+  }
+  return words.join(' ').replace(/[,;:!?]+$/, '').trim();
+}
+
+/**
+ * Assunto poético curto a partir do título, sem cortar frase no meio:
+ * usa o primeiro segmento completo do título (antes de ':' ou ' - '),
+ * acumula segmentos de vírgula até ter corpo, corta oração relativa
+ * ("... que ...") e nunca termina em preposição/artigo solto.
+ * Ex.: "O Império do Sol Nascente: O Voo das Garças de Quioto, ..."
+ *   -> "Império do Sol Nascente" (antes: "O Voo das Garças de").
+ */
+function derivePoeticSubjectShort(core: string): string {
+  const cleaned = cleanPhrase(core).replace(/[!?]+$/, '').trim();
+
+  // Segmento principal: primeiro trecho antes de ':' que não termine em
+  // palavra menor (prefixos-invocação tipo "O Canto Sagrado de: ..." cedem
+  // lugar ao segmento seguinte).
+  const colonSegments = cleaned.split(':').map((s) => s.trim()).filter(Boolean);
+  let main = colonSegments[0] || cleaned;
+  if (colonSegments.length > 1 && stripTrailingMinorWords(main) !== main.replace(/[,;:!?]+$/, '')) {
+    main = colonSegments[1];
+  }
+
+  // Antes de travessão/hífen de subtítulo e de fim de frase
+  // ("Viva o hoje! O amanhã? Fica pra depois" -> "Viva o hoje").
+  main = main.split(/\s+[-–—]\s+/)[0].trim();
+  const sentenceHead = main.split(/[!?]/)[0].trim();
+  if (sentenceHead.split(/\s+/).filter(Boolean).length >= 2) {
+    main = sentenceHead;
+  }
+
+  // Oração relativa só corta se sobrar assunto com corpo; senão mantém
+  // o começo da oração ("O ar que se respira agora..." -> "ar que se respira").
+  const queMatch = main.match(/\s+que\s+/i);
+  if (queMatch && queMatch.index !== undefined) {
+    const before = main.slice(0, queMatch.index).trim();
+    if (before.split(/\s+/).filter(Boolean).length >= 3) {
+      main = before;
+    } else {
+      main = main.split(/\s+/).slice(0, before.split(/\s+/).filter(Boolean).length + 3).join(' ');
+    }
+  }
+
+  // Acumula segmentos de vírgula até o assunto ter pelo menos 3 palavras
+  // ("Amazônia, o Coração Verde da Terra", "Macumbembê, Samborembá").
+  const commaSegments = main.split(',').map((s) => s.trim()).filter(Boolean);
+  let subject = commaSegments[0] || main;
+  for (let i = 1; i < commaSegments.length && subject.split(/\s+/).length < 3; i++) {
+    subject = `${subject}, ${stripLeadingMinorWords(commaSegments[i])}`;
+  }
+
+  subject = stripLeadingMinorWords(subject);
+  // Advérbio inicial de oração não é assunto ("Onde o Mar Abraça a Lagoa"
+  // -> "Mar Abraça a Lagoa").
+  subject = subject.replace(/^(?:Onde|Quando|Como)\s+(?:o|a|os|as)\s+/i, '');
+
+  // Teto de 6 palavras, recuando até uma fronteira limpa.
+  const words = subject.split(/\s+/).filter(Boolean);
+  if (words.length > 6) {
+    subject = stripTrailingMinorWords(words.slice(0, 6).join(' '));
+  }
+
+  subject = stripTrailingMinorWords(subject);
+  return subject.length >= 2 ? subject : cleaned;
 }
 
 /**
@@ -237,7 +340,9 @@ function extractNamedEntities(text: string): string[] {
     'Senhores', 'Venha', 'Antes', 'Depois', 'Assim', 'Além', 'Pelo', 'Pela'
   ]);
 
-  const regex = /\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]{2,}(?:\s+(?:de|da|do|dos|das|e)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]{2,}){0,2})\b/g;
+  // Unicode de verdade: \b do JS não enxerga letras acentuadas e cortava
+  // "Maracanã" -> "Maracan", "Macumbembê" -> "Macumbemb".
+  const regex = /(?<![\p{L}])([\p{Lu}][\p{Ll}]{2,}(?:\s+(?:de|da|do|dos|das|e)\s+[\p{Lu}][\p{Ll}]{2,}|\s+[\p{Lu}][\p{Ll}]{2,}){0,2})(?![\p{L}])/gu;
   const found: string[] = [];
   let match: RegExpExecArray | null;
   while ((match = regex.exec(text)) !== null) {
@@ -256,76 +361,662 @@ function extractNamedEntities(text: string): string[] {
   return found.slice(0, 10);
 }
 
-function detectThematicUniverse(enredo: Enredo, dossier?: any): ThematicUniverse {
-  const combined = `${enredo.title} ${enredo.themeType} ${enredo.synopsis || ''} ${dossier?.theme || ''} ${dossier?.historicalContext || ''}`.toLowerCase();
+const KNOWN_UNIVERSES: ThematicUniverse[] = [
+  'afro', 'religioso', 'japao', 'egito', 'futebol', 'inteligencia_artificial',
+  'cosmos', 'amazonia', 'sertao', 'historico', 'critica_social', 'mitologia',
+  'poesia_boemia', 'homenagem', 'ludico', 'ciencia_futuro', 'cultural'
+];
 
-  if (
-    enredo.themeType === 'Afro-Brasileiro' ||
-    /orix[aá]|ogum|oxum|xang[oô]|ians[aã]|ox[oó]ssi|iemanj[aá]|oxalá|exu|candombl[eé]|umbanda|quilombo|palmares|zumbi|dandara|terreiro|iorub[aá]|ax[eé]|kalunga|batuque|baob[aá]/i.test(combined)
-  ) {
-    return 'afro';
-  }
-  if (
-    enredo.themeType === 'Religioso' ||
-    /religi[aã]o|religios[oa]|romaria|prociss[aã]o|c[ií]rio|catedral|bas[ií]lica|santu[aá]rio|milagre|padroeir[oa]|devo[cç][aã]o|sacro|sacra|evangelho|b[ií]blia|altar|liturgia|sincretismo/i.test(combined)
-  ) {
-    return 'religioso';
-  }
-  if (
-    /amaz[oô]n|ind[ií]gen|paj[eé]|xam[aã]|floresta|sama[uú]ma|iara|curupira|icamiaba|yanomami|tupi|guarani|rio negro|solim[oõ]es|vit[oó]ria-r[eé]gia|mata atl[aâ]ntica|ecolog|pantanal/i.test(combined)
-  ) {
-    return 'amazonia';
-  }
-  if (
-    /sert[aã]o|canga[cç]o|lampi[aã]o|maria bonita|cordel|xilogravura|caatinga|nordeste|mandacaru|padre c[ií]cero|vaqueiro|forr[oó]|bai[aã]o|frevo|maracatu|juazeiro/i.test(combined)
-  ) {
-    return 'sertao';
-  }
-  if (
-    enredo.themeType === 'Crítica Social' ||
-    /favela|periferia|oper[aá]ri|trabalhador|resist[eê]ncia|morda[cç]a|oprimid|manifesto|desigualdade|morro|invis[ií]veis|protesto|cidadania/i.test(combined)
-  ) {
-    return 'critica_social';
-  }
-  if (
-    enredo.themeType === 'Mitológico' ||
-    /mitolog|olimpo|or[aá]culo|encantad|profecia|sobrenatural|deuses|fara[oó]|egito|n[oó]rdic|lenda|f[aá]bula|astrolog|zod[ií]aco|cosmo|alquimia/i.test(combined)
-  ) {
-    return 'mitologia';
-  }
-  if (
-    enredo.themeType === 'Ciência e Tecnologia' ||
-    /ci[eê]ncia|futuro|rob[oô]|cibern[eé]t|gal[aá]xia|espa[cç]o|inven[cç][aã]o|engrenag|eletricidade|universo|astronomia|tecnolog/i.test(combined)
-  ) {
-    return 'ciencia_futuro';
-  }
-  if (
-    enredo.themeType === 'Lúdico' ||
-    /circo|brinquedo|inf[aâ]ncia|palha[cç]o|pierr[oô]|colombina|sonho|fantasia|m[aá]gica|carrossel|faz de conta|marionete/i.test(combined)
-  ) {
-    return 'ludico';
-  }
-  if (
-    enredo.themeType === 'Homenagem' ||
-    /homenagem|biografia|trajet[oó]ria|mestre da m[uú]sica|poeta|cantor|escritor|baluarte|patrono|artista/i.test(combined)
-  ) {
-    return 'homenagem';
-  }
-  if (
-    enredo.themeType === 'Histórico' ||
-    /imp[eé]rio|col[oô]nia|barroco|revolu[cç][aã]o|independ[eê]ncia|rep[uú]blica|século|monarquia|gale[aã]o|inconfid|batalha|coroa|navega[cç]/i.test(combined)
-  ) {
-    return 'historico';
-  }
-  if (
-    /poesia|bo[eê]mia|serenata|lapa|viol[aã]o|aquarela|soneto|literatura|teatro|pintura|barroco mineiro|armorial|samba-can[cç][aã]o/i.test(combined)
-  ) {
-    return 'poesia_boemia';
-  }
-  return 'cultural';
+function normalizeForMatch(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
 }
 
+/**
+ * Palavras-sinal por universo (sem acento). Sinais específicos (samurai,
+ * faraó, chuteira, algoritmo, galáxia) pesam mais que palavras genéricas
+ * de sinopse (sonho, fantasia, futuro), que antes sequestravam Japão,
+ * Futebol e IA para o universo lúdico.
+ */
+const UNIVERSE_SIGNALS: Partial<Record<ThematicUniverse, string[]>> = {
+  japao: ['japao', 'samurai', 'sakura', 'cerejeira', 'kasato', 'quioto', 'bushido', 'xinto', 'torii', 'kabuki', 'taiko', 'gueixa', 'monte fuji', 'sol nascente', 'oriente', 'imigracao japonesa', 'nipo'],
+  egito: ['egito', 'farao', 'piramide', 'nilo', 'tutancamon', 'anubis', 'cleopatra', 'hieroglifo', 'esfinge', 'horus', 'isis', 'gize', 'sarcófago', 'sarcofago'],
+  futebol: ['futebol', 'maracana', 'chuteira', 'drible', 'varzea', 'bola de meia', 'gramado', 'garrincha', 'pele', 'torcida', 'camisa canarinho', 'gol'],
+  inteligencia_artificial: ['inteligencia artificial', 'algoritmo', 'androide', 'redes neurais', 'cibernet', 'maquina pensante', 'silicio', 'robo', 'singularidade'],
+  cosmos: ['astronomia', 'galaxia', 'cosmos', 'big bang', 'telescopio', 'nebulosa', 'constelacao', 'planeta', 'orbita', 'estelar', 'universo'],
+  afro: ['orixa', 'ogum', 'oxum', 'xango', 'iansa', 'oxossi', 'iemanja', 'oxala', 'exu', 'candomble', 'umbanda', 'quilombo', 'palmares', 'zumbi', 'dandara', 'terreiro', 'ioruba', 'axe', 'kalunga', 'baoba', 'orun', 'aiye', 'africa', 'macumb', 'bembé', 'bembe'],
+  religioso: ['religiao', 'romaria', 'procissao', 'cirio', 'catedral', 'basilica', 'santuario', 'milagre', 'padroeir', 'devocao', 'evangelho', 'biblia', 'altar', 'liturgia', 'sincretismo'],
+  amazonia: ['amazon', 'indigen', 'paje', 'xama', 'floresta', 'samauma', 'iara', 'curupira', 'icamiaba', 'yanomami', 'tupi', 'guarani', 'rio negro', 'solimoes', 'vitoria-regia', 'mata atlantica', 'pantanal', 'encantados', 'igarap'],
+  sertao: ['sertao', 'cangaco', 'lampiao', 'maria bonita', 'cordel', 'xilogravura', 'caatinga', 'nordeste', 'mandacaru', 'padre cicero', 'vaqueiro', 'forro', 'baiao', 'frevo', 'maracatu', 'juazeiro'],
+  critica_social: ['favela', 'periferia', 'operari', 'trabalhador', 'resistencia', 'mordaca', 'oprimid', 'manifesto', 'desigualdade', 'invisiveis', 'protesto', 'cidadania'],
+  mitologia: ['mitolog', 'olimpo', 'oraculo', 'profecia', 'sobrenatural', 'deuses', 'nordic', 'lenda', 'fabula', 'astrolog', 'zodiaco', 'alquimia'],
+  ciencia_futuro: ['ciencia', 'invenção', 'invencao', 'engrenag', 'eletricidade', 'tecnolog', 'futuro'],
+  ludico: ['circo', 'brinquedo', 'infancia', 'palhaco', 'pierro', 'colombina', 'carrossel', 'faz de conta', 'marionete', 'sonho', 'fantasia', 'magica'],
+  homenagem: ['homenagem', 'biografia', 'trajetoria', 'baluarte', 'patrono'],
+  historico: ['imperio', 'colonia', 'barroco', 'revolucao', 'independencia', 'republica', 'seculo', 'monarquia', 'galeao', 'inconfid', 'batalha', 'coroa', 'navegac'],
+  poesia_boemia: ['poesia', 'boemia', 'serenata', 'lapa', 'violao', 'aquarela', 'soneto', 'literatura', 'teatro', 'pintura', 'armorial', 'samba-cancao']
+};
+
+const THEME_TYPE_AFFINITY: Partial<Record<string, ThematicUniverse>> = {
+  'Afro-brasileiro': 'afro',
+  'Afro-Brasileiro': 'afro',
+  'Religioso': 'religioso',
+  'Ambiental & Natureza': 'amazonia',
+  'Crítica Social': 'critica_social',
+  'Mitológico': 'mitologia',
+  'Ciência e Tecnologia': 'ciencia_futuro',
+  'Ciência & Tecnologia': 'ciencia_futuro',
+  'Lúdico': 'ludico',
+  'Homenagem': 'homenagem',
+  'Histórico': 'historico',
+  'Literário & Artes': 'poesia_boemia'
+};
+
+function detectThematicUniverse(enredo: Enredo, dossier?: any): ThematicUniverse {
+  // Vínculo explícito (preset/núcleo conhecido) vence qualquer palavra da sinopse.
+  const explicit = enredo.thematicUniverse as ThematicUniverse | undefined;
+  if (explicit && KNOWN_UNIVERSES.includes(explicit)) {
+    return explicit;
+  }
+
+  const title = normalizeForMatch(`${enredo.title} ${dossier?.theme || ''}`);
+  const body = normalizeForMatch(`${enredo.synopsis || ''} ${dossier?.historicalContext || ''}`);
+
+  const scores = new Map<ThematicUniverse, number>();
+  const add = (universe: ThematicUniverse, points: number) =>
+    scores.set(universe, (scores.get(universe) || 0) + points);
+
+  const affinity = THEME_TYPE_AFFINITY[enredo.themeType];
+  if (affinity) add(affinity, 4);
+
+  (Object.entries(UNIVERSE_SIGNALS) as [ThematicUniverse, string[]][]).forEach(([universe, signals]) => {
+    let bodyPoints = 0;
+    signals.forEach((signal) => {
+      const needle = normalizeForMatch(signal).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Sinal só conta no início de palavra (radical): "gol" não dispara em
+      // "Angola", "nilo" não dispara em "Danilo".
+      const pattern = new RegExp(`(^|[^a-z])${needle}`);
+      // Título manda: sinal no título vale 6, na sinopse vale 2 (com teto,
+      // para a sinopse formular não afogar o tema declarado no título).
+      if (pattern.test(title)) add(universe, 6);
+      else if (pattern.test(body)) bodyPoints += 2;
+    });
+    add(universe, Math.min(bodyPoints, 6));
+  });
+
+  let best: ThematicUniverse = 'cultural';
+  let bestScore = 0;
+  // Ordem de desempate: universos específicos antes dos genéricos.
+  KNOWN_UNIVERSES.forEach((universe) => {
+    const score = scores.get(universe) || 0;
+    if (score > bestScore) {
+      best = universe;
+      bestScore = score;
+    }
+  });
+  return best;
+}
+
+/**
+ * Perfis dos universos canônicos (Japão, Egito, Futebol, IA, Cosmos) no
+ * mesmo formato dos perfis artesanais abaixo, montados por fábrica para
+ * não duplicar a anatomia de alas/esculturas. O conteúdo temático (setores,
+ * figuras, iconografia, baianas, bateria, carros) é próprio de cada tema,
+ * ecoando o README_AI_STUDIO.md ("o enredo dita o desfile").
+ */
+interface UniverseSpec {
+  label: string;
+  figures: string[];
+  iconography: string[];
+  places: string[];
+  motifs: string[];
+  paletteHex: string[];
+  paletteDescription: string;
+  materialsPool: string[][];
+  sectorArcs: {
+    titles: string[];
+    mood: string;
+    thesis: (ctx: EnredoArtisticContext, figure: string, place: string, symbol: string) => string;
+  }[];
+  alaNames: ((ctx: EnredoArtisticContext, figure: string, symbol: string, place: string) => string)[];
+  alaCostume: { headpiece: string; body: string; backpack: string; handProp: string; fabrics: string };
+  sculpture: {
+    central: (ctx: EnredoArtisticContext, figure: string, symbol: string) => string;
+    laterals: (ctx: EnredoArtisticContext, symbol: string, place: string) => string;
+    architecture: string;
+    propsAndFinish: string;
+    lighting: string;
+  };
+  comissaoCharacters: string[];
+  comissaoProp: string;
+  comissaoChoreoTone: string;
+  baianasConcept: UniverseProfile['baianasConcept'];
+  bateriaConcept: UniverseProfile['bateriaConcept'];
+  passistasConcept: UniverseProfile['passistasConcept'];
+  velhaGuardaConcept: UniverseProfile['velhaGuardaConcept'];
+  sambaImagery: UniverseProfile['sambaImagery'];
+  openingFloatTitle: (ctx: EnredoArtisticContext) => string;
+  closingFloatTitle: (ctx: EnredoArtisticContext) => string;
+}
+
+function defineUniverseProfile(spec: UniverseSpec): UniverseProfile {
+  return {
+    label: spec.label,
+    defaultFigures: spec.figures,
+    defaultIconography: spec.iconography,
+    defaultPlaces: spec.places,
+    defaultMotifs: spec.motifs,
+    paletteHex: spec.paletteHex,
+    paletteDescription: spec.paletteDescription,
+    materialsPool: spec.materialsPool,
+    sectorArcs: spec.sectorArcs.map((arc) => ({
+      titleTemplates: arc.titles.map((title) => () => title),
+      mood: arc.mood,
+      thesisBuilder: arc.thesis
+    })),
+    alaArchetypes: spec.alaNames.map((nameBuilder) => ({
+      nameBuilder,
+      meaningBuilder: (c, fig, sym, place) =>
+        `Traduz em fantasia o encontro de ${fig} com ${sym.toLowerCase()} em ${place}, capítulo vivo de ${c.coreSubject}.`,
+      ...spec.alaCostume
+    })),
+    sculptureThemes: [
+      {
+        central: spec.sculpture.central,
+        laterals: spec.sculpture.laterals,
+        architecture: spec.sculpture.architecture,
+        propsAndFinish: spec.sculpture.propsAndFinish,
+        lighting: spec.sculpture.lighting,
+        highlightsCast: (figure, symbol) =>
+          `Destaque Central: ${figure}; Destaques Laterais: Guardiões de ${symbol}; 30 Composições do Universo Temático`
+      }
+    ],
+    comissaoCharacters: spec.comissaoCharacters,
+    comissaoProp: spec.comissaoProp,
+    comissaoChoreoTone: spec.comissaoChoreoTone,
+    baianasConcept: spec.baianasConcept,
+    bateriaConcept: spec.bateriaConcept,
+    passistasConcept: spec.passistasConcept,
+    velhaGuardaConcept: spec.velhaGuardaConcept,
+    sambaImagery: spec.sambaImagery,
+    openingFloatTitle: spec.openingFloatTitle,
+    closingFloatTitle: spec.closingFloatTitle
+  };
+}
+
+const JAPAO_PROFILE = defineUniverseProfile({
+  label: 'Japão: Sol Nascente, Samurais & Sakura',
+  figures: ['Amaterasu, a Deusa Sol', 'Samurais de Quioto', 'Gueixas do Teatro Kabuki', 'Imigrantes do Kasato Maru', 'Mestres do Taiko'],
+  iconography: ['Portal Torii Vermelho', 'Cerejeiras Sakura em Flor', 'Templo Dourado Kinkaku-ji', 'Monte Fuji Sagrado', 'Orizurus de Papel', 'Katanas Cerimoniais'],
+  places: ['Quioto Ancestral', 'Monte Fuji', 'Bairro da Liberdade', 'Porto de Kobe', 'Tóquio Neon'],
+  motifs: ['A Honra do Bushido', 'O Florescer da Sakura', 'A Travessia dos Oceanos', 'O Laço Nipo-Brasileiro'],
+  paletteHex: ['#DC2626', '#F8FAFC', '#F9A8D4', '#1E3A8A', '#D97706'],
+  paletteDescription: 'vermelho torii, branco de neve do Fuji, rosa sakura, azul índigo e ouro de templo',
+  materialsPool: [
+    ['seda estampada com sakura', 'laca vermelha brilhante', 'bambu trançado', 'papel washi estruturado'],
+    ['brocado dourado', 'organza rosa em camadas', 'acetato espelhado', 'cordões de seda trançados']
+  ],
+  sectorArcs: [
+    {
+      titles: ['O Arquipélago Sagrado: O Sol Nascente e os Deuses Xintoístas', 'O Amanhecer de Amaterasu sobre Quioto'],
+      mood: 'Solenidade zen e luz inaugural',
+      thesis: (c, fig, place, sym) => `Abre o cortejo com a criação mística do arquipélago: ${fig} desperta sobre ${place} e ${sym.toLowerCase()} marca o portal entre o sagrado e a avenida em ${c.coreSubject}.`
+    },
+    {
+      titles: ['A Era dos Samurais e o Florescer das Artes Milenares', 'Bushido: Honra, Katana e Cerejeira em Flor'],
+      mood: 'Honra, disciplina e poesia guerreira',
+      thesis: (c, fig, place, sym) => `O código de honra ganha corpo: ${fig} desfilam entre artes milenares, teatro e caligrafia, com ${sym.toLowerCase()} como insígnia de ${c.coreSubject}.`
+    },
+    {
+      titles: ['A Travessia dos Oceanos: O Kasato Maru e a Fraternidade Nipo-Brasileira', 'Do Porto de Kobe ao Bairro da Liberdade'],
+      mood: 'Epopeia migrante e acolhimento fraterno',
+      thesis: (c, fig, place, sym) => `A travessia de 1908 vira desfile: ${fig} plantam raízes em terra brasileira e fazem florescer, em ${place}, a fraternidade que sustenta ${c.coreSubject}.`
+    },
+    {
+      titles: ['O Japão do Futuro: Tóquio Neon, Mangás e Robôs', 'Tradição e Neon no Mesmo Cortejo'],
+      mood: 'Vanguarda pop e brilho urbano',
+      thesis: (c, fig, place, sym) => `O Japão contemporâneo entra em cena sem apagar o ancestral: ${fig} cruzam ${place} entre luzes de neon e ${sym.toLowerCase()}, provando que tradição também sabe ser futuro.`
+    },
+    {
+      titles: ['Sakura Eterna: Brasil e Japão de Mãos Dadas', 'O Florescer da Amizade Nipo-Brasileira'],
+      mood: 'Celebração fraterna e pétalas ao vento',
+      thesis: (c, fig, place, sym) => `Encerra sob chuva de pétalas: ${fig} selam em ${place} o laço eterno entre dois povos, coroando ${c.coreSubject} com ${sym.toLowerCase()}.`
+    }
+  ],
+  alaNames: [
+    (_c, fig) => `Guerreiros de ${fig}`,
+    (_c, _fig, sym) => `Guardiões de ${sym}`,
+    (_c, _fig, _sym, place) => `Floresceres de ${place}`
+  ],
+  alaCostume: {
+    headpiece: 'Elmo samurai leve ou arranjo de cerejeira com leques de seda',
+    body: 'Quimono estruturado com obi bordado e mangas amplas em degradê sakura',
+    backpack: 'Portal torii em miniatura ou ramo de cerejeira florido em acetato',
+    handProp: 'Leque sensu ou katana cênica espelhada',
+    fabrics: 'Seda estampada, brocado dourado, organza rosa e bambu trançado'
+  },
+  sculpture: {
+    central: (_c, fig, sym) => `Templo dourado monumental com ${fig} em destaque e ${sym.toLowerCase()} coroando a estrutura sob pétalas cenográficas`,
+    laterals: (_c, sym, place) => `Dragões guardiões, lanternas chochin acesas e cerejeiras em flor evocando ${place} e ${sym.toLowerCase()}`,
+    architecture: 'Chassi duplo com portal frontal articulado, escadaria de templo e plataformas em níveis',
+    propsAndFinish: 'Laca vermelha e dourada, folhas de ouro cenográfico, lanternas de fibra ótica e pétalas em tecido',
+    lighting: 'Luz quente de templo, névoa baixa de jardim zen e projeção de pétalas caindo'
+  },
+  comissaoCharacters: ['Samurais de Quioto', 'Amaterasu, a Deusa Sol', 'Gueixas de Leque', 'Guardiões do Torii'],
+  comissaoProp: 'Biombos dourados giratórios que se abrem revelando Amaterasu sob chuva de pétalas de cerejeira',
+  comissaoChoreoTone: 'combate coreografado do Bushido com leques, katanas cênicas e reverências rituais',
+  baianasConcept: {
+    titlePrefix: 'Matriarcas das Cerejeiras em Flor de',
+    symbolism: 'Suas saias rodadas viram um bosque de sakura em flor, espalhando bênçãos e perfume suave pela pista.',
+    skirtDetails: 'Saia rodada em degradê de pétalas rosa, branco e prata com quimono e obi bordados',
+    headDetails: 'Arranjo de cerejeira com sombrinha wagasa de bambu'
+  },
+  bateriaConcept: {
+    titlePrefix: 'Guerreiros do Taiko e Guardiões de',
+    costumeBody: 'Indumentária de samurai leve com faixas hachimaki e coletes bordados',
+    headgear: 'Faixa hachimaki com o disco do sol nascente',
+    percussionFlavor: 'paradinhas de impacto que fundem o surdo carioca à precisão dos tambores taiko'
+  },
+  passistasConcept: {
+    titlePrefix: 'Leques, Sakura e Molejo de',
+    silhouette: 'Figurinos leves com mangas de quimono encurtadas, leques e brilho rosa-dourado'
+  },
+  velhaGuardaConcept: {
+    titlePrefix: 'Guardiões da Tradição e da Memória de',
+    tailoring: 'Ternos claros com lenço sakura no bolso e insígnia do torii'
+  },
+  sambaImagery: {
+    sacredCall: 'Amaterasu acende o sol na avenida',
+    rhythmWord: 'taiko e tamborim',
+    emblemWord: 'sakura em flor',
+    journeyVerb: 'cruza o oceano da memória',
+    climaxImage: 'chove pétala sobre o pavilhão',
+    celebrationCry: 'Brasil e Japão, um só coração na avenida'
+  },
+  openingFloatTitle: () => 'O Templo Dourado de Kinkaku-ji e o Portal Sagrado Torii',
+  closingFloatTitle: () => 'Sakura Eterna: O Laço Brasil-Japão em Flor'
+});
+
+const EGITO_PROFILE = defineUniverseProfile({
+  label: 'Egito Antigo: Faraós, Nilo & Imortalidade',
+  figures: ['Tutancâmon, o Faraó Menino', 'Cleópatra de Alexandria', 'Anúbis, Guardião dos Mortos', 'Ísis, Mãe dos Deuses', 'Faraós do Nilo'],
+  iconography: ['Pirâmides de Gizé', 'Esfinge Dourada', 'Barca Solar de Rá', 'Olho de Hórus', 'Papiros e Hieróglifos', 'Balança de Anúbis'],
+  places: ['Rio Nilo Sagrado', 'Planalto de Gizé', 'Vale dos Reis', 'Alexandria de Cleópatra', 'Templo de Karnak'],
+  motifs: ['A Dádiva do Nilo', 'O Julgamento da Alma', 'O Ouro da Imortalidade', 'O Alvorecer dos Deuses'],
+  paletteHex: ['#D97706', '#0F766E', '#1D4ED8', '#F8FAFC', '#92400E'],
+  paletteDescription: 'ouro faraônico, turquesa do Nilo, lápis-lazúli, linho branco e areia de Gizé',
+  materialsPool: [
+    ['linho cru plissado', 'lamê ouro envelhecido', 'pedraria turquesa', 'papiro cenográfico'],
+    ['veludo azul profundo', 'espelho dourado', 'contas de faiença', 'cetim areia']
+  ],
+  sectorArcs: [
+    {
+      titles: ['O Nilo Sagrado e o Panteão dos Deuses Primordiais', 'A Dádiva do Nilo: Nasce uma Civilização'],
+      mood: 'Majestade fluvial e gênese sagrada',
+      thesis: (c, fig, place, sym) => `O rio que fez nascer um império abre o desfile: ${fig} regem as águas de ${place} e ${sym.toLowerCase()} anuncia ${c.coreSubject}.`
+    },
+    {
+      titles: ['Os Mistérios da Eternidade: As Pirâmides de Gizé e o Livro dos Mortos', 'Hieróglifos, Papiros e o Segredo das Tumbas'],
+      mood: 'Mistério, pedra e eternidade',
+      thesis: (c, fig, place, sym) => `Pedra sobre pedra, o desejo de eternidade ganha forma em ${place}: ${fig} guardam ${sym.toLowerCase()} e os segredos escritos para durar milênios.`
+    },
+    {
+      titles: ['A Idade de Ouro dos Faraós e a Tumba Dourada de Tutancâmon', 'Ouro, Glória e a Corte dos Reis'],
+      mood: 'Esplendor imperial e ouro por toda parte',
+      thesis: (c, fig, place, sym) => `O auge do império desfila em ouro: ${fig} ocupam ${place} entre tesouros e ${sym.toLowerCase()}, coração luminoso de ${c.coreSubject}.`
+    },
+    {
+      titles: ['O Esplendor de Cleópatra em Alexandria e o Legado Eterno', 'A Rainha que Encantou Impérios'],
+      mood: 'Sedução, inteligência e poder',
+      thesis: (c, fig, place, sym) => `Alexandria brilha como farol do mundo antigo: ${fig} reinam sobre ${place} com ${sym.toLowerCase()}, unindo beleza, ciência e estratégia.`
+    },
+    {
+      titles: ['A Luz Eterna das Pirâmides sobre a Avenida', 'A Barca Solar de Rá Cruza a Sapucaí'],
+      mood: 'Consagração luminosa e imortalidade',
+      thesis: (c, fig, place, sym) => `O sol renasce para o fechamento: ${fig} conduzem ${sym.toLowerCase()} por ${place} e eternizam ${c.coreSubject} no coração da avenida.`
+    }
+  ],
+  alaNames: [
+    (_c, fig) => `Corte de ${fig}`,
+    (_c, _fig, sym) => `Guardiões de ${sym}`,
+    (_c, _fig, _sym, place) => `Sacerdotes de ${place}`
+  ],
+  alaCostume: {
+    headpiece: 'Coroa faraônica leve ou diadema com o Olho de Hórus',
+    body: 'Túnica de linho plissado com gola larga de pedraria turquesa e ouro',
+    backpack: 'Esfinge ou pirâmide em miniatura dourada',
+    handProp: 'Cetro heka ou leque de plumas de avestruz',
+    fabrics: 'Linho plissado, lamê ouro, faiença turquesa e veludo azul'
+  },
+  sculpture: {
+    central: (_c, fig, sym) => `Pirâmide monumental escalonada com ${fig} no topo e ${sym.toLowerCase()} em destaque dourado`,
+    laterals: (_c, sym, place) => `Esfinges guardiãs, obeliscos e barcas do Nilo evocando ${place} e ${sym.toLowerCase()}`,
+    architecture: 'Chassi monumental com pirâmide central, rampas de templo e plataformas de destaque',
+    propsAndFinish: 'Dourado envelhecido, hieróglifos em relevo, turquesa e lápis-lazúli cenográficos',
+    lighting: 'Luz solar quente de deserto, reflexos dourados e névoa de rio ao amanhecer'
+  },
+  comissaoCharacters: ['Anúbis, o Guardião', 'Sacerdotes de Rá', 'Guardiões do Sarcófago', 'Dançarinas do Nilo'],
+  comissaoProp: 'Balança monumental de Anúbis pesando o coração contra a pena da verdade de Maat',
+  comissaoChoreoTone: 'ritual de julgamento da alma com poses de hieróglifo vivo e giros solenes',
+  baianasConcept: {
+    titlePrefix: 'Sacerdotisas de Ísis e Guardiãs de',
+    symbolism: 'Suas saias viram as águas abençoadas do Nilo girando em rito de fertilidade e proteção.',
+    skirtDetails: 'Saia rodada em degradê turquesa e ouro com bordados de lótus',
+    headDetails: 'Diadema de Ísis com disco solar e chifres dourados'
+  },
+  bateriaConcept: {
+    titlePrefix: 'Tambores do Nilo e Guardiões de',
+    costumeBody: 'Túnicas de linho com gola faraônica de pedraria e faixas douradas',
+    headgear: 'Coroa nemés listrada em azul e ouro',
+    percussionFlavor: 'bossas que imitam o pulsar do rio e o rufar dos tambores de templo'
+  },
+  passistasConcept: {
+    titlePrefix: 'Dançarinas do Nilo e Molejo de',
+    silhouette: 'Figurinos dourados com saias de franjas de contas e brilho turquesa'
+  },
+  velhaGuardaConcept: {
+    titlePrefix: 'Escribas da Memória e Guardiões de',
+    tailoring: 'Ternos areia com lenço turquesa e insígnia do escaravelho'
+  },
+  sambaImagery: {
+    sacredCall: 'Rá acende o sol sobre o Nilo',
+    rhythmWord: 'tambor de templo',
+    emblemWord: 'ouro da eternidade',
+    journeyVerb: 'navega a barca do destino',
+    climaxImage: 'a pirâmide brilha na avenida',
+    celebrationCry: 'Faraó do samba, imortal na Sapucaí'
+  },
+  openingFloatTitle: () => 'O Alvorecer de Gizé: A Esfinge Dourada e o Templo Solar de Rá',
+  closingFloatTitle: () => 'A Barca Solar de Rá: A Imortalidade dos Faraós'
+});
+
+const FUTEBOL_PROFILE = defineUniverseProfile({
+  label: 'Futebol: Pátria de Chuteiras & Grito de Gol',
+  figures: ['Pelé, o Rei do Futebol', 'Garrincha, o Anjo das Pernas Tortas', 'Marta, a Rainha', 'Moleques da Várzea', 'Torcidas Apaixonadas'],
+  iconography: ['Bola de Meia', 'Chuteiras Aladas', 'Taça do Mundo', 'Camisa Canarinho', 'Maracanã Monumental', 'Rede Balançando'],
+  places: ['Maracanã Sagrado', 'Campinhos de Terra Batida', 'Várzea da Periferia', 'Arquibancadas do Brasil', 'Gramado dos Sonhos'],
+  motifs: ['O Drible Moleque', 'A Emoção do Gol', 'A Fé das Torcidas', 'A Glória da Camisa Canarinho'],
+  paletteHex: ['#16A34A', '#FACC15', '#1D4ED8', '#F8FAFC', '#DC2626'],
+  paletteDescription: 'verde gramado, amarelo canarinho, azul da seleção, branco de cal e vermelho de torcida',
+  materialsPool: [
+    ['malha esportiva brilhante', 'cetim verde gramado', 'acetato espelhado', 'franjas de torcida'],
+    ['paetê amarelo ouro', 'tule azul seleção', 'espuma modelada', 'fitas de arquibancada']
+  ],
+  sectorArcs: [
+    {
+      titles: ['A Bola de Meia e os Campinhos de Terra Batida', 'Onde Nasce o Drible: A Infância do Futebol'],
+      mood: 'Nostalgia, poeira e sonho de moleque',
+      thesis: (c, fig, place, sym) => `Tudo começa no terrão: ${fig} revelam o talento em ${place}, onde ${sym.toLowerCase()} é brinquedo, escola e destino em ${c.coreSubject}.`
+    },
+    {
+      titles: ['A Várzea, a Torcida e a Fé no Gramado', 'Domingo de Várzea: O Povo em Festa'],
+      mood: 'Festa popular e pertencimento',
+      thesis: (c, fig, place, sym) => `O futebol do povo ocupa a avenida: ${fig} fazem de ${place} um templo a céu aberto, com ${sym.toLowerCase()} tremulando sobre a comunidade.`
+    },
+    {
+      titles: ['Maracanã: O Templo da Catarse Coletiva', 'O Gigante que Abraça o Brasil'],
+      mood: 'Grandiosidade e emoção coletiva',
+      thesis: (c, fig, place, sym) => `O estádio-templo entra em cena: ${fig} pisam ${place} sob o rugido das arquibancadas e ${sym.toLowerCase()} vira altar da fé brasileira.`
+    },
+    {
+      titles: ['Reis e Rainhas do Futebol-Arte', 'De Pelé a Marta: A Realeza dos Gramados'],
+      mood: 'Reverência aos gênios da bola',
+      thesis: (c, fig, place, sym) => `A realeza da pelota desfila: ${fig} eternizam em ${place} a arte que fez o mundo parar, com ${sym.toLowerCase()} como coroa.`
+    },
+    {
+      titles: ['O Grito de Gol que Abraça o Brasil', 'Volta Olímpica na Avenida do Samba'],
+      mood: 'Catarse, taça erguida e abraço coletivo',
+      thesis: (c, fig, place, sym) => `O apito final vira festa: ${fig} erguem ${sym.toLowerCase()} em ${place} e o grito de gol consagra ${c.coreSubject} diante do país inteiro.`
+    }
+  ],
+  alaNames: [
+    (_c, fig) => `Craques de ${fig}`,
+    (_c, _fig, sym) => `Guardiões de ${sym}`,
+    (_c, _fig, _sym, place) => `Torcida de ${place}`
+  ],
+  alaCostume: {
+    headpiece: 'Boné de torcida ou arranjo de chuteira alada',
+    body: 'Camisa estilizada em malha brilhante com número bordado em paetê',
+    backpack: 'Bola gigante ou taça cenográfica dourada',
+    handProp: 'Bandeira de torcida ou apito de juiz cenográfico',
+    fabrics: 'Malha esportiva, cetim gramado, paetê canarinho e franjas'
+  },
+  sculpture: {
+    central: (_c, fig, sym) => `Estádio monumental em arco com ${fig} erguendo ${sym.toLowerCase()} sobre o gramado cenográfico`,
+    laterals: (_c, sym, place) => `Arquibancadas vivas, redes balançando e bandeirões evocando ${place} e ${sym.toLowerCase()}`,
+    architecture: 'Chassi com arquibancada curva, túnel de vestiário e plataforma de taça',
+    propsAndFinish: 'Verde gramado texturizado, dourado de troféu, cal branca e bandeiras de torcida',
+    lighting: 'Refletores de estádio, flashes de arquibancada e luz de jogo noturno'
+  },
+  comissaoCharacters: ['Moleques da Várzea', 'O Rei da Bola', 'A Rainha dos Gramados', 'Guardiões da Taça'],
+  comissaoProp: 'Bola monumental que se abre revelando a taça e os craques em formação de time',
+  comissaoChoreoTone: 'dribles coreografados, embaixadinhas cênicas e comemoração de gol em câmera lenta',
+  baianasConcept: {
+    titlePrefix: 'Madrinhas da Torcida e Guardiãs de',
+    symbolism: 'Suas saias viram bandeirões de arquibancada girando em festa, abraçando o time e a comunidade.',
+    skirtDetails: 'Saia rodada verde e amarela com franjas de torcida e bordado de bola',
+    headDetails: 'Arranjo de taça dourada com fitas canarinho'
+  },
+  bateriaConcept: {
+    titlePrefix: 'Coração da Arquibancada e Ritmo de',
+    costumeBody: 'Camisa de torcida estilizada com faixa de campeão e calça esportiva de gala',
+    headgear: 'Boné de campeão com estrela dourada',
+    percussionFlavor: 'bossas com batidas de arquibancada e o pulsar do grito de gol'
+  },
+  passistasConcept: {
+    titlePrefix: 'Drible, Ginga e Molejo de',
+    silhouette: 'Figurinos canarinho reluzentes com franjas e brilho de festa de torcida'
+  },
+  velhaGuardaConcept: {
+    titlePrefix: 'Baluartes da Arquibancada e Memória de',
+    tailoring: 'Ternos claros com lenço verde-amarelo e insígnia da taça'
+  },
+  sambaImagery: {
+    sacredCall: 'Apita o juiz, começou a festa',
+    rhythmWord: 'batida de arquibancada',
+    emblemWord: 'grito de gol',
+    journeyVerb: 'dribla o destino',
+    climaxImage: 'a rede balança e o Brasil abraça',
+    celebrationCry: 'É gol, é samba, é campeão na avenida'
+  },
+  openingFloatTitle: () => 'O Maracanã Monumental: O Templo do Futebol Brasileiro',
+  closingFloatTitle: () => 'A Volta Olímpica: A Taça Erguida pela Comunidade'
+});
+
+const IA_PROFILE = defineUniverseProfile({
+  label: 'Inteligência Artificial: O Algoritmo do Tamborim',
+  figures: ['Androides Poetas', 'Redes Neurais Dançantes', 'Inventores do Código', 'O Tamborim Consciente', 'Guardiões dos Dados'],
+  iconography: ['Circuitos Dourados', 'Chips de Silício', 'Olho Digital', 'Redes Neurais Luminosas', 'Robôs Carnavalescos', 'Código Binário'],
+  places: ['Metrópole Hiperconectada', 'Laboratório do Futuro', 'Nuvem de Dados', 'Oficina dos Inventores', 'Cidade de Neon e Silício'],
+  motifs: ['A Máquina que Aprende', 'O Dilema da Alma', 'O Código e o Coração', 'A Vitória do Axé'],
+  paletteHex: ['#0EA5E9', '#8B5CF6', '#111827', '#F8FAFC', '#F59E0B'],
+  paletteDescription: 'azul elétrico, violeta neural, preto grafite, branco luz e ouro de circuito',
+  materialsPool: [
+    ['acetato translúcido azul', 'fibra ótica luminosa', 'lamê prata espelhado', 'malha grafite'],
+    ['organza violeta', 'paetê holográfico', 'espuma modelada robótica', 'fitas de LED cênicas']
+  ],
+  sectorArcs: [
+    {
+      titles: ['O Código Primordial: A Máquina Desperta', 'Zeros e Uns: Nasce uma Mente'],
+      mood: 'Despertar elétrico e curiosidade',
+      thesis: (c, fig, place, sym) => `A primeira faísca de consciência acende em ${place}: ${fig} despertam entre ${sym.toLowerCase()} e perguntam o que é estar vivo em ${c.coreSubject}.`
+    },
+    {
+      titles: ['Redes Neurais e Circuitos de Silício', 'A Cidade que Pensa em Luz'],
+      mood: 'Vertigem tecnológica e brilho urbano',
+      thesis: (c, fig, place, sym) => `A metrópole hiperconectada desfila: ${fig} tecem ${place} com ${sym.toLowerCase()}, aprendendo o mundo em velocidade de luz.`
+    },
+    {
+      titles: ['Androides em Busca de Alma', 'Pode a Máquina Ter Alma?'],
+      mood: 'Poesia, dúvida e espelho do humano',
+      thesis: (c, fig, place, sym) => `O espelho se volta para nós: ${fig} procuram em ${place} aquilo que ${sym.toLowerCase()} não consegue medir — emoção, fé e arrepio.`
+    },
+    {
+      titles: ['O Dilema: A Precisão da Máquina e o Calor do Samba', 'Entre o Chip e o Couro de Surdo'],
+      mood: 'Confronto filosófico e tensão criativa',
+      thesis: (c, fig, place, sym) => `Precisão contra ginga: ${fig} tentam decifrar em ${place} o mistério que ${sym.toLowerCase()} não explica — a batida imperfeita e perfeita do samba.`
+    },
+    {
+      titles: ['A Alma Humana Vence o Algoritmo', 'A Singularidade do Axé na Avenida'],
+      mood: 'Triunfo do coração e comunhão',
+      thesis: (c, fig, place, sym) => `O veredito é festa: ${fig} rendem-se em ${place} ao calor humano, e ${sym.toLowerCase()} se curva diante do axé que nenhum código explica.`
+    }
+  ],
+  alaNames: [
+    (_c, fig) => `Filhos de ${fig}`,
+    (_c, _fig, sym) => `Guardiões de ${sym}`,
+    (_c, _fig, _sym, place) => `Viajantes de ${place}`
+  ],
+  alaCostume: {
+    headpiece: 'Capacete androide leve com antenas luminosas',
+    body: 'Macacão grafite com circuitos dourados bordados e painéis translúcidos',
+    backpack: 'Rede neural em fibra ótica ou chip gigante espelhado',
+    handProp: 'Tablet cenográfico ou cetro de luz',
+    fabrics: 'Acetato azul, fibra ótica, lamê prata e paetê holográfico'
+  },
+  sculpture: {
+    central: (_c, fig, sym) => `Cérebro monumental de circuitos luminosos com ${fig} em destaque e ${sym.toLowerCase()} pulsando no topo`,
+    laterals: (_c, sym, place) => `Torres de dados, robôs carnavalescos e telas vivas evocando ${place} e ${sym.toLowerCase()}`,
+    architecture: 'Chassi com núcleo central giratório, passarelas de circuito e plataformas em níveis',
+    propsAndFinish: 'Grafite fosco, dourado de circuito, acrílico azul e fibra ótica',
+    lighting: 'LEDs pulsantes em azul e violeta, projeção de código e névoa fria'
+  },
+  comissaoCharacters: ['O Androide Poeta', 'Redes Neurais Dançantes', 'Inventores do Código', 'Guardiões do Olho Digital'],
+  comissaoProp: 'Núcleo de processamento monumental que se abre revelando um coração luminoso',
+  comissaoChoreoTone: 'movimentos robóticos que se humanizam até virar samba no pé',
+  baianasConcept: {
+    titlePrefix: 'Matriarcas do Código e Guardiãs de',
+    symbolism: 'Suas saias viram redes neurais girando em luz, guardando a memória e o afeto que a máquina não alcança.',
+    skirtDetails: 'Saia rodada grafite com circuitos dourados e fibra ótica azul',
+    headDetails: 'Arranjo de chip dourado com halo luminoso'
+  },
+  bateriaConcept: {
+    titlePrefix: 'Pulso Binário e Coração de',
+    costumeBody: 'Macacão grafite com circuitos bordados e colete luminoso',
+    headgear: 'Capacete leve com visor azul elétrico',
+    percussionFlavor: 'bossas que alternam precisão metronômica e explosão de samba humano'
+  },
+  passistasConcept: {
+    titlePrefix: 'Ginga Digital e Molejo de',
+    silhouette: 'Figurinos holográficos azul-violeta com franjas luminosas'
+  },
+  velhaGuardaConcept: {
+    titlePrefix: 'Guardiões da Memória Humana e de',
+    tailoring: 'Ternos grafite com lenço azul elétrico e insígnia de circuito'
+  },
+  sambaImagery: {
+    sacredCall: 'A máquina acordou e ouviu o tambor',
+    rhythmWord: 'pulso binário',
+    emblemWord: 'coração luminoso',
+    journeyVerb: 'decifra o mistério do arrepio',
+    climaxImage: 'o código se rende ao axé',
+    celebrationCry: 'Nenhum algoritmo explica o meu samba'
+  },
+  openingFloatTitle: () => 'O Portal do Código: A Máquina que Aprendeu a Sambar',
+  closingFloatTitle: () => 'A Singularidade do Axé: O Coração que Nenhum Código Explica'
+});
+
+const COSMOS_PROFILE = defineUniverseProfile({
+  label: 'Cosmos: Galáxias, Estrelas & Infinito',
+  figures: ['Astrônomos do Infinito', 'Guardiões das Galáxias', 'Viajantes da Luz', 'Poetas do Cosmos', 'Cartógrafos das Estrelas'],
+  iconography: ['Galáxias Espirais', 'Telescópio Espacial', 'Nebulosas Coloridas', 'Anéis de Saturno', 'Poeira de Estrelas', 'Cometas Dourados'],
+  places: ['Via Láctea', 'Nebulosa de Órion', 'Observatório do Infinito', 'Pálido Ponto Azul', 'Anéis de Saturno'],
+  motifs: ['O Big Bang', 'A Dança das Galáxias', 'Somos Poeira de Estrelas', 'O Infinito na Avenida'],
+  paletteHex: ['#1E3A8A', '#7C3AED', '#F59E0B', '#F8FAFC', '#0F172A'],
+  paletteDescription: 'azul profundo do vácuo, violeta de nebulosa, ouro de estrela e branco lunar',
+  materialsPool: [
+    ['organza azul profundo', 'paetê estrela dourado', 'acetato furta-cor', 'tule de nebulosa'],
+    ['veludo noite', 'lamê prata lunar', 'pedraria cristal', 'fibra ótica estelar']
+  ],
+  sectorArcs: [
+    {
+      titles: ['O Big Bang: Nasceu a Luz', 'A Primeira Faísca do Universo'],
+      mood: 'Explosão primordial e assombro',
+      thesis: (c, fig, place, sym) => `Do nada, tudo: ${fig} acendem a primeira luz em ${place} e ${sym.toLowerCase()} marca o nascimento do tempo em ${c.coreSubject}.`
+    },
+    {
+      titles: ['A Dança das Galáxias e das Nebulosas', 'Espirais de Luz no Céu da Avenida'],
+      mood: 'Vertigem bela e imensidão',
+      thesis: (c, fig, place, sym) => `Galáxias giram como baianas cósmicas: ${fig} conduzem ${sym.toLowerCase()} por ${place} numa coreografia de bilhões de anos.`
+    },
+    {
+      titles: ['Telescópios que Olham o Infinito', 'O Olho Humano Alcança as Estrelas'],
+      mood: 'Curiosidade, ciência e maravilhamento',
+      thesis: (c, fig, place, sym) => `A humanidade aponta o olhar para cima: ${fig} revelam em ${place} mundos que ${sym.toLowerCase()} apenas sonhava.`
+    },
+    {
+      titles: ['Poeira de Estrelas: Somos Cosmos', 'O Homem no Espelho do Universo'],
+      mood: 'Reflexão profunda e pertencimento',
+      thesis: (c, fig, place, sym) => `Somos feitos da mesma matéria das estrelas: ${fig} lembram em ${place} que ${sym.toLowerCase()} também habita cada corpo que samba.`
+    },
+    {
+      titles: ['O Pálido Ponto Azul Abraçado pelo Samba', 'O Infinito Dança na Sapucaí'],
+      mood: 'Comunhão cósmica e festa luminosa',
+      thesis: (c, fig, place, sym) => `A nave Terra inteira cabe num abraço: ${fig} coroam ${sym.toLowerCase()} em ${place} e o infinito aprende a sambar em ${c.coreSubject}.`
+    }
+  ],
+  alaNames: [
+    (_c, fig) => `Filhos de ${fig}`,
+    (_c, _fig, sym) => `Guardiões de ${sym}`,
+    (_c, _fig, _sym, place) => `Viajantes de ${place}`
+  ],
+  alaCostume: {
+    headpiece: 'Diadema de estrela ou capacete de viajante da luz',
+    body: 'Túnica azul profundo com galáxias bordadas em paetê dourado',
+    backpack: 'Anéis de Saturno ou cometa cenográfico',
+    handProp: 'Telescópio cenográfico ou esfera planetária',
+    fabrics: 'Organza nebulosa, veludo noite, paetê estrela e lamê lunar'
+  },
+  sculpture: {
+    central: (_c, fig, sym) => `Galáxia espiral monumental giratória com ${fig} em destaque e ${sym.toLowerCase()} no núcleo luminoso`,
+    laterals: (_c, sym, place) => `Planetas suspensos, cometas dourados e nebulosas evocando ${place} e ${sym.toLowerCase()}`,
+    architecture: 'Chassi com núcleo espiral giratório, órbitas em níveis e plataformas planetárias',
+    propsAndFinish: 'Azul profundo, dourado estelar, acrílico furta-cor e fibra ótica',
+    lighting: 'Campo de estrelas em LED, luz violeta de nebulosa e névoa cósmica'
+  },
+  comissaoCharacters: ['Astrônomos do Infinito', 'Guardiões das Galáxias', 'Viajantes da Luz', 'Cartógrafos das Estrelas'],
+  comissaoProp: 'Telescópio monumental que se abre revelando uma galáxia giratória',
+  comissaoChoreoTone: 'órbitas coreografadas, giros de planeta e expansão do universo em cena',
+  baianasConcept: {
+    titlePrefix: 'Sacerdotisas das Estrelas e Guardiãs de',
+    symbolism: 'Suas saias viram galáxias girando em luz, guardando o mistério e a beleza do céu.',
+    skirtDetails: 'Saia rodada azul profundo com espirais douradas e estrelas bordadas',
+    headDetails: 'Diadema de estrela com véu de nebulosa'
+  },
+  bateriaConcept: {
+    titlePrefix: 'Pulso Cósmico e Tambores de',
+    costumeBody: 'Túnicas azul profundo com constelações bordadas em ouro',
+    headgear: 'Capacete leve de viajante da luz',
+    percussionFlavor: 'bossas que imitam o pulsar das estrelas e a expansão do universo'
+  },
+  passistasConcept: {
+    titlePrefix: 'Cometas, Brilho e Molejo de',
+    silhouette: 'Figurinos azul-violeta reluzentes com caudas de cometa em franjas'
+  },
+  velhaGuardaConcept: {
+    titlePrefix: 'Cartógrafos da Memória e Guardiões de',
+    tailoring: 'Ternos azul-noite com lenço dourado e insígnia de estrela'
+  },
+  sambaImagery: {
+    sacredCall: 'Nasceu a luz, o universo sambou',
+    rhythmWord: 'pulso das estrelas',
+    emblemWord: 'poeira de estrelas',
+    journeyVerb: 'viaja na luz do infinito',
+    climaxImage: 'a galáxia gira sobre a avenida',
+    celebrationCry: 'Somos cosmos, somos samba, somos luz'
+  },
+  openingFloatTitle: () => 'O Portal das Galáxias: O Big Bang na Avenida',
+  closingFloatTitle: () => 'Poeira de Estrelas: O Infinito Dança na Sapucaí'
+});
+
 const UNIVERSE_PROFILES: Record<ThematicUniverse, UniverseProfile> = {
+  japao: JAPAO_PROFILE,
+  egito: EGITO_PROFILE,
+  futebol: FUTEBOL_PROFILE,
+  inteligencia_artificial: IA_PROFILE,
+  cosmos: COSMOS_PROFILE,
   afro: {
     label: 'Matriz Ancestral Afro-Brasileira',
     defaultFigures: ['Guardiões de Iorubá', 'Rainhas de Palmares', 'Alabês do Terreiro', 'Matriarcas do Axé', 'Guerreiros do Ferro e do Vento'],
@@ -499,7 +1190,7 @@ const UNIVERSE_PROFILES: Record<ThematicUniverse, UniverseProfile> = {
         thesisBuilder: (c, fig, place, sym) => `Navega pelos igarapés encantados e pelas lendas transmitidas à luz das fogueiras. Sob a guarda de ${fig}, ${sym.toLowerCase()} traduz a cosmovisão que conecta fauna, flora e espírito.`
       },
       {
-        titleTemplates: [() => 'O Grito da Terra Ferida e a Resistência dos Guardiões', () => 'Fogo na Copa, Coragem no Chão: O Levante da Mata'],
+        titleTemplates: [() => 'O Grito da Terra Ferida e a Resistência dos Guardiões da Floresta', () => 'Fogo na Copa, Coragem no Chão: O Levante da Mata'],
         mood: 'Tensão dramática e alerta ecológico visceral',
         thesisBuilder: (c, fig, place, sym) => `Cria contraste dramático na avenida ao denunciar a ganância que ameaça ${place}. A força guerreira de ${fig} ergue-se em defesa da vida, transformando dor em grito de preservação.`
       },
@@ -509,7 +1200,7 @@ const UNIVERSE_PROFILES: Record<ThematicUniverse, UniverseProfile> = {
         thesisBuilder: (c, fig, place, sym) => `Anuncia a regeneração da terra através da sabedoria originária e do respeito ambiental. A simbologia de ${sym.toLowerCase()} cobre a pista de brotos, águas límpidas e cores radiantes.`
       },
       {
-        titleTemplates: [(c) => `O Juramento Verde: ${c.poeticSubjectShort} pelo Futuro da Terra`, () => 'Apoteose da Mãe Natureza no Coração do Samba'],
+        titleTemplates: [(c) => `O Juramento Verde: ${c.poeticSubjectShort} pelo Futuro da Terra`, () => 'O Juramento da Mãe Natureza Amazônica no Coração do Samba'],
         mood: 'Celebração luminosa e consciência planetária',
         thesisBuilder: (c, fig, place, sym) => `Encerra o cortejo consagrando a união entre a comunidade de ${c.schoolName} e a preservação da vida, celebrando ${c.coreSubject} como legado de paz e equilíbrio.`
       }
@@ -1787,28 +2478,39 @@ export class EnredoArtisticInterpreter {
       ? dossier.iconography.map((i: string) => cleanPhrase(i)).filter((i: string) => i.length >= 3 && i.length <= 48)
       : [];
 
-    const extractedFromSynopsis = extractNamedEntities(`${enredo.title}. ${enredo.synopsis || ''}`);
+    // Fragmentos do próprio título ("Voo das Garças de Quioto", "Pátria de
+    // Chuteiras") e o nome da escola não são figuras/lugares do enredo.
+    const normalizedTitle = normalizeForMatch(enredo.title);
+    const extractedFromSynopsis = extractNamedEntities(`${enredo.title}. ${enredo.synopsis || ''}`).filter(
+      (entity) => {
+        const normalized = normalizeForMatch(entity);
+        if (normalized === normalizeForMatch(schoolName)) return false;
+        if (entity.split(/\s+/).length >= 2 && normalizedTitle.includes(normalized)) return false;
+        return true;
+      }
+    );
 
+    // Arquétipos curados do universo lideram; entidades extraídas da sinopse
+    // enriquecem depois (antes elas sequestravam a comissão: "O Chamado de
+    // Brasil", "O Chamado de Barreto").
     const figures = Array.from(
-      new Set([
-        ...dossierFigures,
-        ...extractedFromSynopsis.slice(0, 4),
-        ...profile.defaultFigures
-      ])
+      new Set(
+        [
+          ...dossierFigures,
+          ...profile.defaultFigures,
+          ...extractedFromSynopsis.slice(0, 4)
+        ].map(stripLeadingArticle)
+      )
     );
 
     const iconography = Array.from(
-      new Set([
-        ...dossierIcons,
-        ...profile.defaultIconography
-      ])
+      new Set([...dossierIcons, ...profile.defaultIconography].map(stripLeadingArticle))
     );
 
     const places = Array.from(
-      new Set([
-        ...extractedFromSynopsis.slice(4, 7),
-        ...profile.defaultPlaces
-      ])
+      new Set(
+        [...profile.defaultPlaces, ...extractedFromSynopsis.slice(4, 7)].map(stripLeadingArticle)
+      )
     );
 
     const motifs = profile.defaultMotifs;
@@ -2181,9 +2883,17 @@ export class EnredoArtisticInterpreter {
     }
 
     const floatTitles: Record<'abre_alas' | 'alegoria' | 'apoteose', string> = {
-      abre_alas: titleCasePt(`O Portal Monumental de ${ctx.poeticSubjectShort}`),
+      abre_alas: titleCasePt(
+        profile.openingFloatTitle
+          ? profile.openingFloatTitle(ctx)
+          : `O Portal Monumental de ${ctx.poeticSubjectShort}`
+      ),
       alegoria: titleCasePt(`${sector.poeticTitle}`),
-      apoteose: titleCasePt(`A Apoteose Eterna de ${ctx.poeticSubjectShort}`)
+      // Fechamento temático: título próprio do universo ou o título do
+      // setor final — nunca "A Apoteose Eterna de ..." igual para todos.
+      apoteose: titleCasePt(
+        profile.closingFloatTitle ? profile.closingFloatTitle(ctx) : sector.poeticTitle
+      )
     };
     const floatTitle = floatTitles[kind];
 
@@ -2202,7 +2912,7 @@ export class EnredoArtisticInterpreter {
       kind === 'abre_alas'
         ? `Monumento inaugural que sintetiza a tese de "${sector.poeticTitle}" e abre visualmente o universo de ${ctx.coreSubject}. A alegoria apresenta ${fig} como guardião da narrativa, fundindo a imponência escultural ao pavilhão de ${ctx.schoolName} em harmonia de ${sector.paletteNames}.`
         : kind === 'apoteose'
-        ? `Fechando o cortejo em chave de ouro, a alegoria da apoteose consagra o triunfo de ${ctx.coreSubject} na Marquês de Sapucaí. Reúne baluartes, a coroa simbólica de ${sym.toLowerCase()} e o brilho máximo de ${ctx.schoolName}, eternizando a mensagem de "${sector.poeticTitle}" no coração das arquibancadas.`
+        ? `Fechando o cortejo em chave de ouro, a última alegoria consagra o triunfo de ${ctx.coreSubject} na avenida. Reúne baluartes, a coroa simbólica de ${sym.toLowerCase()} e o brilho máximo de ${ctx.schoolName}, eternizando a mensagem de "${sector.poeticTitle}" no coração das arquibancadas.`
         : `Alegoria central do ${sector.sectorNumber}º Setor (“${sector.poeticTitle}”), traduzindo em volume arquitetônico e esculturas expressivas a atmosfera de ${place}. A cena destaca ${fig} e o simbolismo de ${sym.toLowerCase()} em diálogo direto com as alas que a antecedem.`;
 
     return {

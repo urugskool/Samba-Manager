@@ -124,6 +124,7 @@ export interface Enredo {
   labClassification?: EnredoLabClassification;
   labScoreImpact?: Partial<Record<QuesitoId, number>>;
   labCostMultiplier?: number;
+  thematicUniverse?: string; // Universo temático explícito do núcleo gerador (opcional; saves antigos caem na detecção)
 }
 
 export type EnredoLifecycleStage =
@@ -467,6 +468,12 @@ export interface School {
   comiteEconomico?: import('./financasFM').EstadoComiteEconomicoEscola;
   financas?: import('./financasFM').GestaoFinanceiraEscola;
   sambaDispute?: import('./sambaDispute').SambaEnredoDisputeState;
+  /** Situações dinâmicas da temporada (ciclo G2; ausente em saves antigos). */
+  situacoes?: import('./situacoes').SituacoesState;
+  /** Objetivos da temporada + guia da primeira temporada (ciclo G4; opcional p/ saves antigos) */
+  objetivosTemporada?: import('./objetivos').ObjetivosTemporadaState;
+  /** Relatório de fim de temporada ano a ano (ciclo G5; ausente em saves antigos). */
+  relatorioTemporada?: import('./relatorioTemporada').RelatorioTemporadaState;
   currentAlusivo?: SchoolAlusivoRecord;
   alusivoHistory?: SchoolAlusivoRecord[];
   sambaEnredoHistory?: SchoolSambaEnredoHistoryRecord[];

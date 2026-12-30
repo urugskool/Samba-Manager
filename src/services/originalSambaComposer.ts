@@ -61,8 +61,16 @@ const shortenPhrase = (raw: string, maxWords: number, maxChars: number): string 
   if (candidate.length > maxChars) {
     candidate = candidate.slice(0, maxChars).replace(/\s+\S*$/, '').trim();
   }
-  // Evita terminar em preposição/artigo solto
-  candidate = candidate.replace(/\s+(de|da|do|das|dos|em|no|na|nos|nas|e|ou|a|o|as|os|com|por|para|que|um|uma)$/i, '').trim();
+  // Evita terminar em preposição/artigo/conjunção solta (cláusula truncada:
+  // "...guardam a honra do bushido enquanto", "...até o Maracanã, onde")
+  let previous = '';
+  while (previous !== candidate) {
+    previous = candidate;
+    candidate = candidate
+      .replace(/[,;:]+$/, '')
+      .replace(/\s+(de|da|do|das|dos|em|no|na|nos|nas|e|ou|a|o|as|os|ao|aos|à|às|com|por|para|que|um|uma|enquanto|onde|quando|como|sob|sobre|entre|até|pelo|pela|pelos|pelas|sem|se|mas|pois)$/i, '')
+      .trim();
+  }
   return candidate;
 };
 
@@ -80,6 +88,65 @@ const lowerFirstIfNotProper = (raw: string): string => {
   // Mantém maiúscula se parecer sigla ou nome composto próprio curto
   if (firstWord.length > 1 && firstWord === firstWord.toUpperCase()) return trimmed;
   return firstWord.charAt(0).toLowerCase() + firstWord.slice(1) + rest;
+};
+
+/**
+ * Polimento gramatical final do verso gerado: contrai preposição+artigo
+ * ("em o" -> "no", "de a" -> "da", "do o" -> "do"), remove rótulos crus do
+ * roteiro ("última Alegoria (Carro 6):"), aspas abertas sem fechamento e
+ * conectores soltos no fim do verso. Não inventa conteúdo: só conserta a
+ * costura entre o template e os fragmentos reais do enredo/roteiro.
+ */
+const polishPortugueseVerse = (raw: string): string => {
+  let text = cleanWhitespace(raw || '');
+  if (!text) return text;
+  text = text
+    .replace(/\b(?:última\s+)?[Aa]legoria\s*\(Carro\s*\d+\)\s*:\s*/g, '')
+    .replace(/\bcarro\s+Abre-Alas\s*:\s*/gi, 'o Abre-Alas ')
+    .replace(/\bAbre-Alas\s*:\s*/g, 'Abre-Alas ');
+  const contractions: Record<string, Record<string, string>> = {
+    de: { o: 'do', a: 'da', os: 'dos', as: 'das' },
+    em: { o: 'no', a: 'na', os: 'nos', as: 'nas' }
+  };
+  text = text.replace(/\b(de|em)\s+(o|a|os|as)\b/gi, (match, prep: string, art: string) => {
+    const contracted = contractions[prep.toLowerCase()]?.[art.toLowerCase()];
+    if (!contracted) return match;
+    const isUpper = prep === prep.toUpperCase() && art === art.toUpperCase();
+    const isCapitalized = prep.charAt(0) === prep.charAt(0).toUpperCase() && prep.slice(1) === prep.slice(1).toLowerCase();
+    if (isUpper) return contracted.toUpperCase();
+    if (isCapitalized) return contracted.charAt(0).toUpperCase() + contracted.slice(1);
+    return contracted;
+  });
+  // Artigo duplicado após contração já pronta: "do o X" -> "do X", "da a X" -> "da X"
+  text = text.replace(/\b(do|da|dos|das|no|na|nos|nas|ao|aos)\s+(o|a|os|as)\b/gi, (match, prep: string, art: string) => {
+    const base = prep.toLowerCase().charAt(0); // d = de, n = em, a = a
+    const byArticle: Record<string, Record<string, string>> = {
+      d: { o: 'do', a: 'da', os: 'dos', as: 'das' },
+      n: { o: 'no', a: 'na', os: 'nos', as: 'nas' },
+      a: { o: 'ao', os: 'aos' }
+    };
+    const contracted = byArticle[base]?.[art.toLowerCase()];
+    if (!contracted) return match;
+    const isUpper = prep === prep.toUpperCase() && art === art.toUpperCase();
+    const isCapitalized = prep.charAt(0) === prep.charAt(0).toUpperCase() && prep.slice(1) === prep.slice(1).toLowerCase();
+    if (isUpper) return contracted.toUpperCase();
+    if (isCapitalized) return contracted.charAt(0).toUpperCase() + contracted.slice(1);
+    return contracted;
+  });
+  // Aspas abertas sem fechamento na mesma linha
+  if ((text.match(/“/g) || []).length > (text.match(/”/g) || []).length) {
+    text = text.replace(/“/g, '');
+  }
+  // Conector solto no fim do verso
+  let previous = '';
+  while (previous !== text) {
+    previous = text;
+    text = text
+      .replace(/[,;:]+$/, '')
+      .replace(/\s+(enquanto|onde|quando|como|que|e|ou|de|da|do|das|dos|em|no|na|nos|nas|com|por|para|sob|sobre|entre|até|ao|aos|à|às|a|o|as|os)$/i, '')
+      .trim();
+  }
+  return cleanWhitespace(text);
 };
 
 const extractSignificantTokens = (text: string): string[] => {
@@ -306,7 +373,7 @@ export class OriginalSambaComposer {
       return {
         sectorNumber: sec.sectorNumber,
         title: sec.title,
-        cleanTitle: shortenPhrase(cleanTitle, 7, 46) || cleanTitle,
+        cleanTitle: shortenPhrase(cleanTitle, 9, 60) || cleanTitle,
         summary: summarySource,
         shortBeat,
         tokens
@@ -325,7 +392,7 @@ export class OriginalSambaComposer {
       )
       .map((el) => ({
         name: el.name,
-        cleanName: shortenPhrase(stripElementPrefix(el.name), 7, 44) || el.name,
+        cleanName: shortenPhrase(stripElementPrefix(el.name), 9, 58) || el.name,
         concept: shortenPhrase(
           el.personagemOuConceito || el.visualConcept || el.defesaEnredo || el.description || '',
           9,
@@ -459,6 +526,9 @@ export class OriginalSambaComposer {
       termC
     });
 
+    for (const sec of sections) {
+      sec.lines = sec.lines.map((line) => polishPortugueseVerse(line)).filter(Boolean);
+    }
     const fullLyrics = this.formatSectionsToFullLyrics(sections);
     const mainRefrainSec = sections.find((s) => s.kind === 'refrao_principal') || sections[sections.length - 1];
     const primeiraSec = sections.find((s) => s.kind === 'primeira_parte') || sections[0];
@@ -474,7 +544,7 @@ export class OriginalSambaComposer {
       `A Voz de ${src.titleAnchor}`,
       `${capitalizeFirst(shortenPhrase(secEndTitle, 4, 30))}`
     ];
-    const sambaTitle = cleanWhitespace(titleCandidates[partnershipIndex % titleCandidates.length]) || src.titleAnchor;
+    const sambaTitle = polishPortugueseVerse(titleCandidates[partnershipIndex % titleCandidates.length]) || src.titleAnchor;
 
     const narrativeAngle = spec.buildAngleLabel(src);
 
@@ -1104,7 +1174,7 @@ export class OriginalSambaComposer {
         `E prepara o canto que vai emocionar a ${src.venueShortName}`
       ];
       return {
-        adaptedLines: lines,
+        adaptedLines: lines.map((line) => polishPortugueseVerse(line)).filter(Boolean),
         explanation: `1ª Parte adaptada para ancorar "${src.titleAnchor}", o setor "${sectorTitle}" e o elemento "${targetTerm}" da sinopse.`
       };
     }
@@ -1117,7 +1187,7 @@ export class OriginalSambaComposer {
         `${src.titleAnchor.toUpperCase()} PULSA NO MEU CORAÇÃO!`
       ];
       return {
-        adaptedLines: lines,
+        adaptedLines: lines.map((line) => polishPortugueseVerse(line)).filter(Boolean),
         explanation: `Refrão do Meio lapidado para destacar "${sectorTitle}" e "${targetTerm}" na virada do desfile.`
       };
     }
@@ -1137,7 +1207,7 @@ export class OriginalSambaComposer {
         `Selando a apoteose de ${src.titleAnchor} na ${src.venueShortName}`
       ];
       return {
-        adaptedLines: lines,
+        adaptedLines: lines.map((line) => polishPortugueseVerse(line)).filter(Boolean),
         explanation: `2ª Parte adaptada para cobrir "${sectorTitle}", "${targetTerm}" e o fechamento em "${closingTitle}".`
       };
     }
@@ -1150,7 +1220,7 @@ export class OriginalSambaComposer {
       `O ENREDO INTEIRO EM FORMA DE FELICIDADE!`
     ];
     return {
-      adaptedLines: lines,
+      adaptedLines: lines.map((line) => polishPortugueseVerse(line)).filter(Boolean),
       explanation: `Refrão Principal (Cabeça) ajustado para sintetizar "${src.titleAnchor}", "${sectorTitle}" e "${targetTerm}".`
     };
   }

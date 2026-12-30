@@ -47,6 +47,9 @@ import {
   isEnredoAnnounced
 } from '../services/enredoLifecycleService';
 import { VenueEconomyService } from '../services/venueEconomyService';
+import { HistoricoDecisoesPanel } from './HistoricoDecisoesPanel';
+import { ObjetivosTemporadaPanel } from './ObjetivosTemporadaPanel';
+import { RelatorioTemporadaPanel } from './RelatorioTemporadaPanel';
 
 interface DashboardViewProps {
   school: School;
@@ -67,6 +70,10 @@ interface DashboardViewProps {
   onOpenNewsPortal?: () => void;
   onOpenPavilhaoAtelie?: () => void;
   onAnnouncePlayerEnredo?: () => boolean;
+  /** Todas as escolas (grupo de concorrentes dos objetivos da temporada). */
+  allSchools?: School[];
+  mostrarGuiaPrimeiraTemporada?: boolean;
+  onDismissGuiaPrimeiraTemporada?: () => void;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -87,7 +94,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onAdvanceMonth,
   onOpenNewsPortal,
   onOpenPavilhaoAtelie,
-  onAnnouncePlayerEnredo
+  onAnnouncePlayerEnredo,
+  allSchools,
+  mostrarGuiaPrimeiraTemporada = false,
+  onDismissGuiaPrimeiraTemporada
 }) => {
   const stats = getSchoolConsolidatedStats(school);
   const venueProfile = VenueEconomyService.getVenueProfile(school.division);
@@ -849,6 +859,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Objetivos da temporada + guia da primeira temporada (G4) */}
+      <ObjetivosTemporadaPanel
+        school={school}
+        allSchools={allSchools && allSchools.length > 0 ? allSchools : [school]}
+        currentYear={currentYear}
+        mostrarGuia={mostrarGuiaPrimeiraTemporada}
+        onDismissGuia={onDismissGuiaPrimeiraTemporada}
+        onNavigateTab={onNavigateTab}
+      />
+
+      {/* Relatório de fim de temporada: quesitos ano a ano (G5; some até o 1º fechamento) */}
+      <RelatorioTemporadaPanel school={school} currentYear={currentYear} />
+
+      {/* Memória de decisões + consequências de cadeia a caminho (G3) */}
+      <HistoricoDecisoesPanel school={school} currentYear={currentYear} />
     </div>
   );
 };
