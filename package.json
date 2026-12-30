@@ -10,7 +10,13 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx test-enredo-generator.ts"
+    "test": "tsx test-enredo-generator.ts",
+    "test-parade": "tsx test-parade-script-system.ts",
+    "test-sambas": "tsx test-sambas-concorrentes.ts",
+    "test-situacoes": "tsx test-situacoes.ts",
+    "test-cadeias": "tsx test-cadeias.ts",
+    "test-objetivos": "tsx test-objetivos.ts",
+    "test-relatorio-temporada": "tsx test-relatorio-temporada.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

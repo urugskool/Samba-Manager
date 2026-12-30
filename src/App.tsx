@@ -38,7 +38,7 @@ import { TabelaView } from './components/TabelaView';
 import { GloriasView } from './components/GloriasView';
 import { NewGameModal } from './components/NewGameModal';
 import { StartScreenView } from './components/StartScreenView';
-import { DesfileCampeãsView } from './components/DesfileCampeãsView';
+import { DesfileCampeasView } from './components/DesfileCampeasView';
 import { SorteioOrdemView } from './components/SorteioOrdemView';
 import { SpectatorSeasonOverview } from './components/SpectatorSeasonOverview';
 import { criarNovoJogo } from './utils/novoJogo';
@@ -75,6 +75,11 @@ import { NewsArticle } from './types/news';
 import { TransferMarketService } from './services/transferMarketService';
 import { getCanonical2026Enredo } from './data/canonicalEnredosRegistry';
 import { SaveGameModal } from './components/SaveGameModal';
+import { SituacaoModal } from './components/SituacaoModal';
+import { SituacoesService } from './services/situacoesService';
+import { ObjetivosService } from './services/objetivosService';
+import { RelatorioTemporadaService } from './services/relatorioTemporadaService';
+import { SITUACAO_CATEGORIA_LABEL } from './types/situacoes';
 import { saveManager } from './services/saveManager';
 import { ParadeScriptService } from './services/paradeScriptService';
 import { AlegoriaVisualService } from './services/alegoriaVisualService';
@@ -1763,10 +1768,138 @@ export default function App() {
   // Find user school & division lists
   const userSchool = schools.find((s) => s.id === userSchoolId) || null;
 
+  // Situação dinâmica aguardando decisão do presidente (persistida no save)
+  const pendingSituacaoState = userSchool
+    ? SituacoesService.normalizeState(userSchool.situacoes).pendente
+    : null;
+  const pendingSituacao = pendingSituacaoState
+    ? SituacoesService.getSituacaoById(pendingSituacaoState.situacaoId)
+    : null;
+
+  // Trava contra clique duplo: a mesma pendente resolve uma única vez.
+  const situacaoResolvidaRef = useRef<string | null>(null);
+  const handleResolveSituacao = useCallback(
+    (escolhaId: string) => {
+      if (!userSchool || !pendingSituacao || !pendingSituacaoState) return;
+      const chavePendente = `${pendingSituacaoState.situacaoId}_${pendingSituacaoState.ano}_${pendingSituacaoState.mes}`;
+      if (situacaoResolvidaRef.current === chavePendente) return;
+      situacaoResolvidaRef.current = chavePendente;
+      const ctx = {
+        ano: pendingSituacaoState.ano || currentYear,
+        mes: pendingSituacaoState.mes || currentSeasonMonth
+      };
+      const { school: updatedSchool, registro } = SituacoesService.aplicarEscolha(
+        userSchool,
+        pendingSituacao,
+        escolhaId,
+        ctx
+      );
+      setSchools((prev) => prev.map((s) => (s.id === updatedSchool.id ? updatedSchool : s)));
+
+      const monthName = SeasonCycleService.getPeriod(ctx.mes).name;
+      const moralDelta = registro.efeitosAplicados.fanBaseMorale ?? 0;
+      const categoriaNoticia =
+        registro.categoria === 'barracao'
+          ? 'BARRACAO'
+          : registro.categoria === 'liga'
+            ? 'ORDEM_DESFILE'
+            : registro.categoria === 'midia'
+              ? 'ENREDO'
+              : 'MERCADO';
+
+      const article: NewsArticle = {
+        id: `news_situacao_${registro.situacaoId}_${ctx.ano}_${ctx.mes}_${Date.now()}`,
+        portal: 'Resenha dos Sambistas',
+        dataTemporada: `${monthName} de ${ctx.ano}`,
+        manchete: `${updatedSchool.name}: ${registro.titulo.toLowerCase()}`,
+        subtitulo: `Decisão da presidência (${SITUACAO_CATEGORIA_LABEL[registro.categoria]}): ${registro.escolhaLabel}`,
+        corpo: registro.textoConsequencia,
+        categoria: categoriaNoticia as NewsArticle['categoria'],
+        escolaEnvolvida: updatedSchool.name,
+        escolaId: updatedSchool.id,
+        impactoMoral: Math.max(-10, Math.min(10, moralDelta)),
+        comentarios: [],
+        year: ctx.ano,
+        monthId: ctx.mes,
+        timestamp: new Date().toISOString()
+      };
+      setNewsArticles((prev) => {
+        const merged = NewsService.mergeUniqueArticles(prev, [article]);
+        NewsService.saveNews(ctx.ano, merged);
+        return merged;
+      });
+      setNews((prev) => [
+        {
+          id: article.id,
+          year: ctx.ano,
+          title: article.manchete,
+          body: registro.textoConsequencia,
+          type: registro.sucesso === false ? 'warning' : 'info',
+          date: monthName
+        },
+        ...prev
+      ]);
+
+      const avisoCadeia = registro.continuacaoAgendada
+        ? ` Essa decisão volta em ${SeasonCycleService.getPeriod(registro.continuacaoAgendada.mes).name} de ${registro.continuacaoAgendada.ano}: ${registro.continuacaoAgendada.titulo}.`
+        : '';
+      if (registro.sucesso === false) {
+        soundService.playBuzzer();
+        showToast(`A aposta não deu certo: ${registro.titulo}. Veja a consequência no portal de notícias.${avisoCadeia}`, 'warning');
+      } else {
+        soundService.playLevelUp();
+        showToast(`Decisão registrada: ${registro.escolhaLabel}.${avisoCadeia}`, 'success');
+      }
+    },
+    [userSchool, pendingSituacao, pendingSituacaoState, currentYear, currentSeasonMonth, showToast]
+  );
+
   // Update a single school
   const handleUpdateSchool = (updatedSchool: School) => {
     setSchools((prev) => prev.map((s) => (s.id === updatedSchool.id ? updatedSchool : s)));
   };
+
+  // Objetivos da temporada (G4): gera/persiste na escola do jogador ao
+  // entrar, trocar de escola ou virar o ano; save antigo sem o campo gera aqui.
+  const objetivosAnoAtual = userSchool
+    ? ObjetivosService.normalizeState(userSchool.objetivosTemporada)?.ano
+    : undefined;
+  useEffect(() => {
+    if (!isGameStarted || !userSchoolId || objetivosAnoAtual === currentYear) return;
+    setSchools((prev) =>
+      prev.map((s) =>
+        s.id === userSchoolId ? ObjetivosService.ensureObjetivos(s, prev, currentYear) : s
+      )
+    );
+  }, [isGameStarted, userSchoolId, currentYear, objetivosAnoAtual]);
+
+  const handleDismissGuiaPrimeiraTemporada = useCallback(() => {
+    if (!userSchoolId) return;
+    setSchools((prev) =>
+      prev.map((s) => {
+        if (s.id !== userSchoolId) return s;
+        const comObjetivos = ObjetivosService.ensureObjetivos(s, prev, currentYear);
+        return {
+          ...comObjetivos,
+          objetivosTemporada: {
+            ...comObjetivos.objetivosTemporada!,
+            guiaPrimeiraTemporadaDispensado: true
+          }
+        };
+      })
+    );
+  }, [userSchoolId, currentYear]);
+
+  const mostrarGuiaPrimeiraTemporada = userSchool
+    ? ObjetivosService.deveMostrarGuia({
+        state: ObjetivosService.normalizeState(userSchool.objetivosTemporada),
+        anoAtual: currentYear,
+        jaFechouTemporadaJogavel:
+          history.some((h) => h.year >= 2027 && h.year < currentYear) ||
+          (userSchool.honors?.inGameAchievements || []).some((a) => a.year < currentYear),
+        decisoesTomadas: SituacoesService.normalizeState(userSchool.situacoes).historico.length
+      })
+    : false;
 
   // Start from Title Screen (preserva estágio e trabalho das escolas em trocas no meio da temporada)
   const handleStartGame = (schoolId: string | null, name: string, customSchool?: School) => {
@@ -1960,11 +2093,119 @@ export default function App() {
         especialWithoutMirimTracker
       );
 
-      setSchools(mirimTransition.nextAdultSchools);
+      // Balanço dos objetivos da temporada (G4): avalia as metas da escola
+      // do jogador com os valores de fechamento e a colocação final da
+      // apuração, aplica a consequência leve de moral e já gera os
+      // objetivos da nova temporada. Sem notas de todas as concorrentes,
+      // o objetivo de posição fica sem avaliação (nada é simulado).
+      let nextAdultSchools = mirimTransition.nextAdultSchools;
+      let balancoObjetivos: ReturnType<typeof ObjetivosService.fecharEAbrirTemporada>['balanco'] = null;
+      let comparacaoRelatorio: ReturnType<
+        typeof RelatorioTemporadaService.registrarFechamento
+      >['comparacao'] = null;
+      const escolaFechamento = userSchoolId
+        ? schools.find((s) => s.id === userSchoolId)
+        : undefined;
+      const escolaNovaTemporada = userSchoolId
+        ? nextAdultSchools.find((s) => s.id === userSchoolId)
+        : undefined;
+      if (escolaFechamento && escolaNovaTemporada) {
+        const resultadoDivisao =
+          escolaFechamento.division === 'especial'
+            ? espResult
+            : escolaFechamento.division === 'ouro'
+              ? ouroResult
+              : escolaFechamento.division === 'prata'
+                ? prataResult
+                : escolaFechamento.division === 'bronze'
+                  ? bronzeResult
+                  : avaResult;
+        const notas = resultadoDivisao?.schoolResults || [];
+        let colocacaoFinal = ObjetivosService.colocacaoPorNotas(
+          escolaFechamento,
+          schools,
+          notas
+        );
+        if (colocacaoFinal !== null) {
+          const concorrentes = ObjetivosService.grupoConcorrentes(escolaFechamento, schools);
+          const { rankedList } = SimulationEngine.calculateStandings(
+            concorrentes,
+            notas,
+            8,
+            3,
+            undefined,
+            true,
+            quesitoOrders[escolaFechamento.division]
+          );
+          colocacaoFinal =
+            rankedList.find((item) => item.school.id === escolaFechamento.id)?.rank ??
+            colocacaoFinal;
+        }
+        const fechamento = ObjetivosService.fecharEAbrirTemporada(
+          escolaFechamento,
+          escolaNovaTemporada,
+          nextAdultSchools,
+          nextSeasonData.nextYear,
+          colocacaoFinal
+        );
+        balancoObjetivos = fechamento.balanco;
+
+        // Relatório de fim de temporada (G5): retrato do fechamento
+        // (quesitos, moral, caixa, balanço do G4) guardado na escola da
+        // nova temporada para comparação ano a ano no dashboard. Consome
+        // o balanço já avaliado — sem duplicar balanço nem moral.
+        // Colocação só entra se houve apuração registrada completa; sem
+        // isso, fica null (nada simulado).
+        const relatorio = RelatorioTemporadaService.registrarFechamento({
+          escolaFechamento,
+          escolaNovaTemporada: fechamento.school,
+          anoFechamento: currentYear,
+          colocacaoFinal,
+          totalConcorrentes:
+            colocacaoFinal !== null
+              ? ObjetivosService.grupoConcorrentes(escolaFechamento, schools).length
+              : null,
+          balanco: balancoObjetivos
+        });
+        comparacaoRelatorio = relatorio.comparacao;
+        nextAdultSchools = nextAdultSchools.map((s) =>
+          s.id === relatorio.school.id ? relatorio.school : s
+        );
+      }
+
+      setSchools(nextAdultSchools);
       setMirimSchools(mirimTransition.nextMirims);
       setEspecialWithoutMirimTracker(mirimTransition.nextEspecialWithoutMirimTracker);
       setCurrentYear(nextSeasonData.nextYear);
-      setNewsArticles(NewsService.loadNews(nextSeasonData.nextYear, mirimTransition.nextAdultSchools));
+      const artigosNovaTemporada = NewsService.loadNews(
+        nextSeasonData.nextYear,
+        nextAdultSchools
+      );
+      if (balancoObjetivos && escolaFechamento) {
+        const artigoBalanco: NewsArticle = {
+          id: `news_objetivos_balanco_${escolaFechamento.id}_${balancoObjetivos.ano}`,
+          portal: 'Resenha dos Sambistas',
+          dataTemporada: `Balanço da temporada ${balancoObjetivos.ano}`,
+          manchete: `${escolaFechamento.name}: ${balancoObjetivos.cumpridos} de ${balancoObjetivos.total} objetivos cumpridos`,
+          subtitulo: 'Diretoria e comunidade fazem as contas da temporada',
+          corpo: `${balancoObjetivos.texto} ${balancoObjetivos.resultados
+            .map((r) => `${r.titulo}: ${r.detalhe}`)
+            .join(' ')}${comparacaoRelatorio ? ` Relatório ano a ano: ${comparacaoRelatorio.veredito}` : ''}`,
+          categoria: 'APURACAO',
+          escolaEnvolvida: escolaFechamento.name,
+          escolaId: escolaFechamento.id,
+          impactoMoral: Math.max(-10, Math.min(10, balancoObjetivos.moralDelta * 2)),
+          comentarios: [],
+          year: nextSeasonData.nextYear,
+          monthId: 'marco',
+          timestamp: new Date().toISOString()
+        };
+        const merged = NewsService.mergeUniqueArticles(artigosNovaTemporada, [artigoBalanco]);
+        NewsService.saveNews(nextSeasonData.nextYear, merged);
+        setNewsArticles(merged);
+      } else {
+        setNewsArticles(artigosNovaTemporada);
+      }
       setHistory(nextSeasonData.newHistory);
       setHasParadeResults(false);
       setCompletedParadeSchoolIds([]);
@@ -2013,11 +2254,28 @@ export default function App() {
         type: 'success',
         date: 'Agora'
       };
-      setNews((prev) => [newsHeadline, ...mirimNewsItems, ...prev]);
+      const balancoNewsItems: NewsItem[] =
+        balancoObjetivos && escolaFechamento
+          ? [
+              {
+                id: `news_objetivos_balanco_${escolaFechamento.id}_${balancoObjetivos.ano}`,
+                year: nextSeasonData.nextYear,
+                title: `Balanço de objetivos: ${balancoObjetivos.cumpridos} de ${balancoObjetivos.total} cumpridos`,
+                body: balancoObjetivos.texto,
+                type: balancoObjetivos.cumpridos >= Math.ceil(balancoObjetivos.total / 2) ? 'success' : 'warning',
+                date: 'Agora'
+              }
+            ]
+          : [];
+      setNews((prev) => [newsHeadline, ...balancoNewsItems, ...mirimNewsItems, ...prev]);
 
       setActiveTab('dashboard');
       showToast(
-        `Carnaval ${nextSeasonData.nextYear} iniciado! Repasses e demonstrativo oficial da LIGA disponíveis em Finanças!`,
+        balancoObjetivos
+          ? `Carnaval ${nextSeasonData.nextYear} iniciado! Balanço de ${balancoObjetivos.ano}: ${balancoObjetivos.cumpridos} de ${balancoObjetivos.total} objetivos cumpridos — novas metas e o relatório ano a ano estão no painel.`
+          : comparacaoRelatorio
+            ? `Carnaval ${nextSeasonData.nextYear} iniciado! Relatório de fim de temporada ${comparacaoRelatorio.atual.ano} registrado no painel do dashboard.`
+            : `Carnaval ${nextSeasonData.nextYear} iniciado! Repasses e demonstrativo oficial da LIGA disponíveis em Finanças!`,
         'success'
       );
     } catch (err) {
@@ -2344,7 +2602,31 @@ export default function App() {
         });
       }
 
-      setSchools(runningSchools);
+      // Situações dinâmicas: ao entrar no novo mês, pode surgir uma decisão
+      // para o presidente (uma por avanço, inclusive multi-mês; fevereiro é
+      // mês de desfile e o modo observador não recebe). Continuação de
+      // cadeia vencida tem prioridade sobre o sorteio (G3). A situação fica
+      // pendente na escola do jogador e persiste no save até ser resolvida.
+      let finalSchools = runningSchools;
+      if (activePlayerSchool && destinationMonth !== 'fevereiro') {
+        const playerNow = runningSchools.find((s) => s.id === activePlayerSchool.id);
+        if (playerNow) {
+          const ctxSituacao = { ano: currentYear, mes: destinationMonth };
+          const situacaoSorteada = SituacoesService.situacaoParaMes(playerNow, ctxSituacao);
+          if (situacaoSorteada) {
+            const playerComPendente = SituacoesService.registrarPendente(
+              playerNow,
+              situacaoSorteada,
+              ctxSituacao
+            );
+            finalSchools = runningSchools.map((s) =>
+              s.id === playerComPendente.id ? playerComPendente : s
+            );
+          }
+        }
+      }
+
+      setSchools(finalSchools);
       setCurrentSeasonMonth(destinationMonth);
       soundService.playLevelUp();
 
@@ -2353,14 +2635,14 @@ export default function App() {
 
       const destPeriod = SeasonCycleService.getPeriod(destinationMonth);
       const updatedPlayerSchool = userSchoolId
-        ? runningSchools.find((s) => s.id === userSchoolId) || null
+        ? finalSchools.find((s) => s.id === userSchoolId) || null
         : null;
 
       // Gera notícias editoriais da imprensa carioca para o novo mês (respeitando apenas enredos já anunciados)
       const newPressArticles = NewsService.generateMonthAdvanceNews(
         destinationMonth,
         currentYear,
-        runningSchools,
+        finalSchools,
         updatedPlayerSchool
       );
       if (newPressArticles.length > 0) {
@@ -2733,6 +3015,9 @@ export default function App() {
             onOpenNewsPortal={() => setActiveTab('imprensa')}
             onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
             onAnnouncePlayerEnredo={handleAnnouncePlayerEnredo}
+            allSchools={schools}
+            mostrarGuiaPrimeiraTemporada={mostrarGuiaPrimeiraTemporada}
+            onDismissGuiaPrimeiraTemporada={handleDismissGuiaPrimeiraTemporada}
           />
         )}
 
@@ -3113,7 +3398,7 @@ export default function App() {
         )}
 
         {activeTab === 'campeas' && SeasonCycleService.isTabUnlockedForMonth('campeas', currentSeasonMonth).unlocked && (
-          <DesfileCampeãsView
+          <DesfileCampeasView
             currentYear={currentYear}
             especialSchools={especialSchools}
             especialScores={especialScores}
@@ -3292,6 +3577,19 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Situação dinâmica aguardando decisão do presidente */}
+      {isGameStarted && userSchool && pendingSituacao && pendingSituacaoState && (
+        <SituacaoModal
+          situacao={pendingSituacao}
+          school={userSchool}
+          contexto={{
+            ano: pendingSituacaoState.ano || currentYear,
+            mes: pendingSituacaoState.mes || currentSeasonMonth
+          }}
+          onChoose={handleResolveSituacao}
+        />
       )}
 
       {/* Gerenciador de Saves Dexie.js (IndexedDB + Slots + JSON Import/Export) */}

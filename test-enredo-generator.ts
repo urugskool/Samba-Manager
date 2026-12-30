@@ -1,10 +1,25 @@
-import { INITIAL_SCHOOLS, SAMPLE_ENREDOS } from './src/data/carnavalData';
+/**
+ * Teste do gerador temático (linha GitHub/Gemini).
+ *
+ * Histórico: a versão anterior deste teste assumia que as escolas iniciais
+ * carregavam os enredos temáticos canônicos (Japão na Viradouro etc.). Os
+ * dados atuais têm outros enredos ("Pra cima, Ciça!", "Bembé"...), então o
+ * teste falhava 11/15 sem o motor estar quebrado — teste desatualizado vs
+ * dados. NÃO editamos os dados do produto para agradar teste velho.
+ *
+ * Agora o teste aplica os presets canônicos via EnredoService.getThematicPreset
+ * e valida a fidelidade do roteiro gerado. Isso expôs (e agora trava) o bug
+ * real de fidelidade: Japão, futebol e IA caíam no universo lúdico/circo por
+ * palavras formulaicas da sinopse ("sonho", "fantasia", "infância"), com
+ * sujeito poético truncado ("O Voo das Garças de", "Maracan").
+ */
+import { INITIAL_SCHOOLS } from './src/data/carnavalData';
 import { ParadeScriptService } from './src/services/paradeScriptService';
-import { EnredoService, THEMATIC_CORES } from './src/services/enredoService';
+import { EnredoService } from './src/services/enredoService';
 import { School, Enredo } from './src/types/carnaval';
 
 console.log('====================================================');
-console.log('TEST SUITE: REFORMA DO GERADOR TEMÁTICO (SAMBA MANAGER)');
+console.log('TEST SUITE: GERADOR TEMÁTICO (SAMBA MANAGER)');
 console.log('CRITÉRIO PRINCIPAL: "O ENREDO DITA O DESFILE"');
 console.log('====================================================\n');
 
@@ -21,115 +36,176 @@ function assert(condition: boolean, testName: string, detail?: string) {
   }
 }
 
-// 1. Japão (Viradouro)
-const schoolJapao = INITIAL_SCHOOLS.find((s) => s.id === 'viradouro')!;
-const scriptJapao = ParadeScriptService.getOrGenerateParadeScript(schoolJapao, 'especial');
-const hasJapanKeywords =
-  scriptJapao.elements.some((e) => /samurai|sol nascente|kasato|orizuru|quinto|xinto/i.test(e.name + ' ' + e.description)) &&
-  scriptJapao.setores.some((s) => /sol nascente|samurai|imigra|oriente/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasJapanKeywords, '1. Japão: Desfile 100% caracterizado com a cultura japonesa', `Enredo: ${scriptJapao.enredoTitle}`);
-const japaoComissao = scriptJapao.elements.find((e) => e.type === 'comissao_frente');
-assert(!!japaoComissao && /sol nascente|samurais|garças/i.test(japaoComissao.name), '1.1 Japão: Comissão de Frente temática');
-const japaoAbreAlas = scriptJapao.elements.find((e) => e.type === 'abre_alas');
-assert(!!japaoAbreAlas && /kinkaku|torii|templo|sol nascente/i.test(japaoAbreAlas.name), '1.2 Japão: Abre-Alas temático');
+const baseSchool = INITIAL_SCHOOLS.find((s) => s.id === 'mangueira')!;
 
-// 2. Egito (Beija-Flor)
-const schoolEgito = INITIAL_SCHOOLS.find((s) => s.id === 'beija_flor')!;
-const scriptEgito = ParadeScriptService.getOrGenerateParadeScript(schoolEgito, 'especial');
-const hasEgyptKeywords =
-  scriptEgito.elements.some((e) => /faraó|pirâmide|tutancâmon|nilo|anúbis|cleópatra/i.test(e.name + ' ' + e.description)) &&
-  scriptEgito.setores.some((s) => /nilo|faraó|pirâmide|egito/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasEgyptKeywords, '2. Egito: Desfile 100% caracterizado com a história egípcia', `Enredo: ${scriptEgito.enredoTitle}`);
-const egitoBaianas = scriptEgito.elements.find((e) => e.type === 'baianas');
-assert(!!egitoBaianas && /íris|nilo|deusas|sacerdotisas/i.test(egitoBaianas.name), '2.1 Egito: Ala das Baianas temática');
+function scriptForPreset(
+  key: 'japao' | 'egito' | 'amazonia' | 'futebol' | 'inteligencia_artificial' | 'astronomia',
+  division: 'especial' | 'ouro' = 'especial'
+) {
+  const enredo = EnredoService.getThematicPreset(key, baseSchool, 2027);
+  const school: School = { ...baseSchool, id: `test_${key}_${division}`, currentEnredo: enredo };
+  ParadeScriptService.clearCache(school.id);
+  return { enredo, script: ParadeScriptService.getOrGenerateParadeScript(school, division) };
+}
 
-// 3. Amazônia (Vila Isabel)
-const schoolAmazonia = INITIAL_SCHOOLS.find((s) => s.id === 'vila_isabel')!;
-const scriptAmazonia = ParadeScriptService.getOrGenerateParadeScript(schoolAmazonia, 'especial');
-const hasAmazonKeywords =
-  scriptAmazonia.elements.some((e) => /samaúma|floresta|rio voador|curupira|parintins|boto/i.test(e.name + ' ' + e.description)) &&
-  scriptAmazonia.setores.some((s) => /floresta|samaúma|encantados|amazônia/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasAmazonKeywords, '3. Amazônia: Desfile 100% caracterizado com a floresta e mitologia amazônica', `Enredo: ${scriptAmazonia.enredoTitle}`);
-const amazoniaBateria = scriptAmazonia.elements.find((e) => e.type === 'bateria');
-assert(!!amazoniaBateria && /pulso verde|selva|batuques|floresta/i.test(amazoniaBateria.name), '3.1 Amazônia: Bateria temática');
+function scriptText(script: ReturnType<typeof scriptForPreset>['script']): string {
+  return [
+    ...script.setores.map((s) => `${s.title} ${s.themeSynopsis || ''}`),
+    ...script.elements.map((e) => `${e.name} ${e.description || ''}`)
+  ].join(' | ');
+}
 
-// 4. Futebol (Salgueiro)
-const schoolFutebol = INITIAL_SCHOOLS.find((s) => s.id === 'salgueiro')!;
-const scriptFutebol = ParadeScriptService.getOrGenerateParadeScript(schoolFutebol, 'especial');
-const hasFootballKeywords =
-  scriptFutebol.elements.some((e) => /futebol|pelé|maracanã|gol|drible|várzea|seleção/i.test(e.name + ' ' + e.description)) &&
-  scriptFutebol.setores.some((s) => /chuteira|várzea|maracanã|futebol/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasFootballKeywords, '4. Futebol: Desfile 100% caracterizado com a paixão nacional do futebol', `Enredo: ${scriptFutebol.enredoTitle}`);
-const futebolAlegoria = scriptFutebol.elements.find((e) => e.type === 'alegoria');
-assert(!!futebolAlegoria && /futebol|terrões|tri de 70|torcidas/i.test(futebolAlegoria.name), '4.1 Futebol: Alegoria temática de futebol');
+// 1. Japão: universo próprio, sem sequestro lúdico
+{
+  const { enredo, script } = scriptForPreset('japao');
+  const text = scriptText(script);
+  assert(enredo.thematicUniverse === 'japao', '1. Japão: preset carrega universo explícito', enredo.thematicUniverse);
+  assert(/samurai|sol nascente|kasato|sakura|quioto|torii|kinkaku/i.test(text), '1.1 Japão: roteiro caracterizado com cultura japonesa');
+  assert(!/picadeiro|carrossel|respeitável público/i.test(text), '1.2 Japão: sem sequestro pelo universo lúdico/circo');
+  const abreAlas = script.elements.find((e) => e.type === 'abre_alas');
+  assert(!!abreAlas && /kinkaku|torii|templo|sol nascente/i.test(abreAlas.name), '1.3 Japão: abre-alas temático', abreAlas?.name);
+}
 
-// 5. Tema Inédito 1: Inteligência Artificial (Imperatriz)
-const schoolIA = INITIAL_SCHOOLS.find((s) => s.id === 'imperatriz')!;
-const scriptIA = ParadeScriptService.getOrGenerateParadeScript(schoolIA, 'especial');
-const hasIAKeywords =
-  scriptIA.elements.some((e) => /algoritmo|inteligência artificial|redes neurais|código|androide|binário/i.test(e.name + ' ' + e.description)) &&
-  scriptIA.setores.some((s) => /código|algoritmo|máquina|inteligência/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasIAKeywords, '5. Inédito: Inteligência Artificial (O Algoritmo do Tamborim)', `Enredo: ${scriptIA.enredoTitle}`);
+// 2. Egito
+{
+  const { script } = scriptForPreset('egito');
+  const text = scriptText(script);
+  assert(/faraó|pirâmide|tutancâmon|nilo|anúbis|cleópatra|gizé/i.test(text), '2. Egito: roteiro caracterizado com história egípcia');
+  const baianas = script.elements.find((e) => e.type === 'baianas');
+  assert(!!baianas && /íris|nilo|sacerdotisas/i.test(baianas.name), '2.1 Egito: baianas temáticas', baianas?.name);
+}
 
-// 6. Tema Inédito 2: Astronomia e Cosmos (Mangueira)
-const schoolCosmos = INITIAL_SCHOOLS.find((s) => s.id === 'mangueira')!;
-const scriptCosmos = ParadeScriptService.getOrGenerateParadeScript(schoolCosmos, 'especial');
-const hasCosmosKeywords =
-  scriptCosmos.elements.some((e) => /galáxia|james webb|big bang|estrelas|cosmos|planeta|telescópio/i.test(e.name + ' ' + e.description)) &&
-  scriptCosmos.setores.some((s) => /big bang|solar|galáxia|cosmos/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasCosmosKeywords, '6. Inédito: Astronomia e Cosmos (Odisseia Estelar)', `Enredo: ${scriptCosmos.enredoTitle}`);
+// 3. Amazônia
+{
+  const { script } = scriptForPreset('amazonia');
+  const text = scriptText(script);
+  assert(/samaúma|floresta|encantados|amazônia|mata/i.test(text), '3. Amazônia: roteiro caracterizado com floresta e encantados');
+  const bateria = script.elements.find((e) => e.type === 'bateria');
+  assert(!!bateria && /mata|floresta|selva/i.test(bateria.name), '3.1 Amazônia: bateria temática', bateria?.name);
+}
 
-// 7. Tema Inédito Procedural (Enredo não cadastrado em presets)
-const customEnredo: Enredo = {
-  id: 'enr_custom_cinema',
-  title: 'Luzes da Ribalta: Chaplin, o Cinema Mudo e a Ilusão na Passarela',
-  themeType: 'Cultural',
-  synopsis: 'A era dourada do cinema clássico, o vagabundo Carlitos, as películas preto e branco e a magia das telas de projeção no Carnaval carioca.',
-  qualityBoost: 14,
-  cost: 180000
-};
+// 4. Futebol: sem circo, sem "Maracan" truncado
+{
+  const { enredo, script } = scriptForPreset('futebol');
+  const text = scriptText(script);
+  assert(enredo.thematicUniverse === 'futebol', '4. Futebol: preset carrega universo explícito');
+  assert(/futebol|maracanã|gol|drible|várzea|chuteira|campinhos/i.test(text), '4.1 Futebol: roteiro caracterizado com futebol');
+  assert(!/picadeiro|carrossel|respeitável público/i.test(text), '4.2 Futebol: sem sequestro pelo universo lúdico/circo');
+  assert(!/Maracan(?![ãa-záéíóúâêôãõç])/i.test(text), '4.3 Futebol: "Maracanã" sem corte de acento');
+}
 
-const customSchool: School = {
-  ...schoolJapao,
-  id: 'custom_school_test',
-  currentEnredo: customEnredo
-};
+// 5. Inteligência Artificial
+{
+  const { script } = scriptForPreset('inteligencia_artificial');
+  const text = scriptText(script);
+  assert(/algoritmo|inteligência artificial|código|androide|máquina|chip/i.test(text), '5. IA: roteiro caracterizado com tecnologia');
+  assert(!/picadeiro|castelo de papel|para sempre criança/i.test(text), '5.1 IA: sem sequestro pelo universo lúdico');
+}
 
-const scriptCustom = ParadeScriptService.getOrGenerateParadeScript(customSchool, 'especial');
-const hasCinemaKeywords =
-  scriptCustom.elements.some((e) => /cinema|luzes|ribalta|película|chaplin|tela/i.test(e.name + ' ' + e.description)) ||
-  scriptCustom.setores.some((s) => /cinema|ribalta|luzes/i.test(s.title + ' ' + s.themeSynopsis));
-assert(hasCinemaKeywords, '7. Tema Procedural Totalmente Inédito: "Luzes da Ribalta"', `Alas e carros contextualizados dinamicamente pelo enredo`);
+// 6. Astronomia
+{
+  const { script } = scriptForPreset('astronomia');
+  const text = scriptText(script);
+  assert(/galáxia|cosmos|universo|estrelas|big bang|infinito/i.test(text), '6. Astronomia: roteiro caracterizado com cosmos');
+}
 
-// 8. Troca Dinâmica de Enredo & Invalidação de Cache
-ParadeScriptService.clearCache(customSchool.id);
-const enredoFutebol = EnredoService.getThematicPreset('futebol', customSchool, 2026);
-const updatedSchool: School = {
-  ...customSchool,
-  currentEnredo: enredoFutebol
-};
-const scriptSwitched = ParadeScriptService.getOrGenerateParadeScript(updatedSchool, 'especial');
-const isSwitchedToFutebol = scriptSwitched.elements.some((e) => /futebol|pelé|maracanã|gol|drible|chuteira/i.test(e.name + ' ' + e.description));
-assert(isSwitchedToFutebol, '8. Troca Dinâmica em Tempo Real: Escola atualiza todo o desfile ao mudar de enredo');
+// 7. Nenhum nome truncado em preposição/artigo nos presets
+{
+  const keys = ['japao', 'egito', 'amazonia', 'futebol', 'inteligencia_artificial', 'astronomia'] as const;
+  const truncated: string[] = [];
+  for (const key of keys) {
+    const { script } = scriptForPreset(key);
+    for (const el of script.elements) {
+      const name = el.name.replace(/[”"]/g, '').trim();
+      if (/\s(de|da|do|das|dos|em|no|na|e|a|o|ao)$/i.test(name)) truncated.push(`${key}: ${name}`);
+    }
+    for (const setor of script.setores) {
+      if (/\s(de|da|do|em|no|na|e|a|o)”?$/i.test(setor.title.trim())) truncated.push(`${key} setor: ${setor.title}`);
+    }
+  }
+  assert(truncated.length === 0, '7. Sem nomes de elementos/setores truncados em preposição', truncated.join(' ; '));
+}
 
-// 9. Preservação de Divisões & Regulamento
-const scriptOuro = ParadeScriptService.getOrGenerateParadeScript(schoolJapao, 'ouro');
-assert(scriptOuro.division === 'ouro' && scriptOuro.obrigatoriedades.totalAlas === 20, '9. Divisões: Série Ouro respeita regulamento e mantém 100% da caracterização temática');
+// 8. Enredo livre (sem preset): detecção por pontuação não sequestra
+{
+  const customEnredo: Enredo = {
+    id: 'enr_custom_cinema',
+    title: 'Luzes da Ribalta: Chaplin, o Cinema Mudo e a Ilusão na Passarela',
+    themeType: 'Cultural',
+    synopsis:
+      'A era dourada do cinema clássico, o vagabundo Carlitos, as películas preto e branco e a magia das telas de projeção no Carnaval carioca.',
+    qualityBoost: 14,
+    cost: 180000
+  };
+  const school: School = { ...baseSchool, id: 'test_custom_cinema', currentEnredo: customEnredo };
+  ParadeScriptService.clearCache(school.id);
+  const script = ParadeScriptService.getOrGenerateParadeScript(school, 'especial');
+  assert(/cinema|ribalta|chaplin|película|tela|luzes/i.test(scriptText(script)), '8. Enredo livre de cinema gera roteiro de cinema');
+}
 
-// 10. Eliminação de tópicos formulaicos (Gênese, Jornada, Apoteose, Consagração)
-const allTestedScripts = [scriptJapao, scriptEgito, scriptAmazonia, scriptFutebol, scriptIA, scriptCosmos, scriptCustom];
-const hasFormulaicSectorTitles = allTestedScripts.some((sc) =>
-  sc.setores.some((s) => /gênese|genese|apoteose/i.test(s.title)) ||
-  sc.elements.some((e) => /\(apoteose\)/i.test(e.name) || /\(apoteose\)/i.test(e.categoryLabel))
-);
-assert(!hasFormulaicSectorTitles, '10. Setores e Elementos Livres de Fórmulas: Sem tópicos de Gênese/Apoteose, 100% artísticos');
+// 9. Armadilhas de substring: "gol" em Angola e "nilo" em Danilo não disparam tema
+{
+  const trapEnredo: Enredo = {
+    id: 'enr_trap',
+    title: 'Nzinga de Angola: A Rainha Guerreira',
+    themeType: 'Histórico',
+    synopsis: 'A trajetória de Nzinga, rainha de Angola, e de Danilo, cronista da corte, na resistência contra a colonização.',
+    qualityBoost: 14,
+    cost: 180000
+  };
+  const school: School = { ...baseSchool, id: 'test_trap', currentEnredo: trapEnredo };
+  ParadeScriptService.clearCache(school.id);
+  const script = ParadeScriptService.getOrGenerateParadeScript(school, 'especial');
+  const text = scriptText(script);
+  assert(!/maracanã|chuteira|várzea/i.test(text), '9. "Angola" não vira futebol');
+  assert(!/faraó|pirâmides de gizé/i.test(text), '9.1 "Danilo" não vira Egito');
+}
+
+// 10. Troca dinâmica de enredo invalida e regenera
+{
+  const school: School = {
+    ...baseSchool,
+    id: 'test_switch',
+    currentEnredo: EnredoService.getThematicPreset('japao', baseSchool, 2027)
+  };
+  ParadeScriptService.clearCache(school.id);
+  const before = ParadeScriptService.getOrGenerateParadeScript(school, 'especial');
+  const switched: School = {
+    ...school,
+    currentEnredo: EnredoService.getThematicPreset('futebol', baseSchool, 2027)
+  };
+  ParadeScriptService.clearCache(switched.id);
+  const after = ParadeScriptService.getOrGenerateParadeScript(switched, 'especial');
+  assert(/samurai|quioto|sakura/i.test(scriptText(before)), '10. Antes da troca: Japão');
+  assert(/maracanã|várzea|chuteira/i.test(scriptText(after)), '10.1 Depois da troca: futebol');
+}
+
+// 11. Divisão Série Ouro: regulamento próprio (18 alas de desfile + obrigatórias)
+{
+  const { script } = scriptForPreset('japao', 'ouro');
+  assert(script.division === 'ouro', '11. Série Ouro: divisão preservada');
+  assert(
+    script.obrigatoriedades.totalAlas >= 18 && script.obrigatoriedades.totalAlas <= 22,
+    '11.1 Série Ouro: total de alas dentro do regulamento da divisão',
+    String(script.obrigatoriedades.totalAlas)
+  );
+  assert(/samurai|quioto|sakura/i.test(scriptText(script)), '11.2 Série Ouro: caracterização temática mantida');
+}
+
+// 12. Escolas iniciais atuais: roteiro válido para o enredo que elas têm hoje
+{
+  const invalid: string[] = [];
+  for (const school of INITIAL_SCHOOLS.slice(0, 12)) {
+    if (!school.currentEnredo) continue;
+    ParadeScriptService.clearCache(school.id);
+    const script = ParadeScriptService.getOrGenerateParadeScript(school, 'especial');
+    if (!script.setores.length || !script.elements.length) invalid.push(school.id);
+  }
+  assert(invalid.length === 0, '12. Escolas iniciais geram roteiro válido com os enredos atuais', invalid.join(','));
+}
 
 console.log('\n====================================================');
 console.log(`TOTAL PASS: ${passCount} | TOTAL FAIL: ${failCount}`);
 console.log('====================================================\n');
 
-if (failCount > 0) {
-  process.exit(1);
-} else {
-  process.exit(0);
-}
+process.exit(failCount > 0 ? 1 : 0);

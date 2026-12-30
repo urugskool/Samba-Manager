@@ -1033,6 +1033,37 @@ export const PROCEDURAL_SUBJECTS: ProceduralSubject[] = [
   { name: 'Odisseia Cósmica: O Big Bang, a Dança das Galáxias e o Infinito no Asfalto', theme: 'Surrealista', boost: 16, keywords: ['astronomia', 'cosmos', 'galaxias', 'estrelas', 'big-bang', 'universo'], historicalAngle: 'a poeira de estrelas que formou a vida e agora baila nas constelações da passarela' }
 ];
 
+/**
+ * Vínculo explícito núcleo -> universo temático do interpretador artístico.
+ * Sem isso, a detecção por palavras da sinopse pode sequestrar o tema
+ * (ex.: Japão/futebol caíam no universo lúdico por "sonho/fantasia").
+ */
+const CORE_THEMATIC_UNIVERSE: Record<string, string> = {
+  japao_sol_nascente: 'japao',
+  egito_antigo_faraos: 'egito',
+  amazonia_floresta_sagrada: 'amazonia',
+  futebol_paixao_nacional: 'futebol',
+  inteligencia_artificial_futurismo: 'inteligencia_artificial',
+  astronomia_odisseia_cosmica: 'cosmos',
+  xango_oya: 'afro',
+  oxum_iemanja: 'afro',
+  ogum_oxossi: 'afro',
+  exu_bara: 'afro',
+  obaluaye_nana: 'afro',
+  oxumare_arco_iris: 'afro',
+  palmares_zumbi_dandara: 'afro',
+  tereza_benguela: 'afro',
+  reino_benim_bronzes: 'afro',
+  nzinga_angola: 'afro',
+  parintins_garantido_caprichoso: 'amazonia',
+  curupira_iara_encantados: 'amazonia',
+  rios_voadores_amazonia: 'amazonia',
+  pantanal_onca_aguas: 'amazonia',
+  circo_mambembe_piolim: 'ludico',
+  favela_resiste_juventude: 'critica_social',
+  merenda_educacao_liberta: 'critica_social'
+};
+
 export class EnredoService {
   /**
    * Generates an authentically tailored, strictly unique and non-repeating enredo
@@ -1286,6 +1317,7 @@ export class EnredoService {
       carnavalescoAffinity,
       historicalAffinity,
       commercialTradeoff: core.tradeoff,
+      thematicUniverse: CORE_THEMATIC_UNIVERSE[core.id],
       proponent: isSponsored
         ? `Proposta Oficial de Patrocínio: ${core.sponsorName}`
         : `Projeto Autoral de ${school.staff?.carnavalesco?.name || 'Carnavalesco'}`
