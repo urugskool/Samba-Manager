@@ -71,6 +71,7 @@ import {
   isHistoricalEnredoTheme
 } from '../services/thematicSponsorService';
 import { DemonstrativoFinanceiro } from './DemonstrativoFinanceiro';
+import { SaudeFinanceiraPanel } from './SaudeFinanceiraPanel';
 import { BarracaoSponsorPanel } from './BarracaoSponsorPanel';
 
 export type RepasseDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao';
@@ -932,6 +933,14 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
         );
       })()}
 
+      {/* Saúde financeira e runway (G6) */}
+      <SaudeFinanceiraPanel
+        school={school}
+        allSchools={allSchools}
+        currentYear={currentYear}
+        currentMonth={currentSeasonMonth}
+      />
+
       {/* Demonstrativo Financeiro Oficial, Orçamento Mínimo & Comitê Econômico */}
       <DemonstrativoFinanceiro
         school={school}
@@ -956,23 +965,23 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
             {school.division === 'especial'
               ? 'R$ 4.000.000'
               : school.division === 'ouro'
-              ? 'R$ 600.000'
+              ? 'R$ 700.000'
               : school.division === 'prata'
-              ? `R$ ${(Math.round(1500000 / Math.max(1, prataSchoolsList.length))).toLocaleString('pt-BR')}`
+              ? `R$ ${(Math.round(4320000 / Math.max(1, prataSchoolsList.length))).toLocaleString('pt-BR')}`
               : school.division === 'bronze'
-              ? 'R$ 80.000'
-              : 'R$ 0'}
+              ? 'R$ 300.000'
+              : 'R$ 150.000'}
           </div>
           <p className="text-[10px] text-slate-400 leading-tight">
             {school.division === 'especial'
               ? 'Aporte de R$ 4M (Governo do Estado + Prefeitura do Rio).'
               : school.division === 'ouro'
-              ? 'Aporte de R$ 600 mil (Governo do Estado + Prefeitura do Rio).'
+              ? 'Aporte de R$ 700 mil (Governo do Estado + Prefeitura do Rio).'
               : school.division === 'prata'
-              ? `Fundo de R$ 1,5M dividido igualmente (${prataSchoolsList.length} escolas).`
+              ? `Fundo de R$ 4,32M dividido igualmente (${prataSchoolsList.length} escolas).`
               : school.division === 'bronze'
-              ? 'Repasse fixo de R$ 80 mil para todas as participantes.'
-              : 'Sem repasse de valores fixos no Grupo de Avaliação.'}
+              ? 'Repasse fixo de R$ 150 mil + subvenção de R$ 150 mil.'
+              : 'Ajuda de custo de R$ 90 mil + subvenção de R$ 60 mil.'}
           </p>
         </div>
 
@@ -986,9 +995,9 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
             {school.division === 'especial'
               ? 'R$ 17.000.000'
               : school.division === 'ouro'
-              ? 'R$ 1.200.000'
+              ? 'R$ 1.400.000'
               : school.division === 'prata'
-              ? 'R$ 80.000'
+              ? 'R$ 100.000'
               : school.division === 'bronze'
               ? 'R$ 0'
               : 'R$ 0'}
@@ -997,9 +1006,9 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
             {school.division === 'especial'
               ? 'R$ 14M Patrocínio Liga + R$ 3M TV Regular (LIESA).'
               : school.division === 'ouro'
-              ? 'R$ 500k Cota Liga + R$ 700k Direitos de TV (LIGA-RJ).'
+              ? 'R$ 600k Cota Liga + R$ 800k Direitos de TV (LIGA-RJ).'
               : school.division === 'prata'
-              ? 'R$ 80 mil garantidos pela cota de transmissão de TV.'
+              ? 'R$ 100 mil garantidos pela cota de transmissão de TV.'
               : school.division === 'bronze'
               ? 'Sem direitos de transmissão na Série Bronze.'
               : 'Sem direitos de transmissão no Grupo de Avaliação.'}
@@ -1157,24 +1166,24 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   {activeRepasseDivision === 'especial'
                     ? `Fundo Global: R$ ${ligaReport.grandTotalDisbursed.toLocaleString('pt-BR')}`
                     : activeRepasseDivision === 'ouro'
-                    ? `Piso Fixo: R$ 1.800.000 / escola • Premiações: R$ 4.400.000`
+                    ? `Piso Fixo: R$ 2.100.000 / escola • Premiações: R$ 4.400.000`
                     : activeRepasseDivision === 'prata'
-                    ? `Fundo: R$ 1.500.000 (R$ ${Math.round(1500000 / Math.max(1, prataSchoolsList.length)).toLocaleString('pt-BR')}/escola) • TV: R$ 80k • Top 3: R$ 520k`
+                    ? `Fundo: R$ 4.320.000 (R$ ${Math.round(4320000 / Math.max(1, prataSchoolsList.length)).toLocaleString('pt-BR')}/escola) • TV: R$ 100k • Subvenção: R$ 200k • Top 3: R$ 520k`
                     : activeRepasseDivision === 'bronze'
-                    ? `Repasse Fixo: R$ 80.000 / escola • Premiações Top 3: R$ 180.000`
-                    : `Repasse Fixo: R$ 0 • Premiações Top 3: R$ 38.000`}
+                    ? `Repasse + Subvenção: R$ 300.000 / escola • Premiações Top 3: R$ 180.000`
+                    : `Ajuda + Subvenção: R$ 150.000 / escola • Premiações Top 3: R$ 38.000`}
                 </span>
               </h3>
               <p className="text-xs text-slate-400 max-w-3xl mt-0.5">
                 {activeRepasseDivision === 'especial'
                   ? 'Demonstrativo oficial de distribuição de receitas aos 12 integrantes da elite: cotas fixas de patrocinadores (R$ 14M), direitos de TV (R$ 3M), fundo geral de bilheteira (15%), fundo de classificação por apuração (R$ 20M) e bônus das Campeãs (Top 6).'
                   : activeRepasseDivision === 'ouro'
-                  ? 'Cada agremiação conta com um piso fixo garantido de R$ 1.800.000 (Cota da Liga R$ 500k + Direitos de TV R$ 700k + Subvenção Pública R$ 600k) e premiação de mérito esportivo concedida após a apuração das notas (1º R$ 2M, 2º R$ 900k, 3º R$ 700k e fundo de R$ 800k rateado de forma decrescente pela posição).'
+                  ? 'Cada agremiação conta com um piso fixo garantido de R$ 2.100.000 (Cota da Liga R$ 600k + Direitos de TV R$ 800k + Subvenção Pública R$ 700k) e premiação de mérito esportivo concedida após a apuração das notas (1º R$ 2M, 2º R$ 900k, 3º R$ 700k e fundo de R$ 800k rateado de forma decrescente pela posição).'
                   : activeRepasseDivision === 'prata'
-                  ? 'As escolas da Série Prata recebem um repasse de R$ 1,5 milhão dividido igualmente entre todas as escolas do Grupo, além de R$ 80 mil para cada escola pela cota de transmissão de televisão. As 3 primeiras colocadas recebem premiação esportiva: 1º R$ 300 mil, 2º R$ 150 mil e 3º R$ 70 mil.'
+                  ? 'As escolas da Série Prata recebem um repasse de R$ 4,32 milhões dividido igualmente entre todas as escolas do Grupo, além de R$ 100 mil de TV e R$ 200 mil de subvenção para cada escola. As 3 primeiras colocadas recebem premiação esportiva: 1º R$ 300 mil, 2º R$ 150 mil e 3º R$ 70 mil.'
                   : activeRepasseDivision === 'bronze'
-                  ? 'Na Série Bronze, cada escola participante recebe um repasse fixo garantido de R$ 80 mil. Além disso, há premiação de mérito esportivo para as 3 primeiras colocadas na apuração: 1º R$ 90 mil, 2º R$ 60 mil e 3º R$ 30 mil.'
-                  : 'No Grupo de Avaliação não há repasse de valores fixos para as participantes, apenas premiação de mérito esportivo concedida às 3 primeiras colocadas: 1º R$ 20 mil, 2º R$ 12 mil e 3º R$ 6 mil.'}
+                  ? 'Na Série Bronze, cada escola participante recebe um repasse fixo de R$ 150 mil mais subvenção de R$ 150 mil. Além disso, há premiação de mérito esportivo para as 3 primeiras colocadas na apuração: 1º R$ 90 mil, 2º R$ 60 mil e 3º R$ 30 mil.'
+                  : 'No Grupo de Avaliação cada escola recebe ajuda de custo de R$ 90 mil + subvenção de R$ 60 mil, além da premiação de mérito esportivo das 3 primeiras colocadas: 1º R$ 20 mil, 2º R$ 12 mil e 3º R$ 6 mil.'}
               </p>
             </div>
           </div>
@@ -1288,7 +1297,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Building2 className="w-4 h-4 text-amber-400" />
                 </div>
                 <div className="text-xl font-black text-white font-mono">
-                  R$ 500.000
+                  R$ 700.000
                 </div>
                 <div className="text-[10px] font-bold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 inline-block">
                   Fixo por Escola (LIGA-RJ)
@@ -1305,7 +1314,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Tv className="w-4 h-4 text-blue-400" />
                 </div>
                 <div className="text-xl font-black text-white font-mono">
-                  R$ 700.000
+                  R$ 800.000
                 </div>
                 <div className="text-[10px] font-bold text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30 inline-block">
                   Fixo por Escola
@@ -1322,7 +1331,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Award className="w-4 h-4 text-emerald-400" />
                 </div>
                 <div className="text-xl font-black text-emerald-400 font-mono">
-                  R$ 600.000
+                  R$ 700.000
                 </div>
                 <div className="text-[10px] font-bold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 inline-block">
                   Governo + Prefeitura
@@ -1339,13 +1348,13 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Landmark className="w-4 h-4 text-amber-400" />
                 </div>
                 <div className="text-xl font-black text-amber-400 font-mono">
-                  R$ 1.800.000
+                  R$ 2.100.000
                 </div>
                 <div className="text-[10px] font-bold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 inline-block">
                   Piso Garantido por Escola
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  Soma das cotas fixas (R$ 500k + R$ 700k + R$ 600k) antes das notas da apuração.
+                  Soma das cotas fixas (R$ 600k + R$ 800k + R$ 700k) antes das notas da apuração.
                 </p>
               </div>
 
@@ -1399,13 +1408,13 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-slate-300 mt-1 flex-wrap">
-                          <span>Subvenção: <strong>R$ 600k</strong></span>
+                          <span>Subvenção: <strong>R$ 700k</strong></span>
                           <span>•</span>
-                          <span>Cota Liga: <strong>R$ 500k</strong></span>
+                          <span>Cota Liga: <strong>R$ 600k</strong></span>
                           <span>•</span>
-                          <span>TV: <strong>R$ 700k</strong></span>
+                          <span>TV: <strong>R$ 800k</strong></span>
                           <span>•</span>
-                          <span>Base Fixa: <strong>R$ 1.800.000</strong></span>
+                          <span>Base Fixa: <strong>R$ 2.100.000</strong></span>
                           <span>•</span>
                           <span className="text-purple-300 font-bold">
                             Premiação Esportiva: +R$ {userOuroPayout.premiacaoClassificacao.toLocaleString('pt-BR')}
@@ -1438,7 +1447,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           Visão Geral da Série Ouro (LIGA-RJ)
                         </span>
                         <p className="text-slate-400">
-                          Sua escola ({school.name}) disputa atualmente a <strong>{school.division.toUpperCase()}</strong>. Na Série Ouro, o piso garantido é de <strong>R$ 1.800.000</strong> por agremiação, podendo atingir até <strong>R$ 3.800.000</strong> com o título de campeã e acesso ao Grupo Especial!
+                          Sua escola ({school.name}) disputa atualmente a <strong>{school.division.toUpperCase()}</strong>. Na Série Ouro, o piso garantido é de <strong>R$ 2.100.000</strong> por agremiação, podendo atingir até <strong>R$ 4.100.000</strong> com o título de campeã e acesso ao Grupo Especial!
                         </p>
                       </div>
                     </div>
@@ -1484,17 +1493,17 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                     <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/40">
                       <span className="text-[10px] font-bold text-amber-400 uppercase block">1.º Lugar (Campeã)</span>
                       <div className="text-lg font-black text-white font-mono">R$ 2.000.000</div>
-                      <span className="text-[10px] text-slate-400 block">Base Fixa + Prêmio = <strong>R$ 3.800.000</strong> (Sobe p/ Especial)</span>
+                      <span className="text-[10px] text-slate-400 block">Base Fixa + Prêmio = <strong>R$ 4.100.000</strong> (Sobe p/ Especial)</span>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700">
                       <span className="text-[10px] font-bold text-slate-300 uppercase block">2.º Lugar (Vice-campeã)</span>
                       <div className="text-lg font-black text-white font-mono">R$ 900.000</div>
-                      <span className="text-[10px] text-slate-400 block">Base Fixa + Prêmio = <strong>R$ 2.700.000</strong></span>
+                      <span className="text-[10px] text-slate-400 block">Base Fixa + Prêmio = <strong>R$ 3.000.000</strong></span>
                     </div>
                     <div className="p-3 rounded-xl bg-amber-900/30 border border-amber-800/40">
                       <span className="text-[10px] font-bold text-amber-300 uppercase block">3.º Lugar</span>
                       <div className="text-lg font-black text-white font-mono">R$ 700.000</div>
-                      <span className="text-[10px] text-slate-400 block">Base Fixa + Prêmio = <strong>R$ 2.500.000</strong></span>
+                      <span className="text-[10px] text-slate-400 block">Base Fixa + Prêmio = <strong>R$ 2.800.000</strong></span>
                     </div>
                   </div>
 
@@ -1782,7 +1791,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
               </div>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1 text-slate-400 list-disc list-inside">
                 <li>
-                  <strong>Piso Fixo Garantido:</strong> Cota da Liga de R$ 500.000 + Direitos de Transmissão de TV de R$ 700.000 + Subvenção Pública de R$ 600.000 = <strong>Base Fixa Total de R$ 1.800.000</strong> para cada escola.
+                  <strong>Piso Fixo Garantido:</strong> Cota da Liga de R$ 600.000 + Direitos de Transmissão de TV de R$ 800.000 + Subvenção Pública de R$ 700.000 = <strong>Base Fixa Total de R$ 2.100.000</strong> para cada escola.
                 </li>
                 <li>
                   <strong>1.º Lugar (Campeã da Série Ouro):</strong> Premiação esportiva de <strong>R$ 2.000.000</strong> (totalizando R$ 3.800.000) e acesso consagrado ao Grupo Especial do Carnaval.
@@ -2302,13 +2311,13 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Building2 className="w-4 h-4 text-slate-300" />
                 </div>
                 <div className="text-xl font-black text-white font-mono">
-                  R$ 1.500.000
+                  R$ 4.320.000
                 </div>
                 <div className="text-[10px] font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700 inline-block">
                   Dividido Igualmente ({prataSchoolsList.length} Escolas)
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  Cota global rateada em partes iguais: <strong>R$ {Math.round(1500000 / Math.max(1, prataSchoolsList.length)).toLocaleString('pt-BR')}</strong> por agremiação.
+                  Cota global rateada em partes iguais: <strong>R$ {Math.round(4320000 / Math.max(1, prataSchoolsList.length)).toLocaleString('pt-BR')}</strong> por agremiação.
                 </p>
               </div>
 
@@ -2319,7 +2328,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Tv className="w-4 h-4 text-blue-400" />
                 </div>
                 <div className="text-xl font-black text-white font-mono">
-                  R$ 80.000
+                  R$ 100.000
                 </div>
                 <div className="text-[10px] font-bold text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30 inline-block">
                   Fixo por Escola
@@ -2336,13 +2345,13 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Landmark className="w-4 h-4 text-slate-300" />
                 </div>
                 <div className="text-xl font-black text-slate-200 font-mono">
-                  R$ {(Math.round(1500000 / Math.max(1, prataSchoolsList.length)) + 80000).toLocaleString('pt-BR')}
+                  R$ {(Math.round(4320000 / Math.max(1, prataSchoolsList.length))  + 100000 + 200000).toLocaleString('pt-BR')}
                 </div>
                 <div className="text-[10px] font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700 inline-block">
                   Piso por Escola (Pré-Apuração)
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  Parcela do fundo de R$ 1,5M somada à cota de transmissão de TV.
+                  Parcela do fundo de R$ 4,32M somada à TV (R$ 100k) e à subvenção (R$ 200k).
                 </p>
               </div>
 
@@ -2370,10 +2379,10 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Coins className="w-4 h-4 text-emerald-400" />
                 </div>
                 <div className="text-xl font-black text-emerald-400 font-mono">
-                  R$ {(1500000 + (prataSchoolsList.length * 80000) + 520000).toLocaleString('pt-BR')}
+                  R$ {(4320000 + (prataSchoolsList.length * 300000) + 520000).toLocaleString('pt-BR')}
                 </div>
                 <div className="text-[10px] font-bold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 inline-block">
-                  Fundo + TV + Prêmios
+                  Fundo + TV + Subvenção + Prêmios
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
                   Investimento total da Superliga e emissora na Série Prata.
@@ -2413,9 +2422,9 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-slate-300 mt-1 flex-wrap">
-                          <span>Rateio Fundo R$ 1,5M: <strong>R$ {userPrataPayout.cotaLiga.toLocaleString('pt-BR')}</strong></span>
+                          <span>Rateio Fundo R$ 4,32M: <strong>R$ {userPrataPayout.cotaLiga.toLocaleString('pt-BR')}</strong></span>
                           <span>•</span>
-                          <span>Cota TV: <strong>R$ 80.000</strong></span>
+                          <span>Cota TV: <strong>R$ 100.000</strong></span>
                           <span>•</span>
                           <span>Base Fixa: <strong>R$ {(userPrataPayout.cotaLiga + userPrataPayout.cotaTv).toLocaleString('pt-BR')}</strong></span>
                           <span>•</span>
@@ -2450,7 +2459,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           Visão Geral da Série Prata (Superliga Carnavalesca do Brasil)
                         </span>
                         <p className="text-slate-400">
-                          Sua escola ({school.name}) disputa a <strong>{school.division.toUpperCase()}</strong>. Na Série Prata, cada escola recebe a sua cota do fundo de R$ 1,5 milhão somada a R$ 80 mil de TV, com prêmio de <strong>R$ 300.000</strong> para a campeã que sobe para a Série Ouro!
+                          Sua escola ({school.name}) disputa a <strong>{school.division.toUpperCase()}</strong>. Na Série Prata, cada escola recebe a sua cota do fundo de R$ 4,32 milhões somada a R$ 100 mil de TV e R$ 200 mil de subvenção, com prêmio de <strong>R$ 300.000</strong> para a campeã que sobe para a Série Ouro!
                         </p>
                       </div>
                     </div>
@@ -2470,7 +2479,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                     <span>Demonstrativo Oficial de Repasses da Série Prata</span>
                   </h4>
                   <p className="text-[11px] text-slate-400">
-                    Tabela com a divisão igualitária de R$ 1.500.000, cotas de TV e premiações das 3 primeiras colocadas para o Carnaval {selectedLigaYear}.
+                    Tabela com a divisão igualitária de R$ 4.320.000, cotas de TV e premiações das 3 primeiras colocadas para o Carnaval {selectedLigaYear}.
                   </p>
                 </div>
 
@@ -2488,7 +2497,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                       <tr className="bg-slate-900 border-b border-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-400">
                         <th className="py-3 px-3 text-center w-12">Pos.</th>
                         <th className="py-3 px-4 min-w-[200px]">Escola de Samba</th>
-                        <th className="py-3 px-3 text-right">Fundo Liga (1,5M)</th>
+                        <th className="py-3 px-3 text-right">Fundo Liga (4,32M)</th>
                         <th className="py-3 px-3 text-right">Cota TV</th>
                         <th className="py-3 px-3 text-right">Base Fixa</th>
                         <th className="py-3 px-3 text-right">Premiação Top 3</th>
@@ -2674,10 +2683,10 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
               </div>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1 text-slate-400 list-disc list-inside">
                 <li>
-                  <strong>Fundo de R$ 1,5 Milhão:</strong> Rateado em quotas rigorosamente iguais entre todas as agremiações que integram a Série Prata.
+                  <strong>Fundo de R$ 4,32 Milhões:</strong> Rateado em quotas rigorosamente iguais entre todas as agremiações que integram a Série Prata.
                 </li>
                 <li>
-                  <strong>Cota de Transmissão de TV:</strong> R$ 80.000 fixos para cada agremiação participante.
+                  <strong>Cota de Transmissão de TV:</strong> R$ 100.000 fixos para cada agremiação participante.
                 </li>
                 <li className="md:col-span-2 text-purple-300 font-medium">
                   <strong>Premiação de Mérito Esportivo:</strong> 1.º Lugar (Campeã • Acesso à Série Ouro): <strong>R$ 300.000</strong> | 2.º Lugar (Vice-campeã): <strong>R$ 150.000</strong> | 3.º Lugar: <strong>R$ 70.000</strong>.
@@ -2701,13 +2710,13 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Award className="w-4 h-4 text-amber-600" />
                 </div>
                 <div className="text-xl font-black text-amber-500 font-mono">
-                  R$ 80.000
+                  R$ 100.000
                 </div>
                 <div className="text-[10px] font-bold text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800 inline-block">
                   Fixo por Escola ({bronzeSchoolsList.length} Escolas)
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  Repasse garantido para todas as agremiações participantes da Série Bronze.
+                  Repasse fixo de R$ 150 mil + subvenção de R$ 150 mil para cada participante.
                 </p>
               </div>
 
@@ -2752,13 +2761,13 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                   <Coins className="w-4 h-4 text-emerald-400" />
                 </div>
                 <div className="text-xl font-black text-emerald-400 font-mono">
-                  R$ {(bronzeSchoolsList.length * 80000 + 180000).toLocaleString('pt-BR')}
+                  R$ {(bronzeSchoolsList.length * 300000 + 180000).toLocaleString('pt-BR')}
                 </div>
                 <div className="text-[10px] font-bold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 inline-block">
                   Repasses + Premiações
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  Soma dos repasses fixos de R$ 80k e o fundo de premiações de R$ 180k.
+                  Soma de repasse + subvenção (R$ 300k/escola) e premiações de R$ 180k.
                 </p>
               </div>
             </div>
@@ -2795,7 +2804,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-slate-300 mt-1 flex-wrap">
-                          <span>Repasse Fixo: <strong>R$ 80.000</strong></span>
+                          <span>Repasse + Subvenção: <strong>R$ 300.000</strong></span>
                           <span>•</span>
                           <span className="text-purple-300 font-bold">
                             Premiação Esportiva: +R$ {userBronzePayout.premiacaoClassificacao.toLocaleString('pt-BR')}
@@ -2828,7 +2837,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           Visão Geral da Série Bronze
                         </span>
                         <p className="text-slate-400">
-                          Sua escola ({school.name}) disputa a <strong>{school.division.toUpperCase()}</strong>. Na Série Bronze, todas as participantes recebem R$ 80.000 garantidos, e as três primeiras dividem R$ 180.000 em prêmios esportivos!
+                          Sua escola ({school.name}) disputa a <strong>{school.division.toUpperCase()}</strong>. Na Série Bronze, todas as participantes recebem R$ 300.000 garantidos (repasse + subvenção), e as três primeiras dividem R$ 180.000 em prêmios esportivos!
                         </p>
                       </div>
                     </div>
@@ -2848,7 +2857,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                     <span>Demonstrativo Oficial de Repasses da Série Bronze</span>
                   </h4>
                   <p className="text-[11px] text-slate-400">
-                    Tabela oficial de repasses de R$ 80.000 por escola e bonificações do pódio para o Carnaval {selectedLigaYear}.
+                    Tabela oficial de repasses de R$ 300.000 por escola e bonificações do pódio para o Carnaval {selectedLigaYear}.
                   </p>
                 </div>
 
@@ -3034,7 +3043,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
               </div>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1 text-slate-400 list-disc list-inside">
                 <li>
-                  <strong>Repasse Fixo:</strong> Cada agremiação participante recebe R$ 80.000 garantidos para custeio de carnaval.
+                  <strong>Repasse + Subvenção:</strong> Cada agremiação participante recebe R$ 300.000 garantidos para custeio de carnaval.
                 </li>
                 <li className="text-purple-300 font-medium">
                   <strong>Premiação do Pódio:</strong> 1.º Lugar (Campeã • Acesso à Série Prata): <strong>R$ 90.000</strong> | 2.º Lugar: <strong>R$ 60.000</strong> | 3.º Lugar: <strong>R$ 30.000</strong>.
@@ -3054,17 +3063,17 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
               {/* Pilar 1: Repasse Fixo */}
               <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5 relative hover:border-slate-700 transition">
                 <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-bold text-slate-300">Repasse Fixo de Valores</span>
+                  <span className="font-bold text-slate-300">Ajuda de Custo + Subvenção</span>
                   <Award className="w-4 h-4 text-slate-500" />
                 </div>
                 <div className="text-xl font-black text-slate-400 font-mono">
-                  R$ 0
+                  R$ 150.000
                 </div>
                 <div className="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700 inline-block">
-                  Sem Repasses Fixos
+                  Fixo por Escola
                 </div>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  No Grupo de Avaliação não há repasse de valores fixos para as agremiações.
+                  Ajuda de custo de R$ 90 mil + subvenção de R$ 60 mil para cada agremiação.
                 </p>
               </div>
 
@@ -3152,7 +3161,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-slate-300 mt-1 flex-wrap">
-                          <span>Repasse Fixo: <strong>R$ 0</strong></span>
+                          <span>Ajuda + Subvenção: <strong>R$ 150.000</strong></span>
                           <span>•</span>
                           <span className="text-purple-300 font-bold">
                             Premiação Esportiva: +R$ {userAvaliacaoPayout.premiacaoClassificacao.toLocaleString('pt-BR')}
@@ -3185,7 +3194,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           Visão Geral do Grupo de Avaliação
                         </span>
                         <p className="text-slate-400">
-                          Sua escola ({school.name}) disputa a <strong>{school.division.toUpperCase()}</strong>. No Grupo de Avaliação, não há repasse de valores fixos, apenas premiações por mérito esportivo para as três primeiras colocadas que sobem para a Série Bronze (R$ 20k, R$ 12k e R$ 6k)!
+                          Sua escola ({school.name}) disputa a <strong>{school.division.toUpperCase()}</strong>. No Grupo de Avaliação, cada escola recebe R$ 150 mil de ajuda + subvenção, além das premiações por mérito esportivo das três primeiras colocadas que sobem para a Série Bronze (R$ 20k, R$ 12k e R$ 6k)!
                         </p>
                       </div>
                     </div>
@@ -3298,7 +3307,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
 
                             {/* Repasse Fixo */}
                             <td className="py-3 px-3 text-right text-slate-400 font-normal">
-                              R$ 0
+                              R$ 150.000
                             </td>
 
                             {/* Premiação */}
@@ -3365,7 +3374,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
                           Totais do Grupo de Avaliação ({avaliacaoFinancialReport.length} escolas):
                         </td>
                         <td className="py-3.5 px-3 text-right text-slate-400">
-                          R$ 0
+                          R$ 150.000
                         </td>
                         <td className="py-3.5 px-3 text-right text-purple-300 font-black">
                           R$ {(avaliacaoFinancialReport.reduce((a, b) => a + b.premiacaoClassificacao, 0)).toLocaleString('pt-BR')}
@@ -3391,7 +3400,7 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
               </div>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1 text-slate-400 list-disc list-inside">
                 <li>
-                  <strong>Sem Repasses Fixos:</strong> Não há repasse de quotas ou valores fixos para as agremiações no Grupo de Avaliação.
+                  <strong>Fixo por Escola:</strong> Não há repasse de quotas ou valores fixos para as agremiações no Grupo de Avaliação.
                 </li>
                 <li className="text-purple-300 font-medium">
                   <strong>Premiação de Mérito Esportivo:</strong> 1.º Lugar (Campeã): <strong>R$ 20.000</strong> | 2.º Lugar (Vice): <strong>R$ 12.000</strong> | 3.º Lugar: <strong>R$ 6.000</strong>. Todas garantem vaga na Série Bronze do próximo Carnaval!

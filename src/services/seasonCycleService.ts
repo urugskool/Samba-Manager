@@ -1,7 +1,7 @@
 import { SeasonMonthId, SeasonPeriodConfig } from '../types/seasonCycle';
 import { School } from '../types/carnaval';
 import { LogisticsService } from './logisticsService';
-import { RepassesFinanceirosService, DivisaoCarnaval, ExtratoFinanceiroEscola } from './repassesFinanceirosService';
+import { RepassesFinanceirosService, DivisaoCarnaval, ExtratoFinanceiroEscola, INJECAO_ABRIL_POR_DIVISAO } from './repassesFinanceirosService';
 import { initializeFreshSeasonForAllSchools } from './enredoLifecycleService';
 import { 
   processarCustoMensalOperacional, 
@@ -297,16 +297,7 @@ export class SeasonCycleService {
 
       case 'abril':
         // Subvenção e patrocínios aportados no caixa
-        budgetDelta =
-          school.division === 'especial'
-            ? 500000
-            : school.division === 'ouro'
-            ? 250000
-            : school.division === 'prata'
-            ? 120000
-            : school.division === 'bronze'
-            ? 80000
-            : 50000;
+        budgetDelta = INJECAO_ABRIL_POR_DIVISAO[school.division] ?? 0;
         moraleDelta = 2;
         summaryTitle = 'Planejamento Financeiro Aprovado!';
         summaryDescription = `Orçamento selado! As cotas de subvenção da liga e os adiantamentos de patrocinadores injetaram R$ ${budgetDelta.toLocaleString('pt-BR')} no caixa da agremiação.`;

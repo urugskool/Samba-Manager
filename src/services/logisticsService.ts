@@ -469,23 +469,31 @@ export class LogisticsService {
 
     const dist = currentGeo.distanceKm;
 
+    // Operação enxuta por divisão (G7): a Intendente Magalhães opera com
+    // estrutura de liga menor, voluntariado da comunidade e comboio
+    // partilhado; sem o fator, a logística sozinha custava mais que a
+    // receita anual de uma escola de acesso. Especial paga integral.
+    const fatorOperacaoDivisao =
+      div === 'especial' ? 1 : div === 'ouro' ? 0.8 : div === 'prata' ? 0.5 : div === 'bronze' ? 0.4 : 0.3;
+    const comFator = (valor: number) => Math.round(valor * fatorOperacaoDivisao);
+
     // ========================================================
     // 1. GASTOS DO ENSAIO TÉCNICO NA PASSARELA (DEZEMBRO / JANEIRO)
     // ========================================================
     // Ônibus de componentes para o ensaio técnico
-    const custoOnibusEnsaio = busesNeeded * (700 + Math.round(dist * 22));
+    const custoOnibusEnsaio = comFator(busesNeeded * (700 + Math.round(dist * 22)));
 
     // Caminhões para levar instrumentos da bateria no ensaio
-    const custoBateriaEnsaio = trucksBateria * (1400 + Math.round(dist * 18));
+    const custoBateriaEnsaio = comFator(trucksBateria * (1400 + Math.round(dist * 18)));
 
     // Caminhões para outros materiais leves do ensaio
-    const custoMateriaisEnsaio = trucksMateriaisEAderecos * (900 + Math.round(dist * 14));
+    const custoMateriaisEnsaio = comFator(trucksMateriaisEAderecos * (900 + Math.round(dist * 14)));
 
     // Pedágios e escolta
-    const custoPedagioEnsaio = (busesNeeded + trucksBateria + trucksMateriaisEAderecos) * (currentGeo.tollsCostPerVehicle * 2);
+    const custoPedagioEnsaio = comFator((busesNeeded + trucksBateria + trucksMateriaisEAderecos) * (currentGeo.tollsCostPerVehicle * 2));
 
     // Alimentação e hidratação na concentração
-    const custoAlimentacaoEnsaio = Math.round(componentesCount * 14);
+    const custoAlimentacaoEnsaio = comFator(Math.round(componentesCount * 14));
 
     const totalEnsaioTecnico = custoOnibusEnsaio + custoBateriaEnsaio + custoMateriaisEnsaio + custoPedagioEnsaio + custoAlimentacaoEnsaio;
 
@@ -493,27 +501,27 @@ export class LogisticsService {
     // 2. GASTOS DO DESFILE OFICIAL DE CARNAVAL (FEVEREIRO)
     // ========================================================
     // Frota de ônibus noturna para o desfile com espera prolongada e manobra na dispersão
-    const custoOnibusDesfile = busesNeeded * (950 + Math.round(dist * 32));
+    const custoOnibusDesfile = comFator(busesNeeded * (950 + Math.round(dist * 32)));
 
     // Caminhões para levar instrumentos da bateria no desfile oficial (segurança redobrada)
-    const custoBateriaDesfile = trucksBateria * (1800 + Math.round(dist * 26));
+    const custoBateriaDesfile = comFator(trucksBateria * (1800 + Math.round(dist * 26)));
 
     // Caminhões para levar outros materiais (adereços de mão das alas, tripés, bandeiras)
-    const custoMateriaisDesfile = trucksMateriaisEAderecos * (1400 + Math.round(dist * 22));
+    const custoMateriaisDesfile = comFator(trucksMateriaisEAderecos * (1400 + Math.round(dist * 22)));
 
     // Reboque e comboio de carros alegóricos e tripés
     const custoPorAlegoria = 8500 + Math.round(dist * 95);
     const custoPorTripe = 2800 + Math.round(dist * 45);
-    const custoAlegoriasDesfile = (alegoriasCount * custoPorAlegoria) + (tripesCount * custoPorTripe);
+    const custoAlegoriasDesfile = comFator((alegoriasCount * custoPorAlegoria) + (tripesCount * custoPorTripe));
 
     // Pedágios de ida e volta e batedores de trânsito para comboio
-    const custoPedagiosDesfile = totalVehicles * (currentGeo.tollsCostPerVehicle * 2) + (dist > 30 ? 4500 : 1500);
+    const custoPedagiosDesfile = comFator(totalVehicles * (currentGeo.tollsCostPerVehicle * 2) + (dist > 30 ? 4500 : 1500));
 
     // Apoio de concentração, armação de cabeçotes, dispersão e guincho de emergência
-    const custoApoioConcentracao = 20000 + (alegoriasCount * 3500);
+    const custoApoioConcentracao = comFator(20000 + (alegoriasCount * 3500));
 
     // Hidratação e alimentação dos componentes antes e depois do desfile
-    const custoHidratacaoEquipe = Math.round(componentesCount * 18);
+    const custoHidratacaoEquipe = comFator(Math.round(componentesCount * 18));
 
     const totalDesfileOficial = custoOnibusDesfile + custoBateriaDesfile + custoMateriaisDesfile + custoAlegoriasDesfile + custoPedagiosDesfile + custoApoioConcentracao + custoHidratacaoEquipe;
 

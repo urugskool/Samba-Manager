@@ -166,6 +166,8 @@ const BARRACAO_LABELS: Record<TipoBarracao, string> = {
   cidade_do_samba_1: 'Cidade do Samba 1 (LIESA)',
   cidade_do_samba_2: 'Cidade do Samba 2 (Série Ouro)',
   galpao_campinho: 'Galpão Coletivo / Campinho',
+  galpao_comunitario: 'Galpão Comunitário Partilhado',
+  galpao_quadra: 'Anexo da Quadra / Galpão Cedido',
   galpao_alugado_proprio: 'Galpão Particular Alugado'
 };
 
@@ -216,7 +218,9 @@ export function getSchoolBarracaoType(school: School): TipoBarracao {
   }
   if (school.division === 'especial') return 'cidade_do_samba_1';
   if (school.division === 'ouro') return 'cidade_do_samba_2';
-  return 'galpao_campinho';
+  if (school.division === 'prata') return 'galpao_campinho';
+  if (school.division === 'bronze') return 'galpao_comunitario';
+  return 'galpao_quadra';
 }
 
 export function calculateSchoolTechnicalPayroll(school: School): number {

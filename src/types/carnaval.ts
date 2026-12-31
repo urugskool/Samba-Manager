@@ -493,6 +493,8 @@ export interface School {
   objetivosTemporada?: import('./objetivos').ObjetivosTemporadaState;
   /** Relatório de fim de temporada ano a ano (ciclo G5; ausente em saves antigos). */
   relatorioTemporada?: import('./relatorioTemporada').RelatorioTemporadaState;
+  /** Última faixa de saúde financeira (ciclo G6; resto é derivado na leitura). */
+  saudeFinanceira?: import('./saudeFinanceira').SaudeFinanceiraState;
   currentAlusivo?: SchoolAlusivoRecord;
   alusivoHistory?: SchoolAlusivoRecord[];
   sambaEnredoHistory?: SchoolSambaEnredoHistoryRecord[];

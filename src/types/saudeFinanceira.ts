@@ -1,0 +1,58 @@
+// src/types/saudeFinanceira.ts
+// Saúde financeira e runway (ciclo G6). O estado persistido é mínimo:
+// só a última faixa conhecida, para alertar uma única vez quando ela piora.
+// Todo o resto é derivado na leitura a partir dos números reais do jogo.
+
+export type FaixaSaudeFinanceira = 'solida' | 'estavel' | 'atencao' | 'critica';
+
+export interface SaudeFinanceiraState {
+  ultimaFaixa?: FaixaSaudeFinanceira;
+  ultimaFaixaAno?: number;
+  ultimaFaixaMes?: string;
+}
+
+export interface MotivoSaudeFinanceira {
+  tipo: 'positivo' | 'alerta' | 'critico';
+  texto: string;
+}
+
+export interface SaudeFinanceiraResultado {
+  faixa: FaixaSaudeFinanceira;
+  faixaLabel: string;
+  caixa: number;
+  /** Folha da equipe por mês (salários anuais do staff / 12). */
+  folhaMensal: number;
+  /** Custos fixos de barracão/institucionais por mês. */
+  custosFixosMensais: number;
+  /** true quando os custos fixos vieram da tabela por tipo de barracão (estimativa). */
+  custosFixosEstimados: boolean;
+  /** Queima mensal estrutural: folha + custos fixos. */
+  burnMensal: number;
+  /** Receitas anuais conhecidas da temporada (abertura igualitária + injeção de abril + patrocínio temático). */
+  receitaAnualConhecida: number;
+  /** Receita anual conhecida rateada por mês, só para leitura estrutural. */
+  receitaMensalRateada: number;
+  /** receitaMensalRateada - burnMensal. */
+  fluxoLiquidoMensal: number;
+  /** Meses de burn que o caixa cobre; null = sem prazo (fluxo estrutural >= 0). */
+  runwayMeses: number | null;
+  mesesAteFevereiro: number;
+  /** Injeção de abril ainda não creditada no caixa (0 depois de abril). */
+  receitaFuturaConhecida: number;
+  /** Restante do mínimo obrigatório do desfile ainda não desembolsado. */
+  restanteDesfile: number;
+  /** Logística de ensaio técnico/desfile ainda por pagar nesta temporada. */
+  logisticaRestante: number;
+  /** restanteDesfile + logisticaRestante + burn até fevereiro. */
+  compromissosAteCarnaval: number;
+  /** Caixa projetado ao chegar em fevereiro, pagando os compromissos. */
+  projecaoFevereiro: number;
+  /** Projeção de fevereiro menos um mês de burn (março, antes das receitas da nova temporada). */
+  projecaoFechamento: number;
+  /** Mês estimado em que o caixa zera no ritmo projetado, se zerar até fevereiro. */
+  mesZeragemLabel?: string;
+  totalDividaEmprestimos: number;
+  motivos: MotivoSaudeFinanceira[];
+  /** De onde cada número veio; o que é estimativa está dito aqui. */
+  fontes: string[];
+}

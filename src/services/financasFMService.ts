@@ -8,19 +8,33 @@ import {
   SaudeFinanceira
 } from '../types/financasFM';
 
-// Custos anuais de base de infraestrutura por modelo de barracão
+// Custos anuais de base de infraestrutura por modelo de barracão.
+// Rebalanceamento G7 (medido com o motor de saúde financeira do G6 sobre
+// todas as escolas): antes Prata/Bronze/Avaliação pagavam o mesmo galpão
+// de R$ 600k/ano — mais que a receita anual inteira do Bronze (R$ 80k) —
+// e toda divisão de acesso nascia crítica. Agora cada divisão tem um tier
+// proporcional à sua receita: Especial 950k, Ouro 480k, Prata 144k,
+// Bronze 96k, Avaliação 48k por ano. O galpão particular segue premium.
 export const CUSTOS_FIXOS_BARRACAO: Record<TipoBarracao, { aluguer: number; manutencaoEnergia: number }> = {
   cidade_do_samba_1: {
     aluguer: 0, // Cedido pela LIESA/Prefeitura
     manutencaoEnergia: 950_000 // Condomínio, elevadores, segurança industrial e energia pesada
   },
   cidade_do_samba_2: {
-    aluguer: 200_000, // Taxa de manutenção da Liga
-    manutencaoEnergia: 550_000
+    aluguer: 120_000, // Taxa de manutenção da Liga
+    manutencaoEnergia: 360_000
   },
   galpao_campinho: {
-    aluguer: 360_000, // Cota de galpão partilhado
-    manutencaoEnergia: 240_000 // Geradores, logística de água e reparações
+    aluguer: 72_000, // Cota de galpão coletivo da Superliga
+    manutencaoEnergia: 72_000 // Energia, água e reparações partilhadas
+  },
+  galpao_comunitario: {
+    aluguer: 48_000, // Galpão comunitário partilhado entre escolas do bairro
+    manutencaoEnergia: 48_000
+  },
+  galpao_quadra: {
+    aluguer: 12_000, // Anexo da quadra / galpão cedido pela comunidade
+    manutencaoEnergia: 36_000
   },
   galpao_alugado_proprio: {
     aluguer: 600_000,
@@ -78,9 +92,15 @@ export function processarMudancaDivisaoBarracao(
   } else if (grupoDestino === 'Ouro') {
     novoTipo = 'cidade_do_samba_2';
     custoMudanca = 350_000;
-  } else {
+  } else if (grupoDestino === 'Prata') {
     novoTipo = 'galpao_campinho';
     custoMudanca = 150_000;
+  } else if (grupoDestino === 'Bronze') {
+    novoTipo = 'galpao_comunitario';
+    custoMudanca = 80_000;
+  } else {
+    novoTipo = 'galpao_quadra';
+    custoMudanca = 40_000;
   }
 
   return {
