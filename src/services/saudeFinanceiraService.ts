@@ -18,6 +18,7 @@ import { CUSTOS_FIXOS_BARRACAO } from './financasFMService';
 import { getSchoolBarracaoType } from './barracaoCostProjectionService';
 import { LogisticsService } from './logisticsService';
 import { INJECAO_ABRIL_POR_DIVISAO } from './repassesFinanceirosService';
+import { PatrociniosService } from './patrociniosService';
 
 export const ORDEM_MESES_TEMPORADA: SeasonMonthId[] = [
   'marco', 'abril', 'maio', 'junho', 'julho', 'agosto',
@@ -88,10 +89,14 @@ export class SaudeFinanceiraService {
     // ainda não foi creditada (em março; de abril em diante já está
     // dentro do caixa, contar de novo seria duplicar).
     const injecaoAbril = INJECAO_ABRIL_POR_DIVISAO[school.division] ?? 0;
+    // Patrocínio com contrapartida (G8): contrato próprio, separado do
+    // temático do demonstrativo — somar os dois não duplica nada.
+    const patrocinioContrapartida = PatrociniosService.leituraFinanceira(school, ctx.ano);
     const receitaAnualConhecida =
       demonstrativo.receitasAbertura.totalIgualitarioBruto +
       injecaoAbril +
-      demonstrativo.patrocinioTematicoRealizado;
+      demonstrativo.patrocinioTematicoRealizado +
+      patrocinioContrapartida.valorConhecido;
     const receitaMensalRateada = receitaAnualConhecida / 12;
     const fluxoLiquidoMensal = receitaMensalRateada - burnMensal;
 
@@ -103,7 +108,11 @@ export class SaudeFinanceiraService {
     else runwayMeses = caixa / burnMensal;
 
     const idxMes = Math.max(0, ORDEM_MESES_TEMPORADA.indexOf(ctx.mes));
-    const receitaFuturaConhecida = idxMes < ORDEM_MESES_TEMPORADA.indexOf('abril') ? injecaoAbril : 0;
+    // Parcelas do contrato com contrapartida ainda pendentes caem até
+    // fevereiro (a de entrega, ao cumprir); a já creditada está no caixa.
+    const receitaFuturaConhecida =
+      (idxMes < ORDEM_MESES_TEMPORADA.indexOf('abril') ? injecaoAbril : 0) +
+      patrocinioContrapartida.parcelasFuturas;
     const mesesAteFevereiro = ORDEM_MESES_TEMPORADA.length - 1 - idxMes;
 
     // Logística ainda por pagar: ensaio técnico (janeiro) e desfile
@@ -116,7 +125,10 @@ export class SaudeFinanceiraService {
 
     const restanteDesfile = demonstrativo.restanteObrigatorioDesfile;
     const compromissosAteCarnaval =
-      restanteDesfile + logisticaRestante + burnMensal * mesesAteFevereiro;
+      restanteDesfile +
+      logisticaRestante +
+      burnMensal * mesesAteFevereiro +
+      patrocinioContrapartida.custoPendente;
     const projecaoFevereiro = caixa + receitaFuturaConhecida - compromissosAteCarnaval;
     const projecaoFechamento = projecaoFevereiro - burnMensal;
 
@@ -208,6 +220,19 @@ export class SaudeFinanceiraService {
         texto: `Ainda faltam ${formatarReais(restanteDesfile)} do mínimo obrigatório do desfile por desembolsar.`
       });
     }
+    if (patrocinioContrapartida.valorConhecido > 0) {
+      motivos.push({
+        tipo: patrocinioContrapartida.custoPendente > 0 ? 'alerta' : 'positivo',
+        texto:
+          `Patrocínio com contrapartida de ${formatarReais(patrocinioContrapartida.valorConhecido)} no ano` +
+          (patrocinioContrapartida.parcelasFuturas > 0
+            ? `, com ${formatarReais(patrocinioContrapartida.parcelasFuturas)} em parcelas ainda por cair`
+            : ', já todo creditado') +
+          (patrocinioContrapartida.custoPendente > 0
+            ? ` e custo de entrega de ${formatarReais(patrocinioContrapartida.custoPendente)} já contado nos compromissos.`
+            : ' e contrapartida já entregue.')
+      });
+    }
     if (totalDividaEmprestimos > 0) {
       motivos.push({
         tipo: 'alerta',
@@ -221,7 +246,8 @@ export class SaudeFinanceiraService {
         ? 'Custos fixos estimados pela tabela do tipo de barracão da divisão (a escola não tem gestão financeira própria registrada).'
         : 'Custos fixos dos institucionais e do barracão registrados na gestão financeira da escola.',
       'Receita rateada é leitura estrutural: as receitas de abertura já foram creditadas no caixa e a injeção de abril entra na projeção só antes de cair; eventos (feijoada etc.) e prêmios pós-carnaval não entram na projeção.',
-      'Logística de ensaio técnico e desfile calculada pela distância da quadra ao local do desfile.'
+      'Logística de ensaio técnico e desfile calculada pela distância da quadra ao local do desfile.',
+      'Patrocínio com contrapartida (G8) entra pelo valor total do contrato na receita conhecida, pelas parcelas pendentes na projeção e pelo custo de entrega nos compromissos; é contrato separado do patrocínio temático, sem dupla contagem.'
     ];
 
     return {
@@ -233,6 +259,9 @@ export class SaudeFinanceiraService {
       custosFixosEstimados,
       burnMensal,
       receitaAnualConhecida,
+      patrocinioContrapartidaConhecido: patrocinioContrapartida.valorConhecido,
+      patrocinioContrapartidaFuturo: patrocinioContrapartida.parcelasFuturas,
+      custoContrapartidaPendente: patrocinioContrapartida.custoPendente,
       receitaMensalRateada,
       fluxoLiquidoMensal,
       runwayMeses,

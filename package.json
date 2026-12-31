@@ -18,7 +18,8 @@
     "test-objetivos": "tsx test-objetivos.ts",
     "test-relatorio-temporada": "tsx test-relatorio-temporada.ts",
     "test-saude-financeira": "tsx test-saude-financeira.ts",
-    "test-balanceamento-economico": "tsx test-balanceamento-economico.ts"
+    "test-balanceamento-economico": "tsx test-balanceamento-economico.ts",
+    "test-patrocinios": "tsx test-patrocinios-contrapartida.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

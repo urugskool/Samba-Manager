@@ -80,6 +80,7 @@ import { SaveGameModal } from './components/SaveGameModal';
 import { SituacaoModal } from './components/SituacaoModal';
 import { SituacoesService } from './services/situacoesService';
 import { SaudeFinanceiraService } from './services/saudeFinanceiraService';
+import { PatrociniosService } from './services/patrociniosService';
 import { ObjetivosService } from './services/objetivosService';
 import { RelatorioTemporadaService } from './services/relatorioTemporadaService';
 import { SITUACAO_CATEGORIA_LABEL } from './types/situacoes';
@@ -2323,8 +2324,15 @@ export default function App() {
           balanco: balancoObjetivos
         });
         comparacaoRelatorio = relatorio.comparacao;
+        // Contrapartida de patrocínio (G8) ainda ativa no fechamento:
+        // fevereiro passou sem entrega, a falha cai na nova temporada.
+        let escolaPosRelatorio = relatorio.school;
+        if (PatrociniosService.contratoAtivo(escolaFechamento, currentYear)) {
+          const falha = PatrociniosService.falhar(escolaPosRelatorio, currentYear, 'fevereiro');
+          if (falha) escolaPosRelatorio = falha.updatedSchool;
+        }
         nextAdultSchools = nextAdultSchools.map((s) =>
-          s.id === relatorio.school.id ? relatorio.school : s
+          s.id === escolaPosRelatorio.id ? escolaPosRelatorio : s
         );
       }
 
@@ -2781,6 +2789,39 @@ export default function App() {
         }
       }
 
+      // Patrocínios com contrapartida (G8): parcela do meio cai no mês
+      // dela e contrapartida vencida sem entrega falha automaticamente.
+      let eventosPatrocinio: string[] = [];
+      if (activePlayerSchool) {
+        const playerPatrocinio = finalSchools.find((s) => s.id === activePlayerSchool.id);
+        if (playerPatrocinio) {
+          const resultadoPatrocinio = PatrociniosService.processarAvancoMes(
+            playerPatrocinio,
+            currentYear,
+            destinationMonth
+          );
+          if (resultadoPatrocinio.eventos.length > 0) {
+            eventosPatrocinio = resultadoPatrocinio.eventos;
+            finalSchools = finalSchools.map((s) =>
+              s.id === resultadoPatrocinio.updatedSchool.id
+                ? resultadoPatrocinio.updatedSchool
+                : s
+            );
+            const patrocinioNews: NewsItem[] = eventosPatrocinio.map((texto, i) => ({
+              id: `news_patrocinio_contrapartida_${destinationMonth}_${Date.now()}_${i}`,
+              year: currentYear,
+              title: texto.includes('venceu sem entrega')
+                ? 'Contrapartida de patrocínio não entregue'
+                : 'Parcela de patrocínio creditada',
+              body: texto,
+              type: texto.includes('venceu sem entrega') ? 'alert' : 'info',
+              date: SeasonCycleService.getPeriod(destinationMonth).name
+            }));
+            setNews((prev) => [...patrocinioNews, ...prev]);
+          }
+        }
+      }
+
       // Saúde financeira (G6): registra a faixa do novo mês na escola do
       // jogador e alerta uma única vez se ela piorou em relação à última
       // conhecida (notícia no portal + toast; sem repetir no mesmo nível).
@@ -2863,6 +2904,8 @@ export default function App() {
         showToast(
           alertaSaudeFinanceira
             ? alertaSaudeFinanceira
+            : eventosPatrocinio.length > 0
+            ? eventosPatrocinio[eventosPatrocinio.length - 1]
             : needsSambaReminderInSeptember
             ? `Você entrou em Setembro sem Samba-Enredo oficial! Defina o hino nas eliminatórias ou no Estúdio Autoral antes de avançar para Outubro.`
             : options?.isMultiStep

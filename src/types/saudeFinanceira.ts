@@ -28,8 +28,14 @@ export interface SaudeFinanceiraResultado {
   custosFixosEstimados: boolean;
   /** Queima mensal estrutural: folha + custos fixos. */
   burnMensal: number;
-  /** Receitas anuais conhecidas da temporada (abertura igualitária + injeção de abril + patrocínio temático). */
+  /** Receitas anuais conhecidas da temporada (abertura igualitária + injeção de abril + patrocínio temático + patrocínio com contrapartida). */
   receitaAnualConhecida: number;
+  /** Valor total do contrato com contrapartida do ano (G8; 0 sem contrato ou se falhou). */
+  patrocinioContrapartidaConhecido: number;
+  /** Parcelas do contrato com contrapartida ainda por cair (entram na projeção). */
+  patrocinioContrapartidaFuturo: number;
+  /** Custo da contrapartida ainda pendente (entra nos compromissos). */
+  custoContrapartidaPendente: number;
   /** Receita anual conhecida rateada por mês, só para leitura estrutural. */
   receitaMensalRateada: number;
   /** receitaMensalRateada - burnMensal. */

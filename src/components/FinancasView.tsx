@@ -73,6 +73,7 @@ import {
 import { DemonstrativoFinanceiro } from './DemonstrativoFinanceiro';
 import { SaudeFinanceiraPanel } from './SaudeFinanceiraPanel';
 import { BarracaoSponsorPanel } from './BarracaoSponsorPanel';
+import { PatrociniosContrapartidaPanel } from './PatrociniosContrapartidaPanel';
 
 export type RepasseDivisionTab = 'especial' | 'ouro' | 'prata' | 'bronze' | 'avaliacao';
 
@@ -4145,6 +4146,15 @@ export const FinancasView: React.FC<FinancasViewProps> = ({
             </div>
           </div>
         )}
+
+        {/* Patrocínios com contrapartida (G8): parcelas + entrega com custo e vencimento */}
+        <PatrociniosContrapartidaPanel
+          school={school}
+          currentYear={currentYear}
+          currentMonth={currentSeasonMonth}
+          onUpdateSchool={onUpdateSchool}
+          onShowMessage={onShowMessage}
+        />
 
         {/* Cotas Extras de Patrocínio — Marcas Comerciais & Órgãos de Turismo */}
         <BarracaoSponsorPanel

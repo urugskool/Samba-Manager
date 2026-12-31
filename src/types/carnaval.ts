@@ -495,6 +495,8 @@ export interface School {
   relatorioTemporada?: import('./relatorioTemporada').RelatorioTemporadaState;
   /** Última faixa de saúde financeira (ciclo G6; resto é derivado na leitura). */
   saudeFinanceira?: import('./saudeFinanceira').SaudeFinanceiraState;
+  /** Patrocínios com contrapartida (ciclo G8; ausente em saves antigos). */
+  patrociniosContrapartida?: import('./patrocinios').PatrociniosContrapartidaState;
   currentAlusivo?: SchoolAlusivoRecord;
   alusivoHistory?: SchoolAlusivoRecord[];
   sambaEnredoHistory?: SchoolSambaEnredoHistoryRecord[];
