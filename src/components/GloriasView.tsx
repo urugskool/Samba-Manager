@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { Alegoria3DBlueprint } from '../types/alegoria3d';
 import { Alegoria3DViewerModal } from './Alegoria3DViewerModal';
+import { SchoolClassificationChart } from './SchoolClassificationChart';
 import { getSchoolHistoricalEnredosList } from '../data/historicalEnredosData';
 import {
   getTopDivisionDisplayLabel,
@@ -750,6 +751,13 @@ export const GloriasView: React.FC<GloriasViewProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Gráfico Interativo de Evolução das Classificações por Divisão */}
+        <SchoolClassificationChart
+          school={selectedSchool}
+          allSchools={schools}
+          history={history}
+        />
 
         {/* Anos de Consagração dos Títulos por Divisão */}
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">

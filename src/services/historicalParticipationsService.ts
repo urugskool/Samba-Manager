@@ -42,7 +42,7 @@ export interface GroupParticipationRecord {
 /**
  * Normaliza e resolve o ID canônico de uma escola a partir de ID ou nome
  */
-function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<string, School>): string {
+export function resolveSchoolId(rawId: string, rawName?: string, schoolsMap?: Map<string, School>): string {
   const clean = (rawId || '').toLowerCase().trim();
   if (clean === 'renascer_de_jacarepagua' || clean === 'renascer_jacarepagua') return 'renascer_jacarepagua';
   if (clean && schoolsMap?.has(clean)) return clean;
