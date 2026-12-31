@@ -1,10 +1,12 @@
 // src/types/financasFM.ts
 
-export type TipoBarracao = 
+export type TipoBarracao =
   | 'cidade_do_samba_1'      // Grupo Especial (Complexo verticalizado da LIESA)
   | 'cidade_do_samba_2'      // Série Ouro (1.600m² previstos)
-  | 'galpao_campinho'         // Cotas coletivas para Prata / Bronze / Avaliação
-  | 'galpao_alugado_proprio'; // Barracão alugado particular
+  | 'galpao_campinho'         // Galpão coletivo da Superliga (Série Prata)
+  | 'galpao_comunitario'      // Galpão comunitário partilhado (Série Bronze)
+  | 'galpao_quadra'           // Anexo da quadra / galpão cedido (Grupo de Avaliação)
+  | 'galpao_alugado_proprio'; // Barracão alugado particular (opção premium)
 
 export interface DepartamentoDesfile {
   nome: string;

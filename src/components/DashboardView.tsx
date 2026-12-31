@@ -50,6 +50,7 @@ import { VenueEconomyService } from '../services/venueEconomyService';
 import { HistoricoDecisoesPanel } from './HistoricoDecisoesPanel';
 import { ObjetivosTemporadaPanel } from './ObjetivosTemporadaPanel';
 import { RelatorioTemporadaPanel } from './RelatorioTemporadaPanel';
+import { SaudeFinanceiraPanel } from './SaudeFinanceiraPanel';
 
 interface DashboardViewProps {
   school: School;
@@ -859,6 +860,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Saúde financeira e runway (G6) */}
+      <SaudeFinanceiraPanel
+        school={school}
+        allSchools={allSchools && allSchools.length > 0 ? allSchools : [school]}
+        currentYear={currentYear}
+        currentMonth={currentMonth}
+      />
 
       {/* Objetivos da temporada + guia da primeira temporada (G4) */}
       <ObjetivosTemporadaPanel

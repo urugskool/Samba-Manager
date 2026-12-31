@@ -23,6 +23,11 @@ export interface RegraOrcamentoDivisao {
   premiacaoPosCarnavalResumo: string;
 }
 
+// Mínimos do desfile rebalanceados no G7: Prata e Bronze tinham o mesmo
+// mínimo (R$ 300k) com receitas muito diferentes; agora a escada é
+// monotônica (14M / 1M / 200k / 120k / 50k) e cabe na receita de cada
+// divisão junto com folha, barracão e logística (medido em
+// test-balanceamento-economico.ts).
 export const REGRAS_ORCAMENTO_POR_DIVISAO: Record<DivisionId, RegraOrcamentoDivisao> = {
   especial: {
     division: 'especial',
@@ -57,9 +62,9 @@ export const REGRAS_ORCAMENTO_POR_DIVISAO: Record<DivisionId, RegraOrcamentoDivi
     divisionLabel: 'Série Prata',
     liga: 'SUPERLIGA',
     comiteNome: 'Comitê Econômico da Superliga',
-    minimoObrigatorio: 300_000,
-    referenciaIdeal: 300_000,
-    faixaMinimaLabel: 'R$ 300.000 (mínimo obrigatório)',
+    minimoObrigatorio: 200_000,
+    referenciaIdeal: 200_000,
+    faixaMinimaLabel: 'R$ 200.000 (mínimo obrigatório)',
     permiteEmprestimoLiga: true,
     regraInadimplenciaResumo:
       'Empréstimo emergencial descontado dos repasses futuros da Superliga, retenção de cotas, sanções administrativas e perda de 0,3 a 0,8 ponto na apuração.',
@@ -71,9 +76,9 @@ export const REGRAS_ORCAMENTO_POR_DIVISAO: Record<DivisionId, RegraOrcamentoDivi
     divisionLabel: 'Série Bronze',
     liga: 'SUPERLIGA',
     comiteNome: 'Comitê Econômico da Superliga',
-    minimoObrigatorio: 300_000,
-    referenciaIdeal: 300_000,
-    faixaMinimaLabel: 'R$ 300.000 (mínimo obrigatório)',
+    minimoObrigatorio: 120_000,
+    referenciaIdeal: 120_000,
+    faixaMinimaLabel: 'R$ 120.000 (mínimo obrigatório)',
     permiteEmprestimoLiga: true,
     regraInadimplenciaResumo:
       'Empréstimo emergencial descontado dos repasses futuros da Superliga, retenção de cotas, sanções administrativas e perda de 0,3 a 0,8 ponto na apuração.',
@@ -90,7 +95,7 @@ export const REGRAS_ORCAMENTO_POR_DIVISAO: Record<DivisionId, RegraOrcamentoDivi
     faixaMinimaLabel: 'R$ 50.000 a R$ 100.000 (mínimo obrigatório)',
     permiteEmprestimoLiga: false,
     regraInadimplenciaResumo:
-      'Sem repasse fixo da Superliga. Se não atingir o mínimo de R$ 50.000 ou ficar no vermelho, a escola é impedida de desfilar e afastada por no mínimo 1 ano.',
+      'Ajuda de custo enxuta da Superliga. Se não atingir o mínimo de R$ 50.000 ou ficar no vermelho, a escola é impedida de desfilar e afastada por no mínimo 1 ano.',
     premiacaoPosCarnavalResumo:
       'Top 3: 1º R$ 20k · 2º R$ 12k · 3º R$ 6k — pagos pós-Carnaval.'
   }
@@ -200,7 +205,7 @@ export class DemonstrativoFinanceiroService {
     }
 
     if (division === 'prata') {
-      const direitosTransmissao = RepassesFinanceirosService.PRATA_CONSTANTES.COTA_TV_POR_ESCOLA; // 80.000
+      const direitosTransmissao = RepassesFinanceirosService.PRATA_CONSTANTES.COTA_TV_POR_ESCOLA; // 100.000
       const repasseLiga = Math.round(
         RepassesFinanceirosService.PRATA_CONSTANTES.FUNDO_GLOBAL / safePrataCount
       );
@@ -209,29 +214,30 @@ export class DemonstrativoFinanceiroService {
         liga: 'SUPERLIGA',
         direitosTransmissao,
         repasseLiga,
-        subvencaoPublica: 0,
+        subvencaoPublica: RepassesFinanceirosService.SUBVENCAO_PUBLICA.PRATA,
         bilheteriaBaseIgualitaria: 0,
-        totalIgualitarioBruto: direitosTransmissao + repasseLiga,
+        totalIgualitarioBruto:
+          direitosTransmissao + repasseLiga + RepassesFinanceirosService.SUBVENCAO_PUBLICA.PRATA,
         detalheDireitosTransmissao: 'Cota igualitária de transmissão da Série Prata.',
-        detalheRepasseLiga: `Rateio igualitário do Fundo de R$ 1,5M da Superliga (${safePrataCount} escolas).`,
-        detalheSubvencao: 'Integrada ao fundo global da Superliga.',
+        detalheRepasseLiga: `Rateio igualitário do Fundo de R$ 4,32M da Superliga (${safePrataCount} escolas).`,
+        detalheSubvencao: 'Subvenção pública igualitária da Série Prata.',
         detalheBilheteria: 'Desfile aberto na Estrada Intendente Magalhães.'
       };
     }
 
     if (division === 'bronze') {
-      const repasseLiga = RepassesFinanceirosService.BRONZE_CONSTANTES.REPASSE_FIXO; // 80.000
+      const repasseLiga = RepassesFinanceirosService.BRONZE_CONSTANTES.REPASSE_FIXO; // 150.000
       return {
         division,
         liga: 'SUPERLIGA',
         direitosTransmissao: 0,
         repasseLiga,
-        subvencaoPublica: 0,
+        subvencaoPublica: RepassesFinanceirosService.SUBVENCAO_PUBLICA.BRONZE,
         bilheteriaBaseIgualitaria: 0,
-        totalIgualitarioBruto: repasseLiga,
+        totalIgualitarioBruto: repasseLiga + RepassesFinanceirosService.SUBVENCAO_PUBLICA.BRONZE,
         detalheDireitosTransmissao: 'Sem direitos de transmissão na Série Bronze.',
         detalheRepasseLiga: 'Repasse fixo igualitário da Superliga para todas as participantes.',
-        detalheSubvencao: 'Sem subvenção separada além do repasse fixo da Superliga.',
+        detalheSubvencao: 'Subvenção pública igualitária da Série Bronze.',
         detalheBilheteria: 'Desfile aberto na Estrada Intendente Magalhães.'
       };
     }
@@ -241,13 +247,15 @@ export class DemonstrativoFinanceiroService {
       division: 'avaliacao',
       liga: 'SUPERLIGA',
       direitosTransmissao: 0,
-      repasseLiga: 0,
-      subvencaoPublica: 0,
+      repasseLiga: RepassesFinanceirosService.AVALIACAO_CONSTANTES.REPASSE_FIXO,
+      subvencaoPublica: RepassesFinanceirosService.SUBVENCAO_PUBLICA.AVALIACAO,
       bilheteriaBaseIgualitaria: 0,
-      totalIgualitarioBruto: 0,
+      totalIgualitarioBruto:
+        RepassesFinanceirosService.AVALIACAO_CONSTANTES.REPASSE_FIXO +
+        RepassesFinanceirosService.SUBVENCAO_PUBLICA.AVALIACAO,
       detalheDireitosTransmissao: 'Sem direitos de transmissão no Grupo de Avaliação.',
-      detalheRepasseLiga: 'Sem repasse fixo da Superliga — sustentação via patrocínio e eventos.',
-      detalheSubvencao: 'Sem subvenção pública fixa no Grupo de Avaliação.',
+      detalheRepasseLiga: 'Ajuda de custo igualitária da Superliga; o restante vem de patrocínio e eventos.',
+      detalheSubvencao: 'Subvenção pública enxuta do Grupo de Avaliação.',
       detalheBilheteria: 'Desfile aberto na Estrada Intendente Magalhães.'
     };
   }
@@ -301,8 +309,9 @@ export class DemonstrativoFinanceiroService {
 
   /**
    * Inicializa todas as escolas ativas de um novo jogo com os valores igualitários de abertura da temporada.
-   * No Grupo de Avaliação (repasse R$ 0), todas partem igualmente com R$ 0 de repasse da liga e precisam
-   * arrecadar o mínimo obrigatório (R$ 50k–100k) via patrocínio temático, apoio comunitário e quadra.
+   * No Grupo de Avaliação, todas partem com a ajuda de custo enxuta da Superliga
+   * (repasse + subvenção) e completam o mínimo obrigatório (R$ 50k–100k) via
+   * patrocínio temático, apoio comunitário e quadra.
    */
   public static inicializarOrcamentosIgualitarios(
     schools: School[],

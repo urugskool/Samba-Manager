@@ -77,6 +77,7 @@ import { getCanonical2026Enredo } from './data/canonicalEnredosRegistry';
 import { SaveGameModal } from './components/SaveGameModal';
 import { SituacaoModal } from './components/SituacaoModal';
 import { SituacoesService } from './services/situacoesService';
+import { SaudeFinanceiraService } from './services/saudeFinanceiraService';
 import { ObjetivosService } from './services/objetivosService';
 import { RelatorioTemporadaService } from './services/relatorioTemporadaService';
 import { SITUACAO_CATEGORIA_LABEL } from './types/situacoes';
@@ -2734,6 +2735,40 @@ export default function App() {
         }
       }
 
+      // Saúde financeira (G6): registra a faixa do novo mês na escola do
+      // jogador e alerta uma única vez se ela piorou em relação à última
+      // conhecida (notícia no portal + toast; sem repetir no mesmo nível).
+      let alertaSaudeFinanceira: string | null = null;
+      if (activePlayerSchool) {
+        const playerFinal = finalSchools.find((s) => s.id === activePlayerSchool.id);
+        if (playerFinal) {
+          const resultadoSaude = SaudeFinanceiraService.calcular(playerFinal, {
+            ano: currentYear,
+            mes: destinationMonth,
+            allSchools: finalSchools
+          });
+          const registro = SaudeFinanceiraService.registrarFaixa(playerFinal, resultadoSaude, {
+            ano: currentYear,
+            mes: destinationMonth
+          });
+          finalSchools = finalSchools.map((s) =>
+            s.id === registro.updatedSchool.id ? registro.updatedSchool : s
+          );
+          if (registro.alerta) {
+            alertaSaudeFinanceira = registro.alerta.texto;
+            const saudeNews: NewsItem = {
+              id: `news_saude_financeira_${destinationMonth}_${Date.now()}`,
+              year: currentYear,
+              title: `Tesouraria em alerta: saúde financeira ${resultadoSaude.faixaLabel.toLowerCase()}`,
+              body: registro.alerta.texto,
+              type: resultadoSaude.faixa === 'critica' ? 'alert' : 'warning',
+              date: SeasonCycleService.getPeriod(destinationMonth).name
+            };
+            setNews((prev) => [saudeNews, ...prev]);
+          }
+        }
+      }
+
       setSchools(finalSchools);
       setCurrentSeasonMonth(destinationMonth);
       soundService.playLevelUp();
@@ -2780,12 +2815,14 @@ export default function App() {
           destinationMonth === 'setembro' &&
           !SeasonCycleService.hasOfficialSambaEnredo(updatedPlayerSchool, currentYear);
         showToast(
-          needsSambaReminderInSeptember
+          alertaSaudeFinanceira
+            ? alertaSaudeFinanceira
+            : needsSambaReminderInSeptember
             ? `Você entrou em Setembro sem Samba-Enredo oficial! Defina o hino nas eliminatórias ou no Estúdio Autoral antes de avançar para Outubro.`
             : options?.isMultiStep
             ? `Temporada avançada até ${destPeriod.name}!${announcementNote}`
             : `${lastPlayerSummary.monthName}: ${lastPlayerSummary.title}.${announcementNote}`,
-          needsSambaReminderInSeptember ? 'warning' : 'success'
+          alertaSaudeFinanceira || needsSambaReminderInSeptember ? 'warning' : 'success'
         );
       } else {
         const spectatorNews: NewsItem = {

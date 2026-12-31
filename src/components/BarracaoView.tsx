@@ -154,13 +154,24 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
       ? 'cidade_do_samba_1'
       : school.division === 'ouro'
       ? 'cidade_do_samba_2'
-      : 'galpao_campinho') as TipoBarracao,
-    custosInstitucionaisAnuais: {
-      folhaSedeQuadra: 600_000,
-      manutencaoEspacos: 300_000,
-      impostosJuridicoContabilidade: 150_000,
-      projetosSociaisEventos: 150_000
-    },
+      : school.division === 'prata'
+      ? 'galpao_campinho'
+      : school.division === 'bronze'
+      ? 'galpao_comunitario'
+      : 'galpao_quadra') as TipoBarracao,
+    // Institucionais proporcionais à divisão (G7): o padrão antigo de
+    // R$ 1,2M/ano para todas inviabilizava qualquer escola de acesso que
+    // abrisse a gestão financeira.
+    custosInstitucionaisAnuais:
+      school.division === 'especial'
+        ? { folhaSedeQuadra: 600_000, manutencaoEspacos: 300_000, impostosJuridicoContabilidade: 150_000, projetosSociaisEventos: 150_000 }
+        : school.division === 'ouro'
+        ? { folhaSedeQuadra: 240_000, manutencaoEspacos: 120_000, impostosJuridicoContabilidade: 60_000, projetosSociaisEventos: 60_000 }
+        : school.division === 'prata'
+        ? { folhaSedeQuadra: 60_000, manutencaoEspacos: 36_000, impostosJuridicoContabilidade: 24_000, projetosSociaisEventos: 24_000 }
+        : school.division === 'bronze'
+        ? { folhaSedeQuadra: 36_000, manutencaoEspacos: 24_000, impostosJuridicoContabilidade: 12_000, projetosSociaisEventos: 12_000 }
+        : { folhaSedeQuadra: 18_000, manutencaoEspacos: 12_000, impostosJuridicoContabilidade: 6_000, projetosSociaisEventos: 6_000 },
     departamentosCarnaval: {} as any,
     prestacaoContasUltimoAno: (school as any).prestacaoContasUltimoAno
   };

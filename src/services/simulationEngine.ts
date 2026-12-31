@@ -1463,7 +1463,7 @@ export class SimulationEngine {
           chosen.corporateName = updatedCorp;
         }
         chosen.division = 'avaliacao';
-        chosen.budget = 0; // Início igualitário do Grupo de Avaliação (sem repasse fixo da Superliga)
+        chosen.budget = DemonstrativoFinanceiroService.calcularReceitasIgualitariasAbertura('avaliacao').totalIgualitarioBruto; // Ajuda de custo igualitária do Grupo de Avaliação (G7)
         chosen.fanBaseMorale = 80;
         chosen.rehearsalLevel = 72;
         chosen.barracaoProgress = 70;
@@ -1471,7 +1471,7 @@ export class SimulationEngine {
       } else {
         // Sem inativas elegíveis disponíveis: funda uma nova escola aleatória
         const newSchool = generateRandomCarnavalSchool(currentYear + 1, Array.from(schoolMap.keys()));
-        newSchool.budget = 0; // Início igualitário no Grupo de Avaliação
+        newSchool.budget = DemonstrativoFinanceiroService.calcularReceitasIgualitariasAbertura('avaliacao').totalIgualitarioBruto; // Ajuda de custo igualitária (G7)
         schoolMap.set(newSchool.id, newSchool);
         newSchoolNames.push(newSchool.name);
       }
