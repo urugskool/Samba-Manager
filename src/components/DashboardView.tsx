@@ -51,6 +51,7 @@ import { HistoricoDecisoesPanel } from './HistoricoDecisoesPanel';
 import { ObjetivosTemporadaPanel } from './ObjetivosTemporadaPanel';
 import { RelatorioTemporadaPanel } from './RelatorioTemporadaPanel';
 import { SaudeFinanceiraPanel } from './SaudeFinanceiraPanel';
+import { PatrociniosService, NOME_MES_PATROCINIO } from '../services/patrociniosService';
 
 interface DashboardViewProps {
   school: School;
@@ -868,6 +869,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         currentYear={currentYear}
         currentMonth={currentMonth}
       />
+
+      {/* Contrapartida de patrocínio pendente (G8): aviso curto, detalhe em Finanças */}
+      {(() => {
+        const contrato = PatrociniosService.contratoAtivo(school, currentYear);
+        if (!contrato) return null;
+        return (
+          <button
+            type="button"
+            onClick={() => onNavigateTab('financas')}
+            className="w-full text-left bg-amber-500/10 border border-amber-500/40 rounded-xl px-5 py-3 text-xs text-amber-200 cursor-pointer"
+          >
+            Patrocínio {contrato.patrocinador}: a contrapartida “{contrato.contrapartida.titulo}”
+            vence em {NOME_MES_PATROCINIO[contrato.mesVencimento]} e custa R${' '}
+            {contrato.contrapartida.custo.toLocaleString('pt-BR')} para entregar. Toque para
+            resolver em Finanças — passar do vencimento é falha automática.
+          </button>
+        );
+      })()}
 
       {/* Objetivos da temporada + guia da primeira temporada (G4) */}
       <ObjetivosTemporadaPanel
