@@ -580,9 +580,8 @@ export const CARNAVAL_1947_OFICIAL: LiesaStandingRecord[] = [
   { rank: 3, schoolId: 'depois_eu_digo', schoolName: 'Depois Eu Digo', league: 'UGESB', statusDescription: '3º Lugar (+12 pts)' },
   { rank: 4, schoolId: 'paz_e_amor', schoolName: 'Paz e Amor', league: 'UGESB', statusDescription: '4º Lugar (+10 pts)' },
   { rank: 5, schoolId: 'azul_e_branco_salgueiro', schoolName: 'Azul e Branco do Salgueiro', league: 'UGESB', statusDescription: '5º Lugar (+8 pts)' },
-  { rank: 6, schoolId: 'lira_do_amor', schoolName: 'Lira do Amor', league: 'UGESB', statusDescription: '6º Lugar empatada (+6 pts)' },
-  { rank: 6, schoolId: 'prazer_da_serrinha', schoolName: 'Prazer da Serrinha', league: 'UGESB', statusDescription: '6º Lugar empatada (+6 pts)' },
-  { rank: 7, schoolId: 'unidos_da_capela', schoolName: 'Unidos da Capela', league: 'UGESB', statusDescription: '7º Lugar (+4 pts)' },
+  { rank: 6, schoolId: 'lira_do_amor', schoolName: 'Lira do Amor', league: 'UGESB', statusDescription: '6º Lugar (+6 pts)' },
+  { rank: 7, schoolId: 'prazer_da_serrinha', schoolName: 'Prazer da Serrinha', league: 'UGESB', statusDescription: '7º Lugar (+4 pts)' },
   { rank: 8, schoolId: 'tijuca', schoolName: 'Unidos da Tijuca', league: 'UGESB', statusDescription: '8º Lugar (+3 pts)' },
   { rank: 9, schoolId: 'paraiso_das_morenas', schoolName: 'Paraíso das Morenas', league: 'UGESB', statusDescription: '9º Lugar (+2 pts)' },
   { rank: 10, schoolId: 'filhos_do_deserto', schoolName: 'Filhos do Deserto', league: 'UGESB', statusDescription: '10º Lugar (+1 pt)' },
@@ -988,8 +987,8 @@ export const CARNAVAL_1952_OFICIAL: LiesaStandingRecord[] = [
  *   - Vice-campeã: Estação Primeira de Mangueira (com "Carnaval")
  *   Não houve rebaixamento.
  * Carnaval 1947: Desfile competitivo oficial unificado das Escolas de Samba:
- *   - Campeã: Portela (heptacampeã com "Honra ao Mérito" / "Glória à Justiça Real")
- *   - Vice-campeã: Estação Primeira de Mangueira (com "Brasil, Reino Unido")
+ *   - Campeã: Portela (heptacampeã com "Honra ao Mérito")
+ *   - Vice-campeã: Estação Primeira de Mangueira (com "Brasil, Ciências e Artes")
  *   Não houve rebaixamento.
  * Carnaval 1948: Desfile competitivo oficial unificado organizado pela FBES:
  *   - Campeã: Império Serrano (com "Homenagem a Antônio Castro Alves")
@@ -3084,7 +3083,7 @@ export function getHistoricalCarnavalsList(inGameHistory: YearHistory[] = []): H
     } else if (yr === 1948) {
       notes = 'Carnaval Histórico de 1948 (Desfile Oficial • Organizado pela UGESB): Desfile competitivo com 35 agremiações participantes. O Império Serrano sagrou-se campeão com "Homenagem a Antônio Castro Alves" de Sebastião Molequinho e Eulália do Nascimento (+20 pts) e a Unidos da Tijuca foi a vice-campeã com "Assinatura da Lei Áurea" (+15 pts). A Portela alcançou a 3ª colocação (+12 pts) e a Estação Primeira de Mangueira a 4ª colocação (+10 pts). Não houve rebaixamento.';
     } else if (yr === 1947) {
-      notes = 'Carnaval Histórico de 1947: Desfile oficial unificado das Escolas de Samba com 26 agremiações participantes. A Portela sagrou-se campeã (+20 pts) e a Estação Primeira de Mangueira foi vice-campeã (+15 pts). Depois Eu Digo ficou com a 3ª colocação (+12 pts), Paz e Amor em 4º (+10 pts), Azul e Branco do Salgueiro em 5º (+8 pts), e Lira do Amor empatada com Prazer da Serrinha em 6º (+6 pts cada). Não houve rebaixamento.';
+      notes = 'Carnaval Histórico de 1947: Desfile oficial unificado das Escolas de Samba com 26 agremiações participantes. A Portela sagrou-se campeã (+20 pts) com "Honra ao Mérito" e a Estação Primeira de Mangueira foi vice-campeã (+15 pts) com "Brasil, Ciências e Artes". Depois Eu Digo ficou com a 3ª colocação (+12 pts), Paz e Amor em 4º (+10 pts), Azul e Branco do Salgueiro em 5º (+8 pts), Lira do Amor em 6º (+6 pts), Prazer da Serrinha em 7º (+4 pts) e Unidos da Tijuca em 8º (+3 pts) com "Homenagem à Cascatinha". Não houve rebaixamento.';
     } else if (yr === 1946) {
       notes = 'Carnaval Histórico de 1946: Desfile oficial unificado das Escolas de Samba com 19 agremiações participantes. A Portela sagrou-se campeã (+20 pts) com "Alvorada do novo mundo", e a Estação Primeira de Mangueira foi vice-campeã (+15 pts) com "Carnaval da vitória". Depois Eu Digo alcançou a 3ª colocação (+12 pts) com "Tomada de Monte Castelo", Império da Tijuca em 4º (+10 pts) com "Aos heróis do Monte Castelo", Azul e Branco do Salgueiro em 5º (+8 pts) com "Cruzada da Vitória", Paz e Amor em 6º (+6 pts), Lira do Amor em 7º (+4 pts), Unidos da Tijuca em 8º (+3 pts), Unidos da Capela em 9º (+2 pts) e Filhos do Deserto em 10º (+1 pt). Não houve rebaixamento.';
     } else if (yr === 1945) {

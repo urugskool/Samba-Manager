@@ -7,6 +7,7 @@ import {
 } from '../types/carnaval';
 import { SeasonMonthId } from '../types/seasonCycle';
 import { EnredoService } from './enredoService';
+import { getCanonical2027Enredo } from '../data/canonicalEnredosRegistry';
 
 export const ENREDO_STAGE_ORDER: Record<EnredoLifecycleStage, number> = {
   sem_enredo: 0,
@@ -340,8 +341,59 @@ export function syncLegacyEnredoMirrors<T extends School>(school: T): T {
 }
 
 /**
- * Inicializa uma escola para o início limpo de uma nova temporada (sem enredo definido para o próximo Carnaval),
- * preservando integralmente seu histórico de enredos anteriores (`pastEnredoTitles` e `enredoHistory`).
+ * Constrói o estado inicial oficial de enredo para a temporada 2027 quando a escola
+ * possui enredo oficial cadastrado em `CANONICAL_2027_ENREDOS` (ex.: Grupo Especial 2027).
+ */
+export function applyOfficial2027EnredoIfAvailable(
+  school: School,
+  seasonYear: number
+): School | null {
+  if (seasonYear !== 2027 || !isSchoolActive(school)) return null;
+  const official = getCanonical2027Enredo(school.id, school.name);
+  if (!official) return null;
+
+  const officialDateIso = `${getPrepYearForSeason(seasonYear)}-03-01`;
+  const officialEnredo: Enredo = {
+    id: `enr_official_2027_${school.id}`,
+    title: official.title,
+    synopsis: official.synopsis || '',
+    themeType: (official.themeType || 'Cultural') as Enredo['themeType'],
+    qualityBoost: 12,
+    cost: 140000,
+    proponent: school.staff?.carnavalesco?.name
+      ? `${school.staff.carnavalesco.name} (Enredo Oficial 2027)`
+      : 'Enredo Oficial 2027'
+  };
+
+  const cleaned = clearCurrentEnredoFields(school);
+  return syncLegacyEnredoMirrors({
+    ...cleaned,
+    currentEnredo: officialEnredo,
+    enredoLifecycle: {
+      seasonYear,
+      stage: 'anunciado',
+      schedule: {
+        researchDate: officialDateIso,
+        developmentDate: officialDateIso,
+        definitionDate: officialDateIso,
+        announcementDate: officialDateIso
+      },
+      synopsisApproved: true,
+      researchStartedAt: officialDateIso,
+      developmentStartedAt: officialDateIso,
+      definedAt: officialDateIso,
+      announcedAt: officialDateIso,
+      announcementNewsPublished: true
+    }
+  });
+}
+
+/**
+ * Inicializa uma escola para o início limpo de uma nova temporada.
+ * - Para 2027: carrega automaticamente o enredo oficial de 2027 (quando cadastrado, ex.: Grupo Especial)
+ *   já anunciado oficialmente, permitindo ao jogador trabalhar direto em cima dele ou editá-lo no Barracão.
+ * - Para demais escolas sem enredo oficial de 2027 e para temporadas 2028+: inicia sem enredo definido,
+ *   preservando integralmente o histórico de enredos anteriores (`pastEnredoTitles` e `enredoHistory`).
  */
 export function initializeFreshSeasonLifecycle(
   school: School,
@@ -354,6 +406,11 @@ export function initializeFreshSeasonLifecycle(
       ...cleaned,
       enredoLifecycle: undefined
     };
+  }
+
+  const withOfficial2027 = applyOfficial2027EnredoIfAvailable(cleaned, seasonYear);
+  if (withOfficial2027) {
+    return withOfficial2027;
   }
 
   return {
@@ -370,7 +427,8 @@ export function initializeFreshSeasonLifecycle(
 
 /**
  * Inicializa todas as escolas para uma nova temporada (novo jogo ou virada de ano):
- * todas as escolas ativas começam sem enredo definido para o próximo Carnaval.
+ * em 2027 carrega os enredos oficiais cadastrados (Grupo Especial) e mantém as demais
+ * agremiações (e temporadas 2028+) no cronograma dinâmico de definição de enredos.
  */
 export function initializeFreshSeasonForAllSchools(
   schools: School[],

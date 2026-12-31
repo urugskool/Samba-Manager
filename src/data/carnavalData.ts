@@ -2,7 +2,7 @@ import { QuesitoConfig, School, Enredo, StaffMember, InGameAchievement, YearHist
 import { AVALIACAO_SCHOOLS_INITIAL, INACTIVE_SCHOOLS_INITIAL, generateRandomCarnavalSchool } from './avaliacaoData';
 import { OFFICIAL_AVALIACAO_RECORDS_BY_SCHOOL } from './avaliacaoChampionsData';
 import { OFFICIAL_GRUPO_E_RECORDS_BY_SCHOOL } from './grupoEChampionsData';
-import { getCanonical2026Enredo } from './canonicalEnredosRegistry';
+import { getCanonical2026Enredo, getCanonical2027Enredo } from './canonicalEnredosRegistry';
 
 export const QUESITOS: QuesitoConfig[] = [
   {
@@ -5784,7 +5784,7 @@ export const HISTORICAL_CARNAVAL_RESULTS_1985_1999 = {
     runnerUp: 'Estação Primeira de Mangueira',
     third: 'Depois Eu Digo',
     relegated: [],
-    notes: 'Carnaval Histórico de 1947: Desfile oficial unificado das Escolas de Samba com 26 agremiações participantes. A Portela sagrou-se campeã (+20 pts) e a Estação Primeira de Mangueira foi vice-campeã (+15 pts). Depois Eu Digo alcançou a 3ª colocação (+12 pts), Paz e Amor em 4º (+10 pts) e Azul e Branco do Salgueiro em 5º (+8 pts). Não houve rebaixamento.',
+    notes: 'Carnaval Histórico de 1947: Desfile oficial unificado das Escolas de Samba com 26 agremiações participantes. A Portela sagrou-se campeã (+20 pts) com "Honra ao Mérito" e a Estação Primeira de Mangueira foi vice-campeã (+15 pts) com "Brasil, Ciências e Artes". Depois Eu Digo alcançou a 3ª colocação (+12 pts), Paz e Amor em 4º (+10 pts), Azul e Branco do Salgueiro em 5º (+8 pts), Lira do Amor em 6º (+6 pts) e Prazer da Serrinha em 7º (+4 pts). Não houve rebaixamento.',
     standings: [
       { rank: 1, schoolId: 'portela', schoolName: 'Portela', status: 'campea' },
       { rank: 2, schoolId: 'mangueira', schoolName: 'Estação Primeira de Mangueira', status: 'vice' },
@@ -5792,8 +5792,7 @@ export const HISTORICAL_CARNAVAL_RESULTS_1985_1999 = {
       { rank: 4, schoolId: 'paz_e_amor', schoolName: 'Paz e Amor', status: 'participante' },
       { rank: 5, schoolId: 'azul_e_branco_salgueiro', schoolName: 'Azul e Branco do Salgueiro', status: 'participante' },
       { rank: 6, schoolId: 'lira_do_amor', schoolName: 'Lira do Amor', status: 'participante' },
-      { rank: 6, schoolId: 'prazer_da_serrinha', schoolName: 'Prazer da Serrinha', status: 'participante' },
-      { rank: 7, schoolId: 'unidos_da_capela', schoolName: 'Unidos da Capela', status: 'participante' },
+      { rank: 7, schoolId: 'prazer_da_serrinha', schoolName: 'Prazer da Serrinha', status: 'participante' },
       { rank: 8, schoolId: 'tijuca', schoolName: 'Unidos da Tijuca', status: 'participante' },
       { rank: 9, schoolId: 'paraiso_das_morenas', schoolName: 'Paraíso das Morenas', status: 'participante' },
       { rank: 10, schoolId: 'filhos_do_deserto', schoolName: 'Filhos do Deserto', status: 'participante' },
@@ -10776,13 +10775,26 @@ export const INITIAL_SCHOOLS: School[] = [
     };
 
     const consolidated = getSchoolConsolidatedStats(tempSchool);
-    const canonical = getCanonical2026Enredo(tempSchool.id, tempSchool.name);
-    const resolvedEnredo: Enredo | undefined = canonical
+    const canonical2027 = getCanonical2027Enredo(tempSchool.id, tempSchool.name);
+    const canonical2026 = getCanonical2026Enredo(tempSchool.id, tempSchool.name);
+    const resolvedEnredo: Enredo | undefined = canonical2027
+      ? {
+          id: `enr_official_2027_${tempSchool.id}`,
+          title: canonical2027.title,
+          synopsis: canonical2027.synopsis || '',
+          themeType: canonical2027.themeType || 'Cultural',
+          qualityBoost: 12,
+          cost: 140000,
+          proponent: tempSchool.staff?.carnavalesco?.name
+            ? `${tempSchool.staff.carnavalesco.name} (Enredo Oficial 2027)`
+            : 'Enredo Oficial 2027'
+        }
+      : canonical2026
       ? {
           id: `enr_${tempSchool.id}_2026`,
-          title: canonical.title,
-          synopsis: canonical.synopsis || tempSchool.currentEnredo?.synopsis || '',
-          themeType: canonical.themeType || tempSchool.currentEnredo?.themeType || 'Cultural',
+          title: canonical2026.title,
+          synopsis: canonical2026.synopsis || tempSchool.currentEnredo?.synopsis || '',
+          themeType: canonical2026.themeType || tempSchool.currentEnredo?.themeType || 'Cultural',
           qualityBoost: tempSchool.currentEnredo?.qualityBoost || 11,
           cost: tempSchool.currentEnredo?.cost || 130000,
           proponent: tempSchool.currentEnredo?.proponent || 'Carnavalesco'

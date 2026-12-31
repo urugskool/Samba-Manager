@@ -13,6 +13,186 @@ export interface CanonicalEnredoInfo {
   synopsis?: string;
 }
 
+export const CANONICAL_2027_ENREDOS: Record<string, CanonicalEnredoInfo> = {
+  // GRUPO ESPECIAL (2027) — Enredos Oficiais
+  marica: {
+    schoolId: 'marica',
+    title: 'Utopia Brasil: Darcy Ribeiro',
+    themeType: 'Histórico & Cultural',
+    synopsis: 'Homenagem ao antropólogo, educador e pensador Darcy Ribeiro, celebrando sua utopia de um Brasil plural, indígena, afro-brasileiro e soberano através da educação e da cultura popular.'
+  },
+  beija_flor: {
+    schoolId: 'beija_flor',
+    title: 'Zeneida: O Sopro do Pó de Louro',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A saga mística de Zeneida e o encanto ancestral do pó de louro, unindo a pajelança amazônica, as encantarias brasileiras e a força espiritual que sopra sobre a passarela.'
+  },
+  tuiuti: {
+    schoolId: 'tuiuti',
+    title: 'Ciata: a Mãe Preta do Samba',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A exaltação de Tia Ciata, matriarca da Pequena África e grande guardiã das rodas de samba, da religiosidade de matriz africana e da resistência cultural negra no Rio de Janeiro.'
+  },
+  vila_isabel: {
+    schoolId: 'vila_isabel',
+    title: 'Torto Arado – Sobre a terra há de viver sempre o mais forte',
+    themeType: 'Literário & Social',
+    synopsis: 'Inspirado na obra de Itamar Vieira Junior, o desfile retrata o sertão baiano, o jarê, a ancestralidade quilombola e a luta inquebrantável pela terra e pela liberdade.'
+  },
+  mocidade: {
+    schoolId: 'mocidade',
+    title: 'Latinamente Independente – Nosso norte é o Sul em Remanifesto',
+    themeType: 'Cultural & Crítica Social',
+    synopsis: 'Um manifesto poético e libertário pela identidade latino-americana, invertendo a bússola colonial para exaltar a arte, a resistência, os povos e os ritmos do Sul do mundo.'
+  },
+  tijuca: {
+    schoolId: 'tijuca',
+    title: 'A Cabeça do Santo',
+    themeType: 'Literário & Regional',
+    synopsis: 'Baseado no romance de Socorro Acioli, narra a jornada mágica de Samuel no sertão cearense, onde as preces de amor e fé ecoam dentro da gigantesca cabeça oca de Santo Antônio.'
+  },
+  salgueiro: {
+    schoolId: 'salgueiro',
+    title: 'Laroyê Xica da Silva - A História por Trás da História',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'Uma releitura vigorosa e ancestral de Xica da Silva sob a força de Exu, rompendo mitos coloniais para revelar sua inteligência política, liderança negra e poder no Arraial do Tijuco.'
+  },
+  imperatriz: {
+    schoolId: 'imperatriz',
+    title: 'A Memória do Rei e o Sumiço de Dona Júlia',
+    themeType: 'Cultural & Musical',
+    synopsis: 'Um mergulho poético nas memórias afetivas, no mistério e no universo encantado que atravessam a realeza popular e o desaparecimento simbólico de Dona Júlia na imaginação brasileira.'
+  },
+  portela: {
+    schoolId: 'portela',
+    title: 'Ao Mestre, com Carinho',
+    themeType: 'Homenagem & Samba',
+    synopsis: 'Homenagem emocionada a Mestre Monarco (Hildemar Diniz), baluarte eterno, compositor genial e líder histórico da Velha Guarda da Portela, celebrando sua poesia, sua elegância e o legado imortal do samba de Oswaldo Cruz e Madureira.'
+  },
+  viradouro: {
+    schoolId: 'viradouro',
+    title: 'Griô',
+    themeType: 'Afro-Brasileiro & Cultural',
+    synopsis: 'Tributo aos griôs africanos e afro-brasileiros, guardiões sagrados da palavra cantada, da memória oral, dos tambores e das histórias que atravessam séculos mantendo viva a ancestralidade.'
+  },
+  grande_rio: {
+    schoolId: 'grande_rio',
+    title: 'Sankofa Tabon - Os retornados da Costa do Ouro e a Estrela Negra da Liberdade',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A travessia de retorno dos afro-brasileiros Tabon à Costa do Ouro (atual Gana), unindo o símbolo adinkra Sankofa e a Estrela Negra da Liberdade em um elo eterno entre Brasil e África.'
+  },
+  mangueira: {
+    schoolId: 'mangueira',
+    title: 'Oyá por Nós',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A força tempestuosa dos ventos, raios e transformações de Oyá (Iansã), senhora guerreira que protege o povo, limpa os caminhos e sopra coragem sob o manto verde e rosa da Mangueira.'
+  },
+
+  // SÉRIE OURO (2027) — Enredos Oficiais
+  sao_clemente: {
+    schoolId: 'sao_clemente',
+    title: 'Crialogia - Gambiarra à Brasileira',
+    themeType: 'Cultural & Irreverente',
+    synopsis: 'Uma exaltação bem-humorada e genial à criatividade popular brasileira — a arte da gambiarra, do improviso e das invenções cotidianas que transformam escassez em solução e poesia.'
+  },
+  jacarezinho: {
+    schoolId: 'jacarezinho',
+    title: 'Ajodún Oxumarê — O dia em que o arco-íris tocou a terra',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A festa sagrada de Oxumarê, o orixá do arco-íris, da renovação e da continuidade da vida, celebrando o instante mágico em que o céu e a terra se unem sob suas cores encantadas.'
+  },
+  porto_da_pedra: {
+    schoolId: 'porto_da_pedra',
+    title: 'Porto Kalunga',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A travessia atlântica pela grande Kalunga e o encontro ancestral nos portos que guardam a memória, a espiritualidade e a força civilizatória dos povos africanos no Brasil.'
+  },
+  vigario_geral: {
+    schoolId: 'vigario_geral',
+    title: 'No bonde da alegria. Partiu! Vigário Geral',
+    themeType: 'Cultural & Lúdico',
+    synopsis: 'Um embarque irreverente e festivo no bonde da alegria carioca, cruzando trilhos de boemia, fantasia e leveza para celebrar o riso, o samba e o espírito vibrante de Vigário Geral.'
+  },
+  niteroi: {
+    schoolId: 'niteroi',
+    title: 'A Rosa do Impossível',
+    themeType: 'Poético & Cultural',
+    synopsis: 'Uma ode lírica e simbólica à flor que desabrocha contra todas as probabilidades, celebrando a esperança, a resiliência humana e a beleza capaz de vencer o impossível na passarela.'
+  },
+  uniao_da_ilha: {
+    schoolId: 'uniao_da_ilha',
+    title: 'Um “Amor” de Carnaval - Getúlio Marinho',
+    themeType: 'Homenagem & Samba',
+    synopsis: 'Homenagem ao pioneiro compositor, ator e sambista Getúlio Marinho, o "Amor", celebrando sua contribuição histórica para o samba carioca, o teatro de revista e a alegria dos antigos carnavais.'
+  },
+  unidos_da_ponte: {
+    schoolId: 'unidos_da_ponte',
+    title: 'Tybyras',
+    themeType: 'Indígena & Histórico',
+    synopsis: 'A memória e a resistência das dissidências indígenas conhecidas como Tybyras, resgatando narrativas originárias de corpo, coragem, espiritualidade e liberdade contra a violência colonial.'
+  },
+  unidos_de_bangu: {
+    schoolId: 'unidos_de_bangu',
+    title: 'A Outra Ceia',
+    themeType: 'Social & Poético',
+    synopsis: 'Uma releitura crítica e humanista da mesa partilhada, dando lugar de honra aos invisibilizados, trabalhadores e sonhadores que sustentam o pão cotidiano nas periferias do Brasil.'
+  },
+  santa_cruz: {
+    schoolId: 'santa_cruz',
+    title: 'Daomé, a Esparta Negra das Agojiê',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A epopeia das lendárias guerreiras Agojiê do Reino do Daomé, exaltando a disciplina, a bravura, a liderança feminina negra e a herança ancestral que atravessou o Atlântico.'
+  },
+  inocentes: {
+    schoolId: 'inocentes',
+    title: 'Anarriê, Alavantu: O Grande Auto de Maracanaú!',
+    themeType: 'Regional & Cultural',
+    synopsis: 'Uma grande festa junina na Sapucaí em tributo ao São João de Maracanaú, no Ceará, celebrando quadrilhas, sanfonas, bandeirinhas, devoção popular e o vigor da cultura nordestina.'
+  },
+  estacio_de_sa: {
+    schoolId: 'estacio_de_sa',
+    title: 'Centenário do Berço do Samba: Onde o Samba virou Escola e o Brasil se fez Carnaval',
+    themeType: 'Histórico & Samba',
+    synopsis: 'A celebração épica do centenário da Deixa Falar e do nascimento do formato de escola de samba no Estácio, exaltando Ismael Silva, os bambas fundadores e a invenção do maior espetáculo da Terra.'
+  },
+  unidos_padre_miguel: {
+    schoolId: 'unidos_padre_miguel',
+    title: 'Yèyé Omó Ejá – A Coroação das Rainhas das Águas',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'Uma louvação grandiosa a Iemanjá — a Mãe cujos filhos são peixes — e às águas sagradas, coroando a majestade feminina, a fertilidade e a proteção espiritual sob o manto vermelho e branco.'
+  },
+  arranco: {
+    schoolId: 'arranco',
+    title: 'Olodum – A Força do Tambor que Ecoa das Ladeiras de Salvador',
+    themeType: 'Afro-Brasileiro & Musical',
+    synopsis: 'Tributo ao bloco afro Olodum e ao pulsar inconfundível do samba-reggae nascido no Pelourinho, celebrando o tambor como voz de consciência negra, educação, cultura e projeção mundial.'
+  },
+  imperio_serrano: {
+    schoolId: 'imperio_serrano',
+    title: 'Seja Marginal, seja Herói: a Revolução em sua Legítima Razão',
+    themeType: 'Cultural & Crítica Social',
+    synopsis: 'Inspirado no icônico estandarte de Hélio Oiticica, o desfile exalta a arte transgressora, a força criativa das favelas e a revolução estética e social que desafia estigmas e opressões.'
+  },
+  em_cima_da_hora: {
+    schoolId: 'em_cima_da_hora',
+    title: 'Luzia Pinta - Da Calunga Grande aos Calundus da Cura',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A trajetória de Luzia Pinta, líder espiritual angolana do século XVIII em Sabará, resgatando sua coragem diante da Inquisição e o poder sagrado dos calundus de cura e proteção ancestral.'
+  },
+  botafogo_samba_clube: {
+    schoolId: 'botafogo_samba_clube',
+    title: 'Basta! Você vai se arrepender de levantar a mão pra mim',
+    themeType: 'Social & Crítica Social',
+    synopsis: 'Um grito contundente contra a violência doméstica e o machismo estrutural, ecoando a força, a sororidade e a luta das mulheres por respeito, autonomia, justiça e dignidade.'
+  },
+  parque_acari: {
+    schoolId: 'parque_acari',
+    title: 'Se não fosse o samba, o que seria da favela?',
+    themeType: 'Samba & Social',
+    synopsis: 'Uma declaração de amor visceral ao papel transformador do samba nas comunidades cariocas — como refúgio, escola de vida, economia criativa, resistência e orgulho do povo favelado.'
+  }
+};
+
 export const CANONICAL_2026_ENREDOS: Record<string, CanonicalEnredoInfo> = {
   // GRUPO ESPECIAL (2026)
   viradouro: {
@@ -847,6 +1027,14 @@ export function normalizeCanonicalSchoolId(schoolId?: string, schoolName?: strin
   if (raw.includes('samba é nosso') || raw.includes('samba e nosso') || raw.includes('samba_e_nosso')) return 'samba_e_nosso';
   if (raw.includes('campinho')) return 'unidos_do_campinho';
   return (schoolId || '').toLowerCase().trim();
+}
+
+/**
+ * Retorna o enredo oficial de 2027 para uma agremiação (quando já cadastrado)
+ */
+export function getCanonical2027Enredo(schoolId?: string, schoolName?: string): CanonicalEnredoInfo | undefined {
+  const normId = normalizeCanonicalSchoolId(schoolId, schoolName);
+  return CANONICAL_2027_ENREDOS[normId];
 }
 
 /**

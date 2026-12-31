@@ -45,6 +45,7 @@ import { criarNovoJogo } from './utils/novoJogo';
 import {
   advanceEnredoLifecycleUpToDate,
   announcePlayerEnredo,
+  applyOfficial2027EnredoIfAvailable,
   enrollSchoolInActiveSeason,
   EnredoAnnouncementEvent,
   getEnredoStageLabel,
@@ -54,6 +55,7 @@ import {
   getSchoolEnredoStage,
   handleMidSeasonSchoolSwitch,
   isEnredoAnnounced,
+  isLegacyPlaceholderTitle,
   needsJuly31PlayerWarning,
   normalizeSchoolEnredoLifecycle,
   SEASON_MONTH_ORDER
@@ -73,7 +75,7 @@ import { InterpretesRankingModal } from './components/InterpretesRankingModal';
 import { NewsService } from './services/newsService';
 import { NewsArticle } from './types/news';
 import { TransferMarketService } from './services/transferMarketService';
-import { getCanonical2026Enredo } from './data/canonicalEnredosRegistry';
+import { getCanonical2026Enredo, getCanonical2027Enredo } from './data/canonicalEnredosRegistry';
 import { SaveGameModal } from './components/SaveGameModal';
 import { SituacaoModal } from './components/SituacaoModal';
 import { SituacoesService } from './services/situacoesService';
@@ -496,13 +498,57 @@ function sanitizeSchoolsData(
       inactiveReason: undefined
     };
 
+    const isPlayerSchool = Boolean(activeUserSchoolId && school.id === activeUserSchoolId);
     const hasPlayerCustomEnredo = Boolean(
       normalizedCustomScript ||
       school.enredoLifecycle ||
       school.currentEnredo?.researchDossier ||
       (school.currentEnredo?.id && !school.currentEnredo.id.startsWith(`enr_${school.id}_`))
     );
+    const canonical2027 = getCanonical2027Enredo(school.id, school.name);
     const canonical = getCanonical2026Enredo(school.id, school.name);
+
+    // Enredos oficiais de 2027 (Grupo Especial): garante carregamento no início do jogo e em saves de 2027
+    // sem sobrescrever projetos customizados criados manualmente pelo jogador em sua própria escola.
+    if (canonical2027 && targetYear === 2027) {
+      const alreadyOfficial2027 =
+        school.currentEnredo?.id === `enr_official_2027_${school.id}` &&
+        school.currentEnredo?.title === canonical2027.title;
+
+      const playerCustomizedOwnEnredo = Boolean(
+        isPlayerSchool &&
+        school.currentEnredo?.title &&
+        !isLegacyPlaceholderTitle(school.currentEnredo.title) &&
+        !school.currentEnredo.id?.startsWith(`enr_${school.id}_2026`) &&
+        !school.currentEnredo.id?.startsWith('enr_official_2027_')
+      );
+
+      if (alreadyOfficial2027) {
+        const expectedSynopsis = canonical2027.synopsis || school.currentEnredo?.synopsis || '';
+        const expectedThemeType = (canonical2027.themeType || school.currentEnredo?.themeType || 'Cultural') as any;
+        if (
+          school.currentEnredo?.synopsis !== expectedSynopsis ||
+          school.currentEnredo?.themeType !== expectedThemeType
+        ) {
+          return normalizeSchoolEnredoLifecycle(
+            {
+              ...baseSchool,
+              currentEnredo: {
+                ...school.currentEnredo!,
+                synopsis: expectedSynopsis,
+                themeType: expectedThemeType
+              }
+            },
+            2027
+          );
+        }
+      } else if (!playerCustomizedOwnEnredo) {
+        const appliedOfficial = applyOfficial2027EnredoIfAvailable(baseSchool, 2027);
+        if (appliedOfficial) {
+          return appliedOfficial;
+        }
+      }
+    }
 
     // Preserva enredo canônico histórico de 2026 somente quando o save está no ano de 2026 sem projeto próprio
     if (canonical && targetYear === 2026 && !hasPlayerCustomEnredo) {
