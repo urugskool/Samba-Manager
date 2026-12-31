@@ -30,7 +30,7 @@ import { Navbar } from './components/Navbar';
 import { DashboardView } from './components/DashboardView';
 import { BarracaoView } from './components/BarracaoView';
 import { EnsaiosView } from './components/EnsaiosView';
-import { EquipeView } from './components/EquipeView';
+import { EquipeView, EquipeTabId } from './components/EquipeView';
 import { FinancasView } from './components/FinancasView';
 import { DesfileSimulator } from './components/DesfileSimulator';
 import { ApuracaoView } from './components/ApuracaoView';
@@ -863,6 +863,7 @@ export default function App() {
 
   // Sub-aba inicial ao abrir Escolas Mirins (ex: ir direto para a programação de desfiles na Sapucaí)
   const [mirinsInitialSubTab, setMirinsInitialSubTab] = useState<MirimSubTab>('catalogo');
+  const [equipeInitialTab, setEquipeInitialTab] = useState<EquipeTabId>('comissao');
 
   const completedMirimParadesCount = useMemo(
     () => mirimSchools.filter((m) => m.paradeSchedule?.completed).length,
@@ -3299,6 +3300,10 @@ export default function App() {
             onUpdateSchool={handleUpdateSchool}
             onAnnouncePlayerEnredo={handleAnnouncePlayerEnredo}
             onShowMessage={showToast}
+            onOpenFreeCarnavalescos={() => {
+              setEquipeInitialTab('carnavalescos_livres');
+              setActiveTab('equipe');
+            }}
           />
         )}
 
@@ -3328,6 +3333,7 @@ export default function App() {
             onOpenPavilhaoAtelie={() => handleOpenPavilhaoAtelie(userSchool.id)}
             currentYear={currentYear}
             currentSeasonMonth={currentSeasonMonth}
+            initialTab={equipeInitialTab}
           />
         )}
 

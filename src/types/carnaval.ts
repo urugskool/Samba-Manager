@@ -20,6 +20,23 @@ export interface QuesitoConfig {
   keyAttribute: string;
 }
 
+export interface CarnavalescoSpecialTrait {
+  id: string;
+  name: string;
+  focus: 'acabamento' | 'harmonia' | 'hibrido';
+  summary: string;
+  alegoriasBonus: number;
+  fantasiasBonus: number;
+  harmoniaBonus: number;
+  evolucaoBonus: number;
+}
+
+export interface CarnavalescoSpecialAttributes {
+  acabamento: number; // 50 - 99 (refinamento plástico, escultura, costura e detalhamento)
+  harmonia: number; // 50 - 99 (integração entre plástica, leitura de enredo, conforto das fantasias e canto da comunidade)
+  signatureTrait: CarnavalescoSpecialTrait;
+}
+
 export interface StaffMember {
   id: string;
   name: string;
@@ -42,6 +59,8 @@ export interface StaffMember {
   satisfaction?: number; // 40 - 100 estabilidade/clima contratual
   performanceBonusClause?: string;
   seasonsAtSchool?: number;
+  // Atributos especiais exclusivos de Carnavalescos (Acabamento e Harmonia)
+  carnavalescoAttributes?: CarnavalescoSpecialAttributes;
 }
 
 export type EnredoThemeType =

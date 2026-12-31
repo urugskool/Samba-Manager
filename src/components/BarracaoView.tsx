@@ -71,6 +71,7 @@ interface BarracaoViewProps {
   onUpdateSchool: (updatedSchool: School) => void;
   onAnnouncePlayerEnredo?: () => boolean;
   onShowMessage: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
+  onOpenFreeCarnavalescos?: () => void;
 }
 
 export const BarracaoView: React.FC<BarracaoViewProps> = ({
@@ -80,7 +81,8 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
   currentSeasonMonth = 'marco',
   onUpdateSchool,
   onAnnouncePlayerEnredo,
-  onShowMessage
+  onShowMessage,
+  onOpenFreeCarnavalescos
 }) => {
   const [showRegulamentoModal, setShowRegulamentoModal] = useState<boolean>(false);
   const [showRoteiroModal, setShowRoteiroModal] = useState<boolean>(false);
@@ -338,6 +340,7 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
             </p>
             {(() => {
               const carSnap = StaffContractEngine.getMemberContractSnapshot(school.staff.carnavalesco, currentYear);
+              const carAttrs = StaffContractEngine.getCarnavalescoAttributes(school.staff.carnavalesco);
               const dirMember = StaffContractEngine.getStaffMember(school, 'direcaoCarnaval');
               const dirSnap = StaffContractEngine.getMemberContractSnapshot(dirMember, currentYear);
               const mods = StaffContractEngine.computeStaffContractModifiers(school, currentYear);
@@ -353,12 +356,29 @@ export const BarracaoView: React.FC<BarracaoViewProps> = ({
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>
+                    Acabamento <strong className="text-amber-300">{carAttrs.acabamento}</strong> / Harmonia{' '}
+                    <strong className="text-emerald-300">{carAttrs.harmonia}</strong> ({carAttrs.signatureTrait.name})
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>
                     Direção de Carnaval: <strong className="text-slate-200">{dirMember.name}</strong> ({dirSnap.chemistry}%)
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className={barracaoAvg >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'}>
                     Barracão {barracaoAvg >= 0 ? `+${barracaoAvg.toFixed(1)}` : barracaoAvg.toFixed(1)} pts
                   </span>
+                  {onOpenFreeCarnavalescos && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <button
+                        type="button"
+                        onClick={onOpenFreeCarnavalescos}
+                        className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 transition-colors cursor-pointer"
+                      >
+                        Contratar Carnavalesco Livre
+                      </button>
+                    </>
+                  )}
                 </div>
               );
             })()}

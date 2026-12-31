@@ -1,3 +1,5 @@
+import { CarnavalescoSpecialAttributes } from './carnaval';
+
 export type ProfessionalRole =
   | 'carnavalesco'
   | 'mestreBateria'
@@ -43,6 +45,8 @@ export interface CarnavalProfessional {
   historyHighlights: string;
   experienceYears: number;
   marketDemand: 'alta' | 'media' | 'baixa';
+  // Atributos especiais de Carnavalescos (Acabamento e Harmonia)
+  carnavalescoAttributes?: CarnavalescoSpecialAttributes;
 }
 
 export interface TransferEvent {

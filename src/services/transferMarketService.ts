@@ -60,9 +60,40 @@ export class TransferMarketService {
         if (stored) {
           const parsed: CarnavalProfessional[] = JSON.parse(stored);
           if (Array.isArray(parsed) && parsed.length > 0) {
+            // Hidrata novos profissionais da base inicial e atributos especiais (Acabamento/Harmonia)
+            let hydrated = false;
+            const byId = new Map(INITIAL_PROFESSIONALS_DATABASE.map((p) => [p.id, p]));
+
+            for (let i = 0; i < parsed.length; i++) {
+              const seed = byId.get(parsed[i].id);
+              if (seed?.carnavalescoAttributes && !parsed[i].carnavalescoAttributes) {
+                parsed[i] = {
+                  ...parsed[i],
+                  carnavalescoAttributes: seed.carnavalescoAttributes
+                };
+                hydrated = true;
+              }
+            }
+
+            const existingIds = new Set(parsed.map((p) => p.id));
+            INITIAL_PROFESSIONALS_DATABASE.forEach((seed) => {
+              if (!existingIds.has(seed.id)) {
+                parsed.push({
+                  ...seed,
+                  buyoutClause: seed.buyoutClause || Math.floor(seed.salary * 1.5),
+                  contractYearsLeft: seed.status === 'free_agent' ? 0 : 1,
+                  loyaltyLevel: seed.loyaltyLevel || Math.floor(60 + Math.random() * 35)
+                });
+                hydrated = true;
+              }
+            });
+
             // Sincroniza dados vitais com as escolas se fornecidas
             if (currentSchools && currentSchools.length > 0) {
               this.syncSchoolsWithProfessionals(parsed, currentSchools);
+            }
+            if (hydrated) {
+              this.saveProfessionals(parsed);
             }
             return parsed;
           }
@@ -78,7 +109,7 @@ export class TransferMarketService {
       return {
         ...p,
         buyoutClause: buyout,
-        contractYearsLeft: 1, // Todos os contratos valem por um ano conforme regulamento
+        contractYearsLeft: p.status === 'free_agent' ? 0 : 1,
         loyaltyLevel: p.loyaltyLevel || Math.floor(60 + Math.random() * 35)
       };
     });
@@ -88,6 +119,15 @@ export class TransferMarketService {
     }
     this.saveProfessionals(base);
     return base;
+  }
+
+  /**
+   * Retorna exclusivamente carnavalescos livres (Agentes Livres sem vínculo ativo com agremiação)
+   */
+  public static getFreeAgentCarnavalescos(currentSchools?: School[]): CarnavalProfessional[] {
+    return this.getAllProfessionals(currentSchools).filter(
+      (p) => p.role === 'carnavalesco' && p.status === 'free_agent' && !p.currentSchoolId
+    );
   }
 
   public static saveProfessionals(list: CarnavalProfessional[]): void {
@@ -345,6 +385,22 @@ export class TransferMarketService {
       finalName = professional.name.split('&')[0].trim();
     }
 
+    // Consolida atributos especiais de Acabamento e Harmonia para carnavalescos (incluindo sinergia em dupla)
+    let finalCarnavalescoAttrs = professional.carnavalescoAttributes;
+    if (professional.role === 'carnavalesco' && finalCarnavalescoAttrs && mode === 'dupla' && currentMember?.carnavalescoAttributes) {
+      finalCarnavalescoAttrs = {
+        acabamento: Math.min(
+          99,
+          Math.max(finalCarnavalescoAttrs.acabamento, currentMember.carnavalescoAttributes.acabamento) + 2
+        ),
+        harmonia: Math.min(
+          99,
+          Math.max(finalCarnavalescoAttrs.harmonia, currentMember.carnavalescoAttributes.harmonia) + 2
+        ),
+        signatureTrait: finalCarnavalescoAttrs.signatureTrait
+      };
+    }
+
     const updatedMember: StaffMember = {
       id: professional.id,
       name: finalName,
@@ -356,7 +412,8 @@ export class TransferMarketService {
       isDupla,
       partnerName,
       originCity: professional.originCity,
-      previousSchoolName: professional.currentSchoolName
+      previousSchoolName: professional.currentSchoolName,
+      carnavalescoAttributes: finalCarnavalescoAttrs
     };
 
     const updatedStaff = {
@@ -364,7 +421,7 @@ export class TransferMarketService {
       [roleKey]: updatedMember
     };
 
-    // Ajuste nos atributos técnicos da escola conforme a evolução do rating
+    // Ajuste nos atributos técnicos da escola conforme a evolução do rating e atributos especiais
     const ratingDiff = finalRating - (currentMember?.rating || 75);
     const updatedAttrs = { ...school.attributes };
 
@@ -379,8 +436,18 @@ export class TransferMarketService {
     } else if (professional.role === 'harmonia') {
       updatedAttrs.harmonia = Math.min(99, Math.max(70, updatedAttrs.harmonia + Math.ceil(ratingDiff / 2)));
     } else if (professional.role === 'carnavalesco') {
+      const prevAcab = currentMember?.carnavalescoAttributes?.acabamento ?? (currentMember?.rating || 75);
+      const prevHarm = currentMember?.carnavalescoAttributes?.harmonia ?? Math.max(70, (currentMember?.rating || 75) - 2);
+      const newAcab = finalCarnavalescoAttrs?.acabamento ?? finalRating;
+      const newHarm = finalCarnavalescoAttrs?.harmonia ?? finalRating;
+      const acabDiff = newAcab - prevAcab;
+      const harmDiff = newHarm - prevHarm;
+
       updatedAttrs.enredo = Math.min(99, Math.max(70, updatedAttrs.enredo + Math.ceil(ratingDiff / 3)));
-      updatedAttrs.fantasias = Math.min(99, Math.max(70, updatedAttrs.fantasias + Math.ceil(ratingDiff / 3)));
+      updatedAttrs.alegorias = Math.min(99, Math.max(70, updatedAttrs.alegorias + Math.round(acabDiff / 3)));
+      updatedAttrs.fantasias = Math.min(99, Math.max(70, updatedAttrs.fantasias + Math.round(acabDiff / 3)));
+      updatedAttrs.harmonia = Math.min(99, Math.max(70, updatedAttrs.harmonia + Math.round(harmDiff / 4)));
+      updatedAttrs.evolucao = Math.min(99, Math.max(70, updatedAttrs.evolucao + Math.round(harmDiff / 5)));
     }
 
     const updatedSchool: School = {

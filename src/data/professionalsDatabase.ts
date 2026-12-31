@@ -24,7 +24,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Enredos Históricos', 'Acabamento Luxuoso', 'Paleta Cromática'],
     historyHighlights: 'Campeão em 2016, 2019 e 2023 no Grupo Especial.',
     experienceYears: 12,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 97,
+      harmonia: 92,
+      signatureTrait: {
+        id: 'atelier_barroco_imperial',
+        name: 'Ateliê Barroco Imperial',
+        focus: 'acabamento',
+        summary: 'Rigor artesanal em bordados, esculturas e paleta cromática sem rebarbas.',
+        alegoriasBonus: 1.3,
+        fantasiasBonus: 1.4,
+        harmoniaBonus: 0.5,
+        evolucaoBonus: 0.4
+      }
+    }
   },
   {
     id: 'carn_paulo_barros',
@@ -44,7 +58,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Truques de Ilusão', 'Alegorias Coreografadas', 'Impacto Visual'],
     historyHighlights: 'Tetracampeão do Grupo Especial (2010, 2012, 2014, 2017).',
     experienceYears: 22,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 94,
+      harmonia: 89,
+      signatureTrait: {
+        id: 'engenharia_cenica_sapucai',
+        name: 'Engenharia Cênica de Impacto',
+        focus: 'acabamento',
+        summary: 'Alegorias coreografadas com acabamento teatral e precisão milimétrica nas trocas visuais.',
+        alegoriasBonus: 1.4,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 0.4,
+        evolucaoBonus: 0.7
+      }
+    }
   },
   {
     id: 'carn_haddad_bora',
@@ -67,7 +95,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Enredos Afro-Brasileiros', 'Cenografia Teatral', 'Crítica Social'],
     historyHighlights: 'Campeões do Especial em 2022 com histórico Exu.',
     experienceYears: 10,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 94,
+      harmonia: 94,
+      signatureTrait: {
+        id: 'teatro_popular_avenida',
+        name: 'Teatro Popular de Avenida',
+        focus: 'hibrido',
+        summary: 'Equilibra acabamento escultórico marcante com alas soltas que cantam o enredo com garra.',
+        alegoriasBonus: 1.0,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 1.0,
+        evolucaoBonus: 0.9
+      }
+    }
   },
   {
     id: 'carn_tarcisio_zanon',
@@ -89,7 +131,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Escultura Monumental', 'Iluminação Cênica', 'Pesquisa Antropológica'],
     historyHighlights: 'Bicampeão do Grupo Especial (2020 e 2024).',
     experienceYears: 9,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 96,
+      harmonia: 93,
+      signatureTrait: {
+        id: 'escultura_monumental_luz',
+        name: 'Escultura Monumental & Luz Cênica',
+        focus: 'acabamento',
+        summary: 'Acabamento de galeria com iluminação embutida e leitura fluida das alas na avenida.',
+        alegoriasBonus: 1.4,
+        fantasiasBonus: 1.2,
+        harmoniaBonus: 0.6,
+        evolucaoBonus: 0.6
+      }
+    }
   },
   {
     id: 'carn_joao_vitor_araujo',
@@ -111,7 +167,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Folclore Brasileiro', 'Fantasias Exuberantes', 'Narrativa Sensível'],
     historyHighlights: 'Estandarte de Ouro de Melhor Escola e Alegorias.',
     experienceYears: 11,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 91,
+      harmonia: 92,
+      signatureTrait: {
+        id: 'poesia_cromatica_emocao',
+        name: 'Poesia Cromática & Emoção',
+        focus: 'hibrido',
+        summary: 'Figurinos vibrantes que facilitam o canto e a comunicação emocional com a arquibancada.',
+        alegoriasBonus: 0.8,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 1.0,
+        evolucaoBonus: 0.8
+      }
+    }
   },
   {
     id: 'carn_edson_pereira',
@@ -133,7 +203,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Gigantismo de Alegorias', 'Pintura de Arte', 'Tradição do Samba'],
     historyHighlights: 'Múltiplos prêmios de Melhor Conjunto Alegórico.',
     experienceYears: 16,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 94,
+      harmonia: 87,
+      signatureTrait: {
+        id: 'gigantismo_acabamento_nobre',
+        name: 'Gigantismo de Acabamento Nobre',
+        focus: 'acabamento',
+        summary: 'Pintura de arte refinada e volumes imponentes que impressionam na cabine de Alegorias.',
+        alegoriasBonus: 1.3,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 0.3,
+        evolucaoBonus: 0.3
+      }
+    }
   },
   {
     id: 'carn_renato_lage',
@@ -154,7 +238,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Design Industrial', 'Neons e Fibras Ópticas', 'Estruturas Metálicas'],
     historyHighlights: 'Tetracampeões do Grupo Especial (Mocidade e Salgueiro).',
     experienceYears: 35,
-    marketDemand: 'media'
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 95,
+      harmonia: 88,
+      signatureTrait: {
+        id: 'design_industrial_luminoso',
+        name: 'Design Industrial & Fibra Óptica',
+        focus: 'acabamento',
+        summary: 'Precisão estrutural e materiais tecnológicos de altíssimo acabamento visual.',
+        alegoriasBonus: 1.3,
+        fantasiasBonus: 1.1,
+        harmoniaBonus: 0.4,
+        evolucaoBonus: 0.5
+      }
+    }
   },
   {
     id: 'carn_jorge_freitas',
@@ -174,7 +272,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Planejamento de Barracão', 'Alegorias Fechadas', 'Harmonia Visual'],
     historyHighlights: 'Pentacampeão do Carnaval de São Paulo.',
     experienceYears: 24,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 94,
+      harmonia: 91,
+      signatureTrait: {
+        id: 'barracao_fechado_precisao',
+        name: 'Barracão Fechado de Precisão',
+        focus: 'hibrido',
+        summary: 'Cronograma rígido que entrega alegorias seladas e alas sincronizadas com o samba.',
+        alegoriasBonus: 1.1,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 0.8,
+        evolucaoBonus: 0.7
+      }
+    }
   },
   {
     id: 'carn_lucas_milato',
@@ -196,7 +308,21 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Criatividade com Baixo Custo', 'Pesquisa Popular', 'Fantasias Leves'],
     historyHighlights: 'Melhor Carnavalesco da Série Ouro por duas temporadas.',
     experienceYears: 6,
-    marketDemand: 'alta'
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 84,
+      harmonia: 89,
+      signatureTrait: {
+        id: 'fantasias_leves_evolucao',
+        name: 'Fantasias Leves & Pista Fluida',
+        focus: 'harmonia',
+        summary: 'Modelagem ergonômica que preserva o fôlego dos componentes e turbina o canto.',
+        alegoriasBonus: 0.4,
+        fantasiasBonus: 0.7,
+        harmoniaBonus: 1.1,
+        evolucaoBonus: 1.0
+      }
+    }
   },
   {
     id: 'carn_cahê_rodrigues',
@@ -216,7 +342,429 @@ export const INITIAL_PROFESSIONALS_DATABASE: CarnavalProfessional[] = [
     specialties: ['Homenagens a Personalidades', 'Requinte Clássico', 'Fantasias Tradicionais'],
     historyHighlights: 'Top 5 frequente no Grupo Especial.',
     experienceYears: 22,
-    marketDemand: 'media'
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 90,
+      harmonia: 89,
+      signatureTrait: {
+        id: 'requinte_classico_homenagens',
+        name: 'Requinte Clássico & Leitura Clara',
+        focus: 'hibrido',
+        summary: 'Fantasias bem acabadas e narrativa direta que facilita a comunhão da escola com o samba.',
+        alegoriasBonus: 0.8,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 0.8,
+        evolucaoBonus: 0.7
+      }
+    }
+  },
+  {
+    id: 'carn_free_jack_vasconcelos',
+    name: 'Jack Vasconcelos',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 92,
+    salary: 205000,
+    signingBonus: 72000,
+    reputation: 'Mestre da Narrativa Crítica e Canto Explosivo',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Autor de desfiles antológicos que incendiaram a Sapucaí por Paraíso do Tuiuti e Mocidade. Combina visual afiado com alas leves desenhadas para o canto pleno da comunidade.',
+    specialties: ['Enredos Críticos', 'Comunicação com a Comunidade', 'Harmonia Visual'],
+    historyHighlights: 'Vice-campeão do Grupo Especial (2018) e Estandarte de Ouro de Enredo.',
+    experienceYears: 19,
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 92,
+      harmonia: 96,
+      signatureTrait: {
+        id: 'comunhao_popular_canto',
+        name: 'Comunhão Popular & Canto Explosivo',
+        focus: 'harmonia',
+        summary: 'Setorização inteligente e fantasias confortáveis que elevam a Harmonia e a Evolução da escola.',
+        alegoriasBonus: 0.8,
+        fantasiasBonus: 0.9,
+        harmoniaBonus: 1.5,
+        evolucaoBonus: 1.2
+      }
+    }
+  },
+  {
+    id: 'carn_free_marcus_ferreira',
+    name: 'Marcus Ferreira',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 91,
+    salary: 185000,
+    signingBonus: 62000,
+    reputation: 'Ourives do Barracão e Alta-Costura',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Reconhecido pelo refinamento extremo de acabamentos em Viradouro e Mocidade. Obcecado por texturas, pedrarias e fechamento traseiro de carros alegóricos.',
+    specialties: ['Alta-Costura de Fantasias', 'Acabamento de Costas de Carro', 'Escultura Fina'],
+    historyHighlights: 'Campeão da Série Ouro e colecionador de notas 10 em Fantasias no Especial.',
+    experienceYears: 14,
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 96,
+      harmonia: 88,
+      signatureTrait: {
+        id: 'alta_costura_atelie',
+        name: 'Alta-Costura de Ateliê',
+        focus: 'acabamento',
+        summary: 'Acabamento minucioso em cada costura, ferragem e detalhe frontal e traseiro das alegorias.',
+        alegoriasBonus: 1.3,
+        fantasiasBonus: 1.5,
+        harmoniaBonus: 0.4,
+        evolucaoBonus: 0.4
+      }
+    }
+  },
+  {
+    id: 'carn_free_sidney_franca',
+    name: 'Sidney França',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 90,
+    salary: 175000,
+    signingBonus: 58000,
+    reputation: 'Estrategista de Pista e Harmonia Integrada',
+    status: 'free_agent',
+    originCity: 'São Paulo',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Multicampeão no Anhembi com excelente passagem pelo Rio. Projeta desfiles em sintonia direta com a Direção de Harmonia e a Bateria para maximizar fluidez e canto.',
+    specialties: ['Integração Plástica-Musical', 'Roteiro Didático', 'Evolução Compacta'],
+    historyHighlights: 'Tetracampeão do Carnaval Paulista e referência em direção de desfile.',
+    experienceYears: 17,
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 90,
+      harmonia: 95,
+      signatureTrait: {
+        id: 'sinergia_plastica_harmonia',
+        name: 'Sinergia Plástica & Harmonia',
+        focus: 'harmonia',
+        summary: 'Concepção visual alinhada ao andamento da bateria, impulsionando Harmonia e Evolução.',
+        alegoriasBonus: 0.7,
+        fantasiasBonus: 0.8,
+        harmoniaBonus: 1.4,
+        evolucaoBonus: 1.2
+      }
+    }
+  },
+  {
+    id: 'carn_free_alex_de_souza',
+    name: 'Alex de Souza',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 89,
+    salary: 155000,
+    signingBonus: 52000,
+    reputation: 'Acadêmico do Luxo e Pesquisa Rigorosa',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Passagens marcantes por Vila Isabel e Salgueiro. Destaca-se pelo acabamento impecável de figurinos de época e rigor técnico nas cabines de Fantasias e Alegorias.',
+    specialties: ['Figurinos de Época', 'Acabamento de Luxo', 'Pesquisa Acadêmica'],
+    historyHighlights: 'Múltiplas indicações ao Estandarte de Ouro de Melhor Enredo e Fantasias.',
+    experienceYears: 20,
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 94,
+      harmonia: 87,
+      signatureTrait: {
+        id: 'rigor_historico_bordado',
+        name: 'Rigor Histórico & Bordado Fino',
+        focus: 'acabamento',
+        summary: 'Padrão museológico nos tecidos, adereços e pintura de arte das alegorias.',
+        alegoriasBonus: 1.2,
+        fantasiasBonus: 1.4,
+        harmoniaBonus: 0.4,
+        evolucaoBonus: 0.3
+      }
+    }
+  },
+  {
+    id: 'carn_free_mauro_quintaes',
+    name: 'Mauro Quintaes',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 88,
+    salary: 145000,
+    signingBonus: 48000,
+    reputation: 'Escultor Clássico da Sapucaí',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Mais de três décadas construindo carnavais inesquecíveis em Salgueiro, Mangueira, Viradouro e Porto da Pedra. Domínio absoluto da volumetria e do acabamento tradicional.',
+    specialties: ['Volumetria Clássica', 'Escultura em Isopor', 'Acabamento Tradicional'],
+    historyHighlights: 'Campeão da Série Ouro 2023 e referência em estética clássica carioca.',
+    experienceYears: 31,
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 93,
+      harmonia: 86,
+      signatureTrait: {
+        id: 'volumetria_classica_carioca',
+        name: 'Volumetria Clássica Carioca',
+        focus: 'acabamento',
+        summary: 'Proporção clássica e acabamento limpo que blindam a escola contra despontuações técnicas.',
+        alegoriasBonus: 1.3,
+        fantasiasBonus: 1.1,
+        harmoniaBonus: 0.3,
+        evolucaoBonus: 0.4
+      }
+    }
+  },
+  {
+    id: 'carn_free_annik_salmon',
+    name: 'Annik Salmon',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 87,
+    salary: 125000,
+    signingBonus: 40000,
+    reputation: 'Artista Plástica de Equilíbrio e Cor',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Experiência no Especial (Mangueira) e na Série Ouro. Une acabamento contemporâneo refinado com fantasias desenhadas para o conforto e canto uniforme da comunidade.',
+    specialties: ['Paleta Contemporânea', 'Conforto de Fantasias', 'Integração de Alas'],
+    historyHighlights: 'Destaque em Fantasias e Harmonia na Marquês de Sapucaí.',
+    experienceYears: 11,
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 90,
+      harmonia: 91,
+      signatureTrait: {
+        id: 'equilibrio_cor_canto',
+        name: 'Paleta Vibrante & Integração de Alas',
+        focus: 'hibrido',
+        summary: 'Combina acabamento contemporâneo com leitura limpa e conforto para a escola cantar forte.',
+        alegoriasBonus: 0.9,
+        fantasiasBonus: 1.0,
+        harmoniaBonus: 1.0,
+        evolucaoBonus: 0.8
+      }
+    }
+  },
+  {
+    id: 'carn_free_andre_rodrigues',
+    name: 'André Rodrigues',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 86,
+    salary: 112000,
+    signingBonus: 36000,
+    reputation: 'Cronista de Raiz e Chão de Quadra',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Aclamado pela ligação direta com a quadra e os compositores. Seus projetos nascem junto da comunidade, elevando o engajamento e o canto coletivo nos ensaios e na avenida.',
+    specialties: ['Enredos de Raiz', 'Integração com Compositores', 'Canto Comunitário'],
+    historyHighlights: 'Prêmios de Melhor Enredo e Melhor Conjunto de Fantasias no Acesso e Especial.',
+    experienceYears: 10,
+    marketDemand: 'alta',
+    carnavalescoAttributes: {
+      acabamento: 85,
+      harmonia: 94,
+      signatureTrait: {
+        id: 'enredo_raiz_comunidade',
+        name: 'Chão de Quadra & Comunidade Cantando',
+        focus: 'harmonia',
+        summary: 'Desenho de alas que potencializa o canto coletivo e a evolução espontânea dos componentes.',
+        alegoriasBonus: 0.4,
+        fantasiasBonus: 0.7,
+        harmoniaBonus: 1.4,
+        evolucaoBonus: 1.2
+      }
+    }
+  },
+  {
+    id: 'carn_free_rodrigo_pacheco',
+    name: 'Rodrigo Pacheco',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 85,
+    salary: 98000,
+    signingBonus: 30000,
+    reputation: 'Especialista em Ergonomia de Fantasia e Pista',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Famoso por eliminar pesos excessivos nos costeiros e chapéus sem perder leitura visual. Suas escolas atravessam a avenida sem buracos e cantando do início ao fim.',
+    specialties: ['Fantasias Ergonômicas', 'Fluidez de Evolução', 'Custo-Benefício'],
+    historyHighlights: 'Notas 10 consecutivas em Harmonia e Evolução na Série Ouro.',
+    experienceYears: 9,
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 84,
+      harmonia: 93,
+      signatureTrait: {
+        id: 'ergonomia_canto_pleno',
+        name: 'Ergonomia de Pista & Canto Pleno',
+        focus: 'harmonia',
+        summary: 'Costeiros leves e bem balanceados que evitam fadiga e sustentam a Harmonia até o fim.',
+        alegoriasBonus: 0.3,
+        fantasiasBonus: 0.7,
+        harmoniaBonus: 1.4,
+        evolucaoBonus: 1.3
+      }
+    }
+  },
+  {
+    id: 'carn_free_guilherme_estevao',
+    name: 'Guilherme Estevão',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 83,
+    salary: 78000,
+    signingBonus: 24000,
+    reputation: 'Artesão Meticuloso da Nova Geração',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Jovem destaque da Série Ouro e Prata, elogiado pelos jurados pela limpeza de acabamento mesmo em projetos de orçamento moderado.',
+    specialties: ['Acabamento Artesanal', 'Pintura de Tecidos', 'Gestão de Ateliê'],
+    historyHighlights: 'Finalista do prêmio de Melhor Conjunto Plástico da Série Ouro.',
+    experienceYears: 7,
+    marketDemand: 'media',
+    carnavalescoAttributes: {
+      acabamento: 90,
+      harmonia: 83,
+      signatureTrait: {
+        id: 'acabamento_artesanal_preciso',
+        name: 'Acabamento Artesanal de Ateliê',
+        focus: 'acabamento',
+        summary: 'Capricho extremo na costura e pintura manual, entregando padrão superior ao orçamento.',
+        alegoriasBonus: 1.0,
+        fantasiasBonus: 1.2,
+        harmoniaBonus: 0.3,
+        evolucaoBonus: 0.3
+      }
+    }
+  },
+  {
+    id: 'carn_free_mariana_lemos',
+    name: 'Mariana Lemos',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 79,
+    salary: 48000,
+    signingBonus: 14000,
+    reputation: 'Revelação da Intendente Magalhães',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Construiu reputação na Série Prata e Bronze com desfiles compactos, alegres e de leitura imediata que colocam toda a arquibancada da Intendente para cantar.',
+    specialties: ['Desfile Compacto', 'Leitura Popular', 'Harmonia de Intendente'],
+    historyHighlights: 'Dois acessos consecutivos na Estrada Intendente Magalhães.',
+    experienceYears: 6,
+    marketDemand: 'baixa',
+    carnavalescoAttributes: {
+      acabamento: 80,
+      harmonia: 88,
+      signatureTrait: {
+        id: 'fluxo_intendente_compacto',
+        name: 'Harmonia Compacta de Avenida',
+        focus: 'harmonia',
+        summary: 'Roteiro enxuto e alas sincronizadas que maximizam canto e evolução com orçamento acessível.',
+        alegoriasBonus: 0.3,
+        fantasiasBonus: 0.5,
+        harmoniaBonus: 1.1,
+        evolucaoBonus: 1.0
+      }
+    }
+  },
+  {
+    id: 'carn_free_thiago_saldanha',
+    name: 'Thiago Saldanha',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 77,
+    salary: 36000,
+    signingBonus: 10000,
+    reputation: 'Mago do Reaproveitamento Criativo',
+    status: 'free_agent',
+    originCity: 'Niterói',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Especialista em transformar materiais alternativos e reaproveitados em alegorias e fantasias com aparência nobre. Ideal para projetos de reconstrução na Bronze e Avaliação.',
+    specialties: ['Reaproveitamento Nobre', 'Materiais Alternativos', 'Acabamento Econômico'],
+    historyHighlights: 'Campeão de Alegorias na Série Bronze com menor orçamento do grupo.',
+    experienceYears: 8,
+    marketDemand: 'baixa',
+    carnavalescoAttributes: {
+      acabamento: 87,
+      harmonia: 78,
+      signatureTrait: {
+        id: 'reaproveitamento_acabamento_nobre',
+        name: 'Reaproveitamento de Alto Acabamento',
+        focus: 'acabamento',
+        summary: 'Técnicas alternativas de revestimento que entregam acabamento limpo sem estourar o caixa.',
+        alegoriasBonus: 1.0,
+        fantasiasBonus: 0.9,
+        harmoniaBonus: 0.2,
+        evolucaoBonus: 0.2
+      }
+    }
+  },
+  {
+    id: 'carn_free_dalva_barracao',
+    name: 'Mestra Dalva do Barracão',
+    role: 'carnavalesco',
+    roleName: 'Carnavalesco',
+    rating: 75,
+    salary: 26000,
+    signingBonus: 7000,
+    reputation: 'Liderança Comunitária de Ateliê e Quadra',
+    status: 'free_agent',
+    originCity: 'Rio de Janeiro',
+    isDupla: false,
+    willingToSolo: true,
+    willingToFormDupla: true,
+    bio: 'Costureira e figurinista histórica da Zona Norte que mobiliza mutirões comunitários. Entrega fantasias confortáveis e clima de família que fazem a escola cantar com emoção.',
+    specialties: ['Mutirão Comunitário', 'Costura Tradicional', 'Canto e Moral da Quadra'],
+    historyHighlights: 'Responsável pela retomada de três agremiações históricas no Grupo de Avaliação.',
+    experienceYears: 24,
+    marketDemand: 'baixa',
+    carnavalescoAttributes: {
+      acabamento: 81,
+      harmonia: 87,
+      signatureTrait: {
+        id: 'atelie_comunitario_chao',
+        name: 'Ateliê Comunitário & Chão de Quadra',
+        focus: 'harmonia',
+        summary: 'Engaja a comunidade nos ensaios e entrega fantasias leves com ótimo acabamento de costura.',
+        alegoriasBonus: 0.3,
+        fantasiasBonus: 0.6,
+        harmoniaBonus: 1.1,
+        evolucaoBonus: 0.9
+      }
+    }
   },
 
   // ==========================================

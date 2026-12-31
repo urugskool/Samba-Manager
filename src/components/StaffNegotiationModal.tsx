@@ -4,6 +4,7 @@ import {
   NegotiationStanceId,
   RivalPoachingAlert
 } from '../types/professionals';
+import { StaffContractEngine } from '../services/staffContractEngine';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -108,6 +109,35 @@ export const StaffNegotiationModal: React.FC<StaffNegotiationModalProps> = ({
                 </div>
 
                 <p className="text-slate-400 leading-relaxed">{hiringBrief.exclusivity.message}</p>
+
+                {hiringBrief.professional.role === 'carnavalesco' && (() => {
+                  const cAttrs = StaffContractEngine.getCarnavalescoAttributes(hiringBrief.professional);
+                  const cSpec = StaffContractEngine.computeCarnavalescoSpecialModifiers(hiringBrief.professional);
+                  const fmt = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`;
+                  return (
+                    <div className="pt-2.5 border-t border-slate-800 space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 tabular-nums">
+                        <div className="text-slate-200 font-semibold">
+                          Atributo Especial: <span className="text-amber-300">{cAttrs.signatureTrait.name}</span>
+                        </div>
+                        <div className="text-slate-300">
+                          Acabamento <strong className="text-amber-300">{cAttrs.acabamento}</strong>
+                          <span className="mx-1.5 text-slate-600">·</span>
+                          Harmonia <strong className="text-emerald-300">{cAttrs.harmonia}</strong>
+                          {hiringBrief.mode === 'dupla' && (
+                            <span className="ml-1.5 text-emerald-400 font-semibold">(+2 em dupla)</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="text-slate-400 leading-relaxed">
+                        {cAttrs.signatureTrait.summary}{' '}
+                        <span className="text-slate-300 tabular-nums">
+                          (Aleg {fmt(cSpec.alegoriasDelta)} · Fant {fmt(cSpec.fantasiasDelta)} · Harm {fmt(cSpec.harmoniaDelta)} · Evol {fmt(cSpec.evolucaoDelta)})
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {hiringBrief.competingRivals.length > 0 ? (
                   <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-1 text-amber-300">

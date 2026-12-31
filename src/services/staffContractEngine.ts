@@ -1,4 +1,4 @@
-import { QuesitoId, School, StaffMember } from '../types/carnaval';
+import { CarnavalescoSpecialAttributes, QuesitoId, School, StaffMember } from '../types/carnaval';
 import {
   CarnavalProfessional,
   HiringShowdownBrief,
@@ -15,6 +15,7 @@ import { cleanSchoolName } from '../utils/schoolNameUtils';
 import { TransferMarketService } from './transferMarketService';
 import { estimateJudgeNoteFromEffective } from './laboratorioEnredoService';
 import { NewsService } from './newsService';
+import { INITIAL_PROFESSIONALS_DATABASE } from '../data/professionalsDatabase';
 
 const ROLE_LABELS: Record<ProfessionalRole, string> = {
   carnavalesco: 'Carnavalesco',
@@ -155,7 +156,130 @@ export class StaffContractEngine {
   }
 
   /**
-   * Calcula o impacto real do elenco (entrosamento + estabilidade contratual + direção de carnaval)
+   * Resolve atributos especiais de Acabamento e Harmonia para qualquer carnavalesco
+   * (suporta saves antigos e escolas com comissão padrão sem perda de compatibilidade).
+   */
+  public static getCarnavalescoAttributes(
+    member?: Pick<StaffMember, 'id' | 'name' | 'rating' | 'reputation' | 'carnavalescoAttributes'> | CarnavalProfessional | null
+  ): CarnavalescoSpecialAttributes {
+    if (member?.carnavalescoAttributes) {
+      return member.carnavalescoAttributes;
+    }
+
+    if (member) {
+      const normalizedName = (member.name || '').toLowerCase().trim();
+      const matched = INITIAL_PROFESSIONALS_DATABASE.find(
+        (p) =>
+          p.role === 'carnavalesco' &&
+          p.carnavalescoAttributes &&
+          (p.id === member.id || p.name.toLowerCase() === normalizedName)
+      );
+      if (matched?.carnavalescoAttributes) {
+        return matched.carnavalescoAttributes;
+      }
+    }
+
+    const baseRating = clamp(Math.round(member?.rating ?? 78), 55, 99);
+    const seed = hashString(`${member?.id || 'carn'}_${member?.name || 'padrao'}`);
+    const rep = (member?.reputation || '').toLowerCase();
+    const isAcabamentoProfile =
+      rep.includes('acabamento') || rep.includes('luxo') || rep.includes('estética') || rep.includes('barroco') || seed % 3 === 0;
+    const isHarmoniaProfile =
+      rep.includes('harmonia') || rep.includes('comunidade') || rep.includes('popular') || rep.includes('quadra') || seed % 3 === 1;
+
+    const acabamento = clamp(baseRating + (isAcabamentoProfile ? 2 : isHarmoniaProfile ? -2 : 0), 55, 98);
+    const harmonia = clamp(baseRating + (isHarmoniaProfile ? 2 : isAcabamentoProfile ? -2 : 0), 55, 98);
+
+    if (acabamento >= harmonia + 2) {
+      return {
+        acabamento,
+        harmonia,
+        signatureTrait: {
+          id: 'padrao_acabamento',
+          name: 'Refino de Barracão',
+          focus: 'acabamento',
+          summary: 'Atenção técnica ao detalhamento visual de alegorias e fantasias.',
+          alegoriasBonus: 0.5,
+          fantasiasBonus: 0.5,
+          harmoniaBonus: 0.1,
+          evolucaoBonus: 0.1
+        }
+      };
+    }
+
+    if (harmonia >= acabamento + 2) {
+      return {
+        acabamento,
+        harmonia,
+        signatureTrait: {
+          id: 'padrao_harmonia',
+          name: 'Leitura de Pista & Canto',
+          focus: 'harmonia',
+          summary: 'Alas bem distribuídas que facilitam a fluidez e o canto dos componentes.',
+          alegoriasBonus: 0.1,
+          fantasiasBonus: 0.2,
+          harmoniaBonus: 0.5,
+          evolucaoBonus: 0.4
+        }
+      };
+    }
+
+    return {
+      acabamento,
+      harmonia,
+      signatureTrait: {
+        id: 'padrao_hibrido',
+        name: 'Equilíbrio de Avenida',
+        focus: 'hibrido',
+        summary: 'Projeto balanceado entre acabamento de barracão e conforto de evolução.',
+        alegoriasBonus: 0.3,
+        fantasiasBonus: 0.3,
+        harmoniaBonus: 0.3,
+        evolucaoBonus: 0.3
+      }
+    };
+  }
+
+  /**
+   * Calcula os bônus reais dos atributos especiais de Acabamento e Harmonia do Carnavalesco.
+   */
+  public static computeCarnavalescoSpecialModifiers(
+    member?: Pick<StaffMember, 'id' | 'name' | 'rating' | 'reputation' | 'carnavalescoAttributes'> | CarnavalProfessional | null
+  ): {
+    acabamento: number;
+    harmonia: number;
+    traitName: string;
+    focus: 'acabamento' | 'harmonia' | 'hibrido';
+    alegoriasDelta: number;
+    fantasiasDelta: number;
+    harmoniaDelta: number;
+    evolucaoDelta: number;
+  } {
+    const attrs = this.getCarnavalescoAttributes(member);
+    const trait = attrs.signatureTrait;
+
+    const acabBase = (attrs.acabamento - 84) * 0.085;
+    const harmBase = (attrs.harmonia - 84) * 0.085;
+
+    const alegoriasDelta = round1(clamp(acabBase + trait.alegoriasBonus * 0.65, -1.2, 2.3));
+    const fantasiasDelta = round1(clamp(acabBase + trait.fantasiasBonus * 0.65, -1.2, 2.3));
+    const harmoniaDelta = round1(clamp(harmBase + trait.harmoniaBonus * 0.65, -1.2, 2.1));
+    const evolucaoDelta = round1(clamp(harmBase * 0.7 + trait.evolucaoBonus * 0.55, -1.0, 1.7));
+
+    return {
+      acabamento: attrs.acabamento,
+      harmonia: attrs.harmonia,
+      traitName: trait.name,
+      focus: trait.focus,
+      alegoriasDelta,
+      fantasiasDelta,
+      harmoniaDelta,
+      evolucaoDelta
+    };
+  }
+
+  /**
+   * Calcula o impacto real do elenco (entrosamento + estabilidade contratual + direção de carnaval + atributos especiais do carnavalesco)
    * diretamente nos 9 quesitos da apuração, no Barracão, Enredo e Samba-Enredo.
    */
   public static computeStaffContractModifiers(
@@ -181,6 +305,7 @@ export class StaffContractEngine {
     };
 
     const carnavalescoMod = roleDelta('carnavalesco');
+    const carnSpecial = this.computeCarnavalescoSpecialModifiers(school.staff.carnavalesco);
     const bateriaMod = roleDelta('mestreBateria');
     const interpreteMod = roleDelta('interprete');
     const casalMod = roleDelta('mestreSalaPortaBandeira');
@@ -196,11 +321,11 @@ export class StaffContractEngine {
     return {
       bateria: round1(bateriaMod),
       comissaoDeFrente: round1(coreografoMod),
-      evolucao: round1(harmoniaMod * 0.75 + dirImpact * 0.45),
-      harmonia: round1(harmoniaMod * 0.85 + interpreteMod * 0.2),
+      evolucao: round1(harmoniaMod * 0.75 + dirImpact * 0.45 + carnSpecial.evolucaoDelta),
+      harmonia: round1(harmoniaMod * 0.85 + interpreteMod * 0.2 + carnSpecial.harmoniaDelta),
       enredo: round1(carnavalescoMod * 0.85 + dirImpact * 0.35),
-      fantasias: round1(carnavalescoMod * 0.7 + dirImpact * 0.5),
-      alegorias: round1(carnavalescoMod * 0.7 + dirImpact * 0.6),
+      fantasias: round1(carnavalescoMod * 0.7 + dirImpact * 0.5 + carnSpecial.fantasiasDelta),
+      alegorias: round1(carnavalescoMod * 0.7 + dirImpact * 0.6 + carnSpecial.alegoriasDelta),
       sambaEnredo: round1(interpreteMod * 0.85 + bateriaMod * 0.15),
       mestreSalaPortaBandeira: round1(casalMod)
     };
@@ -310,8 +435,10 @@ export class StaffContractEngine {
       let quesitoDelta = 0;
       let seasonImpactLabel = '';
       if (roleKey === 'carnavalesco') {
-        quesitoDelta = round1((quesitoModifiers.enredo + quesitoModifiers.alegorias + quesitoModifiers.fantasias) / 3);
-        seasonImpactLabel = 'Enredo, Alegorias e Fantasias';
+        quesitoDelta = round1(
+          (quesitoModifiers.enredo + quesitoModifiers.alegorias + quesitoModifiers.fantasias + quesitoModifiers.harmonia) / 4
+        );
+        seasonImpactLabel = 'Enredo, Acabamento (Aleg/Fant) e Harmonia';
       } else if (roleKey === 'mestreBateria') {
         quesitoDelta = quesitoModifiers.bateria;
         seasonImpactLabel = 'Bateria e Disputa de Samba';
@@ -668,8 +795,11 @@ export class StaffContractEngine {
         allSchools
       );
 
-      // Aplica metadados contratuais reais no novo membro
+      // Aplica metadados contratuais reais no novo membro (com ajuste leve se agente livre contratado fora da janela)
       const baseHired = this.getStaffMember(hireRes.updatedSchool, roleKey);
+      const isOffWindowFreeAgent =
+        !TransferMarketService.TRANSFER_WINDOW_MONTHS.includes(monthId) &&
+        brief.professional.status === 'free_agent';
       const hiredMember: StaffMember = {
         ...baseHired,
         salary: chosen.proposedSalary,
@@ -677,10 +807,12 @@ export class StaffContractEngine {
         buyoutClause: roundToThousand(chosen.proposedSalary * 1.5),
         contractStatus: 'renovado',
         contractSeasonYear: currentYear,
-        chemistry: chosen.chemistryOnSign,
+        chemistry: clamp(chosen.chemistryOnSign - (isOffWindowFreeAgent ? 6 : 0), 62, 95),
         satisfaction: stanceId === 'agressivo' ? 93 : stanceId === 'mercado' ? 84 : 75,
         performanceBonusClause: chosen.performanceClause,
-        seasonsAtSchool: 1
+        seasonsAtSchool: 1,
+        carnavalescoAttributes:
+          baseHired.carnavalescoAttributes || brief.professional.carnavalescoAttributes
       };
 
       const finalSchool: School = {
@@ -1189,10 +1321,24 @@ export class StaffContractEngine {
       },
       seasonConnections: {
         enredo: `Impacto líquido atual em Enredo: ${fmt(mods.enredo)} pts efetivos (Carnavalesco + Direção de Carnaval).`,
-        samba: `Samba-Enredo ${fmt(mods.sambaEnredo)} e Bateria ${fmt(mods.bateria)} refletidos diretamente na Disputa de Quadra.`,
-        barracao: `Alegorias ${fmt(mods.alegorias)} e Fantasias ${fmt(mods.fantasias)} com folha anual ajustada em ${
-          params.annualSalaryAfter - params.annualSalaryBefore >= 0 ? '+' : '-'
-        }${formatBRL(params.annualSalaryAfter - params.annualSalaryBefore)}.`,
+        samba:
+          params.roleKey === 'carnavalesco'
+            ? (() => {
+                const carnSpec = this.computeCarnavalescoSpecialModifiers(params.updatedSchool.staff.carnavalesco);
+                return `Harmonia do Carnavalesco (${carnSpec.harmonia}) + especialidade "${carnSpec.traitName}" geram ${fmt(carnSpec.harmoniaDelta)} em Harmonia e ${fmt(carnSpec.evolucaoDelta)} em Evolução.`;
+              })()
+            : `Samba-Enredo ${fmt(mods.sambaEnredo)} e Bateria ${fmt(mods.bateria)} refletidos diretamente na Disputa de Quadra.`,
+        barracao:
+          params.roleKey === 'carnavalesco'
+            ? (() => {
+                const carnSpec = this.computeCarnavalescoSpecialModifiers(params.updatedSchool.staff.carnavalesco);
+                return `Acabamento (${carnSpec.acabamento}) entrega ${fmt(carnSpec.alegoriasDelta)} em Alegorias e ${fmt(carnSpec.fantasiasDelta)} em Fantasias · Folha ${
+                  params.annualSalaryAfter - params.annualSalaryBefore >= 0 ? '+' : '-'
+                }${formatBRL(params.annualSalaryAfter - params.annualSalaryBefore)}.`;
+              })()
+            : `Alegorias ${fmt(mods.alegorias)} e Fantasias ${fmt(mods.fantasias)} com folha anual ajustada em ${
+                params.annualSalaryAfter - params.annualSalaryBefore >= 0 ? '+' : '-'
+              }${formatBRL(params.annualSalaryAfter - params.annualSalaryBefore)}.`,
         notasFinais: `Projeção global da escola passou de ${params.projectedTotalBefore.toFixed(1)} para ${params.projectedTotalAfter.toFixed(1)} / 270.0 (${fmt(totalDelta)} pts).`
       },
       quesitoImpacts,

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { School, StaffMember } from '../types/carnaval';
 import {
   CarnavalProfessional,
@@ -36,6 +36,9 @@ import { SchoolPavilhaoBadge } from './SchoolPavilhaoBadge';
 import { getActiveSchoolPavilhaoImage } from '../services/pavilhaoStorageService';
 import { StaffNegotiationModal } from './StaffNegotiationModal';
 import { NegotiationXRayModal } from './NegotiationXRayModal';
+import { FreeCarnavalescosMarketPanel } from './FreeCarnavalescosMarketPanel';
+
+export type EquipeTabId = 'comissao' | 'carnavalescos_livres' | 'mercado' | 'historico';
 
 interface EquipeViewProps {
   school: School;
@@ -48,6 +51,7 @@ interface EquipeViewProps {
   onOpenPavilhaoAtelie?: () => void;
   currentYear?: number;
   currentSeasonMonth?: SeasonMonthId;
+  initialTab?: EquipeTabId;
 }
 
 const ROLE_CONFIG: {
@@ -85,15 +89,20 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
   onOpenTransferHistory,
   onOpenPavilhaoAtelie,
   currentYear = 2026,
-  currentSeasonMonth = 'maio'
+  currentSeasonMonth = 'maio',
+  initialTab = 'comissao'
 }) => {
-  const [activeTab, setActiveTab] = useState<'comissao' | 'mercado' | 'historico'>('comissao');
+  const [activeTab, setActiveTab] = useState<EquipeTabId>(initialTab);
   const [selectedRoleFilter, setSelectedRoleFilter] = useState<string>('all');
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSimulatingMarket, setIsSimulatingMarket] = useState<boolean>(false);
   const [isCameraModalOpen, setIsCameraModalOpen] = useState<boolean>(false);
   const [marketVersion, setMarketVersion] = useState<number>(0);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   // Estados de Negociação Real e Relatório Pós-Evento (Raio-X)
   const [activeHiringTarget, setActiveHiringTarget] = useState<{
@@ -113,6 +122,17 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
   const professionals = useMemo(
     () => TransferMarketService.getAllProfessionals(allSchools),
     [allSchools, marketVersion]
+  );
+
+  const freeCarnavalescos = useMemo(
+    () =>
+      professionals.filter(
+        (p) =>
+          p.role === 'carnavalesco' &&
+          p.status === 'free_agent' &&
+          p.currentSchoolId !== school.id
+      ),
+    [professionals, school.id]
   );
 
   const transferHistory = useMemo(
@@ -171,11 +191,18 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
       .sort((a, b) => b.rating - a.rating);
   }, [professionals, selectedRoleFilter, selectedStatusFilter, searchQuery]);
 
-  const openHiringShowdown = (prof: CarnavalProfessional) => {
-    if (!windowStatus.isOpen) {
+  const openHiringShowdown = (prof: CarnavalProfessional, mode: 'solo' | 'dupla' = 'solo') => {
+    const isFreeCarnavalescoEmergencyAllowed =
+      prof.role === 'carnavalesco' &&
+      prof.status === 'free_agent' &&
+      currentSeasonMonth !== 'fevereiro';
+
+    if (!windowStatus.isOpen && !isFreeCarnavalescoEmergencyAllowed) {
       soundService.playBuzzer();
       onShowMessage(
-        'Janela fechada! Contratações e disputas contratuais acontecem na pré-temporada (Março a Junho).',
+        currentSeasonMonth === 'fevereiro'
+          ? 'Desfiles de Fevereiro em andamento! Novas contratações reabrem na pré-temporada (Março a Junho).'
+          : 'Janela fechada! Transferências entre escolas acontecem de Março a Junho (carnavalescos livres seguem disponíveis na aba Carnavalescos Livres).',
         'warning'
       );
       return;
@@ -184,7 +211,7 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
       onShowMessage(`${prof.name} já integra a comissão da ${cleanSchoolName(school)}.`, 'info');
       return;
     }
-    setActiveHiringTarget({ professional: prof, mode: 'solo' });
+    setActiveHiringTarget({ professional: prof, mode });
   };
 
   const handleConfirmHiring = (stance: NegotiationStanceId) => {
@@ -530,11 +557,11 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
 
       {/* Barra de Abas */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-        <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('comissao')}
-            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'comissao'
                 ? 'bg-amber-500 text-slate-950'
                 : 'text-slate-400 hover:text-white'
@@ -544,8 +571,19 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab('carnavalescos_livres')}
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              activeTab === 'carnavalescos_livres'
+                ? 'bg-amber-500 text-slate-950'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Carnavalescos Livres ({freeCarnavalescos.length})
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab('mercado')}
-            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'mercado'
                 ? 'bg-amber-500 text-slate-950'
                 : 'text-slate-400 hover:text-white'
@@ -556,7 +594,7 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('historico')}
-            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'historico'
                 ? 'bg-amber-500 text-slate-950'
                 : 'text-slate-400 hover:text-white'
@@ -614,6 +652,18 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
                             {cfg.label} · {cfg.quesitos}
                             {member.isDupla ? ' · Atuação em Dupla' : ''}
                           </div>
+                          {cfg.key === 'carnavalesco' && (() => {
+                            const cAttrs = StaffContractEngine.getCarnavalescoAttributes(member);
+                            return (
+                              <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
+                                Acabamento <strong className="text-amber-300">{cAttrs.acabamento}</strong>
+                                <span className="mx-1.5 text-slate-600">·</span>
+                                Harmonia <strong className="text-emerald-300">{cAttrs.harmonia}</strong>
+                                <span className="mx-1.5 text-slate-600">·</span>
+                                <span className="text-slate-300">{cAttrs.signatureTrait.name}</span>
+                              </div>
+                            );
+                          })()}
                         </td>
                         <td className="py-3.5 px-3 text-right">
                           <div className="font-bold text-white text-sm">{member.rating}</div>
@@ -675,6 +725,15 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
                                 }`}
                               >
                                 {poach ? 'Defender' : 'Renovar'}
+                              </button>
+                            )}
+                            {cfg.key === 'carnavalesco' && (
+                              <button
+                                type="button"
+                                onClick={() => setActiveTab('carnavalescos_livres')}
+                                className="px-2.5 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-colors whitespace-nowrap"
+                              >
+                                Livres ({freeCarnavalescos.length})
                               </button>
                             )}
                             <button
@@ -766,7 +825,18 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
         </div>
       )}
 
-      {/* ABA 2: MERCADO & DISPUTAS */}
+      {/* ABA 2: CARNAVALESCOS LIVRES (ACABAMENTO & HARMONIA) */}
+      {activeTab === 'carnavalescos_livres' && (
+        <FreeCarnavalescosMarketPanel
+          school={school}
+          freeCarnavalescos={freeCarnavalescos}
+          isWindowOpen={windowStatus.isOpen}
+          currentSeasonMonth={currentSeasonMonth}
+          onStartNegotiation={(prof, mode) => openHiringShowdown(prof, mode)}
+        />
+      )}
+
+      {/* ABA 3: MERCADO & DISPUTAS */}
       {activeTab === 'mercado' && (
         <div className="space-y-4">
           {/* Filtros */}
@@ -849,6 +919,16 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
                           <div className="text-slate-400 mt-0.5 truncate max-w-[280px]">
                             {prof.originCity} · {prof.reputation}
                           </div>
+                          {prof.role === 'carnavalesco' && (() => {
+                            const cAttrs = StaffContractEngine.getCarnavalescoAttributes(prof);
+                            return (
+                              <div className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
+                                Acab. <strong className="text-amber-300">{cAttrs.acabamento}</strong> · Harm.{' '}
+                                <strong className="text-emerald-300">{cAttrs.harmonia}</strong> ·{' '}
+                                <span className="text-slate-300">{cAttrs.signatureTrait.name}</span>
+                              </div>
+                            );
+                          })()}
                         </td>
                         <td className="py-3 px-3 text-slate-300">{prof.roleName}</td>
                         <td className="py-3 px-3 text-right">
@@ -897,18 +977,27 @@ export const EquipeView: React.FC<EquipeViewProps> = ({
                           {isMine ? (
                             <span className="text-xs text-slate-500 font-medium">Titular</span>
                           ) : (
-                            <button
-                              type="button"
-                              disabled={!windowStatus.isOpen}
-                              onClick={() => openHiringShowdown(prof)}
-                              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                                windowStatus.isOpen
-                                  ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
-                                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                              }`}
-                            >
-                              Disputar
-                            </button>
+                            (() => {
+                              const canNegotiateRow =
+                                windowStatus.isOpen ||
+                                (prof.role === 'carnavalesco' &&
+                                  prof.status === 'free_agent' &&
+                                  currentSeasonMonth !== 'fevereiro');
+                              return (
+                                <button
+                                  type="button"
+                                  disabled={!canNegotiateRow}
+                                  onClick={() => openHiringShowdown(prof)}
+                                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                                    canNegotiateRow
+                                      ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                                  }`}
+                                >
+                                  Disputar
+                                </button>
+                              );
+                            })()
                           )}
                         </td>
                       </tr>
