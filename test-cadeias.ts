@@ -42,7 +42,7 @@ console.log('1) Integridade das cadeias no catálogo...');
 const problemas = SituacoesService.validarCatalogo();
 ok(problemas.length === 0, `catálogo íntegro com cadeias (${problemas.join('; ') || 'sem problemas'})`);
 const continuacoes = SITUACOES_CATALOGO.filter((s) => s.somenteContinuacao);
-ok(continuacoes.length === 8, `8 situações de continuação (há ${continuacoes.length})`);
+ok(continuacoes.length === 13, `13 situações de continuação (há ${continuacoes.length})`);
 const categoriasCadeia = new Set(continuacoes.map((s) => s.categoria));
 ok(
   categoriasCadeia.has('bateria') && categoriasCadeia.has('barracao') &&

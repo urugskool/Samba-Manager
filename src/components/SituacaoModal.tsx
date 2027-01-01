@@ -36,6 +36,7 @@ const CAMPO_LABEL: Record<string, string> = {
   fanBaseMorale: 'Moral da comunidade',
   barracaoProgress: 'Barracão',
   rehearsalLevel: 'Ensaios',
+  patrocinioReputacao: 'Reputação c/ patrocinadores',
   'attributes.bateria': 'Quesito Bateria',
   'attributes.comissaoDeFrente': 'Quesito Comissão de Frente',
   'attributes.evolucao': 'Quesito Evolução',

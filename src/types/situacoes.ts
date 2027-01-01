@@ -52,6 +52,8 @@ export interface SituacaoEfeitos {
   barracaoProgress?: number;
   rehearsalLevel?: number;
   attributes?: Partial<Record<QuesitoId, number>>;
+  /** Reputação com patrocinadores (G8, 0–100). Ciclo G9. */
+  patrocinioReputacao?: number;
 }
 
 export interface SituacaoRisco {
@@ -118,6 +120,10 @@ export interface SituacaoCondicao {
   exigeFlag?: string;
   /** Só dispara se a flag de longo prazo NÃO estiver ligada. */
   semFlag?: string;
+  /** Só dispara com contrato de patrocínio com contrapartida ativo (G8). Ciclo G9. */
+  exigePatrocinioAtivo?: boolean;
+  /** Só dispara se o quesito estiver no máximo neste valor (quesito fraco). Ciclo G9. */
+  quesitoMax?: { id: QuesitoId; max: number };
 }
 
 export interface Situacao {

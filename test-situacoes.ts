@@ -39,9 +39,9 @@ console.log('1) Integridade do catálogo...');
 const problemas = SituacoesService.validarCatalogo();
 ok(problemas.length === 0, `catálogo íntegro (${problemas.join('; ') || 'sem problemas'})`);
 ok(
-  SITUACOES_CATALOGO.filter((s) => !s.somenteContinuacao).length === 14 &&
-    SITUACOES_CATALOGO.filter((s) => s.somenteContinuacao).length === 8,
-  `14 situações base + 8 continuações de cadeia (há ${SITUACOES_CATALOGO.length})`
+  SITUACOES_CATALOGO.filter((s) => !s.somenteContinuacao).length === 22 &&
+    SITUACOES_CATALOGO.filter((s) => s.somenteContinuacao).length === 13,
+  `22 situações base + 13 continuações de cadeia (há ${SITUACOES_CATALOGO.length})`
 );
 ok(
   SITUACOES_CATALOGO.every((s) => s.escolhas.length === 3),
