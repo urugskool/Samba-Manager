@@ -190,6 +190,152 @@ export const CANONICAL_2027_ENREDOS: Record<string, CanonicalEnredoInfo> = {
     title: 'Se não fosse o samba, o que seria da favela?',
     themeType: 'Samba & Social',
     synopsis: 'Uma declaração de amor visceral ao papel transformador do samba nas comunidades cariocas — como refúgio, escola de vida, economia criativa, resistência e orgulho do povo favelado.'
+  },
+
+  // SÉRIE PRATA (2027) — Enredos Oficiais
+  unidos_de_lucas: {
+    schoolId: 'unidos_de_lucas',
+    title: 'Bem no Compasso, o Galo entoa a mais bela Melodia do Estácio…',
+    themeType: 'Homenagem & Musical',
+    synopsis: 'Homenagem apaixonada ao cantor e compositor Luiz Melodia e à alma musical do Morro de São Carlos e do Estácio, celebrando sua pérola negra, sua poesia marginal e seu legado imortal na MPB e no samba.'
+  },
+  rosa_de_ouro: {
+    schoolId: 'rosa_de_ouro',
+    title: 'Salve Jorge - Na força do Santo Guerreiro a Fé conduz o Rosa de Ouro',
+    themeType: 'Religioso & Afro-Brasileiro',
+    synopsis: 'A devoção popular a São Jorge e o sincretismo com Ogum, exaltando a coragem, a proteção espiritual e a fé que iluminam o cortejo e os caminhos da Rosa de Ouro.'
+  },
+  curicica: {
+    schoolId: 'curicica',
+    title: 'Nzinga Mbandi - Uma Guerreira em Pele de Rainha, a Dona do Trono de Matamba',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A saga épica da Rainha Nzinga Mbandi, soberana de Ndongo e Matamba, celebrando sua genialidade diplomática, sua liderança militar contra o domínio colonial e seu símbolo eterno de resistência africana.'
+  },
+  vila_santa_tereza: {
+    schoolId: 'vila_santa_tereza',
+    title: 'João de Camargo - O Preto Velho Luz de Sorocaba',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A história de fé, caridade e cura de João de Camargo, ex-escravizado que ergueu a Igreja do Bom Jesus da Água Vermelha em Sorocaba e tornou-se símbolo de luz e espiritualidade popular.'
+  },
+  arrastao_cascadura: {
+    schoolId: 'arrastao_cascadura',
+    title: 'Macumba',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'Um manifesto orgulhoso e ancestral sobre o significado sagrado da macumba — dos instrumentos, ritos, toques de tambor e encantarias que formam o alicerce espiritual e cultural do Rio de Janeiro.'
+  },
+  renascer_jacarepagua: {
+    schoolId: 'renascer_jacarepagua',
+    title: 'A Renascer será a voz dessas mulheres… Que nunca mais serão silenciadas',
+    themeType: 'Social & Crítica Social',
+    synopsis: 'Um grito firme e emocionante de resistência feminina na passarela, ecoando histórias de luta, sororidade, justiça e protagonismo das mulheres que rompem o silêncio e transformam o mundo.'
+  },
+  independentes_olaria: {
+    schoolId: 'independentes_olaria',
+    title: 'Corta a fita, acende a marquise! O filme continua em Olaria',
+    themeType: 'Cultural & Cinematográfico',
+    synopsis: 'Uma viagem nostálgica e mágica pelos antigos cinemas de rua do subúrbio carioca, acendendo as marquises da memória para celebrar a sétima arte e a fantasia popular em Olaria.'
+  },
+  leao_zona_oeste: {
+    schoolId: 'leao_zona_oeste',
+    title: 'Alma Cigana: O Rugir do Destino',
+    themeType: 'Cultural & Místico',
+    synopsis: 'O universo fascinante dos povos ciganos — sua música vibrante, danças, mistérios do destino, liberdade nômade e espiritualidade que ecoam sob o rugido do Leão da Zona Oeste.'
+  },
+  sereno_campo_grande: {
+    schoolId: 'sereno_campo_grande',
+    title: 'De Okaranti a Campo Grande - A História do Velho Oeste Carioca',
+    themeType: 'Histórico & Regional',
+    synopsis: 'Das terras originárias de Okaranti aos laranjais e ferrovias da Zona Oeste, o desfile narra a formação histórica, cultural e identitária de Campo Grande, coração do velho oeste carioca.'
+  },
+  tradicao: {
+    schoolId: 'tradicao',
+    title: 'Saravá, Velha Guarda - A Espinha Dorsal do Samba',
+    themeType: 'Homenagem & Samba',
+    synopsis: 'Tributo reverente às Velhas Guardas das escolas de samba, guardiãs da memória, da elegância, do choro e dos fundamentos ancestrais que sustentam a espinha dorsal do Carnaval carioca.'
+  },
+  tubarao_mesquita: {
+    schoolId: 'tubarao_mesquita',
+    title: 'Santa Luzia – fé, luz e devoção',
+    themeType: 'Religioso & Cultural',
+    synopsis: 'A história de martírio, coragem e milagres de Santa Luzia, protetora da visão, celebrando o clarão da fé, as procissões populares e a devoção que guia o povo da Baixada.'
+  },
+  engenho_da_rainha: {
+    schoolId: 'engenho_da_rainha',
+    title: 'O Fio d’Água do Quilombo',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A simbologia das águas que correm e ligam memórias quilombolas, celebrando a resistência negra, a sabedoria ancestral e a força viva dos territórios de liberdade.'
+  },
+  imperio_da_tijuca: {
+    schoolId: 'imperio_da_tijuca',
+    title: 'Anastácia',
+    themeType: 'Afro-Brasileiro & Histórico',
+    synopsis: 'A exaltação de Escrava Anastácia, ícone de dignidade, resistência negra, espiritualidade e milagres, libertando sua voz e sua coroa sob as cores verde e branca do Morro da Formiga.'
+  },
+  santa_marta: {
+    schoolId: 'santa_marta',
+    title: 'Quando o rei pisou no morro a favela virou pop. Somos donos da nossa história - 1996–2026',
+    themeType: 'Cultural & Histórico',
+    synopsis: 'Celebrando os 30 anos da histórica visita de Michael Jackson ao Morro Dona Marta em 1996, o enredo transforma o episódio icônico em afirmação de orgulho, arte e protagonismo da própria favela.'
+  },
+  boi_da_ilha: {
+    schoolId: 'boi_da_ilha',
+    title: 'Na voz do povo, um canto chamado Elymar',
+    themeType: 'Homenagem & Musical',
+    synopsis: 'Homenagem ao cantor Elymar Santos, ídolo popular e voz marcante do romantismo e do samba carioca, celebrando sua trajetória da Ilha do Governador aos grandes palcos do Brasil.'
+  },
+  fla_manguaca: {
+    schoolId: 'fla_manguaca',
+    title: 'A Andança do Cabra Manguaceiro pelo Nordeste Festeiro',
+    themeType: 'Regional & Cultural',
+    synopsis: 'Uma jornada irreverente e calorosa do mascote Manguaceiro pelos festejos nordestinos, celebrando o forró, o cordel, as festas juninas, o frevo, a culinária e a alegria arretada do Nordeste.'
+  },
+  unidos_de_cosmos: {
+    schoolId: 'unidos_de_cosmos',
+    title: 'Zé Pilintra do Catimbó - O Mestre Curandeiro, Amigo e Protetor!',
+    themeType: 'Afro-Brasileiro & Religioso',
+    synopsis: 'A força espiritual de Seu Zé Pilintra nas raízes do Catimbó e da Jurema Sagrada, louvando o mestre curandeiro, conselheiro das encruzilhadas e protetor do povo humilde.'
+  },
+  imperio_da_uva: {
+    schoolId: 'imperio_da_uva',
+    title: 'Cuida do mar pra mim! Um mergulho em busca do amanhã',
+    themeType: 'Ecológico & Poético',
+    synopsis: 'Um apelo poético e urgente pela preservação dos oceanos e da vida marinha, mergulhando nas águas sagradas em busca de consciência ambiental e esperança para as futuras gerações.'
+  },
+  rocinha: {
+    schoolId: 'rocinha',
+    title: 'Sou Império, Sou Unidos e Jovem! A Borboleta a Caminho da Glória',
+    themeType: 'Histórico & Samba',
+    synopsis: 'Um resgate emocionante das próprias raízes da Acadêmicos da Rocinha — unindo os blocos Império da Gávea, Unidos da Rocinha e Jovem da Rocinha na jornada vitoriosa da Borboleta rumo à glória.'
+  },
+  cubango: {
+    schoolId: 'cubango',
+    title: 'Da Lama nasce a vida, da Terra brota a cura - A Cubango canta a Realeza da Tia Preta',
+    themeType: 'Afro-Brasileiro & Homenagem',
+    synopsis: 'A exaltação da ancestralidade da terra, da cura sagrada e da realeza popular de Tia Preta, unindo memória afro-brasileira, espiritualidade e a força verde e branca de Niterói.'
+  },
+  abolicao: {
+    schoolId: 'abolicao',
+    title: 'Sikán - A Voz da Abolição que não se Cala',
+    themeType: 'Afro-Brasileiro & Mitológico',
+    synopsis: 'Baseado no mito afro-cubano de Sikán e do tambor sagrado Ekue, o desfile enaltece a força ancestral da mulher negra como guardiã do segredo, da voz e da liberdade.'
+  },
+  alegria_do_vilar: {
+    schoolId: 'alegria_do_vilar',
+    title: 'Um Conto de Fábulas',
+    themeType: 'Lúdico & Literário',
+    synopsis: 'Um passeio encantado pelo universo das fábulas clássicas e populares, trazendo animais falantes, lições de sabedoria e fantasia colorida para a avenida.'
+  },
+  feitico_carioca: {
+    schoolId: 'feitico_carioca',
+    title: 'A Mãe do Bispo e até Floriano sentem orgulho, sim, da Broadway Tupiniquim! - Cinelândia',
+    themeType: 'Cultural & Histórico',
+    synopsis: 'A efervescência cultural, boêmia e arquitetônica da Cinelândia — a Broadway Tupiniquim — celebrando seus palácios cinematográficos, teatros, manifestações populares e a alma do Centro do Rio.'
+  },
+  lins_imperial: {
+    schoolId: 'lins_imperial',
+    title: 'Lalú de Ouro — Um Rei Coroado na Folia',
+    themeType: 'Afro-Brasileiro & Cultural',
+    synopsis: 'A coroação festiva e irreverente sob o axé de Lalú de Ouro, unindo caminhos abertos, majestade popular, brilho e a vibração verde e rosa do Lins na folia.'
   }
 };
 

@@ -8704,11 +8704,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 2,
     attributes: { bateria: 84, comissaoDeFrente: 82, evolucao: 83, harmonia: 84, enredo: 83, fantasias: 82, alegorias: 82, sambaEnredo: 85, mestreSalaPortaBandeira: 83 },
     staff: {
-      carnavalesco: { id: 'luc_c', name: 'Fran Sérgio', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 38000, reputation: 'Tradição da Leopoldina' },
+      carnavalesco: { id: 'luc_c', name: 'Lucas Lopes', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 38000, reputation: 'Tradição da Leopoldina' },
       mestreBateria: { id: 'luc_b', name: 'Mestre Celsinho', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 85, salary: 36000, reputation: 'Bateria do Galo' },
       harmonia: { id: 'luc_h', name: 'Marcos', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 83, salary: 28000, reputation: 'Firmeza' },
       mestreSalaPortaBandeira: { id: 'luc_m', name: 'Hugo & Geovanna', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 83, salary: 32000, reputation: 'Elegância' },
-      interprete: { id: 'luc_i', name: 'Marcelo Rodrigues', role: 'interprete', roleName: 'Intérprete Oficial', rating: 84, salary: 34000, reputation: 'Voz da Raiz' },
+      interprete: { id: 'luc_i', name: 'Felipe Lima e Charles Silva', role: 'interprete', roleName: 'Intérprete Oficial', rating: 84, salary: 34000, reputation: 'Voz da Raiz' },
       coreografo: { id: 'luc_cf', name: 'Carlos Bolacha', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 82, salary: 28000, reputation: 'Dança Ancestral' }
     },
     currentEnredo: SAMPLE_ENREDOS[0],
@@ -8739,11 +8739,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 1,
     attributes: { bateria: 82, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 80, alegorias: 80, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'ro_c', name: 'Catia Drummond', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Amor à Rosa' },
+      carnavalesco: { id: 'ro_c', name: 'Cátia Calixto', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Amor à Rosa' },
       mestreBateria: { id: 'ro_b', name: 'Mestre Paulinho', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 82, salary: 30000, reputation: 'Swingueira' },
       harmonia: { id: 'ro_h', name: 'Adilson', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 25000, reputation: 'Organizado' },
       mestreSalaPortaBandeira: { id: 'ro_m', name: 'Yuri & Larissa', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 28000, reputation: 'Leveza' },
-      interprete: { id: 'ro_i', name: 'Léo Simpatia', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Carisma' },
+      interprete: { id: 'ro_i', name: 'Edinho Gomes e Juan Miranda', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Carisma' },
       coreografo: { id: 'ro_cf', name: 'Renata Monnier', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 25000, reputation: 'Graciosidade' }
     },
     currentEnredo: SAMPLE_ENREDOS[1],
@@ -8774,11 +8774,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 1,
     attributes: { bateria: 84, comissaoDeFrente: 83, evolucao: 83, harmonia: 83, enredo: 84, fantasias: 83, alegorias: 82, sambaEnredo: 84, mestreSalaPortaBandeira: 83 },
     staff: {
-      carnavalesco: { id: 'cur_c', name: 'Alan Dias', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 38000, reputation: 'Criação Viva' },
+      carnavalesco: { id: 'cur_c', name: 'Renato Vieitas e Pablo Azevedo', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 38000, reputation: 'Criação Viva' },
       mestreBateria: { id: 'cur_b', name: 'Mestre Vitinho', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 84, salary: 36000, reputation: 'Pressão da Bateria' },
       harmonia: { id: 'cur_h', name: 'Julinho Curicica', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 82, salary: 28000, reputation: 'Comunidade Forte' },
       mestreSalaPortaBandeira: { id: 'cur_m', name: 'Matheus & Thainá', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 83, salary: 32000, reputation: 'Sintonia' },
-      interprete: { id: 'cur_i', name: 'Ronaldo Yllê', role: 'interprete', roleName: 'Intérprete Oficial', rating: 84, salary: 35000, reputation: 'Voz da Comunidade' },
+      interprete: { id: 'cur_i', name: 'Bruno Nascimento', role: 'interprete', roleName: 'Intérprete Oficial', rating: 84, salary: 35000, reputation: 'Voz da Comunidade' },
       coreografo: { id: 'cur_cf', name: 'Luciana Yegros', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 82, salary: 28000, reputation: 'Cênica Teatral' }
     },
     currentEnredo: SAMPLE_ENREDOS[2],
@@ -8809,11 +8809,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 82, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 80, alegorias: 80, sambaEnredo: 82, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'vst_c', name: 'Caaio Araujo', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Pesquisa Popular' },
+      carnavalesco: { id: 'vst_c', name: 'Caaio Araújo', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Pesquisa Popular' },
       mestreBateria: { id: 'vst_b', name: 'Mestre Peçanha', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 82, salary: 30000, reputation: 'Batida Firme' },
       harmonia: { id: 'vst_h', name: 'Delson', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 25000, reputation: 'Rua Iluminada' },
       mestreSalaPortaBandeira: { id: 'vst_m', name: 'Lucas & Evelyn', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 28000, reputation: 'Porte' },
-      interprete: { id: 'vst_i', name: 'Bico Doce', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Potência' },
+      interprete: { id: 'vst_i', name: 'Edson Neto', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Potência' },
       coreografo: { id: 'vst_cf', name: 'Felipe Ribeiro', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 25000, reputation: 'Dança Popular' }
     },
     currentEnredo: SAMPLE_ENREDOS[3],
@@ -8844,7 +8844,7 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 81, alegorias: 80, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'arr_cas_c', name: 'Sandro Gomes', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 33000, reputation: 'Raiz Suburbana' },
+      carnavalesco: { id: 'arr_cas_c', name: 'Maicon William', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 33000, reputation: 'Raiz Suburbana' },
       mestreBateria: { id: 'arr_cas_b', name: 'Mestre Chuvisco', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 83, salary: 32000, reputation: 'Arrastão de Ritmo' },
       harmonia: { id: 'arr_cas_h', name: 'Gilberto', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 25000, reputation: 'Fidelidade' },
       mestreSalaPortaBandeira: { id: 'arr_cas_m', name: 'Erick & Dandara', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 28000, reputation: 'Elegância Verde' },
@@ -8914,11 +8914,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 83, evolucao: 82, harmonia: 83, enredo: 83, fantasias: 82, alegorias: 81, sambaEnredo: 84, mestreSalaPortaBandeira: 83 },
     staff: {
-      carnavalesco: { id: 'ola_c', name: 'Caio Cidrini', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 35000, reputation: 'Jovem Talento' },
+      carnavalesco: { id: 'ola_c', name: 'Raphael Ladeira', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 35000, reputation: 'Jovem Talento' },
       mestreBateria: { id: 'ola_b', name: 'Mestre Merica', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 84, salary: 34000, reputation: 'Pegada do Lobo' },
       harmonia: { id: 'ola_h', name: 'Jorge Olaria', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 82, salary: 26000, reputation: 'Disciplina' },
       mestreSalaPortaBandeira: { id: 'ola_m', name: 'Gabriel & Bárbara', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 83, salary: 30000, reputation: 'Brio Juvenil' },
-      interprete: { id: 'ola_i', name: 'Tuninho Jr.', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 32000, reputation: 'Gogó Forte' },
+      interprete: { id: 'ola_i', name: 'Tuninho Jr', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 32000, reputation: 'Gogó Forte' },
       coreografo: { id: 'ola_cf', name: 'Handerson Big', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 82, salary: 26000, reputation: 'Dança Urbana' }
     },
     currentEnredo: SAMPLE_ENREDOS[0],
@@ -8949,11 +8949,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 82, comissaoDeFrente: 81, evolucao: 81, harmonia: 81, enredo: 82, fantasias: 80, alegorias: 80, sambaEnredo: 82, mestreSalaPortaBandeira: 81 },
     staff: {
-      carnavalesco: { id: 'lzo_c', name: 'André Cabral', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Fervor da Baixada' },
+      carnavalesco: { id: 'lzo_c', name: 'André Araújo e Ismael Costa', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Fervor da Baixada' },
       mestreBateria: { id: 'lzo_b', name: 'Mestre Léo Bangu', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 82, salary: 30000, reputation: 'Batucada Feroz' },
       harmonia: { id: 'lzo_h', name: 'Cléber', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 80, salary: 24000, reputation: 'Garra' },
       mestreSalaPortaBandeira: { id: 'lzo_m', name: 'Renan & Camila', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 81, salary: 28000, reputation: 'Sincronia' },
-      interprete: { id: 'lzo_i', name: 'Fabinho Pirueta', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Animação' },
+      interprete: { id: 'lzo_i', name: 'James Bernardes e Leozinho Nunes', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Animação' },
       coreografo: { id: 'lzo_cf', name: 'Julio Cesar', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 24000, reputation: 'Dança Ancestral' }
     },
     currentEnredo: SAMPLE_ENREDOS[1],
@@ -8984,11 +8984,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 1,
     attributes: { bateria: 84, comissaoDeFrente: 83, evolucao: 83, harmonia: 83, enredo: 84, fantasias: 82, alegorias: 82, sambaEnredo: 84, mestreSalaPortaBandeira: 83 },
     staff: {
-      carnavalesco: { id: 'ser_c', name: 'Marcello Portella', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 36000, reputation: 'Tradição do Sertão Carioca' },
+      carnavalesco: { id: 'ser_c', name: 'Alexandre Louzada e Cristiano Plácido', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 36000, reputation: 'Tradição do Sertão Carioca' },
       mestreBateria: { id: 'ser_b', name: 'Mestre Celsinho Mão de Fogo', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 84, salary: 35000, reputation: 'Ritmo Puro' },
       harmonia: { id: 'ser_h', name: 'Luiz Carlos', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 82, salary: 27000, reputation: 'Dedicação' },
       mestreSalaPortaBandeira: { id: 'ser_m', name: 'Yago & Amanda', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 83, salary: 31000, reputation: 'Nobreza' },
-      interprete: { id: 'ser_i', name: 'Sandro Mota', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 33000, reputation: 'Voz da Coruja' },
+      interprete: { id: 'ser_i', name: 'Igor Pitta', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 33000, reputation: 'Voz da Coruja' },
       coreografo: { id: 'ser_cf', name: 'Fábio Costa', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 82, salary: 27000, reputation: 'Cênica' }
     },
     currentEnredo: SAMPLE_ENREDOS[2],
@@ -9024,7 +9024,7 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
       mestreBateria: { id: 'tra_b', name: 'Mestre Beto Peçanha', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 87, salary: 42000, reputation: 'Explosão do Condor' },
       harmonia: { id: 'tra_h', name: 'Celso', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 85, salary: 34000, reputation: 'Disciplina e Glória' },
       mestreSalaPortaBandeira: { id: 'tra_m', name: 'Fabrício & Thais', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 86, salary: 38000, reputation: 'Soberania' },
-      interprete: { id: 'tra_i', name: 'Leco da Frigideira', role: 'interprete', roleName: 'Intérprete Oficial', rating: 86, salary: 42000, reputation: 'Grito Inconfundível' },
+      interprete: { id: 'tra_i', name: 'Lico Monteiro', role: 'interprete', roleName: 'Intérprete Oficial', rating: 86, salary: 42000, reputation: 'Grito Inconfundível' },
       coreografo: { id: 'tra_cf', name: 'Marcio Moura', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 85, salary: 34000, reputation: 'Tradição Cênica' }
     },
     currentEnredo: SAMPLE_ENREDOS[3],
@@ -9058,11 +9058,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 82, comissaoDeFrente: 81, evolucao: 81, harmonia: 81, enredo: 82, fantasias: 80, alegorias: 80, sambaEnredo: 82, mestreSalaPortaBandeira: 81 },
     staff: {
-      carnavalesco: { id: 'tub_c', name: 'Sidney Rocha', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Criatividade da Baixada' },
+      carnavalesco: { id: 'tub_c', name: 'Comissão de Carnaval', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Criatividade da Baixada' },
       mestreBateria: { id: 'tub_b', name: 'Mestre Jonas', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 82, salary: 30000, reputation: 'Pegada' },
       harmonia: { id: 'tub_h', name: 'Evandro', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 80, salary: 24000, reputation: 'Vontade' },
       mestreSalaPortaBandeira: { id: 'tub_m', name: 'Ronaldo & Bia', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 81, salary: 28000, reputation: 'Postura' },
-      interprete: { id: 'tub_i', name: 'Daniel Silva', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Empenho' },
+      interprete: { id: 'tub_i', name: 'Ito Melodia', role: 'interprete', roleName: 'Intérprete Oficial', rating: 86, salary: 36000, reputation: 'Voz Consagrada do Carnaval' },
       coreografo: { id: 'tub_cf', name: 'Leandro Azevedo', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 24000, reputation: 'Juventude' }
     },
     currentEnredo: SAMPLE_ENREDOS[4],
@@ -9094,11 +9094,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 1,
     attributes: { bateria: 84, comissaoDeFrente: 83, evolucao: 83, harmonia: 83, enredo: 84, fantasias: 82, alegorias: 82, sambaEnredo: 85, mestreSalaPortaBandeira: 83 },
     staff: {
-      carnavalesco: { id: 'eng_c', name: 'Alexandre Gonçalves', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 37000, reputation: 'Samba de Raiz' },
+      carnavalesco: { id: 'eng_c', name: 'Levi Cintra', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 37000, reputation: 'Samba de Raiz' },
       mestreBateria: { id: 'eng_b', name: 'Mestre Laion', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 84, salary: 35000, reputation: 'Bateria da Rainha' },
       harmonia: { id: 'eng_h', name: 'Paulo', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 82, salary: 27000, reputation: 'Raça Suburbana' },
       mestreSalaPortaBandeira: { id: 'eng_m', name: 'Vinicius & Thayane', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 83, salary: 31000, reputation: 'Brio' },
-      interprete: { id: 'eng_i', name: 'Rafael Faustino', role: 'interprete', roleName: 'Intérprete Oficial', rating: 84, salary: 34000, reputation: 'Canto Sagrado' },
+      interprete: { id: 'eng_i', name: 'Thiago Santos', role: 'interprete', roleName: 'Intérprete Oficial', rating: 84, salary: 34000, reputation: 'Canto Sagrado' },
       coreografo: { id: 'eng_cf', name: 'Leo Torres', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 82, salary: 27000, reputation: 'Dramaturgia' }
     },
     currentEnredo: SAMPLE_ENREDOS[5],
@@ -9130,11 +9130,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 2,
     attributes: { bateria: 87, comissaoDeFrente: 85, evolucao: 85, harmonia: 86, enredo: 86, fantasias: 85, alegorias: 85, sambaEnredo: 87, mestreSalaPortaBandeira: 86 },
     staff: {
-      carnavalesco: { id: 'itij_c', name: 'Júnior Pernambucano', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 86, salary: 45000, reputation: 'Sinfonia Verde e Branca' },
+      carnavalesco: { id: 'itij_c', name: 'Jorge Knnawer', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 86, salary: 45000, reputation: 'Sinfonia Verde e Branca' },
       mestreBateria: { id: 'itij_b', name: 'Mestre Jordan', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 87, salary: 44000, reputation: 'Sinfonia Imperial' },
       harmonia: { id: 'itij_h', name: 'Robson', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 85, salary: 35000, reputation: 'Fervor da Formiga' },
       mestreSalaPortaBandeira: { id: 'itij_m', name: 'Renan & Laís', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 86, salary: 40000, reputation: 'Graciosidade Pura' },
-      interprete: { id: 'itij_i', name: 'Daniel Silva', role: 'interprete', roleName: 'Intérprete Oficial', rating: 87, salary: 43000, reputation: 'Gogó Dourado' },
+      interprete: { id: 'itij_i', name: 'Juan Briggs', role: 'interprete', roleName: 'Intérprete Oficial', rating: 87, salary: 43000, reputation: 'Gogó Dourado' },
       coreografo: { id: 'itij_cf', name: 'Lucas Maciel', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 85, salary: 35000, reputation: 'Força Cênica' }
     },
     currentEnredo: SAMPLE_ENREDOS[0],
@@ -9165,11 +9165,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 81, alegorias: 80, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'sm_c', name: 'Carila Matos', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 33000, reputation: 'Cultura da Favela' },
+      carnavalesco: { id: 'sm_c', name: 'Carila Matzenbacher', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 33000, reputation: 'Cultura da Favela' },
       mestreBateria: { id: 'sm_b', name: 'Mestre Neidinho', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 83, salary: 32000, reputation: 'Furiosa do Morro' },
       harmonia: { id: 'sm_h', name: 'Carlinhos', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 25000, reputation: 'Lealdade' },
       mestreSalaPortaBandeira: { id: 'sm_m', name: 'Diego & Clara', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 29000, reputation: 'Harmonia' },
-      interprete: { id: 'sm_i', name: 'Edu Chagas', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 31000, reputation: 'Entusiasmo' },
+      interprete: { id: 'sm_i', name: 'Raí da Silva', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 31000, reputation: 'Entusiasmo' },
       coreografo: { id: 'sm_cf', name: 'Wallace Souza', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 25000, reputation: 'Expressão' }
     },
     currentEnredo: SAMPLE_ENREDOS[1],
@@ -9200,11 +9200,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 82, evolucao: 82, harmonia: 82, enredo: 83, fantasias: 81, alegorias: 81, sambaEnredo: 84, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'boi_c', name: 'Cahê Rodrigues', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 36000, reputation: 'Tradição Insulana' },
+      carnavalesco: { id: 'boi_c', name: 'Leandro Mourão e Vitor Mourão', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 83, salary: 36000, reputation: 'Tradição Insulana' },
       mestreBateria: { id: 'boi_b', name: 'Mestre Maurício', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 83, salary: 33000, reputation: 'Batucada do Boi' },
       harmonia: { id: 'boi_h', name: 'Fininho', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 26000, reputation: 'Voz da Ilha' },
       mestreSalaPortaBandeira: { id: 'boi_m', name: 'Igor & Julia', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 29000, reputation: 'Leveza' },
-      interprete: { id: 'boi_i', name: 'Cadinho da Ilha', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 32000, reputation: 'Identidade' },
+      interprete: { id: 'boi_i', name: 'Thiago Brito e Nélio Martins', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 32000, reputation: 'Identidade' },
       coreografo: { id: 'boi_cf', name: 'Guilherme Miranda', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 81, salary: 26000, reputation: 'Folclore' }
     },
     currentEnredo: SAMPLE_ENREDOS[2],
@@ -9235,11 +9235,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 85, comissaoDeFrente: 83, evolucao: 83, harmonia: 84, enredo: 84, fantasias: 82, alegorias: 82, sambaEnredo: 85, mestreSalaPortaBandeira: 83 },
     staff: {
-      carnavalesco: { id: 'fla_c', name: 'Amarildo de Mello', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 84, salary: 38000, reputation: 'Energia Popular' },
+      carnavalesco: { id: 'fla_c', name: 'Chico Angelo', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 84, salary: 38000, reputation: 'Energia Popular' },
       mestreBateria: { id: 'fla_b', name: 'Mestre Felipe D´Lellis', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 85, salary: 36000, reputation: 'Bateria Furiosa' },
       harmonia: { id: 'fla_h', name: 'Marquinhos Fla', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 83, salary: 29000, reputation: 'Arrasto da Torcida' },
       mestreSalaPortaBandeira: { id: 'fla_m', name: 'Emanuel & Kelly', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 83, salary: 32000, reputation: 'Paixão' },
-      interprete: { id: 'fla_i', name: 'Hudson Luiz', role: 'interprete', roleName: 'Intérprete Oficial', rating: 85, salary: 37000, reputation: 'Canto Poderoso' },
+      interprete: { id: 'fla_i', name: 'Hudson Luiz e Jaderson Martins', role: 'interprete', roleName: 'Intérprete Oficial', rating: 85, salary: 37000, reputation: 'Canto Poderoso' },
       coreografo: { id: 'fla_cf', name: 'Jariel', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 82, salary: 28000, reputation: 'Vibração' }
     },
     currentEnredo: SAMPLE_ENREDOS[3],
@@ -9270,11 +9270,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 82, comissaoDeFrente: 81, evolucao: 81, harmonia: 81, enredo: 82, fantasias: 80, alegorias: 80, sambaEnredo: 82, mestreSalaPortaBandeira: 81 },
     staff: {
-      carnavalesco: { id: 'cos_c', name: 'Raphael Ladosky', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Arte Comunitária' },
+      carnavalesco: { id: 'cos_c', name: 'Comissão de Carnaval', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Arte Comunitária' },
       mestreBateria: { id: 'cos_b', name: 'Mestre Paulão Cosmos', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 82, salary: 30000, reputation: 'Cadência' },
       harmonia: { id: 'cos_h', name: 'Zé Carlos', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 80, salary: 24000, reputation: 'Dedicação' },
       mestreSalaPortaBandeira: { id: 'cos_m', name: 'Felipe & Marcela', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 81, salary: 28000, reputation: 'Respeito ao Manto' },
-      interprete: { id: 'cos_i', name: 'Léo Oliveira', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Canto Firme' },
+      interprete: { id: 'cos_i', name: 'Rogério Santos', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Canto Firme' },
       coreografo: { id: 'cos_cf', name: 'Diego Fernandes', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 24000, reputation: 'Expressividade' }
     },
     currentEnredo: SAMPLE_ENREDOS[4],
@@ -9308,11 +9308,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 82, evolucao: 82, harmonia: 82, enredo: 83, fantasias: 81, alegorias: 81, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'uva_c', name: 'Clebson Prates', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 82, salary: 35000, reputation: 'Criatividade da Baixada' },
+      carnavalesco: { id: 'uva_c', name: 'Amauri Santos', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 82, salary: 35000, reputation: 'Criatividade da Baixada' },
       mestreBateria: { id: 'uva_b', name: 'Mestre Paulinho Uva', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 83, salary: 33000, reputation: 'Batucada Doce' },
       harmonia: { id: 'uva_h', name: 'Nivaldo', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 26000, reputation: 'Organização' },
       mestreSalaPortaBandeira: { id: 'uva_m', name: 'Douglas & Thayná', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 29000, reputation: 'Sintonia' },
-      interprete: { id: 'uva_i', name: 'Leozinho da Uva', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 32000, reputation: 'Alegria' },
+      interprete: { id: 'uva_i', name: 'Nêgo', role: 'interprete', roleName: 'Intérprete Oficial', rating: 86, salary: 36000, reputation: 'Voz Histórica do Carnaval' },
       coreografo: { id: 'uva_cf', name: 'Marcio Oliveira', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 81, salary: 25000, reputation: 'Dança' }
     },
     currentEnredo: SAMPLE_ENREDOS[5],
@@ -9343,11 +9343,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 2,
     attributes: { bateria: 86, comissaoDeFrente: 85, evolucao: 85, harmonia: 85, enredo: 85, fantasias: 84, alegorias: 84, sambaEnredo: 86, mestreSalaPortaBandeira: 85 },
     staff: {
-      carnavalesco: { id: 'roc_c', name: 'Marcus Paulo', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 85, salary: 43000, reputation: 'Plástica Encantada' },
+      carnavalesco: { id: 'roc_c', name: 'Romulo Roque', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 85, salary: 43000, reputation: 'Plástica Encantada' },
       mestreBateria: { id: 'roc_b', name: 'Mestre Junior', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 86, salary: 41000, reputation: 'Ritmo da Rocinha' },
       harmonia: { id: 'roc_h', name: 'Marcelo Harmonia', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 84, salary: 33000, reputation: 'Comunidade Apaixonada' },
       mestreSalaPortaBandeira: { id: 'roc_m', name: 'Wanderson & Thais', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 85, salary: 37000, reputation: 'Elegância e Giro' },
-      interprete: { id: 'roc_i', name: 'Dodô Ananias', role: 'interprete', roleName: 'Intérprete Oficial', rating: 86, salary: 40000, reputation: 'Voz da Borboleta' },
+      interprete: { id: 'roc_i', name: 'Hugo Júnior', role: 'interprete', roleName: 'Intérprete Oficial', rating: 86, salary: 40000, reputation: 'Voz da Borboleta' },
       coreografo: { id: 'roc_cf', name: 'Júnior Scapin', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 84, salary: 33000, reputation: 'Inovação Cênica' }
     },
     currentEnredo: SAMPLE_ENREDOS[0],
@@ -9381,11 +9381,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 2,
     attributes: { bateria: 87, comissaoDeFrente: 85, evolucao: 85, harmonia: 86, enredo: 86, fantasias: 85, alegorias: 85, sambaEnredo: 87, mestreSalaPortaBandeira: 86 },
     staff: {
-      carnavalesco: { id: 'cub_c', name: 'Gabriel Haddad & Leonardo Bora', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 86, salary: 45000, reputation: 'Enredos Afro Históricos' },
+      carnavalesco: { id: 'cub_c', name: 'André Tabuquine', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 86, salary: 45000, reputation: 'Enredos Afro Históricos' },
       mestreBateria: { id: 'cub_b', name: 'Mestre Alemão da Ilha', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 87, salary: 43000, reputation: 'Ritmo Quilombola' },
       harmonia: { id: 'cub_h', name: 'Alan', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 85, salary: 34000, reputation: 'Fervor e Disciplina' },
       mestreSalaPortaBandeira: { id: 'cub_m', name: 'Diego Falcão & Jackeline', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 86, salary: 39000, reputation: 'Ancestralidade' },
-      interprete: { id: 'cub_i', name: 'Wagner do Canto', role: 'interprete', roleName: 'Intérprete Oficial', rating: 87, salary: 43000, reputation: 'Timbre Guerreiro' },
+      interprete: { id: 'cub_i', name: 'Wagner do Vale', role: 'interprete', roleName: 'Intérprete Oficial', rating: 87, salary: 43000, reputation: 'Timbre Guerreiro' },
       coreografo: { id: 'cub_cf', name: 'Sérgio Lobato', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 85, salary: 35000, reputation: 'Força Teatral' }
     },
     currentEnredo: SAMPLE_ENREDOS[1],
@@ -9416,11 +9416,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 81, alegorias: 80, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'abo_c', name: 'Cristiano Bara', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 82, salary: 33000, reputation: 'Pesquisa Popular' },
+      carnavalesco: { id: 'abo_c', name: 'Plínio Santtos', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 82, salary: 33000, reputation: 'Pesquisa Popular' },
       mestreBateria: { id: 'abo_b', name: 'Mestre Flavinho', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 83, salary: 31000, reputation: 'Cadência da Abolição' },
       harmonia: { id: 'abo_h', name: 'Renato', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 25000, reputation: 'Compromisso' },
       mestreSalaPortaBandeira: { id: 'abo_m', name: 'Alex & Roberta', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 28000, reputation: 'Harmonia' },
-      interprete: { id: 'abo_i', name: 'Digão da Abolição', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 31000, reputation: 'Gogó Forte' },
+      interprete: { id: 'abo_i', name: 'Rodrigo Jesus', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 31000, reputation: 'Gogó Forte' },
       coreografo: { id: 'abo_cf', name: 'Rodrigo', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 25000, reputation: 'Expressão' }
     },
     currentEnredo: SAMPLE_ENREDOS[2],
@@ -9454,11 +9454,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 83, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 81, alegorias: 81, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'vil_c', name: 'Ricardo Paulino', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 82, salary: 33000, reputation: 'Alegria de Meriti' },
+      carnavalesco: { id: 'vil_c', name: 'Marcello Portella', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 82, salary: 33000, reputation: 'Alegria de Meriti' },
       mestreBateria: { id: 'vil_b', name: 'Mestre Biel', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 83, salary: 31000, reputation: 'Pressão do Sol' },
       harmonia: { id: 'vil_h', name: 'Tião', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 81, salary: 25000, reputation: 'Amor à Escola' },
       mestreSalaPortaBandeira: { id: 'vil_m', name: 'Cleber & Viviane', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 29000, reputation: 'Dedicação' },
-      interprete: { id: 'vil_i', name: 'Mário Sérgio', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 31000, reputation: 'Entusiasmo' },
+      interprete: { id: 'vil_i', name: 'Mário Sergio', role: 'interprete', roleName: 'Intérprete Oficial', rating: 83, salary: 31000, reputation: 'Entusiasmo' },
       coreografo: { id: 'vil_cf', name: 'Carlos Alberto', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 81, salary: 25000, reputation: 'Dança Viva' }
     },
     currentEnredo: SAMPLE_ENREDOS[3],
@@ -9489,11 +9489,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 0,
     attributes: { bateria: 82, comissaoDeFrente: 81, evolucao: 81, harmonia: 82, enredo: 82, fantasias: 80, alegorias: 80, sambaEnredo: 83, mestreSalaPortaBandeira: 82 },
     staff: {
-      carnavalesco: { id: 'fei_c', name: 'Elidio Júnior', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Feitiço e Magia' },
+      carnavalesco: { id: 'fei_c', name: 'Jean Rodrigues', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 81, salary: 32000, reputation: 'Feitiço e Magia' },
       mestreBateria: { id: 'fei_b', name: 'Mestre Douglas', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 82, salary: 30000, reputation: 'Swing Mágico' },
       harmonia: { id: 'fei_h', name: 'Armando', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 80, salary: 25000, reputation: 'Organização' },
       mestreSalaPortaBandeira: { id: 'fei_m', name: 'Cristiano & Aline', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 82, salary: 28000, reputation: 'Graciosidade' },
-      interprete: { id: 'fei_i', name: 'Betinho do Feitiço', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Alegria da Zona Sul' },
+      interprete: { id: 'fei_i', name: 'Betinho do Feitiço e Daniel Silva', role: 'interprete', roleName: 'Intérprete Oficial', rating: 82, salary: 30000, reputation: 'Alegria da Zona Sul' },
       coreografo: { id: 'fei_cf', name: 'Danilo Silva', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 80, salary: 24000, reputation: 'Teatro Popular' }
     },
     currentEnredo: SAMPLE_ENREDOS[4],
@@ -9524,11 +9524,11 @@ const RAW_INITIAL_SCHOOLS: Omit<School, 'runnerUpsEspecial' | 'runnerUpsOuro' | 
     championshipsPrata: 2,
     attributes: { bateria: 86, comissaoDeFrente: 84, evolucao: 85, harmonia: 85, enredo: 85, fantasias: 84, alegorias: 84, sambaEnredo: 86, mestreSalaPortaBandeira: 85 },
     staff: {
-      carnavalesco: { id: 'lins_c', name: 'Ray Menezes & Eduardo Gonçalves', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 85, salary: 42000, reputation: 'Tradição do Lins' },
+      carnavalesco: { id: 'lins_c', name: 'Agnaldo Corrêa e Lucas Abelha', role: 'carnavalesco', roleName: 'Carnavalesco', rating: 85, salary: 42000, reputation: 'Tradição do Lins' },
       mestreBateria: { id: 'lins_b', name: 'Mestre Átila', role: 'mestreBateria', roleName: 'Mestre de Bateria', rating: 86, salary: 40000, reputation: 'Verdadeira Bateria' },
       harmonia: { id: 'lins_h', name: 'Jorginho Harmonia', role: 'harmonia', roleName: 'Diretor de Harmonia', rating: 84, salary: 32000, reputation: 'Garra Histórica' },
       mestreSalaPortaBandeira: { id: 'lins_m', name: 'Jackson & Manoela', role: 'mestreSalaPortaBandeira', roleName: '1º Casal MS e PB', rating: 85, salary: 36000, reputation: 'Nobreza Verde e Rosa' },
-      interprete: { id: 'lins_i', name: 'Rafael Tinga', role: 'interprete', roleName: 'Intérprete Oficial', rating: 85, salary: 39000, reputation: 'Voz da Comunidade' },
+      interprete: { id: 'lins_i', name: 'Ciganerey, Pedro Vapor e Vitão', role: 'interprete', roleName: 'Intérprete Oficial', rating: 85, salary: 39000, reputation: 'Voz da Comunidade' },
       coreografo: { id: 'lins_cf', name: 'Carlos Muvuca', role: 'coreografo', roleName: 'Coreógrafo Comissão', rating: 84, salary: 32000, reputation: 'Cênica de São Jorge' }
     },
     currentEnredo: SAMPLE_ENREDOS[5],
