@@ -212,6 +212,13 @@ export class SituacoesService {
       ) {
         return false;
       }
+      if (c.exigePatrocinioAtivo) {
+        const contratos = school.patrociniosContrapartida?.contratos;
+        if (!Array.isArray(contratos) || !contratos.some((ct) => ct?.status === 'ativo')) return false;
+      }
+      if (c.quesitoMax && numeroSeguro(school.attributes?.[c.quesitoMax.id], 75) > c.quesitoMax.max) {
+        return false;
+      }
       if (c.exigeFlag || c.semFlag) {
         const flags = SituacoesService.normalizeState(school.situacoes).flags;
         if (c.exigeFlag && !flags[c.exigeFlag]) return false;
@@ -356,7 +363,8 @@ export class SituacoesService {
       { campo: 'budget', ler: (e) => e.budget },
       { campo: 'fanBaseMorale', ler: (e) => e.fanBaseMorale },
       { campo: 'barracaoProgress', ler: (e) => e.barracaoProgress },
-      { campo: 'rehearsalLevel', ler: (e) => e.rehearsalLevel }
+      { campo: 'rehearsalLevel', ler: (e) => e.rehearsalLevel },
+      { campo: 'patrocinioReputacao', ler: (e) => e.patrocinioReputacao }
     ];
 
     const resultado: { campo: string; min: number; max: number }[] = [];
@@ -490,8 +498,29 @@ export class SituacoesService {
       continuacaoAgendada
     };
 
+    // Reputação com patrocinadores (G8/G9): estado ausente em save antigo
+    // nasce na leitura com 50 (mesmo padrão do motor de patrocínios).
+    const patrociniosContrapartida =
+      efeitos.patrocinioReputacao !== undefined
+        ? {
+            contratos: Array.isArray(school.patrociniosContrapartida?.contratos)
+              ? school.patrociniosContrapartida!.contratos
+              : [],
+            recusadas: Array.isArray(school.patrociniosContrapartida?.recusadas)
+              ? school.patrociniosContrapartida!.recusadas
+              : [],
+            reputacao: clamp(
+              numeroSeguro(school.patrociniosContrapartida?.reputacao, 50) +
+                numeroSeguro(efeitos.patrocinioReputacao),
+              0,
+              100
+            )
+          }
+        : school.patrociniosContrapartida;
+
     const updatedSchool: School = {
       ...school,
+      patrociniosContrapartida,
       budget: Math.max(0, numeroSeguro(school.budget) + numeroSeguro(efeitos.budget)),
       fanBaseMorale: clamp(numeroSeguro(school.fanBaseMorale, 70) + numeroSeguro(efeitos.fanBaseMorale), 0, 100),
       barracaoProgress: clamp(
@@ -546,7 +575,7 @@ export class SituacoesService {
           problemas.push(`${s.id}/${e.id}: label, descrição e consequência são obrigatórios`);
         }
         const temEfeito = (efeitos: SituacaoEfeitos) =>
-          [efeitos.budget, efeitos.fanBaseMorale, efeitos.barracaoProgress, efeitos.rehearsalLevel].some(
+          [efeitos.budget, efeitos.fanBaseMorale, efeitos.barracaoProgress, efeitos.rehearsalLevel, efeitos.patrocinioReputacao].some(
             (v) => v !== undefined && v !== 0
           ) || Object.values(efeitos.attributes || {}).some((v) => v !== 0);
         if (!temEfeito(e.efeitos) && !e.risco) {
