@@ -19,6 +19,7 @@ import { getSchoolBarracaoType } from './barracaoCostProjectionService';
 import { LogisticsService } from './logisticsService';
 import { INJECAO_ABRIL_POR_DIVISAO } from './repassesFinanceirosService';
 import { PatrociniosService } from './patrociniosService';
+import { DesenvolvimentoQuesitosService } from './desenvolvimentoQuesitosService';
 
 export const ORDEM_MESES_TEMPORADA: SeasonMonthId[] = [
   'marco', 'abril', 'maio', 'junho', 'julho', 'agosto',
@@ -83,7 +84,12 @@ export class SaudeFinanceiraService {
       custosFixosEstimados = true;
     }
 
-    const burnMensal = folhaMensal + custosFixosMensais;
+    // Desenvolvimento por quesito (G10): plano vigente é custo mensal
+    // real da equipe; sem plano, zero e nada muda na leitura do G6/G7.
+    const desenvolvimento = DesenvolvimentoQuesitosService.leituraFinanceira(
+      school, ctx.ano, ctx.mes
+    );
+    const burnMensal = folhaMensal + custosFixosMensais + desenvolvimento.custoMensal;
     // A injeção de abril é receita conhecida da temporada: entra na
     // leitura estrutural sempre, e na projeção de caixa só enquanto
     // ainda não foi creditada (em março; de abril em diante já está
@@ -124,11 +130,16 @@ export class SaudeFinanceiraService {
       logistica.desfileOficialCosts.total;
 
     const restanteDesfile = demonstrativo.restanteObrigatorioDesfile;
+    // burn × meses inclui o plano de desenvolvimento em cada mês até
+    // fevereiro; o compromisso real do plano é só nos meses ainda
+    // processáveis (março–janeiro não cobrados), então ajusta a diferença.
     const compromissosAteCarnaval =
       restanteDesfile +
       logisticaRestante +
       burnMensal * mesesAteFevereiro +
-      patrocinioContrapartida.custoPendente;
+      patrocinioContrapartida.custoPendente -
+      desenvolvimento.custoMensal * mesesAteFevereiro +
+      desenvolvimento.compromissoRestante;
     const projecaoFevereiro = caixa + receitaFuturaConhecida - compromissosAteCarnaval;
     const projecaoFechamento = projecaoFevereiro - burnMensal;
 
@@ -233,6 +244,12 @@ export class SaudeFinanceiraService {
             : ' e contrapartida já entregue.')
       });
     }
+    if (desenvolvimento.custoMensal > 0) {
+      motivos.push({
+        tipo: 'alerta',
+        texto: `Plano de desenvolvimento por quesito custa ${formatarReais(desenvolvimento.custoMensal)}/mês (${formatarReais(desenvolvimento.compromissoRestante)} até fevereiro), já contado na queima e nos compromissos.`
+      });
+    }
     if (totalDividaEmprestimos > 0) {
       motivos.push({
         tipo: 'alerta',
@@ -247,7 +264,8 @@ export class SaudeFinanceiraService {
         : 'Custos fixos dos institucionais e do barracão registrados na gestão financeira da escola.',
       'Receita rateada é leitura estrutural: as receitas de abertura já foram creditadas no caixa e a injeção de abril entra na projeção só antes de cair; eventos (feijoada etc.) e prêmios pós-carnaval não entram na projeção.',
       'Logística de ensaio técnico e desfile calculada pela distância da quadra ao local do desfile.',
-      'Patrocínio com contrapartida (G8) entra pelo valor total do contrato na receita conhecida, pelas parcelas pendentes na projeção e pelo custo de entrega nos compromissos; é contrato separado do patrocínio temático, sem dupla contagem.'
+      'Patrocínio com contrapartida (G8) entra pelo valor total do contrato na receita conhecida, pelas parcelas pendentes na projeção e pelo custo de entrega nos compromissos; é contrato separado do patrocínio temático, sem dupla contagem.',
+      'Desenvolvimento por quesito (G10): o custo mensal do plano vigente entra na queima e o compromisso restante (meses de março a janeiro ainda não cobrados) nos compromissos; fevereiro não cobra plano.'
     ];
 
     return {
@@ -258,6 +276,7 @@ export class SaudeFinanceiraService {
       custosFixosMensais,
       custosFixosEstimados,
       burnMensal,
+      custoDesenvolvimentoMensal: desenvolvimento.custoMensal,
       receitaAnualConhecida,
       patrocinioContrapartidaConhecido: patrocinioContrapartida.valorConhecido,
       patrocinioContrapartidaFuturo: patrocinioContrapartida.parcelasFuturas,

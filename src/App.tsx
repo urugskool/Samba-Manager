@@ -81,6 +81,7 @@ import { SituacaoModal } from './components/SituacaoModal';
 import { SituacoesService } from './services/situacoesService';
 import { SaudeFinanceiraService } from './services/saudeFinanceiraService';
 import { PatrociniosService } from './services/patrociniosService';
+import { DesenvolvimentoQuesitosService } from './services/desenvolvimentoQuesitosService';
 import { ObjetivosService } from './services/objetivosService';
 import { RelatorioTemporadaService } from './services/relatorioTemporadaService';
 import { SITUACAO_CATEGORIA_LABEL } from './types/situacoes';
@@ -2822,6 +2823,46 @@ export default function App() {
         }
       }
 
+      // Desenvolvimento por quesito (G10): cada mês que terminou no
+      // caminho cobra o plano e progride os quesitos em foco uma única
+      // vez (trava de idempotência no estado); fevereiro não processa.
+      let eventosDesenvolvimento: string[] = [];
+      if (activePlayerSchool) {
+        const playerDesenv = finalSchools.find((s) => s.id === activePlayerSchool.id);
+        if (playerDesenv) {
+          const resultadoDesenv = DesenvolvimentoQuesitosService.processarAvanco(
+            playerDesenv,
+            currentYear,
+            currentSeasonMonth,
+            destinationMonth
+          );
+          if (resultadoDesenv.mesesProcessados.length > 0) {
+            finalSchools = finalSchools.map((s) =>
+              s.id === resultadoDesenv.updatedSchool.id
+                ? resultadoDesenv.updatedSchool
+                : s
+            );
+          }
+          if (resultadoDesenv.eventos.length > 0) {
+            eventosDesenvolvimento = resultadoDesenv.eventos;
+            const desenvNews: NewsItem[] = eventosDesenvolvimento.map((texto, i) => ({
+              id: `news_desenvolvimento_${destinationMonth}_${Date.now()}_${i}`,
+              year: currentYear,
+              title: texto.startsWith('Negligência')
+                ? 'Quesito enferrujado por falta de foco'
+                : texto.startsWith('Desenvolvimento pausado') ||
+                    texto.startsWith('Desenvolvimento em ritmo parcial')
+                  ? 'Plano de desenvolvimento apertado pelo caixa'
+                  : 'Quesito em evolução no desenvolvimento',
+              body: texto,
+              type: texto.startsWith('Desenvolvimento de') ? 'info' : 'warning',
+              date: SeasonCycleService.getPeriod(destinationMonth).name
+            }));
+            setNews((prev) => [...desenvNews, ...prev]);
+          }
+        }
+      }
+
       // Saúde financeira (G6): registra a faixa do novo mês na escola do
       // jogador e alerta uma única vez se ela piorou em relação à última
       // conhecida (notícia no portal + toast; sem repetir no mesmo nível).
@@ -2906,6 +2947,8 @@ export default function App() {
             ? alertaSaudeFinanceira
             : eventosPatrocinio.length > 0
             ? eventosPatrocinio[eventosPatrocinio.length - 1]
+            : eventosDesenvolvimento.length > 0
+            ? eventosDesenvolvimento[eventosDesenvolvimento.length - 1]
             : needsSambaReminderInSeptember
             ? `Você entrou em Setembro sem Samba-Enredo oficial! Defina o hino nas eliminatórias ou no Estúdio Autoral antes de avançar para Outubro.`
             : options?.isMultiStep
@@ -3253,6 +3296,8 @@ export default function App() {
             allSchools={schools}
             mostrarGuiaPrimeiraTemporada={mostrarGuiaPrimeiraTemporada}
             onDismissGuiaPrimeiraTemporada={handleDismissGuiaPrimeiraTemporada}
+            onUpdateSchool={handleUpdateSchool}
+            onShowMessage={showToast}
           />
         )}
 

@@ -51,6 +51,7 @@ import { HistoricoDecisoesPanel } from './HistoricoDecisoesPanel';
 import { ObjetivosTemporadaPanel } from './ObjetivosTemporadaPanel';
 import { RelatorioTemporadaPanel } from './RelatorioTemporadaPanel';
 import { SaudeFinanceiraPanel } from './SaudeFinanceiraPanel';
+import { DesenvolvimentoQuesitosPanel } from './DesenvolvimentoQuesitosPanel';
 import { PatrociniosService, NOME_MES_PATROCINIO } from '../services/patrociniosService';
 
 interface DashboardViewProps {
@@ -76,6 +77,9 @@ interface DashboardViewProps {
   allSchools?: School[];
   mostrarGuiaPrimeiraTemporada?: boolean;
   onDismissGuiaPrimeiraTemporada?: () => void;
+  /** Atualiza a escola do jogador (plano de desenvolvimento G10). */
+  onUpdateSchool?: (updatedSchool: School) => void;
+  onShowMessage?: (msg: string, type?: 'info' | 'success' | 'warning' | 'alert') => void;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -99,7 +103,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onAnnouncePlayerEnredo,
   allSchools,
   mostrarGuiaPrimeiraTemporada = false,
-  onDismissGuiaPrimeiraTemporada
+  onDismissGuiaPrimeiraTemporada,
+  onUpdateSchool,
+  onShowMessage
 }) => {
   const stats = getSchoolConsolidatedStats(school);
   const venueProfile = VenueEconomyService.getVenueProfile(school.division);
@@ -887,6 +893,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </button>
         );
       })()}
+
+      {/* Desenvolvimento por quesito estilo F1 (G10) */}
+      <DesenvolvimentoQuesitosPanel
+        school={school}
+        currentYear={currentYear}
+        currentMonth={currentMonth}
+        onUpdateSchool={onUpdateSchool}
+        onShowMessage={onShowMessage}
+      />
 
       {/* Objetivos da temporada + guia da primeira temporada (G4) */}
       <ObjetivosTemporadaPanel

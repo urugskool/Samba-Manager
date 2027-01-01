@@ -497,6 +497,8 @@ export interface School {
   saudeFinanceira?: import('./saudeFinanceira').SaudeFinanceiraState;
   /** Patrocínios com contrapartida (ciclo G8; ausente em saves antigos). */
   patrociniosContrapartida?: import('./patrocinios').PatrociniosContrapartidaState;
+  /** Desenvolvimento por quesito estilo F1 (ciclo G10; ausente em saves antigos). */
+  desenvolvimentoQuesitos?: import('./desenvolvimento').DesenvolvimentoQuesitosState;
   currentAlusivo?: SchoolAlusivoRecord;
   alusivoHistory?: SchoolAlusivoRecord[];
   sambaEnredoHistory?: SchoolSambaEnredoHistoryRecord[];
