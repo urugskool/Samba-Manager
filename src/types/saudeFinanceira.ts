@@ -26,8 +26,10 @@ export interface SaudeFinanceiraResultado {
   custosFixosMensais: number;
   /** true quando os custos fixos vieram da tabela por tipo de barracão (estimativa). */
   custosFixosEstimados: boolean;
-  /** Queima mensal estrutural: folha + custos fixos. */
+  /** Queima mensal estrutural: folha + custos fixos + plano de desenvolvimento (G10). */
   burnMensal: number;
+  /** Custo mensal do plano de desenvolvimento por quesito (G10; 0 sem plano). */
+  custoDesenvolvimentoMensal: number;
   /** Receitas anuais conhecidas da temporada (abertura igualitária + injeção de abril + patrocínio temático + patrocínio com contrapartida). */
   receitaAnualConhecida: number;
   /** Valor total do contrato com contrapartida do ano (G8; 0 sem contrato ou se falhou). */
